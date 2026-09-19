@@ -29,3 +29,6 @@ env/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Hugging Face model weights
+model_store/

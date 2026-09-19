@@ -9,6 +9,7 @@ services:
       - "8050:8050"
     volumes:
       - .:/app
+      - ./model_store:/models
     depends_on:
       - db
     networks:
