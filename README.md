@@ -9,7 +9,7 @@ The Dash dashboard now reads PostgreSQL to show dataset profiles, validation fin
 
 Read [the eligibility rules and pilot protocol](docs/EVALUATION_PROTOCOL.md) for the initial research design. The rules are accepted; discovery performs a preliminary metadata screen, while full eligibility approval remains pending. See [model cohort expansion](docs/MODEL_COHORT.md) for the full-study design and [the completed candidate review](docs/MODEL_REVIEW.md) for evidence-backed family mapping and the next-stage queue.
 
-The [two-model evaluation preparation](docs/EVALUATION_PREPARATION.md) now freezes 200 shared BFCL examples and validates the scorer/adapter on 27 synthetic cases; scored model inference remains pending.
+The [two-model evaluation preparation](docs/EVALUATION_PREPARATION.md) freezes 200 shared BFCL examples and validates the scorer/adapter on 27 synthetic cases. The [scored evaluation runner](docs/SCORED_EVALUATION.md) packages private prompts without gold, submits both models as a resumable UVA Slurm array, and scores returned results locally. Actual scored GPU inference remains pending.
 
 See [the audit and ordered checklist](docs/ROADMAP.md), [the target architecture](docs/ARCHITECTURE.md), and [UVA HPC findings](docs/HPC.md).
 
@@ -19,7 +19,7 @@ Current development status: SmolLM2 and Granite have passed synthetic GPU smoke 
 
 The existing pipeline discovers model and dataset repositories on Hugging Face, normalizes dataset metadata into related tables, loads PostgreSQL, enriches dataset cards, and supports human review of benchmark identities. Model weights can be downloaded at a pinned revision.
 
-Dataset discovery is intentionally broader than the final evaluation suite. A repository matching a search term or carrying a Hugging Face benchmark tag is a **candidate**, not proof of agent relevance, quality, or official authorship. A pinned subset now has computed content profiles and a database-backed dataset explorer; scored HPC evaluation, training, broader catalog coverage and Render deployment remain on the checklist.
+Dataset discovery is intentionally broader than the final evaluation suite. A repository matching a search term or carrying a Hugging Face benchmark tag is a **candidate**, not proof of agent relevance, quality, or official authorship. A pinned subset now has computed content profiles and a database-backed dataset explorer; scored HPC execution, score ingestion, training and broader catalog coverage remain on the checklist.
 
 ## Data sources
 
@@ -159,7 +159,7 @@ docs/                    audit, roadmap, architecture, HPC notes, DBML
 
 ## Limitations
 
-The original folder audit on December 3, 2026 found 299 dataset candidates (all unreviewed) and 13 discovered model records. Expanded model-discovery counts are discussed in `docs/MODEL_COHORT.md`; metadata records do not establish evaluation eligibility. Two synthetic GPU smoke checks and a three-dataset content-profiling bundle are demonstrated, including a complete online Prefect refresh into Supabase. There are still no scored model benchmark results or training runs. Broad dataset catalog expansion and Render deployment remain pending. The Monday 07:17 UTC GitHub/Prefect refresh is active and its manual verification passed.
+The original folder audit on December 3, 2026 found 299 dataset candidates (all unreviewed) and 13 discovered model records. Expanded model-discovery counts are discussed in `docs/MODEL_COHORT.md`; metadata records do not establish evaluation eligibility. Two synthetic GPU smoke checks and a three-dataset content-profiling bundle are demonstrated, including a complete online Prefect refresh into Supabase and a live Render dashboard. The scored runner is tested offline; its GPU integration, score database ingestion, broader dataset coverage and training remain pending. The Monday 07:17 UTC GitHub/Prefect refresh is active and its manual verification passed.
 
 Model discovery now collects across size strata, popular and recent listings, and tool/instruction keywords; it records reported size/license/base-model evidence without approving evaluation. Agent relevance, verification of reported parameters, architecture/runtime support, license terms, memory requirements, and evaluation scheduling for new revisions remain pending. A provisional 0.5–8B parameter scope is a project design choice, not a UVA policy limit.
 

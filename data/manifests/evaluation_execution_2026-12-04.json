@@ -1,0 +1,23 @@
+{
+  "actual_benchmark_generations": 0,
+  "archive_sha256": "393a17b1c28683578a53581cae26725d49e52e464e3c97d00c61eab661dac37a",
+  "credentials_exported": false,
+  "deployment": "manual UVA Slurm array; scored database/dashboard ingestion pending",
+  "execution_id": "2b38ac41fc5304756be4f700ce4c0ca39db710be54be76d4915ce21451abc531",
+  "freeze_id": "f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c",
+  "gold_exported": false,
+  "gpu_integration_tested": false,
+  "local_prompt_replay": {
+    "granite33": 200,
+    "smollm2": 200
+  },
+  "models": [
+    "smollm2",
+    "granite33"
+  ],
+  "planned_generations": 400,
+  "selected_examples": 200,
+  "status": "runner_prepared_gpu_validation_pending",
+  "tests_passed": 121,
+  "weights_exported": false
+}
