@@ -1,0 +1,49 @@
+{
+  "actual_scored_generations_collected": 0,
+  "archive_bytes": 2203905,
+  "archive_sha256": "6a484b67fcff1eb36defe780ac5c5052d3548a18715291eb6b45294b52a8db05",
+  "category_counts": {
+    "irrelevance": 50,
+    "multiple": 50,
+    "parallel": 50,
+    "simple_python": 50
+  },
+  "credentials_exported": false,
+  "execution_id": "a89f0a4fc0a36621bb261a119be7067c208cd5445a9dc8fb00b2134c60058822",
+  "expected_container_sha256": "bb740b2aa0d92d9873c1bccbeacc8a8373f8634f8d8dea45785ac3df61798681",
+  "extension_id": "b7f8859f3785dade831f716c5c0a03cb6399081fda64fba31a8e68fb192e1868",
+  "freeze_id": "f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c",
+  "generation_settings_changed": false,
+  "gold_exported": false,
+  "max_rendered_input_tokens": 797,
+  "model_keys": [
+    "hermes2"
+  ],
+  "original_two_model_archive_sha256": "393a17b1c28683578a53581cae26725d49e52e464e3c97d00c61eab661dac37a",
+  "parent_execution_id": "2b38ac41fc5304756be4f700ce4c0ca39db710be54be76d4915ce21451abc531",
+  "planned_additional_generations": 200,
+  "sample_reselected": false,
+  "scored_gpu_integration_tested": false,
+  "selected_examples": 200,
+  "smoke_batch_maxrss_kib": 16294484,
+  "smoke_elapsed_seconds": 53,
+  "smoke_evidence": {
+    "actual_parameters": 7241994240,
+    "chat_template_sha256": "a805e50fed68938a076b07e2e602639611b50b1ced0e50f11eb92f1ba25be4dc",
+    "dtype": "torch.bfloat16",
+    "evidence_kind": "user_supplied_terminal_json_not_direct_hpc_retrieval",
+    "gpu": "NVIDIA RTX A6000",
+    "interpretation": "Development infrastructure evidence only; not a benchmark score.",
+    "load_seconds": 31.241729843895882,
+    "peak_cuda_allocated_bytes": 14539415552,
+    "peak_cuda_reserved_bytes": 14703132672,
+    "saved_report_sha256": "489a26ee40c4783e06c6a0df6dfb899e265fcd3e18af8d1c7033e87cf5ae5d6b",
+    "status": "gpu_smoke_pass"
+  },
+  "smoke_exit_code": "0:0",
+  "smoke_job_id": "23877634",
+  "smoke_state": "COMPLETED",
+  "status": "hermes_extension_prepared_scored_gpu_run_pending",
+  "tests_passed": 126,
+  "weights_exported": false
+}

@@ -7,7 +7,14 @@ import time
 from pathlib import Path
 
 from src.evaluation.adapter import messages_for
-from src.evaluation.execution_bundle import digest, read_rows, sha256
+from src.evaluation.execution_bundle import (
+    EXTENSION_SCHEMA,
+    digest,
+    execution_models,
+    read_json,
+    read_rows,
+    sha256,
+)
 
 
 def versions(manifest):
@@ -63,11 +70,16 @@ def validate_runtime(root, execution, manifest, directory, image):
         raise ValueError("Unexpected container path")
     actual_versions = versions(manifest)
     tokenization = {}
-    for model in manifest["models"]:
+    for model in execution_models(execution, manifest, root):
         _, _, tokenization[model["key"]] = tokenizer_inputs(root, directory, model)
+    container_hash = sha256(image)
+    if execution["schema"] == EXTENSION_SCHEMA:
+        extension = read_json(Path(root) / execution["extension_directory"] / "manifest.json")
+        if container_hash != extension["protocol"]["expected_container_sha256"]:
+            raise ValueError("Hermes must use the container already validated for the parent run")
     return {
         "execution_id": execution["execution_id"],
-        "container_sha256": sha256(image),
+        "container_sha256": container_hash,
         "versions": actual_versions,
         "tokenization_sha256": tokenization,
     }

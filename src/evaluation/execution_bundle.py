@@ -13,6 +13,12 @@ from pathlib import Path, PurePosixPath
 from src.config import PROJECT_ROOT
 
 SCHEMA = "agent-scored-execution-v1"
+EXTENSION_SCHEMA = "agent-scored-execution-extension-v1"
+EXTENSION_FILES = (
+    "src/evaluation/hermes_extension.py",
+    "config/hermes_evaluation_extension.json",
+    "docs/HERMES_EVALUATION.md",
+)
 RUNNER_FILES = (
     "src/config.py",
     "src/evaluation/__init__.py",
@@ -60,12 +66,41 @@ def safe_path(root, name):
     return path
 
 
+def execution_models(execution, manifest, root):
+    """An extension runs only its added checkpoint; the parent freeze stays intact."""
+    if execution["schema"] == SCHEMA:
+        return manifest["models"]
+    extension = read_json(safe_path(root, execution["extension_directory"]) / "manifest.json")
+    return [extension["model"]]
+
+
+def verify_extension(extension, manifest, prompt_path, protocol_path):
+    if (
+        extension["schema"] != "agent-evaluation-extension-v1"
+        or digest({k: v for k, v in extension.items() if k != "extension_id"})
+        != extension["extension_id"]
+        or extension["parent_freeze_id"] != manifest["freeze_id"]
+        or extension["protocol"]["parent_freeze_id"] != manifest["freeze_id"]
+        or extension["protocol"]["parent_protocol_id"] != manifest["protocol"]["protocol_id"]
+        or extension["selected_ids_sha256"] != digest(manifest["selected_ids"])
+        or extension["generation_sha256"] != digest(manifest["protocol"]["generation"])
+        or extension["selected_examples"] != len(manifest["selected_ids"])
+        or extension["model"]["key"] != "hermes2"
+        or extension["protocol"]["model_key"] != "hermes2"
+        or extension["model"]["key"] in {m["key"] for m in manifest["models"]}
+        or extension["protocol_sha256"] != sha256(protocol_path)
+        or read_json(protocol_path) != extension["protocol"]
+        or extension["prompts_sha256"] != sha256(prompt_path)
+    ):
+        raise ValueError("Evaluation extension binding mismatch")
+
+
 def verify_execution(root):
     """Standard-library-only verification, including every frozen source binding."""
     root = Path(root)
     execution = read_json(root / "execution_manifest.json")
     if (
-        execution["schema"] != SCHEMA
+        execution["schema"] not in {SCHEMA, EXTENSION_SCHEMA}
         or digest({k: v for k, v in execution.items() if k != "execution_id"})
         != execution["execution_id"]
         or (root / "EXECUTION_ID").read_text().strip() != execution["execution_id"]
@@ -104,6 +139,23 @@ def verify_execution(root):
     models = manifest["models"]
     if len(models) != 2 or len({m["key"] for m in models}) != 2:
         raise ValueError("Execution requires the frozen two-model cohort")
+    if execution["schema"] == EXTENSION_SCHEMA:
+        extension_name = f"{execution['extension_directory']}/manifest.json"
+        required.update({extension_name, "MODEL_KEYS", *EXTENSION_FILES})
+        extension = read_json(safe_path(root, extension_name))
+        if execution["extension_id"] != extension["extension_id"]:
+            raise ValueError("Execution extension identity mismatch")
+        prompt_name = f"{execution['evaluation_directory']}/prompts-hermes2.jsonl"
+        required.add(prompt_name)
+        verify_extension(
+            extension,
+            manifest,
+            safe_path(root, prompt_name),
+            root / "config/hermes_evaluation_extension.json",
+        )
+        if (root / "MODEL_KEYS").read_text() != "hermes2\n":
+            raise ValueError("Extension must submit only Hermes")
+        models = [*models, extension["model"]]
     for model in models:
         for name, expected in model["files"].items():
             relative = f"tokenizers/{model['key']}/{model['revision']}/{name}"
@@ -133,10 +185,18 @@ def verify_execution(root):
                 != prompt["rendered_prompt_sha256"]
             ):
                 raise ValueError("Prompt hash mismatch")
+            limits = manifest["protocol"]["generation"]
+            if (
+                not isinstance(prompt["input_tokens"], int)
+                or isinstance(prompt["input_tokens"], bool)
+                or not 0 < prompt["input_tokens"] <= limits["max_rendered_input_tokens"]
+                or prompt["input_tokens"] + limits["max_new_tokens"] > limits["context_tokens"]
+            ):
+                raise ValueError("Prompt budget mismatch")
     return execution, manifest, directory
 
 
-def package(frozen, output, project=PROJECT_ROOT):
+def package(frozen, output, project=PROJECT_ROOT, extension=None):
     from src.evaluation.frozen_bundle import verify_frozen
 
     frozen, project, output = Path(frozen), Path(project), Path(output)
@@ -156,11 +216,30 @@ def package(frozen, output, project=PROJECT_ROOT):
         sources = set(RUNNER_FILES) | set(manifest["bindings"])
         sources.update(manifest["configuration_bindings"])
         sources.add("config/pilot_evaluation.json")
+        if extension is not None:
+            sources.update(EXTENSION_FILES)
         for name in sources:
             copy(safe_path(project, name), name)
         for name in {"manifest.json", *manifest["artifacts"]} - {"gold.jsonl"}:
             copy(frozen / name, f"{evaluation}/{name}")
-        for model in manifest["models"]:
+        models = manifest["models"]
+        extra = {}
+        if extension is not None:
+            extension = Path(extension)
+            addition = read_json(extension / "manifest.json")
+            verify_extension(
+                addition,
+                manifest,
+                extension / "prompts-hermes2.jsonl",
+                project / "config/hermes_evaluation_extension.json",
+            )
+            relative = f"extensions/{addition['extension_id']}"
+            copy(extension / "manifest.json", f"{relative}/manifest.json")
+            copy(extension / "prompts-hermes2.jsonl", f"{evaluation}/prompts-hermes2.jsonl")
+            (root / "MODEL_KEYS").write_text("hermes2\n")
+            models = [*models, addition["model"]]
+            extra = {"extension_id": addition["extension_id"], "extension_directory": relative}
+        for model in models:
             base = f"{model['key']}/{model['revision']}"
             for name in model["files"]:
                 copy(
@@ -168,7 +247,8 @@ def package(frozen, output, project=PROJECT_ROOT):
                     f"tokenizers/{base}/{name}",
                 )
         payload = {
-            "schema": SCHEMA,
+            "schema": EXTENSION_SCHEMA if extension is not None else SCHEMA,
+            **extra,
             "freeze_id": manifest["freeze_id"],
             "evaluation_directory": evaluation,
             "files": {
@@ -215,7 +295,8 @@ def main():
                 {
                     "status": "verified",
                     "execution_id": execution["execution_id"],
-                    "planned_generations": len(manifest["selected_ids"]) * 2,
+                    "planned_generations": len(manifest["selected_ids"])
+                    * len(execution_models(execution, manifest, args.check)),
                 },
                 indent=2,
             )

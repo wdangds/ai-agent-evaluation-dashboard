@@ -11,9 +11,11 @@ Read [the eligibility rules and pilot protocol](docs/EVALUATION_PROTOCOL.md) for
 
 The [two-model evaluation preparation](docs/EVALUATION_PREPARATION.md) freezes 200 shared BFCL examples and validates the scorer/adapter on 27 synthetic cases. The [scored evaluation runner](docs/SCORED_EVALUATION.md) packages private prompts without gold, submits both models as a resumable UVA Slurm array, and scores returned results locally. Actual scored GPU inference remains pending.
 
+Hermes subsequently completed its queued GPU smoke check. The [Hermes extension](docs/HERMES_EVALUATION.md) admits it on the exact same frozen 200 IDs, with a separate Hermes-only submission and execution identity. Existing two-model jobs/results are preserved; no scored results have been returned yet.
+
 See [the audit and ordered checklist](docs/ROADMAP.md), [the target architecture](docs/ARCHITECTURE.md), and [UVA HPC findings](docs/HPC.md).
 
-Current development status: SmolLM2 and Granite have passed synthetic GPU smoke checks on UVA; Hermes/Mistral 7B is deferred due to queue time. See the [two-model evidence pipeline](docs/MODEL_PIPELINE.md) for bundled collection, validation, database import and dashboard steps. These are infrastructure checks, not benchmark scores. The [dataset bundle pipeline](docs/DATASET_PIPELINE.md) profiles BFCL, ToolACE and Glaive together, retaining metadata-only sources separately. On December 4, 2026, the complete Prefect flow successfully refreshed these profiles and published them to Supabase. See the [orchestration runbook](docs/ORCHESTRATION.md) and [generated statistical report](docs/DATASET_PROFILE_REPORT.md).
+Current development status: SmolLM2, Granite and Hermes/Mistral 7B have passed synthetic GPU smoke checks on UVA. The historical [two-model evidence pipeline](docs/MODEL_PIPELINE.md) supplies the current database/dashboard development view; Hermes is admitted separately by the extension above. These are infrastructure checks, not benchmark scores. The [dataset bundle pipeline](docs/DATASET_PIPELINE.md) profiles BFCL, ToolACE and Glaive together, retaining metadata-only sources separately. On December 4, 2026, the complete Prefect flow successfully refreshed these profiles and published them to Supabase. See the [orchestration runbook](docs/ORCHESTRATION.md) and [generated statistical report](docs/DATASET_PROFILE_REPORT.md).
 
 ## What this project does
 

@@ -9,7 +9,14 @@ from pathlib import Path
 from src.config import PROJECT_ROOT
 from src.evaluation.bfcl_scorer import score_output
 from src.evaluation.checkpoints import OUTCOMES, atomic_json, read_record
-from src.evaluation.execution_bundle import digest, read_json, read_rows, sha256, verify_execution
+from src.evaluation.execution_bundle import (
+    digest,
+    execution_models,
+    read_json,
+    read_rows,
+    sha256,
+    verify_execution,
+)
 from src.evaluation.frozen_bundle import verify_frozen
 from src.evaluation.scored_runner import request_binding
 
@@ -43,7 +50,7 @@ def score(frozen, execution_root, results):
     items = read_rows(directory / "items.jsonl")
     reports = []
     case_scores = []
-    for model in manifest["models"]:
+    for model in execution_models(execution, manifest, execution_root):
         root = Path(results) / execution["execution_id"] / model["key"]
         if not root.exists():
             reports.append({"model_key": model["key"], "status": "missing", "accuracy": None})
@@ -143,7 +150,9 @@ def score(frozen, execution_root, results):
         "scorer_id": manifest["protocol"]["scorer_id"],
         "interpretation": "Project-specific BFCL subset. Descriptive checkpoint comparison; "
         "Wilson intervals assume independent items and exclude contamination uncertainty.",
-        "comparison_ready": all(r["status"] == "complete" for r in reports),
+        "execution_complete": all(r["status"] == "complete" for r in reports),
+        "comparison_ready": len(reports) >= 2 and all(r["status"] == "complete" for r in reports),
+        "extension_id": execution.get("extension_id"),
         "models": reports,
     }
     return report, case_scores

@@ -16,11 +16,29 @@ while (( $# )); do
         *) break ;;
     esac
 done
-if (( $# == 0 )); then set -- smollm2 granite33; fi
+evaluation_allowed=" smollm2 granite33 "
+if [[ -f "$evaluation_root/MODEL_KEYS" ]]; then
+    evaluation_allowed=" $(tr '\n' ' ' < "$evaluation_root/MODEL_KEYS")"
+fi
+if (( $# == 0 )); then
+    if [[ -f "$evaluation_root/MODEL_KEYS" ]]; then
+        evaluation_defaults=()
+        while IFS= read -r evaluation_key; do
+            evaluation_defaults+=("$evaluation_key")
+        done < "$evaluation_root/MODEL_KEYS"
+        set -- "${evaluation_defaults[@]}"
+    else
+        set -- smollm2 granite33
+    fi
+fi
+if (( $# == 0 )); then printf 'No frozen models available.\n' >&2; exit 2; fi
 evaluation_seen=" "
 for evaluation_model in "$@"; do
-    case "$evaluation_model" in smollm2|granite33) ;; *)
+    case "$evaluation_model" in smollm2|granite33|hermes2) ;; *)
         printf 'Model not in this frozen pilot: %s\n' "$evaluation_model" >&2; exit 2 ;; esac
+    if [[ "$evaluation_allowed" != *" $evaluation_model "* ]]; then
+        printf 'Model not in this frozen pilot: %s\n' "$evaluation_model" >&2; exit 2
+    fi
     if [[ "$evaluation_seen" == *" $evaluation_model "* ]]; then
         printf 'Duplicate model key.\n' >&2; exit 2
     fi

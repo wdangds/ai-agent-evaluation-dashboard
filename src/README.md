@@ -23,6 +23,7 @@ Use `python -m src.<package>.<module>` from the repository root.
 | `evaluation.validate_scorer` | Synthetic scorer/adapter validation before sample freeze |
 | `evaluation.frozen_bundle` | Atomic immutable artifacts and independent checksum/ID/quota verification |
 | `evaluation.execution_bundle` | Private reproducible HPC transfer archive; no gold, credentials or weights |
+| `evaluation.hermes_extension` | Admit the completed Hermes smoke checkpoint on the exact existing sample, without altering prior jobs |
 | `evaluation.checkpoints` | Exclusive writers, atomic per-item journals and bounded resume attempts |
 | `evaluation.scored_runner` | Frozen execution validation, CPU runtime gate and resumable model orchestration |
 | `evaluation.gpu_backend` | Lazy pinned GPU inference, template/weight/runtime checks and budget outcomes |

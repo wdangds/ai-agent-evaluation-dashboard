@@ -20,7 +20,7 @@ if [[ ! "$evaluation_index" =~ ^[0-9]+$ ]] || (( evaluation_index >= $# )); then
     exit 2
 fi
 evaluation_model="${evaluation_models[$evaluation_index]}"
-case "$evaluation_model" in smollm2|granite33) ;; *) exit 2 ;; esac
+case "$evaluation_model" in smollm2|granite33|hermes2) ;; *) exit 2 ;; esac
 evaluation_root="$SLURM_SUBMIT_DIR"
 evaluation_preflight="/scratch/$USER/agent-dashboard-preflight"
 evaluation_output="/scratch/$USER/agent-dashboard-evaluation"

@@ -10,7 +10,13 @@ from pathlib import Path
 
 from src.config import PROJECT_ROOT
 from src.evaluation.checkpoints import Journal, atomic_json, bind, exclusive, now
-from src.evaluation.execution_bundle import digest, read_json, read_rows, verify_execution
+from src.evaluation.execution_bundle import (
+    digest,
+    execution_models,
+    read_json,
+    read_rows,
+    verify_execution,
+)
 
 
 def request_binding(execution, manifest, model, gate):
@@ -66,7 +72,7 @@ def run(args):
         return {
             "status": "verified",
             "execution_id": execution["execution_id"],
-            "models": [m["key"] for m in manifest["models"]],
+            "models": [m["key"] for m in execution_models(execution, manifest, args.root)],
             "examples_per_model": len(manifest["selected_ids"]),
         }, 0
     gate_path = args.root / "runtime_gate.json"
@@ -91,7 +97,7 @@ def run(args):
         or gate["execution_id"] != execution["execution_id"]
     ):
         raise ValueError("CPU runtime gate identity mismatch")
-    models = {m["key"]: m for m in manifest["models"]}
+    models = {m["key"]: m for m in execution_models(execution, manifest, args.root)}
     if args.model_key not in models:
         raise ValueError("Select one model from the frozen cohort")
     model = models[args.model_key]
