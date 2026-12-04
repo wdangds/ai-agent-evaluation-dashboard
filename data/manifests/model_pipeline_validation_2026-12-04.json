@@ -1,0 +1,29 @@
+{
+  "date_local": "2026-12-04",
+  "purpose": "Two-model engineering deployment evidence; no benchmark scores.",
+  "bundle_id": "7508db002e53458525a7a45c72dce0380ed1f47f60a508a34fe8fbabaebcb813",
+  "selected_models": [
+    "smollm2",
+    "granite33"
+  ],
+  "deferred_models": [
+    "hermes2"
+  ],
+  "tests_passed": 86,
+  "supabase_totals": {
+    "model_pilot_bundles": 1,
+    "model_pilot_versions": 3,
+    "model_pilot_bundle_models": 3
+  },
+  "model_tables_rls_enabled": 4,
+  "hosted_transaction_read_only": "on",
+  "prefect_cloud_model_flow": "Completed",
+  "browser": {
+    "desktop": "verified",
+    "mobile_page_width_matches_viewport": true,
+    "console_errors": 0
+  },
+  "evidence_provenance": "User transcriptions; original UVA reports not collected yet.",
+  "gpu_jobs_submitted": 0,
+  "scored_benchmark": false
+}

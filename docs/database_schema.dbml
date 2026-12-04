@@ -114,3 +114,29 @@ Ref: tags.tag < source_tags.tag
 // A source has zero or one benchmark assignment; a benchmark can have many assigned sources.
 Ref: hf_dataset_sources.hf_dataset_id - benchmark_sources.hf_dataset_id
 Ref: benchmarks.benchmark_key < benchmark_sources.benchmark_key
+
+
+Table model_pilot_migrations {
+  version text [pk]
+  sha256 text [not null]
+}
+Table model_pilot_bundles {
+  bundle_id text [pk, note: 'Content identity; unchanged weekly replay does not add a bundle']
+  imported_at text [not null]
+  report json [not null, note: 'Development evidence only; no benchmark scores']
+}
+Table model_pilot_versions {
+  version_id text [pk]
+  model_id text [not null]
+  revision text [not null]
+  model json [not null]
+}
+Table model_pilot_bundle_models {
+  bundle_id text [ref: > model_pilot_bundles.bundle_id]
+  model_key text [not null]
+  version_id text [not null, ref: > model_pilot_versions.version_id]
+  evidence json [not null]
+  indexes {
+    (bundle_id, model_key) [pk]
+  }
+}

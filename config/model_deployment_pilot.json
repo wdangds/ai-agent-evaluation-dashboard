@@ -1,0 +1,11 @@
+{
+  "pilot_id": "two-model-deployment-v1",
+  "purpose": "Engineering deployment pilot; no benchmark scores or family-wide claims.",
+  "preflight_manifest": "config/pilot_preflight.json",
+  "observations": "data/manifests/preflight_observations_2026-12-03.json",
+  "selected_model_keys": ["smollm2", "granite33"],
+  "deferred_model_keys": ["hermes2"],
+  "deferred_reason": "Shared HPC queue delay; not an exclusion for model quality.",
+  "evaluation_status": "pending_frozen_sample_and_validated_scorer",
+  "evaluation_policy": "config/evaluation_policy.json"
+}

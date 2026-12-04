@@ -1,0 +1,4 @@
+ALTER TABLE model_pilot_migrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE model_pilot_bundles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE model_pilot_versions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE model_pilot_bundle_models ENABLE ROW LEVEL SECURITY;

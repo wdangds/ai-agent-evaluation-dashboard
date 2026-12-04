@@ -1,5 +1,6 @@
 # Project documentation
 
+- [MODEL_PIPELINE.md](MODEL_PIPELINE.md): two-model deployment plan, validated smoke evidence bundle, additive model tables, weekly import and original HPC report collection.
 - [MODEL_REVIEW.md](MODEL_REVIEW.md): completed metadata review of 758 candidates, family mapping, deferrals, evidence and the 48-model next-stage queue.
 - [MODEL_COHORT.md](MODEL_COHORT.md): expanded API discovery, diverse full-study cohort design, and limits of model-count-based validity claims.
 - [EVALUATION_PROTOCOL.md](EVALUATION_PROTOCOL.md): v0.1 model/dataset eligibility rules, pilot design, scoring and failure accounting; full eligibility is not yet enforced; discovery now performs only a preliminary metadata screen.
@@ -12,8 +13,8 @@
 - [DATASET_PROFILE_REPORT.md](DATASET_PROFILE_REPORT.md): generated statistical report from the pinned bundle's full selected-file scans.
 - [DASHBOARD.md](DASHBOARD.md): local Dash startup, read-only PostgreSQL views, filtering, CSV exports and deployment boundaries.
 - [ORCHESTRATION.md](ORCHESTRATION.md): verified Supabase publication, complete Prefect Cloud refresh, private configuration and weekly GitHub activation steps.
-- [database_schema.dbml](database_schema.dbml): seven legacy metadata tables plus four additive profiling tables, column meanings and relationships. Render with a DBML viewer such as dbdiagram; no public schema site has been deployed.
+- [database_schema.dbml](database_schema.dbml): seven legacy metadata tables plus additive profiling and model evidence tables, column meanings and relationships. Render with a DBML viewer such as dbdiagram; no public schema site has been deployed.
 
-The SQLAlchemy schemas in `src/db.py` and `src/datasets/profile_store.py`, with migration 001 for profile tables, are the implementation sources. Model versions, model evaluation jobs/results and a general orchestration queue remain proposed extensions.
+The implementation schemas are in `src/db.py`, `src/datasets/profile_store.py` and `src/evaluation/model_store.py`. Migrations 001–004 add profile/model evidence tables and Supabase RLS. Scored evaluation jobs/results and automated HPC queue polling remain proposed extensions.
 
 Generated profile tables and data sheets now accompany the dataset bundle run. Keep metadata-only sources separate from computed content findings.

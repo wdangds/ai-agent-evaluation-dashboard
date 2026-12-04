@@ -576,36 +576,128 @@ def methodology(snapshot):
     )
 
 
-def models_empty():
+def model_overview(snapshot):
+    heading = section_header("Model deployment pilot", "Two models. One evidence pipeline.")
+    if snapshot.get("state") != "ready":
+        return html.Div(
+            [
+                heading,
+                html.Article(
+                    [
+                        html.H3("Model evidence has not been loaded"),
+                        html.P(
+                            snapshot.get("message")
+                            or "Import the model bundle to display pinned checkpoints and development checks."
+                        ),
+                    ],
+                    className="panel",
+                ),
+            ]
+        )
+    rows = []
+    for row in snapshot["models"]:
+        model = row["model"]
+        evidence = row["evidence"]
+        passed = [e for e in evidence if e["infrastructure_status"] == "gpu_smoke_pass"]
+        verified = [e for e in passed if e["original_report_verified"]]
+        best = (verified or passed or [None])[0]
+        resources = best["resources"] if best else {}
+        jobs = sorted({e["job_id"] for e in evidence if e.get("job_id")})
+        rows.append(
+            [
+                html.Div(
+                    [html.Strong(model["model_id"]), html.Br(), html.Small(model["family_group"])]
+                ),
+                f"{model['reported_parameters'] / 1e9:.2f}B",
+                row["deployment_status"].capitalize(),
+                "GPU smoke passed" if passed else "Awaiting development check",
+                "Original report · hash checked"
+                if verified
+                else "User transcription"
+                if passed
+                else "No evidence",
+                ", ".join(jobs) or "—",
+                f"{resources['peak_cuda_allocated_bytes'] / 1024**3:.2f} GiB"
+                if resources.get("peak_cuda_allocated_bytes") is not None
+                else "—",
+                "Pending",
+            ]
+        )
+    selected = sum(row["deployment_status"] == "selected" for row in snapshot["models"])
     return html.Div(
         [
-            section_header("Second project objective", "Model evaluations"),
+            heading,
             html.Article(
                 [
-                    html.Span("Scored evaluation pending", className="badge"),
-                    html.H3("The leaderboard starts with a frozen evaluation."),
-                    html.P(
-                        "GPU smoke checks establish that a model can load and generate. They do not provide benchmark accuracy and are not ranked here."
+                    html.Span(
+                        f"{selected} selected · scored evaluation pending", className="badge"
                     ),
+                    html.H3("Checkpoints and development evidence"),
+                    html.P(
+                        "GPU smoke checks establish that a checkpoint can load and generate. Benchmark accuracy remains pending; these observations are not ranked."
+                    ),
+                    table(
+                        [
+                            "Checkpoint / family",
+                            "Parameters",
+                            "Pilot role",
+                            "Infrastructure",
+                            "Evidence",
+                            "Slurm job",
+                            "Peak GPU allocation",
+                            "Benchmark score",
+                        ],
+                        rows,
+                    ),
+                    html.P(
+                        "Memory figures are short synthetic smoke observations, not full-context requirements. Hash checks bind imported reports to the recorded manifest, fixtures and runner; they do not independently authenticate their origin.",
+                        className="footnote",
+                    ),
+                    html.Details(
+                        [
+                            html.Summary("Pinned revisions and provenance"),
+                            table(
+                                ["Model", "Revision", "License declaration", "Evidence files"],
+                                [
+                                    [
+                                        r["model"]["key"],
+                                        html.Code(r["model"]["revision"]),
+                                        r["model"]["license_declared"],
+                                        len(r["evidence"]),
+                                    ]
+                                    for r in snapshot["models"]
+                                ],
+                            ),
+                            html.P(["Bundle: ", html.Code(snapshot["bundle_id"])]),
+                            html.P(f"Imported: {date_text(snapshot['imported_at'])}"),
+                        ]
+                    ),
+                ],
+                className="panel",
+            ),
+            html.Article(
+                [
+                    html.H3("Next: freeze and score the shared evaluation"),
                     html.Ol(
                         [
                             html.Li(
-                                "Complete model eligibility and development checks, including the pending Hermes result."
+                                "Collect the two original HPC reports together; importing them needs no new GPU allocation."
                             ),
                             html.Li(
-                                "Approve source, model, adapter, and evaluator revisions; freeze the shared pilot examples."
+                                "Finish eligibility and source reviews, freeze the common 200 BFCL examples, and validate the pinned scorer and prompted adapter."
                             ),
                             html.Li(
-                                "Run the scored pilot on UVA HPC and ingest its results with hardware, runtime, and protocol evidence."
+                                "Submit one bundled Slurm array, record job IDs, and collect scored outputs after completion. Queue time stays outside the weekly import."
                             ),
                         ]
                     ),
+                    html.P(f"Hermes is deferred: {snapshot['deferred_reason']}"),
                     html.P(
-                        "Planned views: task accuracy, family and size comparisons, resource use, and reproducibility details.",
+                        "This two-model engineering pilot supports pipeline deployment. Broader family comparisons require a larger reviewed cohort.",
                         className="muted",
                     ),
                 ],
-                className="panel model-empty",
+                className="panel",
             ),
         ]
     )
