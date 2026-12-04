@@ -6,7 +6,8 @@
 - A fresh **online** Prefect flow then checked source APIs, profiled all six selected files, loaded Supabase and verified its links. Its run is `20261204T050937813567Z`, with **2 runs / 6 versions / 12 links** in the hosted database. A new run adds links but reuses unchanged profile identities; this is expected, not duplication.
 - Your existing Prefect Cloud profile was already authenticated. Both a saved-report replay and the fresh complete flow finished successfully there. No database URI or API key is a flow/task parameter or persisted task result.
 - The dashboard supports `--hosted` and reads Supabase with per-transaction read-only settings. The live connection reports `transaction_read_only=on`.
-- The weekly GitHub workflow is implemented locally. The public GitHub repository currently exposes only the test workflow; weekly code publication, encrypted secret setup and a manual hosted-run check remain the activation steps.
+- The implementation was published through [PR #1](https://github.com/wdangds/ai-agent-evaluation-dashboard/pull/1). The weekly GitHub workflow is active on `main`, and all three encrypted secrets are configured. [Its first manual hosted run](https://github.com/wdangds/ai-agent-evaluation-dashboard/actions/runs/47277151696) passed in 1 minute 29 seconds, with Prefect Cloud reporting Completed and a 10.2 MB report artifact retained.
+- That GitHub run published bundle `20261204T055352697263Z`. Supabase now has **3 runs / 6 profile versions / 18 links**, with the same 125,300 rows represented in each full scan. The first scheduled Monday execution remains to be observed; the cron is active. All **76 tests** passed locally, in an isolated checkout, and in GitHub CI.
 - This is still the initial three-dataset profiling bundle. Publishing it does not approve or profile the 299 discovery candidates, run model evaluation, or deploy the web application to Render.
 
 ## Responsibilities
@@ -74,11 +75,11 @@ Data-quality findings remain `completed_with_findings`, not a successful accurac
 
 For Supabase only, `--init-db` also applies checksum-recorded migration `002_supabase_profile_rls.sql`, enabling row-level security on this project's four profiling tables. No anonymous/authenticated Data API policies are added. Server-side loading uses the database owner; browser requests go through Dash. Existing unrelated tables are not changed.
 
-## Activate weekly execution after publishing the code
+## Weekly operations and setup for another installation
 
-The workflow depends on the new source, configuration, requirements and migration files, not just the YAML. Publish the reviewed implementation to the GitHub repository's default branch before expecting the schedule or manual dispatch to exist.
+The workflow and its source, configuration, requirements and migrations are now published on the default branch. The scheduled trigger is active for Monday 07:17 UTC. A manual GitHub/Prefect/Supabase run is verified; a scheduled Monday run has not occurred yet. For another installation, publish the complete implementation rather than only the YAML.
 
-Then configure encrypted repository secrets without copying credentials into shell arguments or chat:
+The three encrypted secrets are already configured. To configure another authorized installation or replace credentials later, use stdin rather than copying credentials into shell arguments or chat:
 
 ```bash
 .venv/bin/python -m src.orchestration.github_setup --apply --include-prefect-cloud
@@ -86,7 +87,7 @@ Then configure encrypted repository secrets without copying credentials into she
 
 This writes `DATASET_DATABASE_URL`, `PREFECT_API_URL` and `PREFECT_API_KEY` to `wdangds/ai-agent-evaluation-dashboard` through the authenticated GitHub CLI, passing values only on stdin. It prints secret names only. It reads the already configured Prefect Cloud profile; a separate Prefect login is needed only if that profile is unavailable.
 
-Trigger one manual run before relying on the weekly schedule:
+The first manual run has passed. Trigger another on demand with:
 
 ```bash
 gh workflow run dataset-profiles.yml --repo wdangds/ai-agent-evaluation-dashboard

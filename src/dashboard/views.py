@@ -481,7 +481,16 @@ def pipeline_details(snapshot):
                                 "This page re-queries PostgreSQL every 60 seconds and when you select Refresh data."
                             ),
                             html.P(
-                                "The weekly workflow is prepared for Monday at 07:17 UTC. Its hosted deployment and successful scheduled execution have not yet been verified."
+                                [
+                                    "The weekly workflow is active for Mondays at 07:17 UTC. ",
+                                    html.A(
+                                        "Manual verification passed on 4 December 2026.",
+                                        href="https://github.com/wdangds/ai-agent-evaluation-dashboard/actions/runs/47277151696",
+                                        target="_blank",
+                                        rel="noopener noreferrer",
+                                    ),
+                        " Scheduled executions use this same flow.",
+                                ]
                             ),
                             html.P(
                                 "A page refresh does not download datasets, train models, or submit GPU jobs. New upstream revisions remain review candidates; source pins do not change automatically."

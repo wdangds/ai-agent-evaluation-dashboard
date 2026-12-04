@@ -103,7 +103,7 @@ December 4 update: [ORCHESTRATION.md](ORCHESTRATION.md) records the now-verified
 
 `.github/workflows/dataset-profiles.yml` supports manual dispatch and Monday **07:17 UTC** (02:17 EST / 03:17 EDT). It runs this same CLI, caches public pinned inputs, limits overlapping workflow runs and retains reports for 30 days. It uploads failure reports too. It does not commit generated data or push model jobs.
 
-The Supabase migration has been applied and manual publication verified. The repository secret `DATASET_DATABASE_URL` enables transactional hosted loading; without it, the workflow produces report artifacts only. `PREFECT_API_URL` and `PREFECT_API_KEY` retain weekly task states in the existing Prefect Cloud workspace. The new workflow code has been prepared locally and has not been pushed or enabled on GitHub. GitHub scheduling/secret connectivity still need a deployment check.
+The Supabase migration has been applied and manual publication verified. The repository secret `DATASET_DATABASE_URL` enables transactional hosted loading; without it, the workflow produces report artifacts only. `PREFECT_API_URL` and `PREFECT_API_KEY` retain weekly task states in the existing Prefect Cloud workspace. The workflow and required source were merged through PR #1; all three secrets are configured. The first GitHub-hosted manual run succeeded on December 4, 2026, and published a third run to Supabase. The cron is active; its first scheduled Monday execution is still to be observed. See the verification record in `data/manifests/orchestration_validation_2026-12-04.json`.
 
 ## Verification and results
 

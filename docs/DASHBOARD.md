@@ -52,7 +52,7 @@ Database imports are lazy, and PostgreSQL connections set read-only transactions
 
 The existing Dockerfile runs `gunicorn src.app:server --bind 0.0.0.0:$PORT`. For a hosted web process, set `DATABASE_URL` to its reachable PostgreSQL connection with provider-required TLS settings. Do not use `--local-compose` in Render. For a host-side Gunicorn process only, `DASHBOARD_LOCAL_COMPOSE=1` enables the local mapping.
 
-`/healthz` is process liveness only; it does not claim database or pipeline health. Supabase publication and a full Prefect Cloud refresh are verified. The weekly GitHub workflow is prepared, but scheduled execution and Render deployment remain unverified. The UI labels that boundary explicitly. Supabase's pooler ignored session-startup read-only options in testing; the hosted connection therefore additionally enforces psycopg's per-transaction read-only setting, verified with `SHOW transaction_read_only`.
+`/healthz` is process liveness only; it does not claim database or pipeline health. Supabase publication and a full Prefect Cloud refresh are verified. The weekly GitHub workflow is active and its first manually triggered hosted run passed. The first scheduled Monday execution and Render deployment remain unverified. The UI labels that boundary explicitly. Supabase's pooler ignored session-startup read-only options in testing; the hosted connection therefore additionally enforces psycopg's per-transaction read-only setting, verified with `SHOW transaction_read_only`.
 
 ## Verification
 
