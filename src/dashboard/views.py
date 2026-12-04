@@ -489,7 +489,7 @@ def pipeline_details(snapshot):
                                         target="_blank",
                                         rel="noopener noreferrer",
                                     ),
-                        " Scheduled executions use this same flow.",
+                                    " Scheduled executions use this same flow.",
                                 ]
                             ),
                             html.P(
