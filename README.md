@@ -1,99 +1,168 @@
-# [Your Project Title]
+# AI Agent Evaluation Dashboard
 
-> Replace this whole file as you go. The headings are the ones I'll look for when grading, and they're roughly the ones *Data in Brief* asks for, so filling them in during the semester means your final report is half-written by December.
+A data engineering project with two connected goals:
 
-One or two sentences: what data this pipeline collects, and what the dashboard lets someone see.
+1. Evaluate moderate-size Hugging Face models on agent tasks and function/tool calling using UVA HPC.
+2. Discover, verify, profile, and document datasets for those tasks, including their coverage and limitations.
 
-**Live dashboard:** [your Render URL]
+The Dash dashboard now reads PostgreSQL to show dataset profiles, validation findings, pinned sources, and pipeline history. Model evaluations have an explicitly pending page until scored results exist. **The dashboard works locally; hosted deployment remains pending.** See the [dashboard runbook](docs/DASHBOARD.md).
 
----
+Read [the eligibility rules and pilot protocol](docs/EVALUATION_PROTOCOL.md) for the initial research design. The rules are accepted; discovery performs a preliminary metadata screen, while full eligibility approval remains pending. See [model cohort expansion](docs/MODEL_COHORT.md) for the full-study design and [the completed candidate review](docs/MODEL_REVIEW.md) for evidence-backed family mapping and the next-stage queue.
+
+See [the audit and ordered checklist](docs/ROADMAP.md), [the target architecture](docs/ARCHITECTURE.md), and [UVA HPC findings](docs/HPC.md).
+
+Current development status: SmolLM2 and Granite have passed synthetic GPU smoke checks on UVA; Hermes/Mistral 7B is pending. These are infrastructure checks, not benchmark scores. The [dataset bundle pipeline](docs/DATASET_PIPELINE.md) profiles BFCL, ToolACE and Glaive together, retaining metadata-only sources separately. On December 4, 2026, the complete Prefect flow successfully refreshed these profiles and published them to Supabase. See the [orchestration runbook](docs/ORCHESTRATION.md) and [generated statistical report](docs/DATASET_PROFILE_REPORT.md).
 
 ## What this project does
 
-A paragraph. What question motivated it, what data you collect, and what a visitor to the dashboard can find out. Write this for someone who has never heard of your topic.
+The existing pipeline discovers model and dataset repositories on Hugging Face, normalizes dataset metadata into related tables, loads PostgreSQL, enriches dataset cards, and supports human review of benchmark identities. Model weights can be downloaded at a pinned revision.
+
+Dataset discovery is intentionally broader than the final evaluation suite. A repository matching a search term or carrying a Hugging Face benchmark tag is a **candidate**, not proof of agent relevance, quality, or official authorship. A pinned subset now has computed content profiles and a database-backed dataset explorer; scored HPC evaluation, training and deployment of weekly orchestration remain on the checklist.
 
 ## Data sources
 
-| Source | What it provides | Access | License |
+| Source | Provides | Access and current status | License |
 |---|---|---|---|
-| *e.g. Example.gov API* | *daily observations, 2019–present* | *REST API, key required* | *public domain* |
-| | | | |
-| | | | |
+| Hugging Face Hub API | Model/dataset IDs, revisions, tags, popularity, dataset cards | Implemented; optional `HF_TOKEN`; pagination via `HfApi` | Each repository/card has its own terms; metadata access does not grant redistribution rights |
+| Hugging Face revision-pinned files / Dataset Viewer | Rows, content statistics; optional Viewer schemas | Pinned JSON/JSONL profiling implemented for selected sources; Viewer integration remains planned | Pinned license evidence and access checks govern selected content |
+| Benchmark authors' GitHub REST API and pinned files | Code revisions, task definitions, provenance | Implemented for the BFCL profiling bundle, linked to its HF source under one benchmark identity | Repository/data terms and attribution retained in bundle evidence |
 
-At least two sources with a relationship between them — that's a project requirement, and it's where the interesting problems live.
+The project template requires at least two related sources. Model and dataset endpoints on the same service may not satisfy that requirement: implement the GitHub source and confirm the interpretation with the instructor. Use publisher papers/cards for documentation and reconcile reported counts against locally computed counts.
 
-For each source, note anything a future reader would need: rate limits, pagination quirks, how far back the data goes, whether the license permits redistribution.
+Model discovery now unions 11 paginated queries capped at 200 results each by default; dataset keyword searches remain capped at 50. Neither is comprehensive. Add explicit search coverage, retry/backoff, raw response retention, and incremental processing before claiming broad coverage. Consult [Hub API documentation](https://huggingface.co/docs/huggingface_hub/en/package_reference/hf_api) and [GitHub rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api); respect response headers rather than hard-coding one quota.
 
 ## How the pipeline works
 
-Raw → cleaned → loaded → served. A few sentences, or a list of steps, describing what happens in what order and which script does it.
+Current commands, from the repository root:
 
-```
-src/extract.py     pulls from the APIs, writes to data/raw/
-src/transform.py   cleans, resolves identities, writes to data/processed/
-src/load.py        loads into the database
-src/app.py         the Dash app the deployment runs
+```bash
+python -m src.datasets.discovery         # APIs -> timestamped raw snapshot + candidate CSV
+python -m src.datasets.transform         # latest raw snapshot -> four normalized JSON tables
+python -m src.datasets.load              # normalized JSON -> PostgreSQL transaction/upserts
+python -m src.datasets.enrich --limit 10 # revision-pinned metadata/cards -> raw + database
+python -m src.datasets.registry export   # database -> review_queue.csv
+# Review the CSV manually: verified/rejected; fill canonical benchmark identity.
+python -m src.datasets.registry apply    # reviewed CSV -> canonical registry
+
+python -m src.models.discovery --limit-per-query 200  # broad metadata catalog; no weights
+python -m src.models.download --model-id OWNER/MODEL --dry-run
+
+python -m src.datasets.pipeline                     # complete profiling bundle -> reports
+python -m src.datasets.pipeline --offline           # hash-verified cached replay
+python -m src.datasets.pipeline --init-db --load-db  # additive profile schema + transactional load
 ```
 
-Rename these however you like — just make sure the README matches what's actually there.
+The raw observation timestamp survives normalization and loading. Replaying the same observation does not create another historical observation. Routine source upserts preserve manual verification status. The review queue lives at `data/processed/benchmarks/review_queue.csv`; back up human edits because processed data is gitignored. A durable review/audit store is planned.
+
+Old `python src/find_new_benchmarks.py` and similar script commands remain available through compatibility entry points. New code should import the modules below.
 
 ## Database
 
-Which engine, how many tables, and what the relationship between them is.
+PostgreSQL with SQLAlchemy and psycopg 3. The seven legacy metadata tables are defined in [src/db.py](src/db.py). Four additive profiling tables are defined by [migration 001](migrations/001_dataset_profiles.sql) and [profile_store.py](src/datasets/profile_store.py): migration history, pipeline runs, immutable profile versions and run/profile links. See [the schema documentation](docs/database_schema.dbml).
 
-**Documentation:** [your dbdocs.io or GitHub Pages URL]
+The loader creates missing tables, then loads records transactionally. **`create_all()` does not migrate existing tables.** Back up any existing database and compare it with the schema before using the refactored pipeline. Versioned migrations and model/evaluation/profile tables are still required. The exploratory notebook uses `to_sql(if_exists="replace")`; use the Python loader for repeatable ingestion.
+
+Recommended deployment: local PostgreSQL in Docker, hosted PostgreSQL in Neon, and Dash on Render. Supabase is also PostgreSQL and can use the same SQLAlchemy interface with its provided connection settings. Keep weights, full datasets, and large prediction artifacts outside the database. See the hosting notes in [architecture](docs/ARCHITECTURE.md).
 
 ## Running this yourself
 
-### What you need
+Use Python 3.12 (matching Docker and CI); the cleanup was also checked locally with Python 3.13. GPU evaluation will need its own compatible HPC environment; it does not belong in the Dash image.
 
-Credentials for the sources listed above. Copy `.env.example` to `.env` and fill in your own values:
-
-```
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Never commit `.env` — it's already in `.gitignore`. If you accidentally commit a real key, tell Prof. Kropko so it can be rotated. That's the actual fix; deleting the line doesn't remove it from the history.
+Edit the local development placeholders in `.env`. Never commit credentials. `DATABASE_URL` is read lazily from the environment or `.env` for database commands. Hugging Face commands use `HF_TOKEN` from the process environment or an existing Hugging Face login.
 
-### Running it
+### Docker
 
+```bash
+docker compose up --build
 ```
-docker compose build
-docker compose up
+
+The app runs on [localhost:8050](http://localhost:8050). PostgreSQL is reachable from the host at `localhost:5433` by default and from the app container at `db:5432`. Your existing host-port override is retained. PostgreSQL data persists in the `pgdata` volume.
+
+Run pipeline commands inside the container, for example:
+
+```bash
+docker compose exec app python -m src.datasets.discovery
+docker compose exec app python -m src.datasets.transform
+docker compose exec app python -m src.datasets.load
 ```
 
-Say roughly how long a full run takes and what it writes. If there's a step that has to happen first — a database migration, an initial backfill — say so here.
+Alternatively, start just the database with `docker compose up -d db`, then run modules locally with the host `DATABASE_URL` from `.env.example`.
 
-### Running the tests
+### Dashboard / Render entry point
 
-The validation checks run against `data/sample/`, so they work without credentials or a network:
-
+```bash
+# Mac/host terminal, with the existing Compose database running:
+.venv/bin/python -m src.app --local-compose
+# Or, with DATABASE_URL already reachable from this process:
+python -m src.app
+# Read the verified Supabase bundle using private DATASET_DATABASE_URL:
+python -m src.app --hosted
+# Render/Docker uses:
+gunicorn src.app:server --bind 0.0.0.0:$PORT
 ```
-pytest
+
+Open [localhost:8050](http://localhost:8050). The explorer supports dataset/purpose/status filters, charts, profile details and a filtered CSV download. It reads one complete stored bundle and refreshes from PostgreSQL every minute. It never runs profiling, migrations or GPU jobs from web requests. See [startup, database loading and troubleshooting](docs/DASHBOARD.md).
+
+The Docker command starts Gunicorn and honors Render's `PORT`. Supabase database publication and manual Prefect Cloud flow execution are verified. Render deployment and activation of the weekly GitHub workflow remain pending; see [ORCHESTRATION.md](docs/ORCHESTRATION.md).
+
+### Tests
+
+```bash
+python -m pytest -q
+# Optional development checks:
+pip install -r requirements-dev.txt
+ruff check src tests
+ruff format --check src tests
 ```
+
+Tests exercise metadata normalization, review persistence, bundle profiling, malformed data, duplicates, source/cache gates, offline replay, job arrays and transactional profile loading. The profiling migration/replay/rollback has also been tested against isolated PostgreSQL 16, and the default bundle has completed a live extraction/full scan. Existing legacy PostgreSQL loading/JSONB and full Docker web deployment still need separate integration checks.
 
 ## Repository layout
 
+```text
+src/
+  config.py              shared filesystem paths
+  db.py                  seven-table schema and lazy database connection
+  datasets/
+    discovery.py         Hugging Face candidate discovery
+    transform.py         pure normalization plus file I/O entry point
+    load.py              PostgreSQL transactional loading
+    enrich.py            revision-pinned metadata and README cards
+    registry.py          human review and canonical benchmark identities
+  models/
+    discovery.py         Hugging Face model discovery
+    download.py          pinned model snapshots and provenance manifests
+  app.py                 Dash/Gunicorn entry point
+  dashboard/             read-only bundle queries and presentation components
+  assets/                responsive dashboard stylesheet
+  orchestration/         Prefect bundle flow and encrypted GitHub-secret setup
+  *_benchmarks.py, ...    compatibility entry points for original commands
+notebooks/               exploratory work; not production ingestion
+model_store/             ignored local weights; use HPC storage for real runs
+data/raw/                ignored API observations / complete dataset cards
+data/processed/          ignored catalogs, reproducible tables + local review queue
+data/sample/             small offline fixtures (class-template CSVs retained)
+tests/                   project regression checks
+docs/                    audit, roadmap, architecture, HPC notes, DBML
 ```
-data/raw/          untouched source data, never edited
-data/processed/    derived data, reproducible from raw
-data/sample/       small committed sample the tests run against
-src/               pipeline code
-tests/             validation checks and unit tests
-docs/              database documentation, notes
-.env.example       every variable this project needs, with placeholder values
-```
-
-**`data/raw/` is deliberately not committed** if your raw data is large or its license prohibits redistribution. If that's your situation, delete this sentence and say instead where the raw data actually lives and how someone would obtain it.
 
 ## Limitations
 
-What this data doesn't cover, what your entity matching probably missed, which numbers a reader shouldn't lean on. Being specific here is worth real points on the final report, and it's much easier to write in October, when you've just hit the problem, than in December.
+The original folder audit on December 3, 2026 found 299 dataset candidates (all unreviewed) and 13 discovered model records. Expanded model-discovery counts are discussed in `docs/MODEL_COHORT.md`; metadata records do not establish evaluation eligibility. Two synthetic GPU smoke checks and a three-dataset content-profiling bundle are demonstrated, including a complete online Prefect refresh into Supabase. There are still no scored model benchmark results or training runs. Broad dataset catalog expansion, Render deployment and activation of the weekly GitHub workflow remain pending.
+
+Model discovery now collects across size strata, popular and recent listings, and tool/instruction keywords; it records reported size/license/base-model evidence without approving evaluation. Agent relevance, verification of reported parameters, architecture/runtime support, license terms, memory requirements, and evaluation scheduling for new revisions remain pending. A provisional 0.5–8B parameter scope is a project design choice, not a UVA policy limit.
 
 ## Use of generative AI
 
-Required with the final submission, for both text and code. "I did not use generative AI" is a fine statement if it's true. AI-assisted commits should carry an `Assisted-by:` trailer.
+Codex assisted with this repository audit, code organization, regression tests, and project planning. Review and update this disclosure for the final submission. The course template requests an `Assisted-by:` trailer on AI-assisted commits; no commit was created by this cleanup.
 
 ## License
 
-Pick one, or state that the code is unlicensed and the data belongs to its original sources.
+No project code license has been selected. Source models, datasets, and benchmark code retain their own licenses; record them before redistribution or evaluation.

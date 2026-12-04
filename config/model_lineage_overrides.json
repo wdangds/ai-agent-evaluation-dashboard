@@ -1,0 +1,124 @@
+{
+  "version": "lineage-overrides-v1",
+  "overrides": [
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "sha": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+      "parents": [
+        "Qwen/Qwen2.5-Math-1.5B"
+      ],
+      "family_group": null,
+      "reviewer": "Codex_source_review",
+      "reviewed_on": "2026-12-03",
+      "evidence_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B/blob/ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562/README.md",
+      "card_sha256": "d26d26ddb518fee60c6c6bf7a708bd751b1619d93a4944f188143693d956c77f",
+      "required_card_text": "Qwen2.5-Math-1.5B",
+      "note": "Publisher card identifies source lineage. Exact training parent commit is not stated; no historical SHA is invented."
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "sha": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+      "parents": [
+        "Qwen/Qwen2.5-Math-7B"
+      ],
+      "family_group": null,
+      "reviewer": "Codex_source_review",
+      "reviewed_on": "2026-12-03",
+      "evidence_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B/blob/916b56a44061fd5cd7d6a8fb632557ed4f724f60/README.md",
+      "card_sha256": "d26d26ddb518fee60c6c6bf7a708bd751b1619d93a4944f188143693d956c77f",
+      "required_card_text": "Qwen2.5-Math-7B",
+      "note": "Publisher card identifies source lineage. Exact training parent commit is not stated; no historical SHA is invented."
+    },
+    {
+      "model_id": "Nexusflow/Starling-LM-7B-beta",
+      "sha": "39a4d501472dfede947ca5f4c5af0c1896d0361b",
+      "parents": [
+        "openchat/openchat-3.5-0106"
+      ],
+      "family_group": null,
+      "reviewer": "Codex_source_review",
+      "reviewed_on": "2026-12-03",
+      "evidence_url": "https://huggingface.co/Nexusflow/Starling-LM-7B-beta/blob/39a4d501472dfede947ca5f4c5af0c1896d0361b/README.md",
+      "card_sha256": "e3fc4df804f16e11ea3f7fb46e5f73aa9c54eeae08e2cafd5c9753bb6595f674",
+      "required_card_text": "Finetuned from model",
+      "note": "Publisher card identifies source lineage. Exact training parent commit is not stated; no historical SHA is invented."
+    },
+    {
+      "model_id": "nvidia/Llama-3.1-Minitron-4B-Width-Base",
+      "sha": "5205ef7d36204947e3b973cb8b147a816ccd7e6a",
+      "parents": [
+        "meta-llama/Llama-3.1-8B"
+      ],
+      "family_group": null,
+      "reviewer": "Codex_source_review",
+      "reviewed_on": "2026-12-03",
+      "evidence_url": "https://huggingface.co/nvidia/Llama-3.1-Minitron-4B-Width-Base/blob/5205ef7d36204947e3b973cb8b147a816ccd7e6a/README.md",
+      "card_sha256": "2ae290c4da3ff308583c3159bffcc1256e4610ed2e79d17b71b283e485a7c592",
+      "required_card_text": "It is obtained by pruning Llama-3.1-8B",
+      "note": "Publisher card identifies source lineage. Exact training parent commit is not stated; no historical SHA is invented."
+    },
+    {
+      "model_id": "Salesforce/xLAM-1b-fc-r",
+      "sha": "20e8e2d0d15a9a26b179ec5bba0c51521a4664a4",
+      "parents": [],
+      "family_group": "DeepSeek-Coder",
+      "reviewer": "Codex_source_review",
+      "reviewed_on": "2026-12-03",
+      "evidence_url": "https://huggingface.co/Salesforce/xLAM-1b-fc-r/blob/20e8e2d0d15a9a26b179ec5bba0c51521a4664a4/README.md",
+      "card_sha256": "2aa2985ecab91faa4e7af3fb8e0bc25bd99bdb15571997c3f3a8b2e586b3ea42",
+      "required_card_text": "fine-tuned based on the [deepseek-coder]",
+      "note": "Publisher card identifies source lineage. Exact training parent commit is not stated; no historical SHA is invented.",
+      "instruction_status": "documented_candidate"
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "sha": "31b70e2e869a7173562077fd711b654946d38674",
+      "parents": [],
+      "family_group": null,
+      "reviewer": "Codex_source_review",
+      "reviewed_on": "2026-12-03",
+      "evidence_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/blob/31b70e2e869a7173562077fd711b654946d38674/README.md",
+      "card_sha256": "b00c0570dbc43674a0028d088fc72f40d83eea90f47cd987706ca2f95ed114c0",
+      "required_card_text": "The instruct model additionally supports",
+      "instruction_status": "documented_candidate",
+      "float_main_weights_source_review": true,
+      "note": "Main config declares bfloat16 and the repository has standard model.safetensors; quantized ONNX exports/tags are tracked separately. Tensor/header verification remains pending."
+    },
+    {
+      "model_id": "NousResearch/Hermes-2-Pro-Mistral-7B",
+      "sha": "24dbda51d986efa05201eec7a093ac91fc5519cf",
+      "parents": [],
+      "family_group": null,
+      "reviewer": "Codex_source_review",
+      "reviewed_on": "2026-12-03",
+      "evidence_url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B/blob/24dbda51d986efa05201eec7a093ac91fc5519cf/README.md",
+      "card_sha256": "ee254a10ab49ee1a16d76f9e46dc47ead9464d90d8460b2abb25e3e9622ef3f2",
+      "required_card_text": "Function Calling and JSON Mode dataset developed in-house",
+      "instruction_status": "documented_candidate"
+    },
+    {
+      "model_id": "NousResearch/Hermes-3-Llama-3.2-3B",
+      "sha": "7f1a6bec8cdce6551014fd5bbeb4cd8c0f1fbeab",
+      "parents": [],
+      "family_group": "Llama",
+      "reviewer": "Codex_source_review",
+      "reviewed_on": "2026-12-03",
+      "evidence_url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.2-3B/blob/7f1a6bec8cdce6551014fd5bbeb4cd8c0f1fbeab/README.md",
+      "card_sha256": "db0ad158b32a2e211da9f226794fae13ff37213a60e21cdb4455001b6acc5f40",
+      "required_card_text": "full parameter fine-tune of the Llama-3.2 3B foundation model",
+      "note": "Card supports broad Llama lineage; reported parent reference is inaccessible. No exact parent ID or historical training SHA is substituted."
+    },
+    {
+      "model_id": "NousResearch/DeepHermes-3-Llama-3-3B-Preview",
+      "sha": "586fbbaef42aaa984fd7d58d0947d18f2fd608ef",
+      "parents": [],
+      "family_group": "Llama",
+      "reviewer": "Codex_source_review",
+      "reviewed_on": "2026-12-03",
+      "evidence_url": "https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-3B-Preview/blob/586fbbaef42aaa984fd7d58d0947d18f2fd608ef/README.md",
+      "card_sha256": "40fdf9f3e85037a69b158a40740f2bb66fcfc7968a016060c66a64ee8366541f",
+      "required_card_text": "Comparison to Llama-3.2-3B-Instruct",
+      "note": "Card supports broad Llama lineage; reported parent reference is inaccessible. No exact parent ID or historical training SHA is substituted."
+    }
+  ]
+}

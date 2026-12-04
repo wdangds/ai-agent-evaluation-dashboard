@@ -1,0 +1,62 @@
+{
+  "plan_id": "dataset-pilot-source-review-v0.1",
+  "defined_on": "2026-12-03",
+  "policy_id": "agent-tool-eval-v0.1",
+  "benchmark_key": "bfcl",
+  "display_name": "Berkeley Function Calling Leaderboard",
+  "catalog_status": "needs_review",
+  "evaluation_status": "needs_review",
+  "content_status": "metadata_only",
+  "content_download_allowed": false,
+  "status_note": "Planning manifest only. Source/terms/content checks and API collector are not implemented by this file.",
+  "source_identity_evidence": [
+    "https://gorilla.cs.berkeley.edu/leaderboard.html",
+    "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard"
+  ],
+  "sources": [
+    {
+      "source_type": "huggingface_dataset",
+      "repo_id": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+      "source_url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+      "metadata_api_url": "https://huggingface.co/api/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+      "revision": null,
+      "license_declared": "apache-2.0",
+      "license_review_status": "needs_review",
+      "loader_plan": "Pinned category files parsed as JSON Lines; do not assume datasets.load_dataset compatibility.",
+      "category_files": null,
+      "gold_files": null,
+      "config_split_mapping": null
+    },
+    {
+      "source_type": "github_repository",
+      "repo_id": "ShishirPatil/gorilla",
+      "source_url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+      "metadata_api_url": "https://api.github.com/repos/ShishirPatil/gorilla",
+      "subdirectory": "berkeley-function-call-leaderboard",
+      "candidate_revision": "f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+      "candidate_revision_basis": "Reproduction checkpoint linked by the official leaderboard, not an assertion that this is the latest commit.",
+      "revision_approved_for_pilot": false,
+      "license_evidence_url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/LICENSE",
+      "license_declared": "Apache-2.0 repository license; applicable data terms still require review",
+      "evaluator_revision": null,
+      "evaluator_files": null
+    }
+  ],
+  "source_relationship": "Author-associated sources for one canonical benchmark; exact version/file equivalence is unverified. Do not count these as two independent benchmarks.",
+  "pilot_categories_proposed": ["simple_python", "multiple", "parallel", "irrelevance"],
+  "pilot_selection": {
+    "examples_per_category": 50,
+    "seed": 42,
+    "selection_rule_source": "config/evaluation_policy.json",
+    "status": "pending_source_review_deduplication_schema_validation_and_common_context_checks"
+  },
+  "next_checks": [
+    "Collect and save timestamped HF/GitHub API metadata and immutable revisions.",
+    "Review pinned data/code terms before authorizing content downloads.",
+    "Inventory exact input/gold/category files and compare source versions.",
+    "Profile structural validity, stable IDs, exact duplicates, input lengths, tool schemas and gold coverage.",
+    "Keep publisher-reported and locally computed statistics separate; mark sample/full coverage.",
+    "Bind the official evaluator and test JSON syntax, response schema and tool semantics independently.",
+    "Freeze the shared 200-example manifest after eligibility/context checks and before inspecting model outputs."
+  ]
+}

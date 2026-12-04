@@ -1,21 +1,36 @@
 # Pipeline code
 
-Suggested split, matching the order your data moves in. Rename anything —
-just keep the README's description matching what's actually here.
+Use `python -m src.<package>.<module>` from the repository root.
 
-| file | job |
+| Module | Responsibility |
 |---|---|
-| `extract.py` | pull from your sources, write untouched results to `data/raw/` |
-| `transform.py` | clean, resolve identities, write to `data/processed/` |
-| `load.py` | load processed data into the database |
-| `app.py` | the Dash app Render runs |
+| `datasets.discovery` | Hugging Face candidate metadata -> timestamped raw snapshot and CSV |
+| `datasets.transform` | Snapshot -> normalized relational records; pure `normalize_snapshot()` for tests |
+| `datasets.load` | Transactional PostgreSQL loading; retains history and review status |
+| `datasets.enrich` | Revision-pinned cards and metadata; failures exit unsuccessfully |
+| `datasets.registry` | Export/apply human reviews and resolve canonical benchmarks |
+| `datasets.pipeline` | Orchestrate the complete pinned source bundle, metadata checks, profiling, reports and optional database loading |
+| `datasets.artifacts` | Bounded HTTP downloads, retry/backoff, evidence hashes and offline cache replay |
+| `datasets.profiling` | Streaming JSON/JSONL adapters, row checks, length/schema/reference/duplicate statistics |
+| `datasets.profile_store` | Explicit additive migration, immutable profile versions and transactional run/profile loading |
+| `datasets.profile_database` | Load a saved whole-bundle report, route a host connection to local Compose and verify persisted profile links |
+| `datasets.hosted_database` | Private Supabase/Neon connection, additive Supabase RLS migration, saved-bundle publication and read-only verification |
+| `orchestration.dataset_flow` | Prefect tasks for bundle checks, extraction/profiling, database replay/retries and latest-complete publication |
+| `orchestration.github_setup` | Configure encrypted repository secrets using stdin, without logging credentials |
+| `models.discovery` | Multi-query metadata catalog, preliminary screen, query provenance and revision registry; full evaluation approval remains pending |
+| `models.evidence` | Cache public cards/configs/file inventories at pinned SHAs; optional shortlist license texts |
+| `models.lineage` | Fetch missing declared parent metadata; preserve inaccessible references |
+| `models.review` | Family graph, artifact/cohort triage, evidence exports and balanced review queue |
+| `models.download` | Resolve immutable SHA, inspect/download snapshot, write provenance manifest |
+| `db` | Shared seven-table schema, URL normalization and explicit connection setup |
+| `config` | Shared repository paths |
+| `app` | Dash layout, interactive callbacks, filtered CSV export and Gunicorn `server` entry point |
+| `dashboard.data` | Lazy read-only database connection and coherent latest-complete bundle queries |
+| `dashboard.views` | Dataset comparisons, provenance, pipeline evidence and measurement definitions |
+| `assets/dashboard.css` | Responsive dashboard styling |
 
-Two habits worth keeping:
+Top-level scripts with the old names are compatibility wrappers. Keep business logic in the packages. Imports must not connect to a database, invoke an API, create directories, or change schema.
 
-**Raw stays raw.** Never overwrite anything in `data/raw/`. When your parser
-turns out to have a bug in November — and it will — you want to re-parse
-rather than re-download.
+Keep raw observations immutable and derived outputs reproducible. Human review edits are an exception: preserve/back them up and eventually move decisions into a durable review-history table. `create_all()` creates missing tables but does not migrate existing schemas. Use the loader rather than the exploratory notebook's table replacement cells for recurring ingestion.
 
-**Cache your API responses.** Write raw JSON to disk keyed by the request, and
-check the cache before hitting the network. Re-running your own pipeline should
-be free and instant. This is the single change that makes development pleasant.
+See the root README for commands and `docs/ROADMAP.md` for work that is not yet implemented.

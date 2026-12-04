@@ -1,0 +1,602 @@
+"""Presentation components built from stored measurements, never invented scores."""
+
+from datetime import UTC, datetime
+from urllib.parse import urlparse
+
+import plotly.graph_objects as go
+from dash import html
+
+from src.dashboard.data import NAMES, PURPOSES, summary
+
+LABELS = {
+    "validated": "Structure validated",
+    "needs_review": "Needs review",
+    "completed": "Completed",
+    "completed_with_findings": "Completed with findings",
+    "failed": "Failed",
+    "metadata_only": "Metadata only",
+    "ready": "Source ready",
+    "error": "Error",
+}
+COLORS = {"bfcl": "#256cbb", "toolace": "#087d68", "glaive": "#8a59b5"}
+
+
+def label(value):
+    return LABELS.get(value, str(value or "Unknown").replace("_", " ").capitalize())
+
+
+def number(value, decimals=0):
+    return "—" if value is None else f"{value:,.{decimals}f}"
+
+
+def badge(value):
+    return html.Span(label(value), className=f"badge badge-{value}")
+
+
+def date_text(value):
+    if not value:
+        return "Unknown"
+    try:
+        return datetime.fromisoformat(value).astimezone(UTC).strftime("%d %b %Y · %H:%M UTC")
+    except ValueError:
+        return "Unknown"
+
+
+def freshness(value):
+    try:
+        age = (datetime.now(UTC) - datetime.fromisoformat(value)).total_seconds() / 86400
+    except (TypeError, ValueError):
+        return "Freshness unknown"
+    if age > 8:
+        return f"{int(age)} days old · refresh due"
+    return "Profile run within weekly refresh window"
+
+
+def source_link(url, text):
+    if isinstance(url, str) and urlparse(url).scheme == "https" and urlparse(url).netloc:
+        return html.A(text, href=url, target="_blank", rel="noopener noreferrer")
+    return html.Span("Source link unavailable", className="muted")
+
+
+def table(headers, rows, *, class_name=""):
+    return html.Div(
+        html.Table(
+            [
+                html.Thead(html.Tr([html.Th(value, scope="col") for value in headers])),
+                html.Tbody([html.Tr([html.Td(value) for value in row]) for row in rows]),
+            ],
+            className=class_name,
+        ),
+        className="table-scroll",
+    )
+
+
+def section_header(eyebrow, title, note=None):
+    return html.Div(
+        [
+            html.Div([html.P(eyebrow, className="eyebrow"), html.H2(title)]),
+            html.P(note, className="muted") if note else None,
+        ],
+        className="section-heading",
+    )
+
+
+def empty_state(title, text):
+    return html.Div([html.H3(title), html.P(text)], className="empty-state")
+
+
+def overview(snapshot):
+    state = snapshot.get("state")
+    if state != "ready":
+        title = "No completed bundle yet" if state == "empty" else "Database connection needed"
+        message = (
+            snapshot.get("message")
+            or "Load a completed profiling bundle into PostgreSQL, then select Refresh data."
+        )
+        return empty_state(title, message)
+    counts = summary(snapshot)
+    coverage = snapshot.get("coverage") or {}
+    cards = [
+        (
+            counts["datasets"],
+            "Profiled datasets",
+            f"{coverage.get('canonical_catalog_entries', '—')} in profiling bundle",
+        ),
+        (
+            counts["files"],
+            "Selected files",
+            f"{coverage.get('planned_units', '—')} planned in this bundle",
+        ),
+        (counts["rows"], "Rows scanned", "Full scans of selected files"),
+        (counts["review"], "Files needing review", "Findings retained in the report"),
+    ]
+    return html.Div(
+        [
+            html.Div(
+                [
+                    html.Div(
+                        [
+                            badge(snapshot["status"]),
+                            html.Span(date_text(snapshot.get("completed_at"))),
+                        ]
+                    ),
+                    html.Span(freshness(snapshot.get("completed_at")), className="freshness"),
+                ],
+                className="run-strip",
+            ),
+            html.Div(
+                [
+                    html.Article(
+                        [html.P(title), html.Strong(number(value)), html.Span(note)],
+                        className="stat-card",
+                    )
+                    for value, title, note in cards
+                ],
+                className="stat-grid",
+            ),
+        ]
+    )
+
+
+def comparison_table(units):
+    if not units:
+        return empty_state(
+            "No matching files", "Change the dataset, purpose, or validation filters."
+        )
+    rows = []
+    for unit in units:
+        metrics = unit["metrics"]
+        tokens = metrics.get("distributions", {}).get("initial_input_tokens", {})
+        coverage = metrics.get("reference_coverage")
+        rows.append(
+            [
+                html.Div(
+                    [
+                        html.Strong(NAMES.get(unit["canonical_id"], unit["canonical_id"])),
+                        html.Span(
+                            unit["spec"].get("category", unit["unit_key"]).replace("_", " "),
+                            className="cell-subtitle",
+                        ),
+                    ]
+                ),
+                PURPOSES.get(unit.get("purpose"), "Unknown"),
+                badge(unit.get("status")),
+                number(metrics.get("rows_seen")),
+                number(metrics.get("invalid_rows")),
+                number(metrics.get("duplicate_initial_input_rows")),
+                number(metrics.get("duplicate_record_rows")),
+                "—" if coverage is None else f"{coverage:.1%}",
+                number(tokens.get("p95"), 1),
+            ]
+        )
+    return table(
+        [
+            "Dataset / category",
+            "Purpose",
+            "Validation",
+            "Rows",
+            "Invalid rows",
+            "Repeated inputs",
+            "Repeated records",
+            "References¹",
+            "Tokens p95²",
+        ],
+        rows,
+        class_name="comparison-table",
+    )
+
+
+def comparison_figure(units, metric):
+    figure = go.Figure()
+    if not units:
+        figure.add_annotation(text="No matching measurements", showarrow=False)
+    else:
+        for unit in reversed(units):
+            metrics = unit["metrics"]
+            key = unit["canonical_id"]
+            name = f"{NAMES.get(key, key)} · {unit['spec'].get('category', unit['unit_key']).replace('_', ' ')}"
+            if metric == "tokens":
+                value = metrics.get("distributions", {}).get("initial_input_tokens", {}).get("p95")
+            elif metric == "duplicates":
+                duplicates, rows = (
+                    metrics.get("duplicate_initial_input_rows"),
+                    metrics.get("rows_seen"),
+                )
+                value = duplicates / rows * 100 if duplicates is not None and rows else None
+            else:
+                value = metrics.get("rows_seen")
+            if value is not None:
+                figure.add_trace(
+                    go.Bar(
+                        x=[value],
+                        y=[name],
+                        orientation="h",
+                        marker_color=COLORS.get(key, "#256cbb"),
+                        showlegend=False,
+                        text=[number(value, 1 if metric != "rows" else 0)],
+                        textposition="auto",
+                        hovertemplate="%{y}<br>%{x:,.1f}<extra></extra>",
+                    )
+                )
+        if not figure.data:
+            figure.add_annotation(text="This run did not measure token lengths", showarrow=False)
+    titles = {
+        "rows": "Rows scanned",
+        "tokens": "Initial-input tokens · p95",
+        "duplicates": "Repeated initial inputs / rows scanned (%)",
+    }
+    figure.update_layout(
+        template="plotly_white",
+        height=max(265, len(units) * 38 + 65),
+        margin=dict(l=0, r=25, t=12, b=42),
+        font=dict(family="Arial, sans-serif", size=14, color="#35465b"),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        xaxis=dict(
+            title=titles.get(metric, "Rows scanned"), rangemode="tozero", gridcolor="#edf0f5"
+        ),
+        yaxis=dict(automargin=True),
+        bargap=0.4,
+    )
+    return figure
+
+
+def profile_details(snapshot, unit_key):
+    unit = next((u for u in snapshot.get("units", []) if u["unit_key"] == unit_key), None)
+    if unit is None:
+        return empty_state(
+            "Select a profile", "Choose a file to inspect its measurements and provenance."
+        )
+    spec, metrics = unit["spec"], unit["metrics"]
+    source = next(
+        (s for s in snapshot.get("sources", []) if s["source_key"] == spec.get("source_key")), {}
+    )
+    reference = {
+        "training_assistant_response": "Assistant-response presence in training conversations; answers are not semantically verified.",
+        "upstream_gold_alternatives": "Source IDs joined to pinned upstream gold alternatives; correctness requires the official scorer.",
+        "category_no_call_rule": "Explicit irrelevance-category rule: no tool call is expected. No separate gold file is assumed.",
+    }.get(spec.get("reference_kind"), "Unknown reference type")
+    dist_rows = [
+        [
+            key.replace("_", " ").capitalize(),
+            number(dist.get("n")),
+            *[number(dist.get(q), 1) for q in ("p50", "p90", "p95", "max")],
+        ]
+        for key, dist in metrics.get("distributions", {}).items()
+    ]
+    finding_rows = [
+        [key.replace("_", " ").capitalize(), number(value)]
+        for key, value in metrics.get("issues", {}).items()
+    ]
+    metadata = [
+        ("Purpose", PURPOSES.get(unit.get("purpose"), "Unknown")),
+        ("Selected split", spec.get("split", "Unknown").replace("_", " ")),
+        ("License", spec.get("license") or "Unknown"),
+        (
+            "Languages (publisher labels)",
+            ", ".join(spec.get("languages_reported") or []) or "Unknown",
+        ),
+        ("Content coverage", label(unit.get("coverage"))),
+        ("Revision", html.Code(spec.get("revision", "Unknown"))),
+        ("Input SHA-256", html.Code(unit.get("input_sha256") or "Unknown")),
+        ("Gold SHA-256", html.Code(unit.get("gold_sha256") or "No separate gold file")),
+        ("Profile identity", html.Code(unit["profile_id"])),
+    ]
+    return html.Div(
+        [
+            html.Div(
+                [
+                    html.Div(
+                        [
+                            html.H3(NAMES.get(unit["canonical_id"], unit["canonical_id"])),
+                            html.P(
+                                spec.get("category", unit_key).replace("_", " "), className="muted"
+                            ),
+                        ]
+                    ),
+                    badge(unit.get("status")),
+                ],
+                className="detail-title",
+            ),
+            html.Div(
+                [
+                    html.Div(
+                        [
+                            html.H4("Provenance"),
+                            html.Dl(
+                                [
+                                    html.Div([html.Dt(key), html.Dd(value)])
+                                    for key, value in metadata
+                                ],
+                                className="metadata",
+                            ),
+                            html.Div(
+                                [
+                                    source_link(spec.get("url"), "Pinned source file"),
+                                    source_link(source.get("metadata_url"), "Source metadata"),
+                                    source_link(
+                                        (source.get("license_review") or {}).get("url"),
+                                        "License evidence",
+                                    ),
+                                ],
+                                className="source-links",
+                            ),
+                        ]
+                    ),
+                    html.Div(
+                        [
+                            html.H4("Validation findings"),
+                            table(["Finding", "Count"], finding_rows)
+                            if finding_rows
+                            else html.P(
+                                "No structural or schema issues reported for this file.",
+                                className="positive-note",
+                            ),
+                            html.P(
+                                "Issue counts may overlap within a row. Duplicate counts are additional occurrences after the first match.",
+                                className="footnote",
+                            ),
+                            html.H4("Reference coverage"),
+                            html.P(reference),
+                            html.P(
+                                f"{number(metrics.get('reference_present_rows'))} with references / {number(metrics.get('valid_rows'))} structurally valid rows.",
+                                className="muted",
+                            ),
+                            html.Div(
+                                "Training collection: do not interpret its response coverage as held-out evaluation accuracy."
+                                if unit.get("purpose") == "training"
+                                else "Evaluation candidate: source, adapter, scorer, and pilot approval are still required.",
+                                className="callout",
+                            ),
+                        ]
+                    ),
+                ],
+                className="detail-grid",
+            ),
+            html.H4("Measured distributions"),
+            table(
+                ["Measurement", "Observations (n)", "Median", "p90", "p95", "Maximum"], dist_rows
+            ),
+            html.P(
+                "Each row has its own denominator. Token lengths use serialized initial messages plus tools, without chat-template or special tokens. They do not establish model context fit.",
+                className="footnote",
+            ),
+        ]
+    )
+
+
+def source_inventory(snapshot):
+    rows = []
+    for source in snapshot.get("sources", []):
+        rows.append(
+            [
+                html.Div(
+                    [
+                        html.Strong(NAMES.get(source["canonical_id"], source["canonical_id"])),
+                        html.Span(source["source_key"], className="cell-subtitle"),
+                    ]
+                ),
+                badge(source.get("status")),
+                html.Code((source.get("revision") or "Unknown")[:12]),
+                date_text(source.get("metadata_fetched_at")),
+                "Review new revision"
+                if source.get("revision_update_available")
+                else "No update reported"
+                if source.get("revision_update_available") is False
+                else "Unknown",
+                source.get("reason") or "Content source for selected files.",
+                source_link(source.get("metadata_url"), "API evidence"),
+            ]
+        )
+    return table(
+        [
+            "Canonical dataset / source",
+            "Access / scope",
+            "Pinned commit",
+            "Metadata fetched (UTC)",
+            "Upstream",
+            "Notes",
+            "Source",
+        ],
+        rows,
+    )
+
+
+def pipeline_details(snapshot):
+    if snapshot.get("state") != "ready":
+        return empty_state(
+            "No pipeline evidence available", "Connect the database and load a completed run."
+        )
+    sources = snapshot.get("sources", [])
+    updates = sum(bool(source.get("revision_update_available")) for source in sources)
+    token = snapshot.get("tokenizer") or {}
+    overlap_rows = [
+        [row["left"], row["right"], number(row.get("shared_unique_initial_inputs"))]
+        for row in snapshot.get("overlaps") or []
+    ]
+    provenance = [
+        ("Run ID", html.Code(snapshot["run_id"])),
+        ("Bundle", snapshot.get("bundle_id")),
+        ("Started", date_text(snapshot.get("started_at"))),
+        ("Completed", date_text(snapshot.get("completed_at"))),
+        (
+            "Execution",
+            "Offline cache replay" if snapshot.get("offline_replay") else "Online source check",
+        ),
+        ("Source updates", f"{updates} source(s) differ from reviewed pins"),
+        ("Profiler SHA-256", html.Code(snapshot.get("profiler_sha256") or "Unknown")),
+        ("Bundle SHA-256", html.Code(snapshot.get("bundle_sha256") or "Unknown")),
+        ("Tokenizer", token.get("model_id") or "Not recorded"),
+        ("Tokenizer revision", html.Code(token.get("revision") or "Not recorded")),
+    ]
+    return html.Div(
+        [
+            section_header(
+                "Pipeline evidence",
+                "From source API to stored profile",
+                "Evidence for the displayed database run",
+            ),
+            html.Div(
+                [
+                    html.Div(
+                        [
+                            html.Strong("API extraction"),
+                            html.P(f"{len(sources)} pinned sources recorded"),
+                        ]
+                    ),
+                    html.Div(
+                        [
+                            html.Strong("Bundle profiling"),
+                            html.P(f"{len(snapshot['units'])} file profiles linked"),
+                        ]
+                    ),
+                    html.Div(
+                        [html.Strong("PostgreSQL"), html.P("Transactional, versioned storage")]
+                    ),
+                    html.Div(
+                        [html.Strong("Dash"), html.P("Read-only queries · refresh every minute")]
+                    ),
+                ],
+                className="pipeline-flow",
+            ),
+            html.Div(
+                [
+                    html.Article(
+                        [
+                            html.H3("Run provenance"),
+                            html.Dl(
+                                [
+                                    html.Div([html.Dt(key), html.Dd(value)])
+                                    for key, value in provenance
+                                ],
+                                className="metadata",
+                            ),
+                        ],
+                        className="panel",
+                    ),
+                    html.Article(
+                        [
+                            html.H3("Refresh & deployment"),
+                            html.P(
+                                "This page re-queries PostgreSQL every 60 seconds and when you select Refresh data."
+                            ),
+                            html.P(
+                                "The weekly workflow is prepared for Monday at 07:17 UTC. Its hosted deployment and successful scheduled execution have not yet been verified."
+                            ),
+                            html.P(
+                                "A page refresh does not download datasets, train models, or submit GPU jobs. New upstream revisions remain review candidates; source pins do not change automatically."
+                            ),
+                            html.H4("Recent stored attempts"),
+                            table(
+                                ["Run", "Status"],
+                                [
+                                    [html.Code(row["run_id"]), badge(row["status"])]
+                                    for row in snapshot.get("history", [])
+                                ],
+                            ),
+                            html.P(
+                                "The explorer uses the latest completed run. A newer failed attempt is retained here without replacing that bundle.",
+                                className="footnote",
+                            ),
+                        ],
+                        className="panel",
+                    ),
+                ],
+                className="two-columns",
+            ),
+            html.Article(
+                [
+                    section_header(
+                        "Source review",
+                        "Catalog & source coverage",
+                        "Multiple sources can describe the same canonical dataset.",
+                    ),
+                    source_inventory(snapshot),
+                ],
+                className="panel",
+            ),
+            html.Article(
+                [
+                    html.H3("Exact initial-input overlap"),
+                    html.P(
+                        "Pairwise comparisons between the selected files. Zero exact matches cannot establish an absence of semantic overlap or model-training contamination.",
+                        className="muted",
+                    ),
+                    table(["Left file", "Right file", "Shared unique inputs"], overlap_rows)
+                    if overlap_rows
+                    else html.P("Not measured in this run."),
+                ],
+                className="panel",
+            ),
+        ]
+    )
+
+
+def methodology(snapshot):
+    return html.Div(
+        [
+            section_header("Reading the evidence", "Definitions & limitations"),
+            html.Div(
+                [
+                    html.Article(
+                        [
+                            html.H3("How the measurements work"),
+                            html.Ul(
+                                [html.Li(value) for value in snapshot.get("definitions") or []]
+                            ),
+                        ],
+                        className="panel",
+                    ),
+                    html.Article(
+                        [
+                            html.H3("What remains unknown"),
+                            html.Ul(
+                                [html.Li(value) for value in snapshot.get("limitations") or []]
+                            ),
+                            html.P(
+                                "A structurally valid row is not necessarily a correct tool call. Training conversations and evaluation examples serve different purposes.",
+                                className="callout",
+                            ),
+                        ],
+                        className="panel",
+                    ),
+                ],
+                className="two-columns",
+            ),
+        ]
+    )
+
+
+def models_empty():
+    return html.Div(
+        [
+            section_header("Second project objective", "Model evaluations"),
+            html.Article(
+                [
+                    html.Span("Scored evaluation pending", className="badge"),
+                    html.H3("The leaderboard starts with a frozen evaluation."),
+                    html.P(
+                        "GPU smoke checks establish that a model can load and generate. They do not provide benchmark accuracy and are not ranked here."
+                    ),
+                    html.Ol(
+                        [
+                            html.Li(
+                                "Complete model eligibility and development checks, including the pending Hermes result."
+                            ),
+                            html.Li(
+                                "Approve source, model, adapter, and evaluator revisions; freeze the shared pilot examples."
+                            ),
+                            html.Li(
+                                "Run the scored pilot on UVA HPC and ingest its results with hardware, runtime, and protocol evidence."
+                            ),
+                        ]
+                    ),
+                    html.P(
+                        "Planned views: task accuracy, family and size comparisons, resource use, and reproducibility details.",
+                        className="muted",
+                    ),
+                ],
+                className="panel model-empty",
+            ),
+        ]
+    )

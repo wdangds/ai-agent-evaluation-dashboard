@@ -1,0 +1,155 @@
+{
+  "purpose": "User-supplied development smoke observations; not held-out evaluation results.",
+  "provenance": "Manually transcribed from user-supplied UVA reports and available sacct output; original remote report files have not been collected locally. Null fields indicate evidence not supplied.",
+  "observed_date_local": "2026-12-03",
+  "timezone": "America/New_York",
+  "runs": [
+    {
+      "job_id": "23876228",
+      "account": "uvads-graduate-orientation",
+      "partition": "gpu-a6000",
+      "slurm_state": "COMPLETED",
+      "slurm_exit_code": "0:0",
+      "slurm_elapsed_seconds": 43,
+      "slurm_batch_max_rss_kib": 5283412,
+      "source_report_path": "/scratch/nma5rn/agent-dashboard-preflight/reports/20261204T014528345942Z-gpu-smollm2.json",
+      "manifest_sha256": "c139e457cfc6ead8675e452c3a475dbb3d43ce406e04ae723f4b07960ab47056",
+      "fixtures_sha256": "f0a527759257070d87e5833f7fb625afa60ffcfc829ab618aca425df334ad004",
+      "runner_sha256": "148ffa9807c3391e4a83f862410e1808495a50f69fda9f7083c938b234f923cb",
+      "workspace_hashes_verified": true,
+      "versions_from_report": {
+        "python": "3.12.3",
+        "transformers": "5.25.1",
+        "torch": "2.12.0a0+0291f960b6.nv26.4.48445190",
+        "huggingface-hub": "2.5.0",
+        "tokenizers": "0.23.3",
+        "safetensors": "0.8.0"
+      },
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "actual_parameters": 1711376384,
+      "gpu": "NVIDIA RTX A6000",
+      "cuda_build": "13.2",
+      "dtype": "torch.bfloat16",
+      "max_new_tokens": 128,
+      "seed": 42,
+      "load_seconds": 9.730702497065067,
+      "peak_cuda_allocated_bytes": 3478778368,
+      "peak_cuda_reserved_bytes": 3703570432,
+      "infrastructure_status": "gpu_smoke_pass",
+      "scored_benchmark": false,
+      "task_observations": [
+        {
+          "id": "dev_add",
+          "input_tokens": 139,
+          "output_tokens": 27,
+          "generation_seconds": 3.4241154990158975,
+          "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+          "json_object_parseable": true,
+          "hit_output_cap": false,
+          "manual_observation": "Correct add tool and arguments for the synthetic request."
+        },
+        {
+          "id": "dev_choose",
+          "input_tokens": 181,
+          "output_tokens": 46,
+          "generation_seconds": 1.3410223820246756,
+          "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 10, \"b\": 20}}, {\"name\": \"weather\", \"arguments\": {\"city\": \"Boston\"}}]}",
+          "json_object_parseable": true,
+          "hit_output_cap": false,
+          "manual_observation": "Correct weather call plus an unrequested add call; incorrect overall selection."
+        },
+        {
+          "id": "dev_no_tool",
+          "input_tokens": 143,
+          "output_tokens": 29,
+          "generation_seconds": 0.806326461955905,
+          "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 10, \"b\": 20}}]}",
+          "json_object_parseable": true,
+          "hit_output_cap": false,
+          "manual_observation": "Called add despite no applicable tool; expected an empty calls list."
+        }
+      ],
+      "limitations": [
+        "Three synthetic development examples cannot support benchmark accuracy or model ranking claims.",
+        "Short inputs do not establish full-context memory feasibility.",
+        "Timings include first-generation warmup effects and are not a controlled throughput benchmark.",
+        "GPU allocator peaks and Slurm host MaxRSS measure different resources."
+      ]
+    },
+    {
+      "job_id": "23877201",
+      "slurm_state": "COMPLETED",
+      "slurm_exit_code": "0:0",
+      "slurm_elapsed_seconds": 46,
+      "slurm_batch_max_rss_kib": 6998624,
+      "source_report_path": null,
+      "manifest_sha256": "c139e457cfc6ead8675e452c3a475dbb3d43ce406e04ae723f4b07960ab47056",
+      "fixtures_sha256": "f0a527759257070d87e5833f7fb625afa60ffcfc829ab618aca425df334ad004",
+      "runner_sha256": "148ffa9807c3391e4a83f862410e1808495a50f69fda9f7083c938b234f923cb",
+      "workspace_hashes_verified": true,
+      "versions_from_report": {
+        "python": "3.12.3",
+        "transformers": "5.25.1",
+        "torch": "2.12.0a0+0291f960b6.nv26.4.48445190",
+        "huggingface-hub": "2.5.0",
+        "tokenizers": "0.23.3",
+        "safetensors": "0.8.0"
+      },
+      "model_id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "template_kwargs": {"thinking": false},
+      "chat_template_sha256": "0bea7711316005a1c37c9941a7ee2a26311d223c979abee416aab0a402fc5b56",
+      "actual_parameters": 2533539840,
+      "gpu": "NVIDIA RTX A6000",
+      "cuda_build": "13.2",
+      "dtype": "torch.bfloat16",
+      "max_new_tokens": 128,
+      "seed": 42,
+      "load_seconds": 22.318719840957783,
+      "peak_cuda_allocated_bytes": 5101459968,
+      "peak_cuda_reserved_bytes": 5112856576,
+      "infrastructure_status": "gpu_smoke_pass",
+      "scored_benchmark": false,
+      "task_observations": [
+        {
+          "id": "dev_add",
+          "input_tokens": 135,
+          "output_tokens": 23,
+          "generation_seconds": 3.7229040559614077,
+          "output": "[{\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}]",
+          "json_object_parseable": false,
+          "hit_output_cap": false,
+          "manual_observation": "Correct tool/arguments in valid JSON, but a top-level array violates the requested calls-object envelope."
+        },
+        {
+          "id": "dev_choose",
+          "input_tokens": 175,
+          "output_tokens": 21,
+          "generation_seconds": 0.9964744820026681,
+          "output": "{\"calls\": [{\"name\": \"weather\", \"arguments\": {\"city\": \"Boston\"}}]}",
+          "json_object_parseable": true,
+          "hit_output_cap": false,
+          "manual_observation": "Correct weather selection and arguments in the requested envelope."
+        },
+        {
+          "id": "dev_no_tool",
+          "input_tokens": 140,
+          "output_tokens": 6,
+          "generation_seconds": 0.2842267230153084,
+          "output": "{\"calls\": []}",
+          "json_object_parseable": true,
+          "hit_output_cap": false,
+          "manual_observation": "Correctly returned no calls in the requested envelope."
+        }
+      ],
+      "limitations": [
+        "Three synthetic development examples cannot support benchmark accuracy or model ranking claims.",
+        "JSON syntax, required response schema and semantic tool correctness are separate observations; json_object_parseable alone does not validate the schema.",
+        "Short inputs do not establish full-context memory feasibility.",
+        "Timings include first-generation warmup effects and are not a controlled throughput benchmark.",
+        "Original report filename was not supplied; the user identified the later accounting as Granite's previous run."
+      ]
+    }
+  ]
+}

@@ -1,25 +1,17 @@
-# Tests
+# Offline project regression checks
 
-Two different jobs live here, and it's worth knowing which is which.
+Run `python -m pytest -q` from the repository root after installing `requirements.txt`.
 
-**Pandera checks your data.** Schema, types, ranges, uniqueness, relationships
-between tables. These catch a source that changed overnight, a parse that went
-wrong, a join that silently dropped rows.
+`test_transforms.py` exercises the real dataset normalization function against the synthetic `data/sample/benchmark_snapshot.json`: duplicate IDs, tag deduplication, old-field compatibility, empty input, deterministic replay, and preserved timestamps/revisions.
 
-**pytest checks your code.** Your transformation functions, given known input,
-produce known output. These catch you breaking something you wrote last week.
+`test_validation.py` checks the PostgreSQL schema's foreign keys, URL/SSL preservation, side-effect-free database-module imports, preserved review edits, and repeatable registry upserts with the correct benchmark display name and verification state. Registry transaction tests use SQLite for the portable subset of tables, not as a substitute for testing PostgreSQL JSONB or the full loader.
 
-Both run against `data/sample/`, so no credentials and no network:
+`test_model_discovery.py` checks multi-query deduplication/provenance, zero-download candidates, missing metadata, size/access screening, partial-query failures, revision-history replay and preservation of the last complete catalog.
 
-```
-pytest
-```
+`test_model_review.py` checks lineage/architecture separation, missing and cyclic parents, mixed families, adapters/MoE/quantization evidence, template inheritance, context limits, thinking-only warnings, override hashes and review-queue caps.
 
-## Make your checks able to fail
+`test_dashboard.py` checks latest-complete bundle isolation, failed-attempt visibility, read-only queries, missing-link/database states, reference semantics, unknown token values, filtering and actual Dash callback HTTP responses (including CSV export). These tests use SQLite; the local PostgreSQL dashboard connection has also been checked separately.
 
-A range check of -1000 to 1000 on a variable that lives in [-1, 1] passes
-forever and proves nothing. The test of a good check is whether you can
-describe the specific bad thing it would catch.
+`test_hosted_database.py` checks provider routing, credential/SSL preservation, TLS defaults, rejection of API keys/local or misleading hosts, private configuration precedence and transaction-level read-only settings. `test_orchestration.py` checks publication ordering, replay, failure recovery, database error redaction, cache/parameter boundaries and stdin-only GitHub secret handling. Real online Prefect Cloud execution and Supabase publication/replay were also verified separately; these tests do not use real credentials or network access.
 
-`test_validation.py` has four checks stubbed out. Replace them with ones
-that match your data's real failure modes.
+Profile pipeline and saved-bundle tests cover replay/rollback, source gates, malformed inputs and cache integrity; see `docs/DATASET_PIPELINE.md`. Hosted automation and official model scoring still need integration checks. The original class-template member/fact CSVs are retained for reference but are not project test data.

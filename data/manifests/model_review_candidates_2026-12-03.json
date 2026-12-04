@@ -1,0 +1,3799 @@
+{
+  "snapshot_date_local": "2026-12-03",
+  "timezone": "America/New_York",
+  "policy_id": "agent-tool-eval-v0.1",
+  "source_catalog_sha256": "5df4dc168fbf5364f65bc38237589e29a27ed034dd5a81195d46c9cd2f21275e",
+  "scope": "758 preliminary metadata matches only; manifest is not evaluation approval",
+  "candidates": [
+    {
+      "model_id": "01-ai/Yi-1.5-6B",
+      "sha": "157a3d77ab5a8a8f079510eaa25169b547481f06",
+      "parameter_count_reported": 6061035520
+    },
+    {
+      "model_id": "01-ai/Yi-6B",
+      "sha": "80080be87ec5a0103f643195f2d9003b8068941b",
+      "parameter_count_reported": 6061035520
+    },
+    {
+      "model_id": "01-ai/Yi-6B-200K",
+      "sha": "46b2762d8a78344292598f3ced6af746cec84bec",
+      "parameter_count_reported": 6061037568
+    },
+    {
+      "model_id": "01-ai/Yi-6B-Chat",
+      "sha": "2dbf63b0cb7bc493c0243502c6e6111a36e3a093",
+      "parameter_count_reported": 6061035520
+    },
+    {
+      "model_id": "0xSero/GLM-4.7-185B-W4A16",
+      "sha": "b3fff20ce0540f67dd2005439164dd4852d13d17",
+      "parameter_count_reported": 1589317632
+    },
+    {
+      "model_id": "1bitLLM/bitnet_b1_58-3B",
+      "sha": "af89e318d78a70802061246bf037199d2fb97020",
+      "parameter_count_reported": 3324389140
+    },
+    {
+      "model_id": "1bitLLM/bitnet_b1_58-large",
+      "sha": "85d047191dcb224f0e04f20d26110caaf8dc1a47",
+      "parameter_count_reported": 728843904
+    },
+    {
+      "model_id": "AEON-7/Gemma-4-E4B-DECKARD-HERETIC-NVFP4",
+      "sha": "5e71408c2b0a33079fc853049c190cabb4273b19",
+      "parameter_count_reported": 7941798218
+    },
+    {
+      "model_id": "AEON-7/Gemma-4-E4B-it-Uncensored-NVFP4",
+      "sha": "0ad59cb8510e3177beca48cb17c9d189e8bbd891",
+      "parameter_count_reported": 7941798218
+    },
+    {
+      "model_id": "AI45Research/AgentDoG-Jev-FG-Qwen3.5-0.8B",
+      "sha": "9d6d669b2834835129436ebf8636826e8a22e6e2",
+      "parameter_count_reported": 752393024
+    },
+    {
+      "model_id": "AI45Research/AgentDoG-Jev-FG-Qwen3.5-2B",
+      "sha": "226ad75e3252682d69f8061c25a019797478fb90",
+      "parameter_count_reported": 1881825088
+    },
+    {
+      "model_id": "AI45Research/AgentDoG-Jev-FG-Qwen3.5-4B",
+      "sha": "5bbe061e76eb5393ae14a99ba785ba843c73d99e",
+      "parameter_count_reported": 4205751296
+    },
+    {
+      "model_id": "AI45Research/AgentDoG-Jev-Qwen3.5-0.8B",
+      "sha": "31cdd8a7c16ab09ca4529073067c5bfdab7facd0",
+      "parameter_count_reported": 752393024
+    },
+    {
+      "model_id": "AI45Research/AgentDoG-Jev-Qwen3.5-2B",
+      "sha": "f775d73631788ca0d655193a417135a898634c17",
+      "parameter_count_reported": 1881825088
+    },
+    {
+      "model_id": "AI45Research/AgentDoG-Jev-Qwen3.5-4B",
+      "sha": "041576bf865f50a8f5a1c5196d8f97e30447e876",
+      "parameter_count_reported": 4205751296
+    },
+    {
+      "model_id": "AI45Research/AgentDoG-Jev-Qwen3.5-4B-U",
+      "sha": "b19da2d6033e6522cea377c9a3b3d62e3523e8c1",
+      "parameter_count_reported": 4205751296
+    },
+    {
+      "model_id": "AI45Research/AgentDoG-Step-Qwen3.5-0.8B",
+      "sha": "a9e014e317319a6a4a3b862542619dca0590013e",
+      "parameter_count_reported": 873438784
+    },
+    {
+      "model_id": "AI45Research/AgentDoG-Step-Qwen3.5-2B",
+      "sha": "201a9933a843386e3ff717afa2a9a648d23ce0fa",
+      "parameter_count_reported": 2274069824
+    },
+    {
+      "model_id": "AI45Research/AgentDoG-Step-Qwen3.5-4B",
+      "sha": "c6e37449b7a5c31d6d5de47c5dd2281245765706",
+      "parameter_count_reported": 4659865088
+    },
+    {
+      "model_id": "AI45Research/AgentDoG2-Qwen3.5-0.8B",
+      "sha": "2ee228360696512fb74fa6357f892617cbbf560a",
+      "parameter_count_reported": 852985920
+    },
+    {
+      "model_id": "AI45Research/AgentDoG2-Qwen3.5-2B",
+      "sha": "efb0f4ab6f1052f0637a8dea27f72b97fb583efb",
+      "parameter_count_reported": 2213241664
+    },
+    {
+      "model_id": "AI45Research/AgentDoG2-Qwen3.5-4B",
+      "sha": "e0165b49a0993a37c27f76b826d27cb6a84283dd",
+      "parameter_count_reported": 4539265536
+    },
+    {
+      "model_id": "AIInstituteLNCC/manaca-1b-base",
+      "sha": "a9f5da7cb220ec4b0205a45da2455946c44e812f",
+      "parameter_count_reported": 1722951680
+    },
+    {
+      "model_id": "ATH-MaaS/Marco-o1",
+      "sha": "5e4deeeb286b7a2e35a6d16989e64df860f7f4e5",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Aabbhishekk/llama2-7b-function-calling-slerp",
+      "sha": "fc56ebeb0defc68057fef21752cfab3fee1b1c7b",
+      "parameter_count_reported": 6738415616
+    },
+    {
+      "model_id": "Akahsizrr/fuse-1-Lite",
+      "sha": "430c959e47556ae53fed18a9d97f7cf30876e6ff",
+      "parameter_count_reported": 5719063552
+    },
+    {
+      "model_id": "Akahsizrr/voltron-1.1-mini",
+      "sha": "a95570987729146ea7e5892ae817eba3e547cfbe",
+      "parameter_count_reported": 1990945536
+    },
+    {
+      "model_id": "Alibaba-Apsara/DASD-4B-Thinking",
+      "sha": "a7299457cc86616a5f5228fb6b43fef5860545da",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "AliesTaha/fable-traces",
+      "sha": "917928ff2d76c83b8dc48de55a7a34ee1f259585",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B",
+      "sha": "9543adfb15459862c708b32b82f589d60d656657",
+      "parameter_count_reported": 2213241664
+    },
+    {
+      "model_id": "AmareshHebbar/ToolSure_Qwen2.5_1.5B_CONSTRAINED",
+      "sha": "d2f3cb8a9c0b77fd77a118098a3bdff7e1dac543",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "AmareshHebbar/ToolSure_Qwen2.5_1.5B_GRPO",
+      "sha": "d41c2653d55ef7fe5f02b63d9153c6d9a53c17ac",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "AmareshHebbar/ToolSure_Qwen2.5_1.5B_ORPO",
+      "sha": "d205632abba9236eb74c628232c7ede98f39b706",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "AmareshHebbar/ToolSure_Qwen2.5_1.5B_SFT",
+      "sha": "5879583f4a09ec9430bfed64b0a0243dc118134e",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Artples/L-MChat-Small",
+      "sha": "8be8cc460d2a5a6bfab5ba72eeb2e48f63cc91b3",
+      "parameter_count_reported": 2779683840
+    },
+    {
+      "model_id": "AtomGradient/Qwen3.5-2B-Chronos-ToolCall-MLX-4bit",
+      "sha": "5951a6537bd87f7f03827bb5b25bffaba5e6f5c8",
+      "parameter_count_reported": 1881825088
+    },
+    {
+      "model_id": "AzariazIZI/lfm2.5-2.6b-fable5-coding-agent-heretic",
+      "sha": "f74600db3f1080b404ea30bec663aabf1bd58141",
+      "parameter_count_reported": 2697198592
+    },
+    {
+      "model_id": "BAAI/Bunny-v1_0-3B",
+      "sha": "0958a104bd39a448fc310b3d1b1fc3d398dc3fcb",
+      "parameter_count_reported": 3182254624
+    },
+    {
+      "model_id": "BH-Language-AI/bh-agentmujo-1-2b",
+      "sha": "4e93ed1be19bafd0e151f5a1609796528e02c027",
+      "parameter_count_reported": 1440374592
+    },
+    {
+      "model_id": "BH-Language-AI/bh-agentmujo-1-4b",
+      "sha": "b06944dcd754cc4f8ed7ada43723af9970ab8357",
+      "parameter_count_reported": 3653938176
+    },
+    {
+      "model_id": "BSC-LT/salamandra-7b-instruct",
+      "sha": "a3ed5452fafb3698a0423b1a18bfb5888f4e611b",
+      "parameter_count_reported": 7768117248
+    },
+    {
+      "model_id": "BSC-LT/salamandra-7b-instruct-tools-16k",
+      "sha": "67c46f40d25d724bb96c85d2f6fa647724ae4350",
+      "parameter_count_reported": 7768166400
+    },
+    {
+      "model_id": "Bllossom/llama-3.2-Korean-Bllossom-3B",
+      "sha": "e68fbb0d9c2a4031b0d61b14014eac1a4810ac2e",
+      "parameter_count_reported": 3212749824
+    },
+    {
+      "model_id": "ByteDance/Ouro-1.4B",
+      "sha": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+      "parameter_count_reported": 1434652673
+    },
+    {
+      "model_id": "ByteDance/Ouro-1.4B-Thinking",
+      "sha": "3aaa2224253a92ca45cf2e3d427c360e1ef9c93d",
+      "parameter_count_reported": 1434652673
+    },
+    {
+      "model_id": "ByteDance/Ouro-2.6B",
+      "sha": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+      "parameter_count_reported": 2667974657
+    },
+    {
+      "model_id": "ByteDance/Ouro-2.6B-Thinking",
+      "sha": "f1edd81e7ac41355db670500ceaf204e0f73af68",
+      "parameter_count_reported": 2667974657
+    },
+    {
+      "model_id": "Chain-GPT/Solidity-LLM",
+      "sha": "06a8d62b138a88c7bdae013b57a3b1b05ceb8d63",
+      "parameter_count_reported": 2779356160
+    },
+    {
+      "model_id": "CharanSripadi/toolguard-1b",
+      "sha": "c8a8cc43b0033bce0d80f3930b7a5f9c0f6c9f31",
+      "parameter_count_reported": 999885952
+    },
+    {
+      "model_id": "Deci/DeciCoder-1b",
+      "sha": "d045c14763eab7225fe79a6bc309890fda7b1483",
+      "parameter_count_reported": 1113671680
+    },
+    {
+      "model_id": "Deci/DeciLM-6b",
+      "sha": "03eb969aed83757e89bbf329bd8ac6b2c9499748",
+      "parameter_count_reported": 5717102592
+    },
+    {
+      "model_id": "Deci/DeciLM-6b-instruct",
+      "sha": "423fbcaec045b0f4c3917b6ab974bf28605ceb57",
+      "parameter_count_reported": 5717102592
+    },
+    {
+      "model_id": "Deci/DeciLM-7B",
+      "sha": "c3c9f4226801dc0433f32aebffe0aac68ee2f051",
+      "parameter_count_reported": 7043551232
+    },
+    {
+      "model_id": "DeepHat/DeepHat-V1-7B",
+      "sha": "361a5ce60e67c815ff868a253fdfd54364dbb84f",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Dream-org/Dream-v0-Instruct-7B",
+      "sha": "05334cb9faaf763692dcf9d8737c642be2b2a6ae",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Edge0/Edge0-8B-A1B-preview",
+      "sha": "269b9a2c4a69d897c50e9f4e125328481d7c0fcf",
+      "parameter_count_reported": 7923998112
+    },
+    {
+      "model_id": "Efficient-Large-Model/gemma-2-2b-it",
+      "sha": "569d9809d0c8b6722d4d31b5a77a2ec7a400650a",
+      "parameter_count_reported": 2614341888
+    },
+    {
+      "model_id": "EleutherAI/gpt-neo-1.3B",
+      "sha": "dbe59a7f4a88d01d1ba9798d78dbe3fe038792c8",
+      "parameter_count_reported": 1365907456
+    },
+    {
+      "model_id": "EleutherAI/gpt-neo-2.7B",
+      "sha": "e24fa291132763e59f4a5422741b424fb5d59056",
+      "parameter_count_reported": 2718416384
+    },
+    {
+      "model_id": "EleutherAI/polyglot-ko-1.3b",
+      "sha": "557e162cf6e944fdbae05bab2e45d066a125eacb",
+      "parameter_count_reported": 1432474368
+    },
+    {
+      "model_id": "EleutherAI/pythia-1.4b",
+      "sha": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+      "parameter_count_reported": 1515311488
+    },
+    {
+      "model_id": "EleutherAI/pythia-1.4b-deduped",
+      "sha": "554d9c1bae3877f740aece41feb90f912cf9fedc",
+      "parameter_count_reported": 1414647808
+    },
+    {
+      "model_id": "EleutherAI/pythia-1b",
+      "sha": "f73d7dcc545c8bd326d8559c8ef84ffe92fea6b2",
+      "parameter_count_reported": 1078891008
+    },
+    {
+      "model_id": "EleutherAI/pythia-1b-deduped",
+      "sha": "7199d8fc61a6d565cd1f3c62bf11525b563e13b2",
+      "parameter_count_reported": 1078891008
+    },
+    {
+      "model_id": "EleutherAI/pythia-2.8b",
+      "sha": "2a259cdd96a4beb1cdf467512e3904197345f6a9",
+      "parameter_count_reported": 2909427008
+    },
+    {
+      "model_id": "EleutherAI/pythia-2.8b-deduped",
+      "sha": "7d977fed8c4ce9649816af8cd5fe36a639cbe5b2",
+      "parameter_count_reported": 2909427008
+    },
+    {
+      "model_id": "EleutherAI/pythia-410m",
+      "sha": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+      "parameter_count_reported": 505997504
+    },
+    {
+      "model_id": "EleutherAI/pythia-410m-deduped",
+      "sha": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+      "parameter_count_reported": 505997504
+    },
+    {
+      "model_id": "EleutherAI/pythia-6.9b",
+      "sha": "c0e3eee36dc47af0c49f361c74cfe459c09f7f23",
+      "parameter_count_reported": 6991520256
+    },
+    {
+      "model_id": "Equall/Saul-7B-Instruct-v1",
+      "sha": "2133ba7923533934e78f73848045299dd74f08d2",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "EschaLabs/Qwen3.6-35B-A3B-Escha-W2",
+      "sha": "6072a54913552616b64599c30f5e8a3c8fecad9c",
+      "parameter_count_reported": 7300654928
+    },
+    {
+      "model_id": "EschaLabs/Qwen3.8-27B-Escha-W2",
+      "sha": "561dae0aeea1efbdafe122f2e385fdeaa99127e7",
+      "parameter_count_reported": 6340437856
+    },
+    {
+      "model_id": "FractalAIResearch/Fathom-Search-4B",
+      "sha": "b0cb341623037031e0b35f3cb789194477004c85",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "FrontiersMind/Nandi-Mini-600M-Early-Checkpoint",
+      "sha": "d37afed1f80dd81b542f4667a7643a4caf831fda",
+      "parameter_count_reported": 645461232
+    },
+    {
+      "model_id": "GnLOLot/MiniCPM5-1B-Claude-Opus-Fable5-Thinking",
+      "sha": "c876d62d63cd8b585d14b096c701fc4151a6ca95",
+      "parameter_count_reported": 1080632832
+    },
+    {
+      "model_id": "GnLOLot/MiniCPM5-1B-Claude-Opus-Fable5-V2-Thinking",
+      "sha": "ae621032de21e5229215e5b882dd5534049b4eda",
+      "parameter_count_reported": 1080632832
+    },
+    {
+      "model_id": "GnLOLot/MiniCPM5-2B-Claude-Fable5-1-Thinking-Agentic",
+      "sha": "934bcdfc20af23e97971704ab21ae3a8bdf7373c",
+      "parameter_count_reported": 2516756480
+    },
+    {
+      "model_id": "GritLM/GritLM-7B",
+      "sha": "cb7f7ffb99c0c24ca2c325d798d7ef5c455d5339",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "HuggingFaceBio/Carbon-3B",
+      "sha": "e1b2369c087f39769a2107704b887a1c8ae1f3b8",
+      "parameter_count_reported": 3451444224
+    },
+    {
+      "model_id": "HuggingFaceH4/zephyr-7b-alpha",
+      "sha": "014792bbb59d04ced3b5a9b8b4dfc926655d958f",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "HuggingFaceH4/zephyr-7b-beta",
+      "sha": "892b3d7a7b1cf10c7a701c60881cd93df615734c",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM-1.7B",
+      "sha": "d7449ff7241c863f3e8accc475155f0f97afa011",
+      "parameter_count_reported": 1711376384
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM-1.7B-Instruct",
+      "sha": "e2384271b5d41e07894985d994ff4c24e8e2d106",
+      "parameter_count_reported": 1711376384
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B",
+      "sha": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+      "parameter_count_reported": 1711376384
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "sha": "31b70e2e869a7173562077fd711b654946d38674",
+      "parameter_count_reported": 1711376384
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM3-3B",
+      "sha": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+      "parameter_count_reported": 3075098624
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM3-3B-Base",
+      "sha": "d78a42f79198603e614095753484a04c10c2b940",
+      "parameter_count_reported": 3075098624
+    },
+    {
+      "model_id": "HuggingFaceTB/cosmo-1b",
+      "sha": "e700c4809c319c50fd63f562353ffeb8ea809ea1",
+      "parameter_count_reported": 1741785088
+    },
+    {
+      "model_id": "IFM/K2-Horizon-0.9B",
+      "sha": "6b4f28e81b8a77c8b44465a93a452eea198d4ceb",
+      "parameter_count_reported": 1078285824
+    },
+    {
+      "model_id": "IFM/K2-Horizon-3.7B",
+      "sha": "364e884e27fad049a325b9246902a28d25f2da11",
+      "parameter_count_reported": 5058255360
+    },
+    {
+      "model_id": "IlyaGusev/gemma-2-2b-it-abliterated",
+      "sha": "b7f67f3bcbbcbf275f158bff124cb7f0c448e9d6",
+      "parameter_count_reported": 2614341888
+    },
+    {
+      "model_id": "Inferact/Kimi-K3-DSpark",
+      "sha": "cf6b8244620e7ea4b0651d214f28e89eac75bed6",
+      "parameter_count_reported": 3562312961
+    },
+    {
+      "model_id": "Inishds/function_calling-phi-3-mini-4k_lora_model",
+      "sha": "17491de93c0f3df2782f0d5b74ac9f7b5384f9ed",
+      "parameter_count_reported": 3820882944
+    },
+    {
+      "model_id": "Intel/neural-chat-7b-v3-1",
+      "sha": "8189385e1dc17bcff572511123b0ba7dc553f743",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "Intel/neural-chat-7b-v3-3",
+      "sha": "7506dfc5fb325a8a8e0c4f9a6a001671833e5b8e",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "Intelligent-Internet/II-Search-4B",
+      "sha": "d54fe4d3321120859f68e38ea9169e704778e5d7",
+      "parameter_count_reported": 4411424256
+    },
+    {
+      "model_id": "InternScience/Agents-A1-4B",
+      "sha": "945c40a4aa6f534d434a353207b8d42ecf7a5293",
+      "parameter_count_reported": 4539265536
+    },
+    {
+      "model_id": "InternScience/Agents-A1-4B-FP8",
+      "sha": "6e1ccef60c3ed83ed6e641af5bdb6f90949fcf65",
+      "parameter_count_reported": 5174964736
+    },
+    {
+      "model_id": "JamieBradfield/Spark-X2.6-4B-AgentFast",
+      "sha": "c9dfba447f09b27b9935950062c034044217169a",
+      "parameter_count_reported": 4112079360
+    },
+    {
+      "model_id": "JetBrains/Mellum-4b-base",
+      "sha": "83cce2605fbdf6a3868627e9b0a5924e0072b94d",
+      "parameter_count_reported": 4019248128
+    },
+    {
+      "model_id": "JuneoAI/Laplace-1-Vector",
+      "sha": "252116cb5e595e4251a47a7e895f3cf46fd95186",
+      "parameter_count_reported": 4112079360
+    },
+    {
+      "model_id": "K-intelligence/Midm-2.0-Mini-Instruct",
+      "sha": "383eb221c52a32278f1985257b264ade8d982e60",
+      "parameter_count_reported": 2305517312
+    },
+    {
+      "model_id": "KBlueLeaf/TIPO-500M",
+      "sha": "fc01db831acbc88b869058c7581cfe2d6734472c",
+      "parameter_count_reported": 507989760
+    },
+    {
+      "model_id": "KBlueLeaf/TIPO-500M-ft",
+      "sha": "386fc21b10c810c0c1c8f182695e28fbbd45597c",
+      "parameter_count_reported": 507989760
+    },
+    {
+      "model_id": "KRAFTON/Raon-1-nano",
+      "sha": "b2ad9e4ba2e3462e903b9b60cb2068c5ecd63bbb",
+      "parameter_count_reported": 3529911376
+    },
+    {
+      "model_id": "Kenvenx/Arabian-Agent-Qwen3-0.6B",
+      "sha": "23959f18b83bde83a2a56d6bff0a0614d66a78e7",
+      "parameter_count_reported": 596049920
+    },
+    {
+      "model_id": "Kortix/FastApply-1.5B-v1.0",
+      "sha": "fe5f9b2811fad59badb19a16ebc0a10b23d1b8ea",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+      "sha": "ccce25bd39c141fe053e0bc75818a8f5fe962802",
+      "parameter_count_reported": 2405327360
+    },
+    {
+      "model_id": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+      "sha": "553ea250b9a5317231459279d5847d6cf955b9aa",
+      "parameter_count_reported": 7818448896
+    },
+    {
+      "model_id": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct-AWQ",
+      "sha": "e50260813863d02f6aafb889bb2820d447704c6c",
+      "parameter_count_reported": 7818448896
+    },
+    {
+      "model_id": "LGAI-EXAONE/EXAONE-4.0-1.2B",
+      "sha": "3abf2810673c7c0778df64a73c2d52eab32d91c4",
+      "parameter_count_reported": 1279391488
+    },
+    {
+      "model_id": "LGAI-EXAONE/EXAONE-Deep-2.4B",
+      "sha": "69d80cdf4784e2c182854d83e9b2d02494626a3e",
+      "parameter_count_reported": 2405327360
+    },
+    {
+      "model_id": "LGAI-EXAONE/EXAONE-Deep-7.8B",
+      "sha": "8a120673fc7309b55be2175a2e61f9a0839e4f61",
+      "parameter_count_reported": 7818448896
+    },
+    {
+      "model_id": "LiquidAI/LFM2-1.2B",
+      "sha": "40f3da0d0164913923aee9462c23077868b816a3",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "LiquidAI/LFM2-1.2B-Extract",
+      "sha": "e68bdd9af162cfca7d806b456a7a56406e6194fa",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "LiquidAI/LFM2-1.2B-RAG",
+      "sha": "cdbd46d305e6935c544a3492feaafcc6b611970e",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "LiquidAI/LFM2-1.2B-Tool",
+      "sha": "6d24c6b7471fcbcec084935e377a5302f4b84389",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "LiquidAI/LFM2-2.6B",
+      "sha": "36ed799f7024ef169ba92ffe184821835e15cc66",
+      "parameter_count_reported": 2569272320
+    },
+    {
+      "model_id": "LiquidAI/LFM2-2.6B-Exp",
+      "sha": "2251c865342649ffb4a9f57d07ab2428bb552cf5",
+      "parameter_count_reported": 2569272320
+    },
+    {
+      "model_id": "LiquidAI/LFM2-2.6B-Longevity",
+      "sha": "05b12a8dc8a1e095038ae1a0a4524f8b21153916",
+      "parameter_count_reported": 2569272320
+    },
+    {
+      "model_id": "LiquidAI/LFM2-2.6B-Transcript",
+      "sha": "1b607be3f244de841a55c9fe426713dd950ab281",
+      "parameter_count_reported": 2569272320
+    },
+    {
+      "model_id": "LiquidAI/LFM2-700M",
+      "sha": "86f49fc9a3800c3a325b7320bde179c318062583",
+      "parameter_count_reported": 742489344
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-1.2B-Base",
+      "sha": "7453bca97ca1e67754c4035a4b4c584e1c9dd725",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-1.2B-Instruct",
+      "sha": "b9d816ab510f9a28dca37cb182e9da8b0226e13c",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-1.2B-JP",
+      "sha": "58ef35ca21bb2d3ef6e320a938765a9727aefc5d",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-1.2B-JP-202606",
+      "sha": "52b8b4475311a63bf839c6494f78f8ad59d13515",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-1.2B-Thinking",
+      "sha": "fa4681e33c27d2861d1eacc9d29ccb68840344a0",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-2.6B",
+      "sha": "7141b56cd4650af95c7c7b86983443aed050c96a",
+      "parameter_count_reported": 2697198592
+    },
+    {
+      "model_id": "LiquidAI/LFM2.5-2.6B-Base",
+      "sha": "c57bdaed1ef166fe3095dda07f4a5e789ad5321e",
+      "parameter_count_reported": 2697198592
+    },
+    {
+      "model_id": "LiquidAI/LFM3-1.7B",
+      "sha": "f382538cba9c99c6706a608e91c567c7b530b751",
+      "parameter_count_reported": 1728801536
+    },
+    {
+      "model_id": "LiquidAI/LFM3-1.7B-Base",
+      "sha": "52affabf8b04f9e77dda82287582feff984472a0",
+      "parameter_count_reported": 1728801536
+    },
+    {
+      "model_id": "LiquidAI/LFM3-1.7B-MLX-4bit",
+      "sha": "91f34088d6946482cbcae11b85d4657093618c34",
+      "parameter_count_reported": 1728801536
+    },
+    {
+      "model_id": "LocalAI-io/LocalAI-functioncall-qwen2.5-7b-v0.5",
+      "sha": "2567fa1cf7a5aa2e92485c1178fe6a94fb89ad3d",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "LocoreMind/LocoOperator-4B",
+      "sha": "7224ae265a69ec46e5142d29130412073a8b6173",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "Lordnyx/qwen3loop-0.6b-tool-calling-sft-v1",
+      "sha": "049c0f823fb56551a4603b25cce6d7bdd8d579b6",
+      "parameter_count_reported": 1192098816
+    },
+    {
+      "model_id": "MILVLG/imp-v1-3b",
+      "sha": "634c7fcac78f045a4f8359c70589ffc55bf2de84",
+      "parameter_count_reported": 3186937120
+    },
+    {
+      "model_id": "MTSAIR/Cotype-Nano",
+      "sha": "91817ff717dd16d216304fa9d749e08fce2aa38d",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Maincode/Maincoder-1B",
+      "sha": "088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5",
+      "parameter_count_reported": 1026203136
+    },
+    {
+      "model_id": "Menlo/AlphaMaze-v0.2-1.5B",
+      "sha": "2a7c08f3614fa672bb1be573b210b3b5e575cd30",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "Menlo/Jan-nano",
+      "sha": "e411796d1b1c46abb405eeda93e93c8c7e4474e4",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "Menlo/Jan-nano-128k",
+      "sha": "f731a56fcc3c643735336d5af066d11bb469d55b",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "Menlo/Lucy",
+      "sha": "373496db6fedb42a5c99098b603b4253ec7137bf",
+      "parameter_count_reported": 1720574976
+    },
+    {
+      "model_id": "Menlo/Lucy-128k",
+      "sha": "4c79c6cb420548445be8ac5e0a932813aedcd8cd",
+      "parameter_count_reported": 1720574976
+    },
+    {
+      "model_id": "Menlo/ReZero-v0.1-llama-3.2-3b-it-grpo-250404",
+      "sha": "7b5e4f15b714342a6f2d6ff42eebcb82d78dc49a",
+      "parameter_count_reported": 3212749824
+    },
+    {
+      "model_id": "Metin/Gemma-2-2B-TR-Knowledge-Graph",
+      "sha": "6635e7b779b0e2889e1e76d66f1ef16f078cd6bc",
+      "parameter_count_reported": 2614341888
+    },
+    {
+      "model_id": "Miss-Robot/Qwen2.5-7B-Instruct",
+      "sha": "93794b98e106488a584df45f5f796763a55d0a0d",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "MohammadBeigi/Qwen3.5-0.8B-Persian-Agent",
+      "sha": "f934cd88c418b455d1a2dcc996be418cbd3fbe27",
+      "parameter_count_reported": 752393024
+    },
+    {
+      "model_id": "Motif-Technologies/Motif-2.6B",
+      "sha": "5b901f07cdecaa3a3f55ad1a1a89ef78bf2beb4d",
+      "parameter_count_reported": 2597218432
+    },
+    {
+      "model_id": "NGARiAI/ngari-tool",
+      "sha": "14e5baab2be68b1eaa7ff8a02a5288d976a2da57",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "NTQAI/Nxcode-CQ-7B-orpo",
+      "sha": "74f3b3c06de36b261af9ef857279d6e33f893336",
+      "parameter_count_reported": 7250284544
+    },
+    {
+      "model_id": "Nanbeige/Nanbeige4-3B-Base",
+      "sha": "8eeb73458b8e0ae66f612ef32eca7b1e47f63f47",
+      "parameter_count_reported": 3933637120
+    },
+    {
+      "model_id": "Nanbeige/Nanbeige4-3B-Thinking-2511",
+      "sha": "396a1fb7a5e1a87941b321b4da85bc510b424d00",
+      "parameter_count_reported": 3933637120
+    },
+    {
+      "model_id": "Nanbeige/Nanbeige4.1-3B",
+      "sha": "9c4555c37921c0982af8fffeee1e0a6e6b953c4f",
+      "parameter_count_reported": 3933637120
+    },
+    {
+      "model_id": "Nanbeige/Nanbeige4.2-3B",
+      "sha": "b82e54bd609793562a75cbf9337970a93369eab5",
+      "parameter_count_reported": 4169800704
+    },
+    {
+      "model_id": "NeosQ/Spark-X2.6-4B-heretic-tool",
+      "sha": "323efe3bc701db2032a27be6287833b1d055f39c",
+      "parameter_count_reported": 4112079360
+    },
+    {
+      "model_id": "NexaAI/Octopus-v2",
+      "sha": "e997f4c7fcbd8c720e7a567f073e89937750a25a",
+      "parameter_count_reported": 2506217472
+    },
+    {
+      "model_id": "NexaAI/octo-net",
+      "sha": "a89353a0ae2115ee478ca3c4a1a1c8e73216cc68",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "Nexusflow/Starling-LM-7B-beta",
+      "sha": "39a4d501472dfede947ca5f4c5af0c1896d0361b",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "NousResearch/DeepHermes-3-Llama-3-3B-Preview",
+      "sha": "586fbbaef42aaa984fd7d58d0947d18f2fd608ef",
+      "parameter_count_reported": 3212749824
+    },
+    {
+      "model_id": "NousResearch/Genstruct-7B",
+      "sha": "cd4c3d794a7511dcc4f2ee5a47d5c0e473463c64",
+      "parameter_count_reported": 7241740288
+    },
+    {
+      "model_id": "NousResearch/Hermes-2-Pro-Mistral-7B",
+      "sha": "24dbda51d986efa05201eec7a093ac91fc5519cf",
+      "parameter_count_reported": 7241994240
+    },
+    {
+      "model_id": "NousResearch/Hermes-3-Llama-3.2-3B",
+      "sha": "7f1a6bec8cdce6551014fd5bbeb4cd8c0f1fbeab",
+      "parameter_count_reported": 3212749824
+    },
+    {
+      "model_id": "NousResearch/Llama-3.2-1B",
+      "sha": "a9745ffc3556f145a830ac0c203509ba860582a3",
+      "parameter_count_reported": 1235814400
+    },
+    {
+      "model_id": "NousResearch/Nous-Capybara-3B-V1.9",
+      "sha": "facc2b6beeced391dc6204eec6bddc1f54519290",
+      "parameter_count_reported": 2795443200
+    },
+    {
+      "model_id": "NousResearch/Nous-Hermes-2-Mistral-7B-DPO",
+      "sha": "ebec0a691037d38955727d6949798429a63929dd",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "NovachronoAI/LFM2.5-1.2B-Nova-Function-Calling",
+      "sha": "2fd0ce7a8200f2dcd67ced2f5543cc85d15006eb",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "OBLITERATUS/gemma-4-E4B-it-OBLITERATED",
+      "sha": "d8678bbb9e0d4f5729c115087485a4e25ba89d65",
+      "parameter_count_reported": 7996156448
+    },
+    {
+      "model_id": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+      "sha": "94836be2ae9bfd5c7c7e7f68f481c9f14f2ee6ea",
+      "parameter_count_reported": 6773124144
+    },
+    {
+      "model_id": "OccamRazor/mpt-7b-storywriter-4bit-128g",
+      "sha": "35729ae2d805e94bdcc30c84ac618b3316863ff3",
+      "parameter_count_reported": 1069944832
+    },
+    {
+      "model_id": "OpenOneRec/OneRec-1.7B",
+      "sha": "cc4d0b5b7294ecf75e40be1c77fa6b7d284bb84b",
+      "parameter_count_reported": 2131878912
+    },
+    {
+      "model_id": "OpenPipe/mistral-ft-optimized-1218",
+      "sha": "85495c5f428c3efa6f91639818c6403dbb18559c",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "PatronusAI/glider",
+      "sha": "5639434e21faee47a8d3a092cd3105ab051c8b01",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "Pclanglais/MonadGPT",
+      "sha": "4daabee828d86c4232f63ab54a3498094fa3741b",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "PhysicsWallahAI/Aryabhata-1.0",
+      "sha": "ffa583f164813296f774a44bf765e8ed51b63f22",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "PipableAI/pip-sql-1.3b",
+      "sha": "b6871949fec35031417ea9006acd6f60cd63ad5f",
+      "parameter_count_reported": 1346471936
+    },
+    {
+      "model_id": "PleIAs/Pleias-RAG-1B",
+      "sha": "b8c3f1ab2c13e1d44305eee46662310cdbfd72a1",
+      "parameter_count_reported": 1195468800
+    },
+    {
+      "model_id": "PrimeIntellect/Qwen3-0.6B",
+      "sha": "15aba67c8ec68aeac96f57ba7e31d373564ee03c",
+      "parameter_count_reported": 751632384
+    },
+    {
+      "model_id": "PrimeIntellect/Qwen3-1.7B",
+      "sha": "61a79cd101170642a653d1d44d18f69f88f54e08",
+      "parameter_count_reported": 2031739904
+    },
+    {
+      "model_id": "PygmalionAI/pygmalion-1.3b",
+      "sha": "bef2c90128c00ff6f16c0f397463423b7d988e17",
+      "parameter_count_reported": 1515311488
+    },
+    {
+      "model_id": "QuixiAI/TinyDolphin-2.8-1.1b",
+      "sha": "96e08f4279163862ff360ca9a45b33999d9b77b2",
+      "parameter_count_reported": 1100056576
+    },
+    {
+      "model_id": "Qwen/CodeQwen1.5-7B",
+      "sha": "5ce5a1554e50a9e3bb236de7c0b8a2a1746186e4",
+      "parameter_count_reported": 7250284544
+    },
+    {
+      "model_id": "Qwen/CodeQwen1.5-7B-Chat",
+      "sha": "7b0cc3380fe815e6f08fe2f80c03e05a8b1883d8",
+      "parameter_count_reported": 7250284544
+    },
+    {
+      "model_id": "Qwen/Qwen-7B",
+      "sha": "ef3c5c9c57b252f3149c1408daf4d649ec8b6c85",
+      "parameter_count_reported": 7721324544
+    },
+    {
+      "model_id": "Qwen/Qwen-7B-Chat",
+      "sha": "93a65d34827a3cc269b727e67004743b723e2f83",
+      "parameter_count_reported": 7721324544
+    },
+    {
+      "model_id": "Qwen/Qwen1.5-0.5B",
+      "sha": "8f445e3628f3500ee69f24e1303c9f10f5342a39",
+      "parameter_count_reported": 619570176
+    },
+    {
+      "model_id": "Qwen/Qwen1.5-0.5B-Chat",
+      "sha": "4d14e384a4b037942bb3f3016665157c8bcb70ea",
+      "parameter_count_reported": 619570176
+    },
+    {
+      "model_id": "Qwen/Qwen1.5-1.8B",
+      "sha": "7846de7ed421727b318d6605a0bfab659da2c067",
+      "parameter_count_reported": 1836828672
+    },
+    {
+      "model_id": "Qwen/Qwen1.5-1.8B-Chat",
+      "sha": "e482ee3f73c375a627a16fdf66fd0c8279743ca6",
+      "parameter_count_reported": 1836828672
+    },
+    {
+      "model_id": "Qwen/Qwen1.5-4B",
+      "sha": "a66363a0c24e2155c561e4b53c658b1d3965474e",
+      "parameter_count_reported": 3950369280
+    },
+    {
+      "model_id": "Qwen/Qwen1.5-4B-Chat",
+      "sha": "a7a4d4945d28bac955554c9abd2f74a71ebbf22f",
+      "parameter_count_reported": 3950369280
+    },
+    {
+      "model_id": "Qwen/Qwen1.5-7B",
+      "sha": "831096e3a59a0789a541415da25ef195ceb802fe",
+      "parameter_count_reported": 7721324544
+    },
+    {
+      "model_id": "Qwen/Qwen1.5-7B-Chat",
+      "sha": "5f4f5e69ac7f1d508f8369e977de208b4803444b",
+      "parameter_count_reported": 7721324544
+    },
+    {
+      "model_id": "Qwen/Qwen2-1.5B",
+      "sha": "8a16abf2848eda07cc5253dec660bf1ce007ad7a",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Qwen/Qwen2-1.5B-Instruct",
+      "sha": "2ebb13f1f55edeb5bd4b108d0ad589397a6ee4ac",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Qwen/Qwen2-7B",
+      "sha": "453ed1575b739b5b03ce3758b23befdb0967f40e",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2-7B-Instruct",
+      "sha": "f2826a00ceef68f0f2b946d945ecc0477ce4450c",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B",
+      "sha": "8faed761d45a263340a0528343f099c05c9a4323",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "sha": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct-AWQ",
+      "sha": "3ecffa0ceb27851800f45519bab9c457a04405e1",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-3B",
+      "sha": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "sha": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-3B-Instruct-AWQ",
+      "sha": "3559b226e8ce77211e2c1bd7ddfb7686fec4d6dd",
+      "parameter_count_reported": 3397103616
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-3B-Instruct-GPTQ-Int4",
+      "sha": "68c4276063d1496cdf13d0b8e8221f899bfa77f7",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B",
+      "sha": "d149729398750b98c0af14eb82c78cfe92750796",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "sha": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct-1M",
+      "sha": "e28526f7bb80e2a9c8af03b831a9af3812f18fba",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+      "sha": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Coder-1.5B",
+      "sha": "df3ce67c0e24480f20468b6ef2894622d69eb73b",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "sha": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Coder-3B",
+      "sha": "09d9bc5d376b0cfa0100a0694ea7de7232525803",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+      "sha": "488639f1ff808d1d3d0ba301aef8c11461451ec5",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Coder-3B-Instruct-GPTQ-Int4",
+      "sha": "a3610ad4cf54e09d73ce14801beade7568287d5f",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Coder-7B",
+      "sha": "0396a76181e127dfc13e5c5ec48a8cee09938b02",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "sha": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct-AWQ",
+      "sha": "8e8ed243bbe6f9a5aff549a0924562fc719b2b8a",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct-GPTQ-Int4",
+      "sha": "3d0e91af138113d0b17d8011adf140d22423d13e",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Math-1.5B",
+      "sha": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "sha": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Math-7B",
+      "sha": "b101308fe89651ea5ce025f25317fea6fc07e96e",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-Math-7B-Instruct",
+      "sha": "ef9926d75ab1d54532f6a30dd5e760355eb9aa4d",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Qwen/Qwen3-0.6B",
+      "sha": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "parameter_count_reported": 751632384
+    },
+    {
+      "model_id": "Qwen/Qwen3-0.6B-Base",
+      "sha": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "parameter_count_reported": 596049920
+    },
+    {
+      "model_id": "Qwen/Qwen3-0.6B-FP8",
+      "sha": "e5be08033360965ceca7b0ffd72d521a51331ce0",
+      "parameter_count_reported": 751632384
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "sha": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "parameter_count_reported": 2031739904
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B-Base",
+      "sha": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "parameter_count_reported": 1720574976
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "sha": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B-AWQ",
+      "sha": "74d4bd2bd4bff9cafc9345221320bffb08b406a3",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B-Base",
+      "sha": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B-FP8",
+      "sha": "96b30dc13593a244a5e59e84687309f53c375cfa",
+      "parameter_count_reported": 4411424256
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+      "sha": "8591804019c8b22094c3b5b4454e0edc05dffc98",
+      "parameter_count_reported": 4411424256
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B-Thinking-2507",
+      "sha": "768f209d9ea81521153ed38c47d515654e938aea",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "Qwen/Qwen3Guard-Gen-0.6B",
+      "sha": "fada3b2f655b89601929198343c94cd2f64d93cc",
+      "parameter_count_reported": 751632384
+    },
+    {
+      "model_id": "RadixArk/Kimi-K3.1-Dflash2-Preview",
+      "sha": "ea257b38a8ee755b65287bb8ccd0938b519ce26b",
+      "parameter_count_reported": 2784811008
+    },
+    {
+      "model_id": "RadixArk/Qwen3.8-27B-DSpark",
+      "sha": "b9a5dbdf03bc999c6c73c426b19c2d9041cea393",
+      "parameter_count_reported": 1857358337
+    },
+    {
+      "model_id": "ReDiX/Artemide-3.5",
+      "sha": "59c6691917e30023635dab12dee6b27db0c2b851",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "RedHatAI/Llama-3.1-8B-Instruct-NVFP4",
+      "sha": "90eb8b3e756a5496603463ef718bf0b5857b8e9d",
+      "parameter_count_reported": 4976808384
+    },
+    {
+      "model_id": "RedHatAI/Llama-3.2-1B-Instruct-FP8",
+      "sha": "de3479af8d9baea18038526a9e826d520d8edf11",
+      "parameter_count_reported": 1498482688
+    },
+    {
+      "model_id": "RedHatAI/Llama-3.2-1B-Instruct-FP8-dynamic",
+      "sha": "097080a70d3ffc7881b95a9ba54639aaaa57d31f",
+      "parameter_count_reported": 1498482688
+    },
+    {
+      "model_id": "RedHatAI/Qwen2.5-1.5B-quantized.w8a8",
+      "sha": "39bf5c494c85f500d8dcdd3eaaf0d4d8be25a721",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic",
+      "sha": "ac476eaa998e2828f703e2be7d2a36f4cdfa2d4a",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "RedHatAI/Qwen3-8B-speculator.eagle3",
+      "sha": "08610ffa01dd9f16731fe8f627b85905b6aa51c4",
+      "parameter_count_reported": 1022037632
+    },
+    {
+      "model_id": "RioLee/ToolRM-Gen-Qwen3-4B-Thinking-2507",
+      "sha": "44439f36eb4682c72435d30831eb41d4ca3e6bd9",
+      "parameter_count_reported": 4411424256
+    },
+    {
+      "model_id": "SWE-bench/SWE-agent-LM-7B",
+      "sha": "a44fce0216647696a7437126e82fc1eaa34008d7",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "SaarAI/AfriqueQwen3.5-4B-ful-sft-v1",
+      "sha": "4e78489cb89c4583cf476a237790b27d4fd97992",
+      "parameter_count_reported": 4539265536
+    },
+    {
+      "model_id": "SakanaAI/TinySwallow-1.5B-Instruct",
+      "sha": "91e9fcc30f56d224aea84356c4d850cc4c5a3260",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "Salesforce/CoDA-v0-Instruct",
+      "sha": "f2d40ce1282766e2c9fbf5ca62c611817164a246",
+      "parameter_count_reported": 2031739904
+    },
+    {
+      "model_id": "Salesforce/xLAM-1b-fc-r",
+      "sha": "20e8e2d0d15a9a26b179ec5bba0c51521a4664a4",
+      "parameter_count_reported": 1346471936
+    },
+    {
+      "model_id": "SanjiWatsuki/Silicon-Maid-7B",
+      "sha": "4e43d81f3fff1091df7cb2d85e9e306d25235701",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "Schinchann/Qwen_toolCalling",
+      "sha": "cf422a35edf58afa931f512f3eef29433c2024d3",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "SciPhi/Triplex",
+      "sha": "92fdd35485adde3a7321d95bb1a24337dd0e4e0f",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "Sentovara/Sentinel-7B-Tools",
+      "sha": "b5999902b5f3b3d64c51847c7c2c088db886d979",
+      "parameter_count_reported": 7298011136
+    },
+    {
+      "model_id": "SkunkworksAI/phi-2",
+      "sha": "633bb65e7a3404a64a0db73098ca64b6fbdb2168",
+      "parameter_count_reported": 2779683840
+    },
+    {
+      "model_id": "StanfordAIMI/CheXagent-2-3b",
+      "sha": "8f19b53a2eceda4c33b0acec6c81fbc293ad80d0",
+      "parameter_count_reported": 3140746752
+    },
+    {
+      "model_id": "Supreeth/verirl-sft-qwen3-4b-tooluse-merged",
+      "sha": "b09a84bc4b5cbe29bd79a8fed73185526f607905",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "TheBloke/Llama-2-7B-Chat-GPTQ",
+      "sha": "d5ad9310836dd91b6ac6133e2e47f47394386cea",
+      "parameter_count_reported": 6739777536
+    },
+    {
+      "model_id": "TheBloke/Mistral-7B-Instruct-v0.2-AWQ",
+      "sha": "f970a2bb89d5c2f9d217dc337f39e24625d6462a",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "TheBloke/Wizard-Vicuna-7B-Uncensored-GPTQ",
+      "sha": "6da0e84eb7dc072e39cd679c0bdbefca54f9d690",
+      "parameter_count_reported": 6739777536
+    },
+    {
+      "model_id": "TheBloke/WizardLM-7B-uncensored-GPTQ",
+      "sha": "4a524bec59b89e995583018b718c3c7394cade8a",
+      "parameter_count_reported": 6738425856
+    },
+    {
+      "model_id": "TheBloke/wizardLM-7B-GPTQ",
+      "sha": "f9e08ae60b37216e4c38fecb6ec31a29066c5a60",
+      "parameter_count_reported": 6739785728
+    },
+    {
+      "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v0.1",
+      "sha": "7abc14e7779eabc3a028bc695342869d0410dea2",
+      "parameter_count_reported": 1100052480
+    },
+    {
+      "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v0.6",
+      "sha": "bf9ae1c8bf026667e6f810768de259bb4a7f4777",
+      "parameter_count_reported": 1100048384
+    },
+    {
+      "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "sha": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+      "parameter_count_reported": 1100048384
+    },
+    {
+      "model_id": "TinyLlama/TinyLlama-1.1B-intermediate-step-1195k-token-2.5T",
+      "sha": "706bc2851338c4a89bb212e96ff23f9cc1ebde1d",
+      "parameter_count_reported": 1100048384
+    },
+    {
+      "model_id": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+      "sha": "59f6f375b26bde864a6ca194a9a3044570490064",
+      "parameter_count_reported": 1100048384
+    },
+    {
+      "model_id": "TinyLlama/TinyLlama-1.1B-intermediate-step-715k-1.5T",
+      "sha": "19a81efa07bf28ec81dc4de327776fa00e34cf3f",
+      "parameter_count_reported": 1100048384
+    },
+    {
+      "model_id": "TinyLlama/TinyLlama-1.1B-step-50K-105b",
+      "sha": "ae666e2718bf72a193f12e082beb58acc284231d",
+      "parameter_count_reported": 1100048384
+    },
+    {
+      "model_id": "TokenRhythm/NeoHorse-1-4B",
+      "sha": "56f0584bb40578a2c33b1b40a08ccd17243ad710",
+      "parameter_count_reported": 4205751296
+    },
+    {
+      "model_id": "Torero96Dev/Dory1.0-4B-SOMPOA",
+      "sha": "750f77e451be61361f84dcf9fdf10181fa27054d",
+      "parameter_count_reported": 3975229440
+    },
+    {
+      "model_id": "Torero96Dev/Ixion-Dory1.0-4B",
+      "sha": "da1b13d623d94d926074b0054ad9a4e100ae5c0d",
+      "parameter_count_reported": 3975229440
+    },
+    {
+      "model_id": "Trendyol/Trendyol-LLM-7b-chat-v0.1",
+      "sha": "2e2e155ba797bd67a35dea8fd40d9c686531f666",
+      "parameter_count_reported": 6838538240
+    },
+    {
+      "model_id": "Tuguberk/Kizagan-E4B-Turkish-Agent-FunctionCalling-Hermes",
+      "sha": "d9f8bd07986cd8a06cb4e1b9e209ce9ac8785c22",
+      "parameter_count_reported": 7996156490
+    },
+    {
+      "model_id": "UnfilteredAI/DAN-Qwen3-1.7B",
+      "sha": "1c158077ff02ff70cb4837898c15cadd47d4f158",
+      "parameter_count_reported": 1720574976
+    },
+    {
+      "model_id": "UniversalMetricMismatch/Qwen2.5-7B-Instruct-V-CORE-L1-v9",
+      "sha": "dea579da08f32579d571996eb194f8dd43a777a7",
+      "parameter_count_reported": 3740525016
+    },
+    {
+      "model_id": "Unravler/LFM2-1.2B-Tool-MLX-4bit",
+      "sha": "954c22a8b4634f8887cb2f4a8446a3db6836f2ea",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "Virtue-AI-HUB/VulnLLM-R-7B",
+      "sha": "8cd13d7a35f13b187102dba166413d4450836a40",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "Vxtzq/Crowd-v1",
+      "sha": "7a4dd89206edd324ec8654d2f64007c7977ca58d",
+      "parameter_count_reported": 1007788032
+    },
+    {
+      "model_id": "WeiboAI/VibeThinker-1.5B",
+      "sha": "9614bcb0264f03f18f2fa2406c4a9754635f51de",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "WeiboAI/VibeThinker-3B",
+      "sha": "77bd2cced09193c8b9a59a32bd8577bbd1f3e01c",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "XCurOS/XCurOS0.1-8B-Instruct",
+      "sha": "fbf118555a3ddef1118a471f93b2324f1790a137",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "XHToken/Spark-X2.5-1.7B",
+      "sha": "7552f08b85980cb9fe68c29213554293cb79bc07",
+      "parameter_count_reported": 1707657216
+    },
+    {
+      "model_id": "XHToken/Spark-X2.5-4B",
+      "sha": "607bb1f124c3fa3377fdb01a636ef1b76acf7e00",
+      "parameter_count_reported": 4112079360
+    },
+    {
+      "model_id": "XHToken/Spark-X2.6-1.7B",
+      "sha": "68502687140ab16c523253f667bc9c74265da7e0",
+      "parameter_count_reported": 1707657216
+    },
+    {
+      "model_id": "XHToken/Spark-X2.6-4B",
+      "sha": "3460bfa88f2098db7c802d3c6b367950e81bd664",
+      "parameter_count_reported": 4112079360
+    },
+    {
+      "model_id": "XLabs-AI/xflux_text_encoders",
+      "sha": "5ce032c6b9bfe31a4ffb220c8afa147e8de6acea",
+      "parameter_count_reported": 4762310656
+    },
+    {
+      "model_id": "Xenova/sweep-next-edit-1.5B",
+      "sha": "402c437f67cee450c00d3add669b43ae79e55e50",
+      "parameter_count_reported": 1377677312
+    },
+    {
+      "model_id": "XiaomiMiMo/MiMo-7B-Base",
+      "sha": "c47ff18753ada0c9e0c8c0dfe73233d75c4f77aa",
+      "parameter_count_reported": 7833409536
+    },
+    {
+      "model_id": "XiaomiMiMo/MiMo-7B-RL",
+      "sha": "732bc55e9159c2f11dd049a700af0a3dbf916668",
+      "parameter_count_reported": 7833409536
+    },
+    {
+      "model_id": "ZBox008003/AgentForesight-7B",
+      "sha": "bd3dbef534f59a6034a3e1846f1419c23cbc6177",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "ZySec-AI/SecurityLLM",
+      "sha": "7980811cfd55c1183c244d61bcb9b022629f3616",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "Zyphra/ZR1-1.5B",
+      "sha": "6108a26d0cd7f378704e281ee4d842c4a055cb4a",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "Zyphra/Zamba2-2.7B",
+      "sha": "31afeeac4c66b4851a54290ba57c995a68c87861",
+      "parameter_count_reported": 2662214560
+    },
+    {
+      "model_id": "Zyphra/Zamba2-2.7B-instruct",
+      "sha": "699f349b3636e892b0a138e929f9d51c8684cb6f",
+      "parameter_count_reported": 2662214560
+    },
+    {
+      "model_id": "abacaj/phi-2-super",
+      "sha": "2d6482f24447855e463fcefc40572505607e5693",
+      "parameter_count_reported": 2779683840
+    },
+    {
+      "model_id": "acon96/Home-3B-v3-GGUF",
+      "sha": "f15e3260782cfa10114c0e98734c80f751a15e13",
+      "parameter_count_reported": 2795443200
+    },
+    {
+      "model_id": "agentica-org/DeepCoder-1.5B-Preview",
+      "sha": "103033da54f104b0d0a3570547fb3721fba99962",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "agentica-org/DeepScaleR-1.5B-Preview",
+      "sha": "e3f524ce413a296b4d388e7560dd5c82c1c56725",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "ai-forever/OrbitLM-1.8B-Thinking",
+      "sha": "be068d7957749710f789fdab5d877e46c78d2ac9",
+      "parameter_count_reported": 1855655937
+    },
+    {
+      "model_id": "ai21labs/AI21-Jamba-Reasoning-3B",
+      "sha": "7524370414253301341370beba35e3d549cbf5f3",
+      "parameter_count_reported": 3197109632
+    },
+    {
+      "model_id": "ai21labs/AI21-Jamba2-3B",
+      "sha": "525c6c8e1d9f5bddedfbdc1dbb0ade2df84230c9",
+      "parameter_count_reported": 3029337472
+    },
+    {
+      "model_id": "ai9stars/G9v3-3B",
+      "sha": "d9553445ff92dbce667381954c9699fbcbc924f9",
+      "parameter_count_reported": 2988656640
+    },
+    {
+      "model_id": "ajvikram/toolcall-2b",
+      "sha": "e74096d01e0f58bea267ee83af9be6953cf536a1",
+      "parameter_count_reported": 2274069824
+    },
+    {
+      "model_id": "alesha-pro/I-Deleted-Linux-ZeroApp-2B",
+      "sha": "e3dd18c9f97bda59264b8b9010fb4e5d3d2e6ede",
+      "parameter_count_reported": 2516756480
+    },
+    {
+      "model_id": "alfredplpl/meguru-cpu-1p54b-magpie",
+      "sha": "f0cb53f72558bab5ed825ab318937e0e7da2bfa9",
+      "parameter_count_reported": 1536606720
+    },
+    {
+      "model_id": "alibiserikbay/JevK5",
+      "sha": "c4f7fdb3aeab5582336406e78d3bef11bf98833d",
+      "parameter_count_reported": 4205751296
+    },
+    {
+      "model_id": "allenai/Bolmo-1B",
+      "sha": "452690a8cfab1dd1ec27b74f2667632f17a21b46",
+      "parameter_count_reported": 1468911776
+    },
+    {
+      "model_id": "allenai/OLMo-1B",
+      "sha": "344d48f1ef038097ed9471da33ddf2721e59f474",
+      "parameter_count_reported": 1176764416
+    },
+    {
+      "model_id": "allenai/OLMo-1B-hf",
+      "sha": "aee7752d9c08ee4775e9b0091426d8410e8f6a89",
+      "parameter_count_reported": 1176764416
+    },
+    {
+      "model_id": "allenai/OLMo-2-0425-1B",
+      "sha": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+      "parameter_count_reported": 1484916736
+    },
+    {
+      "model_id": "allenai/OLMo-2-0425-1B-Instruct",
+      "sha": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+      "parameter_count_reported": 1484916736
+    },
+    {
+      "model_id": "allenai/OLMo-2-1124-7B-Instruct",
+      "sha": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+      "parameter_count_reported": 7298617344
+    },
+    {
+      "model_id": "allenai/OLMo-7B",
+      "sha": "0f605aa2bf7f9585bcedfa9b419326f15b453ddd",
+      "parameter_count_reported": 6888095744
+    },
+    {
+      "model_id": "allenai/OLMoE-1B-7B-0125-Instruct",
+      "sha": "b89a7c4bc24fb9e55ce2543c9458ce0ca5c4650e",
+      "parameter_count_reported": 6919161856
+    },
+    {
+      "model_id": "allenai/OLMoE-1B-7B-0924",
+      "sha": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+      "parameter_count_reported": 6919161856
+    },
+    {
+      "model_id": "allenai/Olmo-3-1025-7B",
+      "sha": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "parameter_count_reported": 7298011136
+    },
+    {
+      "model_id": "allenai/Olmo-3-7B-Instruct",
+      "sha": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "parameter_count_reported": 7298011136
+    },
+    {
+      "model_id": "allenai/Olmo-3-7B-Instruct-DPO",
+      "sha": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1",
+      "parameter_count_reported": 7298011136
+    },
+    {
+      "model_id": "allenai/Olmo-3-7B-Instruct-SFT",
+      "sha": "e1452fc572d51966ff4aaeb25118b891eb93e549",
+      "parameter_count_reported": 7298011136
+    },
+    {
+      "model_id": "allenai/Olmo-3-7B-Think",
+      "sha": "d97e442d7cc678210054dbcc9b440894d62c89a4",
+      "parameter_count_reported": 7298011136
+    },
+    {
+      "model_id": "allenai/Olmo-3-7B-Think-DPO",
+      "sha": "7b18bf927b430ff06376fdfa5610eb3b1b6a5c38",
+      "parameter_count_reported": 7298011136
+    },
+    {
+      "model_id": "allenai/olmicro-2.7b-base",
+      "sha": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+      "parameter_count_reported": 2688613632
+    },
+    {
+      "model_id": "allenai/olmicro-810m-base",
+      "sha": "20b0f7e2f60945e1c301a59587f093e934395854",
+      "parameter_count_reported": 810354816
+    },
+    {
+      "model_id": "amd/Instella-3B",
+      "sha": "74a5c79b1fa5e421879e8e58ffb2fde79fa92d7d",
+      "parameter_count_reported": 3112675840
+    },
+    {
+      "model_id": "amd/Instella-3B-Instruct",
+      "sha": "f83f548d8e20eccc8e403998970f42fb0acba657",
+      "parameter_count_reported": 3112675840
+    },
+    {
+      "model_id": "anakin87/Phi-3.5-mini-ITA",
+      "sha": "3058a5d0ce080781062c67ec94fde5a28edbad6b",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "ansulev/lfm2.5-2.6b-fable5-coding-agent-heretic",
+      "sha": "514fa247dfd4827f7893276e7217e8f23ce6109a",
+      "parameter_count_reported": 2697198592
+    },
+    {
+      "model_id": "apple/FastVLM-0.5B",
+      "sha": "16375720c2d673fa583e57e9876afde27549c7d0",
+      "parameter_count_reported": 758833760
+    },
+    {
+      "model_id": "apple/FastVLM-1.5B",
+      "sha": "dd6608dfa0e17b050e1dde2856c3437fcba197ac",
+      "parameter_count_reported": 1909278176
+    },
+    {
+      "model_id": "apple/FastVLM-7B",
+      "sha": "e6b907da2d6ef4218cdb9f6f9d721b3e55a0a8f8",
+      "parameter_count_reported": 7764588000
+    },
+    {
+      "model_id": "apple/OpenELM-1_1B-Instruct",
+      "sha": "effd796da2a77361d7360e45e54c7cc14bc5df2a",
+      "parameter_count_reported": 1079891456
+    },
+    {
+      "model_id": "apple/OpenELM-3B",
+      "sha": "f6eab253a25dbd1ac54340cc3ba44f9ec1ed5257",
+      "parameter_count_reported": 3036647424
+    },
+    {
+      "model_id": "apple/OpenELM-3B-Instruct",
+      "sha": "8288250ae190b81ed7ad515ea661e880b9cde2ba",
+      "parameter_count_reported": 3036647424
+    },
+    {
+      "model_id": "arcee-ai/AFM-4.5B",
+      "sha": "e84d19711eca5817c1608cb344d931bf05c966dd",
+      "parameter_count_reported": 4619189760
+    },
+    {
+      "model_id": "arcee-ai/Arcee-VyLinh",
+      "sha": "5f9751c095cdfa14c2e77489f8aef8a037da1b1c",
+      "parameter_count_reported": 3397103616
+    },
+    {
+      "model_id": "arcee-ai/raspberry-3B",
+      "sha": "5466df554cadc5371b91be649641c1e3f1856047",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "argilla/notus-7b-v1",
+      "sha": "30172203a2d41cb487bf7e2b92a821080783b2c9",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "arman-52/qwen3-4b-toolcall-dpo-merged",
+      "sha": "1d57b1c367a6d015623eb01bc3c02249303def46",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "asheeee24/tooltuned-qwen2.5-1.5b",
+      "sha": "393510c12e73076ead63e0728b93d056edcaa168",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "asterbraid/awkweave-7b",
+      "sha": "4ae93790021f75bc85cc4eab5648105a7c37b7ac",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "asterbraid/jqweave-7b-real",
+      "sha": "f400b00a6b7103e5353f4b3a8f2296cafb58857e",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "asterbraid/sedweave-7b",
+      "sha": "8ac227072c75f9dca24c4829c94c6c352a4a2786",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "beomi/gemma-ko-2b",
+      "sha": "d848dadb6e6f24a8043497a24d1e7b1eb9e775d6",
+      "parameter_count_reported": 2506172416
+    },
+    {
+      "model_id": "beowolx/CodeNinja-1.0-OpenChat-7B",
+      "sha": "9934c04c767e6ae0f792712a060f02915391d4ec",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "berkeley-nest/Starling-LM-7B-alpha",
+      "sha": "1dddf3b95bc1391f6307299eb1c162c194bde9bd",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "bg-digitalservices/Gemma-4-E4B-it-NVFP4",
+      "sha": "0a705178a3725a151db8a4a9e69ae42cf4059493",
+      "parameter_count_reported": 5982235168
+    },
+    {
+      "model_id": "bigcode/starcoder2-3b",
+      "sha": "733247c55e3f73af49ce8e9c7949bf14af205928",
+      "parameter_count_reported": 3030371328
+    },
+    {
+      "model_id": "bigcode/starcoder2-7b",
+      "sha": "bb9afde76d7945da5745592525db122d4d729eb1",
+      "parameter_count_reported": 7173923840
+    },
+    {
+      "model_id": "bigscience/bloom-1b1",
+      "sha": "eb3dd7399312f5f94fd13f41d2f318117d3eb1e4",
+      "parameter_count_reported": 1065314304
+    },
+    {
+      "model_id": "bigscience/bloom-1b7",
+      "sha": "cc72a88036c2fb937d65efeacc57a0c2ef5d6fe5",
+      "parameter_count_reported": 1722408960
+    },
+    {
+      "model_id": "bigscience/bloom-3b",
+      "sha": "52bc5b43010b4844513826b8be3f78c7344c37d7",
+      "parameter_count_reported": 3002557440
+    },
+    {
+      "model_id": "bigscience/bloom-560m",
+      "sha": "ac2ae5fab2ce3f9f40dc79b5ca9f637430d24971",
+      "parameter_count_reported": 559214592
+    },
+    {
+      "model_id": "bigscience/bloom-7b1",
+      "sha": "6232703e399354503377bf59dfbb8397fd569e4a",
+      "parameter_count_reported": 7069016064
+    },
+    {
+      "model_id": "bigscience/bloomz-3b",
+      "sha": "31eefcb2bcd69632925adf07e090debafe95436d",
+      "parameter_count_reported": 3002557440
+    },
+    {
+      "model_id": "bigscience/bloomz-560m",
+      "sha": "a2845d7e13dd12efae154a9f1c63fcc2e0cc4b05",
+      "parameter_count_reported": 559214592
+    },
+    {
+      "model_id": "bigscience/bloomz-7b1",
+      "sha": "fa72440b228d7f42a42ec3681cf09735ad14822f",
+      "parameter_count_reported": 7069016064
+    },
+    {
+      "model_id": "bigscience/bloomz-7b1-mt",
+      "sha": "fba4ea6dc5719f12df4f36b4236aa042f6998f24",
+      "parameter_count_reported": 7069016064
+    },
+    {
+      "model_id": "bigscience/mt0-large",
+      "sha": "c2cdb7dbabf83140e288e60f73a936ed9c5b9ed6",
+      "parameter_count_reported": 1229581312
+    },
+    {
+      "model_id": "birgermoell/oellm-9b-256k-reasoning-tooluse-sft-v1",
+      "sha": "010a5ece93112e95390a6754b39429b7f5bf799e",
+      "parameter_count_reported": 1137743488
+    },
+    {
+      "model_id": "boun-tabi-LMG/TURNA",
+      "sha": "8c07ff22e63520bc92dda9966d56df6fb8e2ac83",
+      "parameter_count_reported": 1141824512
+    },
+    {
+      "model_id": "ccore/CCORE-Web-Coder-4B",
+      "sha": "2a2d6220c081925187163570004cbf4e9cc31205",
+      "parameter_count_reported": 4539265536
+    },
+    {
+      "model_id": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+      "sha": "8f32a199f8b22fe3157b9c5c8b42b052a0750dd3",
+      "parameter_count_reported": 4539265536
+    },
+    {
+      "model_id": "chatdb/natural-sql-7b",
+      "sha": "ac0e30435282bb6e3ab6459358e9521a557c5fdf",
+      "parameter_count_reported": 6910365696
+    },
+    {
+      "model_id": "chujiezheng/internlm2-chat-7b-ExPO",
+      "sha": "1251176caa0686d7c5dbe48099840c9e6fb8a488",
+      "parameter_count_reported": 7737708544
+    },
+    {
+      "model_id": "codellama/CodeLlama-7b-Instruct-hf",
+      "sha": "22cb240e0292b0b5ab4c17ccd97aa3a2f799cbed",
+      "parameter_count_reported": 6738546688
+    },
+    {
+      "model_id": "codellama/CodeLlama-7b-Python-hf",
+      "sha": "d4178f5d2eead875e627ec487b23679266319b7f",
+      "parameter_count_reported": 6738415616
+    },
+    {
+      "model_id": "codellama/CodeLlama-7b-hf",
+      "sha": "6c284d1468fe6c413cf56183e69b194dcfa27fe6",
+      "parameter_count_reported": 6738546688
+    },
+    {
+      "model_id": "croissantllm/CroissantLLMChat-v0.1",
+      "sha": "f05665c340c868ce48cebdf997cfafb7dbfef2b3",
+      "parameter_count_reported": 1345431552
+    },
+    {
+      "model_id": "cyankiwi/MiniCPM-SALA-AWQ-8bit",
+      "sha": "6fe18f158e17be2dec656cd7afd586487dc0433c",
+      "parameter_count_reported": 3098192384
+    },
+    {
+      "model_id": "cyankiwi/Qwen3-Coder-30B-A3B-Instruct-AWQ-4bit",
+      "sha": "cb67b41c4b82fb25d52fbfc1837e7cae9d3fe305",
+      "parameter_count_reported": 5306567040
+    },
+    {
+      "model_id": "danish-foundation-models/DFM-Mimir",
+      "sha": "396df886074e3e43f30792fbf393b9a019fe28f7",
+      "parameter_count_reported": 1786775040
+    },
+    {
+      "model_id": "dark-side-of-the-code/Qwen3-Coder-30B-A3B-Instruct-AWQ",
+      "sha": "ae1f20a430a5880bce6c487f5c9558411731d613",
+      "parameter_count_reported": 4605856128
+    },
+    {
+      "model_id": "deepcogito/cogito-v1-preview-llama-3B",
+      "sha": "5a0ad6f39500e9af65e727f15d5554352933ed65",
+      "parameter_count_reported": 3606752256
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "sha": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "sha": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "sha": "e063262dac8366fc1f28a4da0ff3c50ea66259ca",
+      "parameter_count_reported": 1346471936
+    },
+    {
+      "model_id": "deepseek-ai/deepseek-coder-6.7b-base",
+      "sha": "ce2207a8bfef3ee92bd7dd4cc31c52cfa0046912",
+      "parameter_count_reported": 6740512768
+    },
+    {
+      "model_id": "deepseek-ai/deepseek-coder-6.7b-instruct",
+      "sha": "e5d64addd26a6a1db0f9b863abf6ee3141936807",
+      "parameter_count_reported": 6740512768
+    },
+    {
+      "model_id": "deepseek-ai/deepseek-coder-7b-instruct-v1.5",
+      "sha": "2a050a4c59d687a85324d32e147517992117ed30",
+      "parameter_count_reported": 6910365696
+    },
+    {
+      "model_id": "defog/sqlcoder-7b-2",
+      "sha": "7e5b6f7981c0aa7d143f6bec6fa26625bdfcbe66",
+      "parameter_count_reported": 6738546688
+    },
+    {
+      "model_id": "devJy/ko-factory-function-call",
+      "sha": "ae745fb9fbd6697993b4ba64f96e16b545d39cb8",
+      "parameter_count_reported": 999885952
+    },
+    {
+      "model_id": "domyn/Domyn-Edge-Teacher-Agentic",
+      "sha": "c240d6a3537dbb01f7d5217d1ca399682d77a019",
+      "parameter_count_reported": 3928787968
+    },
+    {
+      "model_id": "dphn/dolphin-2.1-mistral-7b",
+      "sha": "e27381844c2148e5ea23ebac250556346d68ddcc",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "dphn/dolphin-2.2.1-mistral-7b",
+      "sha": "20f78ab87598cab137c8ce00855464cae403a3fd",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "dphn/dolphin-2.6-mistral-7b",
+      "sha": "61981ccfb93bad331c8d3da97aafeb13596afc9d",
+      "parameter_count_reported": 7241740288
+    },
+    {
+      "model_id": "dphn/dolphin-2.6-mistral-7b-dpo-laser",
+      "sha": "95999a69464ffcf4e25854208271000dfc255696",
+      "parameter_count_reported": 7241740288
+    },
+    {
+      "model_id": "dphn/dolphin-2.8-mistral-7b-v02",
+      "sha": "6e0cd64b2c341a2328de00af2cd9d74cfcc89b74",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "dphn/dolphin-2_6-phi-2",
+      "sha": "8f9ec20eb43118517758278024f6ed911c79ee9f",
+      "parameter_count_reported": 2783124480
+    },
+    {
+      "model_id": "driaforall/Dria-Agent-a-3B",
+      "sha": "fedf19e8dc7e6bccc5bc96a0307934be548e85ac",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "driaforall/Tiny-Agent-a-3B",
+      "sha": "4c30d112265224f1629a08ad75739217fcbfc877",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "empero-ai/Qwen3.8-2B-Distill",
+      "sha": "e37a2dc4acc68ad75a91e07e63168cb04cc06345",
+      "parameter_count_reported": 2274069824
+    },
+    {
+      "model_id": "empero-ai/Qwen3.8-4B-Distill",
+      "sha": "c83cb7aa2999d2f35c43e9ae0634a30eb8985a1e",
+      "parameter_count_reported": 4659865088
+    },
+    {
+      "model_id": "enescobann/granite-4.0-1b-tool-calling-tr",
+      "sha": "58d2dbb2a41e70ecaf64726c795027190fbc662c",
+      "parameter_count_reported": 1631750144
+    },
+    {
+      "model_id": "enescobann/qwen3.5-0.8b-tool-calling-tr",
+      "sha": "53ee5a47ead1b088070e4e3c20473977df5aba4c",
+      "parameter_count_reported": 752393024
+    },
+    {
+      "model_id": "enfuse/smol-tools-4b-16k",
+      "sha": "1fd92c021021b5c68475e665c6a4de8a4eb8154c",
+      "parameter_count_reported": 5174964736
+    },
+    {
+      "model_id": "enfuse/smol-tools-4b-32k",
+      "sha": "67c7917fb2cdba9a9c01a19ecf0e7904942a6ce3",
+      "parameter_count_reported": 5174964736
+    },
+    {
+      "model_id": "ermiaazarkhalili/Gemma4-E2B-Function-Calling-xLAM",
+      "sha": "f17077c844bd35939a8f5d372e80cd7610220fd0",
+      "parameter_count_reported": 5104297539
+    },
+    {
+      "model_id": "ermiaazarkhalili/Gemma4-E4B-Function-Calling-xLAM",
+      "sha": "09418bb1a0e19eb4f682de77c83842a4c507ea71",
+      "parameter_count_reported": 7941100874
+    },
+    {
+      "model_id": "ermiaazarkhalili/LFM2.5-1.2B-Function-Calling-xLAM",
+      "sha": "ad61692eac11ab7415da4637199e413b81b8b918",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "ermiaazarkhalili/Qwen3.5-0.8B-Function-Calling-xLAM",
+      "sha": "11b1778391a330a11b000688321bcc3784c566b7",
+      "parameter_count_reported": 752393024
+    },
+    {
+      "model_id": "ermiaazarkhalili/Qwen3.5-2B-Function-Calling-xLAM",
+      "sha": "018cd2db77ba271a590ca461403ae41280f27859",
+      "parameter_count_reported": 1881825088
+    },
+    {
+      "model_id": "ermiaazarkhalili/Qwen3.8-2B-Function-Calling-xLAM-Unsloth",
+      "sha": "67dd5756c90d5ed7135df38e3fcf98a77b396d97",
+      "parameter_count_reported": 2274069824
+    },
+    {
+      "model_id": "ewin-reg/MiniCPM5-1B-Agentic-Tooluse-Merged-FP16",
+      "sha": "13044144660b01659315a7a2cdd162130af3c34d",
+      "parameter_count_reported": 1080632832
+    },
+    {
+      "model_id": "failspy/kappa-3-phi-abliterated",
+      "sha": "38e4d8b91b4534c6bec105eb4ef53392030f5296",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "fblgit/una-cybertron-7b-v2-bf16",
+      "sha": "7ab101a153740aec39e95ec02831c56f4eab7910",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "ferry-el-kom/qwen3.8-4b-empero-base-Hermes-agentic-subagent-toolcalls",
+      "sha": "0e252dc65001891d5628594902eccefa69d69a53",
+      "parameter_count_reported": 4326350848
+    },
+    {
+      "model_id": "ferry-el-kom/qwen3.8-4b-empero-v21-Hermes-agentic-subagent-toolcalls",
+      "sha": "567891e399c4e5327917ac0fc7bb1c2c7416bfd4",
+      "parameter_count_reported": 4326350848
+    },
+    {
+      "model_id": "flowaicom/Flow-Judge-v0.1",
+      "sha": "b7a47acd7c86e981145168e4dea1bef7d84a0894",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "forge-community/gemma3-1b-functioncall-exp-mlx-4bit",
+      "sha": "796bc12bb780177b9e02c479c51a5f8e1c223afc",
+      "parameter_count_reported": 999885952
+    },
+    {
+      "model_id": "fudan-generative-ai/Qwen3.8-27B-REMORY-1.9B",
+      "sha": "5ada60e61d5425012b92a7c2b2796fc0b0f29241",
+      "parameter_count_reported": 2005757188
+    },
+    {
+      "model_id": "georgesung/llama2_7b_chat_uncensored",
+      "sha": "e613bcb70ec42ec0c686814e4b7af11b8bafac63",
+      "parameter_count_reported": 6738417664
+    },
+    {
+      "model_id": "geudrik/Qwen3.8-27B-EXL3-2.50bpw-fp8head",
+      "sha": "74025b238f83610560df63a7a2cb3fae8276bff3",
+      "parameter_count_reported": 6095116160
+    },
+    {
+      "model_id": "geudrik/Qwen3.8-27B-EXL3-3.00bpw-fp8head",
+      "sha": "54e1ce736054b83c47382623a48a90fc64abff40",
+      "parameter_count_reported": 6855333760
+    },
+    {
+      "model_id": "google/cellgemma-e4b",
+      "sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+      "parameter_count_reported": 7730531370
+    },
+    {
+      "model_id": "h2oai/h2o-danube-1.8b-chat",
+      "sha": "ff4789b36ed0875184b8c67697e434dbd63bb04f",
+      "parameter_count_reported": 1831201280
+    },
+    {
+      "model_id": "h2oai/h2o-danube2-1.8b-base",
+      "sha": "a038fb5d19a0373b5158f3c014d37ca9f82882ba",
+      "parameter_count_reported": 1831201280
+    },
+    {
+      "model_id": "h2oai/h2o-danube2-1.8b-chat",
+      "sha": "6d8114cb4160755a092babed10a7d383cc10b1db",
+      "parameter_count_reported": 1831201280
+    },
+    {
+      "model_id": "h2oai/h2o-danube3-4b-chat",
+      "sha": "1e5c6fa6620f8bf078958069ab4581cd88e0202c",
+      "parameter_count_reported": 3961839360
+    },
+    {
+      "model_id": "h2oai/h2o-danube3-500m-chat",
+      "sha": "c202f976c26875541e738ea978c8158fa536da9a",
+      "parameter_count_reported": 513590784
+    },
+    {
+      "model_id": "h2oai/h2ovl-mississippi-2b",
+      "sha": "50fe0c0661b595aaf709a8a6b92fc5c207a681e4",
+      "parameter_count_reported": 2152317440
+    },
+    {
+      "model_id": "h2oai/h2ovl-mississippi-800m",
+      "sha": "18069f53fd288fdf96b4e15df15afa68d7996fb8",
+      "parameter_count_reported": 826295808
+    },
+    {
+      "model_id": "haoranxu/ALMA-7B-R",
+      "sha": "bb7e3cb4acd4211c7054949bc37366c752f75819",
+      "parameter_count_reported": 6738415616
+    },
+    {
+      "model_id": "haykgrigorian/TimeCapsuleLLM-London-1800-1875-v2-1.2B",
+      "sha": "04c6e27a412f01c12f981b14125760f06f57511b",
+      "parameter_count_reported": 1151952896
+    },
+    {
+      "model_id": "heretic-org/Nanbeige4.1-3B-heretic",
+      "sha": "9a164e45e9587fdb99e550ae058f7febc3d454b9",
+      "parameter_count_reported": 3933637120
+    },
+    {
+      "model_id": "hillganinnovations/KaziAI-Agent-1.0",
+      "sha": "301ae37349b45bf37279f8d913721b75d7f47d03",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "huggyllama/llama-7b",
+      "sha": "4782ad278652c7c71b72204d462d6d01eaaf7549",
+      "parameter_count_reported": 6738417664
+    },
+    {
+      "model_id": "huihui-ai/Llama-3.2-3B-Instruct-abliterated",
+      "sha": "ba0be3c4683117ffe70be5cc767723e0210e437e",
+      "parameter_count_reported": 3606752256
+    },
+    {
+      "model_id": "humain-ai/ALLaM-7B-Instruct-preview",
+      "sha": "a28dd1e67420cde72d3629c8633a974cf7d9c366",
+      "parameter_count_reported": 7000559616
+    },
+    {
+      "model_id": "ibm-granite/granite-3.0-2b-instruct",
+      "sha": "5ad66c190631382717bd92d7b052adb1a7b669e7",
+      "parameter_count_reported": 2634201088
+    },
+    {
+      "model_id": "ibm-granite/granite-3.1-1b-a400m-base",
+      "sha": "408b6e90baab8cf24f4aa9f8e19703ffa0a53b29",
+      "parameter_count_reported": 1334625280
+    },
+    {
+      "model_id": "ibm-granite/granite-3.1-1b-a400m-instruct",
+      "sha": "0da7a48b0276d500ce5922fd2b33944091fc6c09",
+      "parameter_count_reported": 1334628352
+    },
+    {
+      "model_id": "ibm-granite/granite-3.1-2b-instruct",
+      "sha": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+      "parameter_count_reported": 2533531648
+    },
+    {
+      "model_id": "ibm-granite/granite-3.1-3b-a800m-instruct",
+      "sha": "a02780686e08a03fe0d2679a293b5c74a90efa89",
+      "parameter_count_reported": 3298793472
+    },
+    {
+      "model_id": "ibm-granite/granite-3.2-2b-instruct",
+      "sha": "641593c3b25bec0b1efe9f0f7d7a67f7243f86a3",
+      "parameter_count_reported": 2533531648
+    },
+    {
+      "model_id": "ibm-granite/granite-3.3-2b-instruct",
+      "sha": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "parameter_count_reported": 2533539840
+    },
+    {
+      "model_id": "ibm-granite/granite-3b-code-base-2k",
+      "sha": "b67f3dabc0b6d00ae477bd76732c7f3458a2caf3",
+      "parameter_count_reported": 3482503680
+    },
+    {
+      "model_id": "ibm-granite/granite-3b-code-instruct-2k",
+      "sha": "7bba6a5cc837e53ded2c92209e256d48f4c25f00",
+      "parameter_count_reported": 3482503680
+    },
+    {
+      "model_id": "ibm-granite/granite-4.0-1b",
+      "sha": "6a7381ba1f54d684ff508d991aeb7dc580157103",
+      "parameter_count_reported": 1631750144
+    },
+    {
+      "model_id": "ibm-granite/granite-4.0-h-1b",
+      "sha": "d18cca4c121edb87d022116d281ce212c9136f57",
+      "parameter_count_reported": 1461538368
+    },
+    {
+      "model_id": "ibm-granite/granite-4.0-h-micro",
+      "sha": "d5f01a3ea75f088947be3aae039f4ad52837dfde",
+      "parameter_count_reported": 3191396096
+    },
+    {
+      "model_id": "ibm-granite/granite-4.0-h-tiny",
+      "sha": "791e0d3d28c86e106c9b6e0b4cecdee0375b6124",
+      "parameter_count_reported": 6939037248
+    },
+    {
+      "model_id": "ibm-granite/granite-4.0-micro",
+      "sha": "56111ae135df9c53a78c99028e7bc24035a9e979",
+      "parameter_count_reported": 3402836480
+    },
+    {
+      "model_id": "ibm-granite/granite-4.0-micro-base",
+      "sha": "98e1d641451818f6c8e6b17c1c359b5b4ac495d0",
+      "parameter_count_reported": 3402836480
+    },
+    {
+      "model_id": "ibm-granite/granite-4.0-tiny-preview",
+      "sha": "4ec5f963443b2e15e9be82595289e96ff082e280",
+      "parameter_count_reported": 6671539776
+    },
+    {
+      "model_id": "ibm-granite/granite-4.1-3b",
+      "sha": "c0650403e44e78ec0262dab1c90914c65b196c4e",
+      "parameter_count_reported": 3402836480
+    },
+    {
+      "model_id": "ibm-granite/granite-4.1-3b-base",
+      "sha": "dacb9cb9157bec98e99b09f285c92a4d58405c96",
+      "parameter_count_reported": 3402836480
+    },
+    {
+      "model_id": "ibm-granite/granite-4.2-3b",
+      "sha": "4e9c275e232f10211ec88644d106a1f6a1b60e06",
+      "parameter_count_reported": 3659737600
+    },
+    {
+      "model_id": "ibm-research/PowerMoE-3b",
+      "sha": "13fcb5a98001438bed01cf1ac4b423751dc4c2ea",
+      "parameter_count_reported": 3374286336
+    },
+    {
+      "model_id": "ibm-research/merlinite-7b",
+      "sha": "233d12759d5bb9344231dafdb51310ec19d79c0e",
+      "parameter_count_reported": 7241797632
+    },
+    {
+      "model_id": "inclusionAI/Ling-3.0-tiny",
+      "sha": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "parameter_count_reported": 7893392800
+    },
+    {
+      "model_id": "incoai/GLM-5.3-DFlash2",
+      "sha": "8f02251dc71a9da2053dfc15bfa293fbee5579b0",
+      "parameter_count_reported": 2459424256
+    },
+    {
+      "model_id": "incoai/GLM-5.3-Flash-DFlash2",
+      "sha": "6cc6c481eee930a5139619ed919f78726371adbc",
+      "parameter_count_reported": 1171080448
+    },
+    {
+      "model_id": "incoai/Qwen3.6-35B-A3B-DFlash2",
+      "sha": "51ef7b6923ad6c14cb1bb41c37a9041446496ab6",
+      "parameter_count_reported": 526251520
+    },
+    {
+      "model_id": "incoai/Qwen3.8-27B-DFlash2",
+      "sha": "015e795645c74b1a0eeef3b570031fb62e769bc5",
+      "parameter_count_reported": 1924404480
+    },
+    {
+      "model_id": "incoai/Qwen3.8-Flash-Next-DFlash2",
+      "sha": "a22a1744e85c17364dcc54a6a420af7135d4c7f6",
+      "parameter_count_reported": 603065600
+    },
+    {
+      "model_id": "inference-net/Schematron-3B",
+      "sha": "54503f81481b563eaac0ec678a97c7418b5a3873",
+      "parameter_count_reported": 3212749824
+    },
+    {
+      "model_id": "inference-optimization/Qwen3-1.6B-A0.9B",
+      "sha": "0b34174e84ae85d2499851e280674499ea510e33",
+      "parameter_count_reported": 1566421504
+    },
+    {
+      "model_id": "infly/OpenCoder-1.5B-Instruct",
+      "sha": "6d857a7e2ea67aa49af9deb80bad1eb460246b9d",
+      "parameter_count_reported": 1905650880
+    },
+    {
+      "model_id": "infly/OpenCoder-8B-Instruct",
+      "sha": "01badbbf10c2dfd7e2a0b5f570065ef44548576c",
+      "parameter_count_reported": 7771262976
+    },
+    {
+      "model_id": "internlm/internlm2-chat-7b",
+      "sha": "c2ba64483dc50b3f8eb2d8271c4b9877a79ed2e2",
+      "parameter_count_reported": 7737708544
+    },
+    {
+      "model_id": "internlm/internlm2_5-7b-chat",
+      "sha": "eb72b541689b0432dade0435feb339b89fdd39ff",
+      "parameter_count_reported": 7737708544
+    },
+    {
+      "model_id": "iromu/Gemma3-1B-tools",
+      "sha": "d50bca26254bd96e4cb6c2246ad029f47691e818",
+      "parameter_count_reported": 999885952
+    },
+    {
+      "model_id": "iromu/Qwen2.5-1.5B-tools",
+      "sha": "47b1a17ccb5dfe8ce685ac5989d5f7bc91910f82",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "iromu/Qwen3-0.6B-tools",
+      "sha": "10e61428cfbcc907c84d52a6b9d7505903aedd12",
+      "parameter_count_reported": 596049920
+    },
+    {
+      "model_id": "ise-uiuc/Magicoder-S-DS-6.7B",
+      "sha": "b3ed7cb1578a3643ceaf2ebf996a3d8e85f75d8f",
+      "parameter_count_reported": 6740512768
+    },
+    {
+      "model_id": "janhq/Jan-v1-4B",
+      "sha": "3a6fedb2f282925db523e1ca9fbbdbc6d86ef552",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "jinaai/ReaderLM-v2",
+      "sha": "1d07078459ee1e880a22d67387b5e683d50a6e4b",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "jinaai/reader-lm-1.5b",
+      "sha": "274dc4fe6f5ac66793cd921fd0bb07dc4a3094f4",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "jstarks/Qwen3.5-0.8B-iPhone-Agent-Weight-Space-Programming",
+      "sha": "b244fc7c79738128c7cc7d79bf5d61fd331e803b",
+      "parameter_count_reported": 873438784
+    },
+    {
+      "model_id": "kakaocorp/kanana-1.5-2.1b-instruct-2505",
+      "sha": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+      "parameter_count_reported": 2316824832
+    },
+    {
+      "model_id": "kakaocorp/kanana-2-3b-instruct",
+      "sha": "6a5d7889964c4c590299d16e309eabab1f73f8a9",
+      "parameter_count_reported": 3508972032
+    },
+    {
+      "model_id": "kakaocorp/kanana-nano-2.1b-base",
+      "sha": "3d1ace1214dbebf52b9d2cd6f18b78857194d72b",
+      "parameter_count_reported": 2086979328
+    },
+    {
+      "model_id": "kakaocorp/kanana-nano-2.1b-instruct",
+      "sha": "e12a48d5386ceb7dd608533e8ffaea82d6070554",
+      "parameter_count_reported": 2086979328
+    },
+    {
+      "model_id": "katanemo/Arch-Function-1.5B",
+      "sha": "269b01a7a97b53ce960ca897c776805bffcb4544",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "katanemo/Arch-Function-3B",
+      "sha": "234c4bb9cc8a7fbd71d45efcbd1f2c936ca70402",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "katanemo/Arch-Router-1.5B",
+      "sha": "5b156890a91b1035a86f82faf1a651debf309009",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "kxxinDave/Qwen3-0.6B-ToolGRPO",
+      "sha": "cc918705fe364c37c53e241ecb1801255e774546",
+      "parameter_count_reported": 596049920
+    },
+    {
+      "model_id": "kyutai/helium-1-2b",
+      "sha": "5764947fc2e782982c24f363eacd9baea3e821f8",
+      "parameter_count_reported": 2023868416
+    },
+    {
+      "model_id": "kyutai/helium-1-preview-2b",
+      "sha": "645c94758493d06ba1b4706c5674d6510e3a84cb",
+      "parameter_count_reported": 2172643840
+    },
+    {
+      "model_id": "laion/delphi-2e20-1.9Bparams-14.8Btokens-base-wc386k_lr1e5-sft",
+      "sha": "cb7afa8642641c504af3e1362198724a5eb27d05",
+      "parameter_count_reported": 1934716160
+    },
+    {
+      "model_id": "lightonai/colgrep-agent-2B",
+      "sha": "f798a61129c6decb5166864e0a3c98373e62c764",
+      "parameter_count_reported": 2516756480
+    },
+    {
+      "model_id": "line-corporation/japanese-large-lm-3.6b",
+      "sha": "3ffb24daf746a96f715ff6b5e161c694b510ff03",
+      "parameter_count_reported": 3681707424
+    },
+    {
+      "model_id": "lmms-lab/Aero-1-Audio",
+      "sha": "2efba6e9de291fa30e11075849631ae410b8485a",
+      "parameter_count_reported": 2416221184
+    },
+    {
+      "model_id": "lmstudio-community/LFM2-1.2B-MLX-8bit",
+      "sha": "c66e73e60e2069ca5ddb251415bf04c8c3226f63",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "lmstudio-community/LFM2-1.2B-MLX-bf16",
+      "sha": "94bf1c073b5dc39ccb484ec4aa431f20b9736741",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "lmstudio-community/LFM2.5-1.2B-Instruct-MLX-4bit",
+      "sha": "273d9c018a22efd2fca5f1d7fd73a79d3833cd8d",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "lmstudio-community/LFM2.5-1.2B-Instruct-MLX-6bit",
+      "sha": "477b9766e1e5190c79e42481471f1f242c74dedc",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "lmstudio-community/LFM2.5-1.2B-Instruct-MLX-8bit",
+      "sha": "25bd235ed869880804b720b5f2df6e378684d913",
+      "parameter_count_reported": 1170340608
+    },
+    {
+      "model_id": "lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-MLX-4bit",
+      "sha": "543873e66e36362182738b0d2863a766728045aa",
+      "parameter_count_reported": 4941532224
+    },
+    {
+      "model_id": "lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-MLX-5bit",
+      "sha": "d7685ead00b8df5879c4d265c65058830f936b5d",
+      "parameter_count_reported": 5928065856
+    },
+    {
+      "model_id": "lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-MLX-6bit",
+      "sha": "95b16a42dfa5ec09b496ff59380f0ad04f7133bc",
+      "parameter_count_reported": 6914599488
+    },
+    {
+      "model_id": "lmstudio-community/Phi-4-mini-reasoning-MLX-4bit",
+      "sha": "10906e3b888052ad3c7b83ffad45ed576cacc905",
+      "parameter_count_reported": 3836021760
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-1.7B-MLX-4bit",
+      "sha": "46a51038b9871ba2ad249422905f1defe1f289f5",
+      "parameter_count_reported": 1720574976
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-1.7B-MLX-8bit",
+      "sha": "d3092678effc048b3b815037bb91e176a085103c",
+      "parameter_count_reported": 1720574976
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-1.7B-MLX-bf16",
+      "sha": "dc72f8dd482bceac5e9024a1b7e3f36e5a68c7f3",
+      "parameter_count_reported": 1720574976
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-4B-Instruct-2507-MLX-4bit",
+      "sha": "7479749d4b89a9c12057d32a0e5ed07b2829e721",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-4B-Instruct-2507-MLX-5bit",
+      "sha": "79af2310bd822b68249063ef2edd67671abc20d4",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-4B-Instruct-2507-MLX-6bit",
+      "sha": "9ea8c1e01dbccb3de7e3247309341b0cdf242cd7",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-4B-Instruct-2507-MLX-8bit",
+      "sha": "87618163944ec9e7976243481e41c9254a67da75",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-4B-MLX-4bit",
+      "sha": "480ec45ecf06ae3c061e4ef11345d05c7fdb02f1",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-4B-Thinking-2507-MLX-4bit",
+      "sha": "1fc4709626fbf06a76b7d0231293a3d23a539f31",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-4B-Thinking-2507-MLX-6bit",
+      "sha": "c435ce92f1b32642941d9d10d600e618693e85b7",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "lmstudio-community/Qwen3-4B-Thinking-2507-MLX-8bit",
+      "sha": "e2e1d452c29622507c37374672252cf698d2e1fa",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "m-a-p/ChatMusician",
+      "sha": "cd8064911f26cd6701561eb733319adfa88383df",
+      "parameter_count_reported": 6738415616
+    },
+    {
+      "model_id": "m-a-p/OpenCodeInterpreter-DS-6.7B",
+      "sha": "60b89884df814590abd76757a6db4a527cbdfc91",
+      "parameter_count_reported": 6740512768
+    },
+    {
+      "model_id": "m-a-p/YuE-s1-7B-anneal-en-cot",
+      "sha": "454c20e1748888800f8e4b3da45125f55482d967",
+      "parameter_count_reported": 6224613376
+    },
+    {
+      "model_id": "m-a-p/YuE-s2-1B-general",
+      "sha": "9dfa90b7013f6b5e7eb5eb2991620dca33058a0e",
+      "parameter_count_reported": 1962543104
+    },
+    {
+      "model_id": "manjunathshiva/gpt-oss-20b-tq3",
+      "sha": "20ba1835e625264e07366d215933fe31a9940a6a",
+      "parameter_count_reported": 2939105864
+    },
+    {
+      "model_id": "manycore-research/SpatialLM-Llama-1B",
+      "sha": "0a4c5f368cfd32044f809f64187e4bb024e48fbb",
+      "parameter_count_reported": 1247355840
+    },
+    {
+      "model_id": "manycore-research/SpatialLM-Qwen-0.5B",
+      "sha": "71278d39f68d5a9241e0f9ff5d61bd7fb3a583af",
+      "parameter_count_reported": 504983232
+    },
+    {
+      "model_id": "mgoin/GLM-5.2-speculator.dspark-preview",
+      "sha": "a278cc09c65def2b23cabb6d2273d911a811135e",
+      "parameter_count_reported": 3807067009
+    },
+    {
+      "model_id": "microsoft/Aion-1.0-Instruct-2.3B",
+      "sha": "c29e95f3e7ad3df7f539aba7c362d3f654091563",
+      "parameter_count_reported": 2288831488
+    },
+    {
+      "model_id": "microsoft/MediPhi-Instruct",
+      "sha": "8a52461577949784b8c447d557fa6b98a7d272df",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "microsoft/Phi-3-mini-128k-instruct",
+      "sha": "f3c06aed622e14ca0abf5115094e4fc9a9948f36",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "microsoft/Phi-3-mini-4k-instruct",
+      "sha": "f39ac1d28e925b323eae81227eaba4464caced4e",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "microsoft/Phi-3-small-128k-instruct",
+      "sha": "e95b185a59a58450c9b1dd7347a9dee78f18113e",
+      "parameter_count_reported": 7392272384
+    },
+    {
+      "model_id": "microsoft/Phi-3-small-8k-instruct",
+      "sha": "188b876e997ee4055df01afe46274c14c400fe40",
+      "parameter_count_reported": 7392274432
+    },
+    {
+      "model_id": "microsoft/Phi-3-vision-128k-instruct",
+      "sha": "ed2772fabe9dc9acd0caad54b62761d92520cc44",
+      "parameter_count_reported": 4146621440
+    },
+    {
+      "model_id": "microsoft/Phi-3.5-mini-instruct",
+      "sha": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "microsoft/Phi-4-mini-flash-reasoning",
+      "sha": "1dff8163d28ec880ca2411c474ddc0a927792810",
+      "parameter_count_reported": 3852562944
+    },
+    {
+      "model_id": "microsoft/Phi-4-mini-instruct",
+      "sha": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "parameter_count_reported": 3836021760
+    },
+    {
+      "model_id": "microsoft/Phi-4-mini-reasoning",
+      "sha": "0e3b1e2d02ee478a3743abe3f629e9c0cb722e0a",
+      "parameter_count_reported": 3836021760
+    },
+    {
+      "model_id": "microsoft/Phi-tiny-MoE-instruct",
+      "sha": "2fe50e88d0e2a5a132563815686ea0dcc8e252b5",
+      "parameter_count_reported": 3755220288
+    },
+    {
+      "model_id": "microsoft/bitnet-b1.58-2B-4T",
+      "sha": "04c3b9ad9361b824064a1f25ea60a8be9599b127",
+      "parameter_count_reported": 849786880
+    },
+    {
+      "model_id": "microsoft/bitnet-b1.58-2B-4T-bf16",
+      "sha": "276681394656abdadb8e80e5b2c3db5e5d7fcaff",
+      "parameter_count_reported": 2412820480
+    },
+    {
+      "model_id": "microsoft/phi-1",
+      "sha": "d4c0adcb065e84e00ca814e35cba3012ea9841ab",
+      "parameter_count_reported": 1418270720
+    },
+    {
+      "model_id": "microsoft/phi-1_5",
+      "sha": "77aa61eeac94fbf33d492b9f2744c98b42d5b5eb",
+      "parameter_count_reported": 1418270720
+    },
+    {
+      "model_id": "microsoft/phi-2",
+      "sha": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+      "parameter_count_reported": 2779683840
+    },
+    {
+      "model_id": "mii-llm/nesso-0.4B-agentic",
+      "sha": "3b9b72883aaf26e6bdbb36ec3b7807020f97b569",
+      "parameter_count_reported": 560898240
+    },
+    {
+      "model_id": "ministral/Ministral-3b-instruct",
+      "sha": "2c95908929198d6e69af8638f0dbbd9bc6b93f9e",
+      "parameter_count_reported": 3315716096
+    },
+    {
+      "model_id": "minx06/qwen25_phan_cong_agent_full",
+      "sha": "1081c5873e4a0b0918b318c6be1399cad656f3d3",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "mistral-community/Mistral-7B-v0.2",
+      "sha": "80cf49b18de6354fd8a6d1e81c177dd830e05eea",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.1",
+      "sha": "b1e7b9fc50d01ccbe4a30510386aba6f6adb1806",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+      "sha": "f34bdf28eac2f42ef39caa783a0790ca99ba9bc8",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "mistralai/Mistral-7B-v0.1",
+      "sha": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "mlabonne/AlphaMonarch-7B",
+      "sha": "3de065d84411d74e5b3590f67f52b0b71faf6161",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "mlabonne/NeuralBeagle14-7B",
+      "sha": "1567ad618a0998139654cb355738bb9bc018ca64",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "mlabonne/NeuralHermes-2.5-Mistral-7B",
+      "sha": "6f2b949fbb84997e62db9aef4f05f84b95344c90",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "mlabonne/NeuralMonarch-7B",
+      "sha": "bebae99e187a1ab3b009b2736a99a32cdc178c8f",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "mlabonne/phixtral-2x2_8",
+      "sha": "7744a977d83f132ae5808d8c3b70157031f7de44",
+      "parameter_count_reported": 4457978880
+    },
+    {
+      "model_id": "mlabonne/phixtral-4x2_8",
+      "sha": "e9dad464394da163595176f6897c2a4f88761c63",
+      "parameter_count_reported": 7814405120
+    },
+    {
+      "model_id": "mlx-community/ColGrep-Agent-2B-MLX-8bit",
+      "sha": "cb6c7b6ceba55b0203b3522efa28e8bd6b1dccbd",
+      "parameter_count_reported": 2516756480
+    },
+    {
+      "model_id": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+      "sha": "08231374eeacb049a0eade7922910865b8fce912",
+      "parameter_count_reported": 1235814400
+    },
+    {
+      "model_id": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+      "sha": "7f0dc925e0d0afb0322d96f9255cfddf2ba5636e",
+      "parameter_count_reported": 3212749824
+    },
+    {
+      "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+      "sha": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+      "sha": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit",
+      "sha": "019cc73c45c770444708a6dd8690c66243cc5c80",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "mlx-community/Qwen3-0.6B-4bit",
+      "sha": "73e3e38d981303bc594367cd910ea6eb48349da8",
+      "parameter_count_reported": 596049920
+    },
+    {
+      "model_id": "mlx-community/Qwen3-0.6B-8bit",
+      "sha": "11de96878523501bcaa86104e3c186de07ff9068",
+      "parameter_count_reported": 596049920
+    },
+    {
+      "model_id": "mlx-community/Qwen3-1.7B-4bit",
+      "sha": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "parameter_count_reported": 1720574976
+    },
+    {
+      "model_id": "mlx-community/Qwen3-4B-4bit",
+      "sha": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "sha": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "mlx-community/Qwen3-Embedding-0.6B-4bit-DWQ",
+      "sha": "6c3ae70858513f1a78e9cdca3cae330d9075cd2a",
+      "parameter_count_reported": 595776512
+    },
+    {
+      "model_id": "mlx-community/gemma-3-1b-it-qat-4bit",
+      "sha": "15fed4eafb456c6fcb2a1165f19ac609670ed14b",
+      "parameter_count_reported": 1301875840
+    },
+    {
+      "model_id": "mlx-community/translategemma-4b-it-4bit",
+      "sha": "5788ec08c047f3f2e17808101b8d9566ac930d58",
+      "parameter_count_reported": 3880263168
+    },
+    {
+      "model_id": "modal-labs/GLM-5.3-NVFP4-DFlash",
+      "sha": "54d1d0123be3c0ad80fd5872513c0ec901660484",
+      "parameter_count_reported": 2308429312
+    },
+    {
+      "model_id": "motherduckdb/DuckDB-NSQL-7B-v0.1",
+      "sha": "c0b4dc09be0344c002a9b4f8bbfe3faca89ea458",
+      "parameter_count_reported": 6738546688
+    },
+    {
+      "model_id": "mr-andrey-isachenko/Tenet-3B-Qwen2.5-Unslop-v1",
+      "sha": "182b67a2911305ef6689e142db36a6a2b7365d18",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-0.5B",
+      "sha": "3da5046fb0195d14f2497de198136987d35fd644",
+      "parameter_count_reported": 566281216
+    },
+    {
+      "model_id": "naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B",
+      "sha": "a78900bdac94cabc4648fe42c9ed31c3f4d522bd",
+      "parameter_count_reported": 3721243520
+    },
+    {
+      "model_id": "netprojects/Nemotron-Dory-1.0-4B-MLX-8bit",
+      "sha": "e5ddc4f7ddb144c5ba41cf61d5573ac261eb8320",
+      "parameter_count_reported": 3975229440
+    },
+    {
+      "model_id": "nomic-ai/gpt4all-j",
+      "sha": "5000faf803b3edcbeff9bdb6fdbbabd1a42addd0",
+      "parameter_count_reported": 6168323296
+    },
+    {
+      "model_id": "nota-ai/Solar-Open-100B-NotaMoEQuant-Int4",
+      "sha": "54028f45cb27f2bcd4eccc4d4e4dea8a14ecd6a7",
+      "parameter_count_reported": 1636182016
+    },
+    {
+      "model_id": "numind/NuExtract",
+      "sha": "cc8190e34b19f2b92f0aa0caab38b05eab072ddc",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "numind/NuExtract-1.5",
+      "sha": "ceda9a73f35bbd7489942ccc05da7f64152fe355",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "numind/NuExtract-1.5-smol",
+      "sha": "7b4eda06be472f905b06ee9b18feaf5dd227d4d5",
+      "parameter_count_reported": 1711376384
+    },
+    {
+      "model_id": "numind/NuExtract-large",
+      "sha": "ceb3a6bd1db31fff94711bbf7174be560310cfc8",
+      "parameter_count_reported": 7392274432
+    },
+    {
+      "model_id": "nvidia/Hymba-1.5B-Base",
+      "sha": "c085c63815412892a7af9d0b53fad3421b2abdf8",
+      "parameter_count_reported": 1522797824
+    },
+    {
+      "model_id": "nvidia/Hymba-1.5B-Instruct",
+      "sha": "bc2d2b43bc73d62ad8bfc9e6a3dcc26ab0795e77",
+      "parameter_count_reported": 1522797824
+    },
+    {
+      "model_id": "nvidia/Llama-3.1-Minitron-4B-Width-Base",
+      "sha": "5205ef7d36204947e3b973cb8b147a816ccd7e6a",
+      "parameter_count_reported": 4512746496
+    },
+    {
+      "model_id": "nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1",
+      "sha": "d552708a9d575fa8d4a690b988fd870d65279f98",
+      "parameter_count_reported": 4512746496
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+      "sha": "dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f",
+      "parameter_count_reported": 3973556832
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8",
+      "sha": "3fe6dab75665a93884214ad4b1b95cf02717d081",
+      "parameter_count_reported": 3973556900
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "sha": "49843eed8db1f1c616c47af75cfd36e07aec0667",
+      "parameter_count_reported": 7996156490
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+      "sha": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d",
+      "parameter_count_reported": 3975229440
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4",
+      "sha": "17065a6849266dd478221735be7747689a0a4331",
+      "parameter_count_reported": 3975229440
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-Nano-9B-v2-NVFP4",
+      "sha": "8556c9164ddb43fe1f4f4ad730593b3c5e3f7328",
+      "parameter_count_reported": 5862614528
+    },
+    {
+      "model_id": "nvidia/Nemotron-Flash-3B-Instruct",
+      "sha": "f9f7cb16613a8318a402452fec2f8b7127dbfd99",
+      "parameter_count_reported": 2750007840
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Diffusion-3B",
+      "sha": "0d51902da1f8869f83413ce642fab402fa5641e0",
+      "parameter_count_reported": 3831659520
+    },
+    {
+      "model_id": "nvidia/Nemotron-Research-Reasoning-Qwen-1.5B",
+      "sha": "c62ac5e70bd578a9235aa9d8e11fff2f1f63d4a0",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "nvidia/OpenReasoning-Nemotron-1.5B",
+      "sha": "f7e9c457f57387ce4eefa856795a5afa0622ec56",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "nvidia/Qwen2.5-VL-7B-Instruct-NVFP4",
+      "sha": "d13bb1f2d8fbbd9f16cbb7688c8d6b6932d797d7",
+      "parameter_count_reported": 5029522432
+    },
+    {
+      "model_id": "nvidia/Qwen3-8B-NVFP4",
+      "sha": "ccd10a893cbca613259517c3efe08e151ddf2b8e",
+      "parameter_count_reported": 4717851648
+    },
+    {
+      "model_id": "nvidia/gpt-oss-120b-Eagle3-short-context",
+      "sha": "9a8aea401c61817ccf474a54449fee1da66035c8",
+      "parameter_count_reported": 786873600
+    },
+    {
+      "model_id": "omi-health/sum-small",
+      "sha": "8744f96f6e01c1bde7a37c9e8469e44b50f24816",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "open-r1/OlympicCoder-7B",
+      "sha": "003301f491fe3e91f9758eccc9fdce5f966148d0",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "open-thoughts/OpenThinker-7B",
+      "sha": "4ba9dee9b7e6e4796c6bccf6e15c2f5b60843e1e",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "open-thoughts/OpenThinker3-7B",
+      "sha": "864fb9aefbb91f257c4911e4b9f85a6986f8eab2",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "openai-community/gpt2-large",
+      "sha": "32b71b12589c2f8d625668d2335a01cac3249519",
+      "parameter_count_reported": 811778816
+    },
+    {
+      "model_id": "openai-community/gpt2-xl",
+      "sha": "15ea56dee5df4983c59b2538573817e1667135e2",
+      "parameter_count_reported": 1607942848
+    },
+    {
+      "model_id": "openbmb/AgentCPM-Explore",
+      "sha": "f528bbb55317bd291387ba3347551dd3414e698e",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "openbmb/MiniCPM5-1B",
+      "sha": "ac83f813ba7da263c51a9f3ec37c2072597e54af",
+      "parameter_count_reported": 1080632832
+    },
+    {
+      "model_id": "openbmb/MiniCPM5-1B-MLX",
+      "sha": "c973e24a2c77861038301f4e27d1b34a5931fc91",
+      "parameter_count_reported": 1080632832
+    },
+    {
+      "model_id": "openbmb/MiniCPM5-2B",
+      "sha": "42433e90dad95123ab87729fd7011e7110629556",
+      "parameter_count_reported": 2516756480
+    },
+    {
+      "model_id": "openbmb/MiniCPM5-2B-Base",
+      "sha": "e09861095569642c3cf632d80e3200ee1d30b547",
+      "parameter_count_reported": 2516756480
+    },
+    {
+      "model_id": "openbmb/MiniCPM5-2B-MLX",
+      "sha": "c8c072dbfbc5ce9c8faf3fbff9665b86fdc29c62",
+      "parameter_count_reported": 2516756480
+    },
+    {
+      "model_id": "openbmb/MiniCPM5-2B-Midtrain",
+      "sha": "cceb0a157ba55ad5feb380dab1ce1909a76abf68",
+      "parameter_count_reported": 2516756480
+    },
+    {
+      "model_id": "openbmb/MiniCPM5-2B-SFT",
+      "sha": "9db063584f59cda95a5bef6bb7a4b4eda1ebd33e",
+      "parameter_count_reported": 2516756480
+    },
+    {
+      "model_id": "openchat/openchat-3.5-0106",
+      "sha": "ff058fda49726ecf4ea53dc1635f917cdb8ba36b",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "openchat/openchat-3.5-1210",
+      "sha": "801f5459b7577241500785f11c2b026912badd6e",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "opendatalab/MinerU-HTML",
+      "sha": "baa1ca47ff92f1b8316bf952b9837aded85b6f10",
+      "parameter_count_reported": 751632384
+    },
+    {
+      "model_id": "orcarouter/OrcaSAQ-2-27B",
+      "sha": "f1084d77b83d44e3f248ff2d871d7f58ec102ca4",
+      "parameter_count_reported": 6770790400
+    },
+    {
+      "model_id": "org2ai/Wald-4B",
+      "sha": "d17e09a2bbfea367a7f65e6eb05cf79a8e683dbf",
+      "parameter_count_reported": 4659865088
+    },
+    {
+      "model_id": "osllmai-community/Llama-3.2-1B",
+      "sha": "ee39083885e342611012c176b7dd3a226c82ec0e",
+      "parameter_count_reported": 1235814400
+    },
+    {
+      "model_id": "ostamand/RollMind-v2-4b",
+      "sha": "cbe0b9ee77bb34ea62726173b0ddfc6bc22b666a",
+      "parameter_count_reported": 7941100874
+    },
+    {
+      "model_id": "pankajmathur/orca_mini_3b",
+      "sha": "9060c148c2d4aefd6a5de32b98ee688b436c88de",
+      "parameter_count_reported": 3426474900
+    },
+    {
+      "model_id": "pansophic/rocket-3B",
+      "sha": "66ef431af73efd42d6ba5f7a1f144eaf7ef36e7c",
+      "parameter_count_reported": 2795443200
+    },
+    {
+      "model_id": "paradigma-inc/limite-1b-violetto",
+      "sha": "190ee8d9c6777b7c5f8e7592cc00caf495a90ca7",
+      "parameter_count_reported": 1035253888
+    },
+    {
+      "model_id": "phammminhhieu/qwen3_0.6B_Claude_4.5_distill_tool",
+      "sha": "59d945bf82a805b6caf445f32ef3fcb0d913b7c1",
+      "parameter_count_reported": 596049920
+    },
+    {
+      "model_id": "pmrccs/qwen3-1.7b-tool-calling-v4",
+      "sha": "dc071e1489cc15a772ca209fba42b536d3ceeda2",
+      "parameter_count_reported": 1720574976
+    },
+    {
+      "model_id": "prem-research/prem-1B-SQL",
+      "sha": "44dd7fcf9227af4efed936bf29323c61bf66aad1",
+      "parameter_count_reported": 1346471936
+    },
+    {
+      "model_id": "prism-ml/Bonsai-27B-mlx-1bit",
+      "sha": "ef22f239c670078e1507f9769bcaa66657332b96",
+      "parameter_count_reported": 1724001520
+    },
+    {
+      "model_id": "project-numina/NuminaMath-7B-TIR",
+      "sha": "cf2aaf3f706eef519a80523e21c655903203e984",
+      "parameter_count_reported": 6910365696
+    },
+    {
+      "model_id": "prometheus-eval/prometheus-7b-v2.0",
+      "sha": "66ffb1fc20beebfb60a3964a957d9011723116c5",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "qnguyen3/nanoLLaVA",
+      "sha": "13d60cec183a86755afed64da495fcc2c382ea80",
+      "parameter_count_reported": 1050026048
+    },
+    {
+      "model_id": "rapid-mlx/Ling-3.0-tiny-MLX-4bit",
+      "sha": "9ff45b05f51c42631b70f8d2f8e0d9fd4470edfe",
+      "parameter_count_reported": 7893392800
+    },
+    {
+      "model_id": "rdubwiley/SmolLM3-3B-distilled-py-tools",
+      "sha": "73d43316174eaa2a53f6d68e58bf0ec282f41b1c",
+      "parameter_count_reported": 3075098624
+    },
+    {
+      "model_id": "reaperdoesntknow/DualMind-TKD-Agentic-1.7B",
+      "sha": "3a8d3ebe1634359b12abcc4f399653fde4eaf24d",
+      "parameter_count_reported": 1720574976
+    },
+    {
+      "model_id": "refactai/Refact-1_6B-fim",
+      "sha": "a2b605b6d76ce09732ef6f54265b3c0a8393c08e",
+      "parameter_count_reported": 1585842176
+    },
+    {
+      "model_id": "rhysjones/phi-2-orange",
+      "sha": "66af1abd0ada4864983e4f173b1c805eaefe565a",
+      "parameter_count_reported": 2779683840
+    },
+    {
+      "model_id": "rinna/japanese-gpt-1b",
+      "sha": "33fc2e4b4e97e229d24a2973073a1361157ecef6",
+      "parameter_count_reported": 1327878144
+    },
+    {
+      "model_id": "rinna/japanese-gpt-neox-3.6b-instruction-ppo",
+      "sha": "018e1f11cfe7ceeaad26c5c6f7dc570281516a51",
+      "parameter_count_reported": 3758242560
+    },
+    {
+      "model_id": "saidutta69/LFM3-1.7B-Claude-Fable5.1",
+      "sha": "1e91e22715a4ccbb7995c0ee57a92ef91e5e4370",
+      "parameter_count_reported": 1728801536
+    },
+    {
+      "model_id": "saidutta69/Qwen3.5-2B-heretic",
+      "sha": "d28d46ecef4eaf82b2f7c278be3751ddab160ed2",
+      "parameter_count_reported": 2213241664
+    },
+    {
+      "model_id": "saidutta69/lfm2.5-2.6b-fable5-coding-agent-heretic",
+      "sha": "bb16bb9e94c41f0b995701e3981a1a7f0eac4a58",
+      "parameter_count_reported": 2697198592
+    },
+    {
+      "model_id": "sapientinc/HRM-Text-1B",
+      "sha": "22097cbcecdd1301afe30a19a3ee61b96a9863e5",
+      "parameter_count_reported": 1182795264
+    },
+    {
+      "model_id": "sarvamai/OpenHathi-7B-Hi-v0.1-Base",
+      "sha": "2cb5807b852028defa07c56c96a7ff5c11f8df0e",
+      "parameter_count_reported": 6870011904
+    },
+    {
+      "model_id": "sarvamai/sarvam-1-v0.5",
+      "sha": "72d6af25388ac29ae41475001d89bd4d9138ec40",
+      "parameter_count_reported": 2508834816
+    },
+    {
+      "model_id": "sbintuitions/sarashina2.2-3b-instruct-v0.1",
+      "sha": "4f3626fb1b64b3e97c908e67f27b2d627ba2a999",
+      "parameter_count_reported": 3355609600
+    },
+    {
+      "model_id": "scasella91/Qwen3.5-0.8B-toolpatch-g23v4",
+      "sha": "f1b0a0d9a4265b63a13b11174d8d5ff49606f8c8",
+      "parameter_count_reported": 873438784
+    },
+    {
+      "model_id": "seanpoyner/smolcode-coder-1.5b-tools",
+      "sha": "4ed59ea8bde3ee53ce0cc169722c181b4fb1dc46",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "seanpoyner/smolcode-coder-bsd-3b-tools",
+      "sha": "d96939949700248ceb2d550e81abf666ac6a2c3d",
+      "parameter_count_reported": 3397103616
+    },
+    {
+      "model_id": "seanpoyner/smolcode-coder-csharp-3b-tools",
+      "sha": "9b62b44315c291dd79eeab49730c1b746633eb91",
+      "parameter_count_reported": 3397103616
+    },
+    {
+      "model_id": "seanpoyner/smolcode-coder-dotnet-1.5b-tools",
+      "sha": "17933799b63d38aff189d9a0376aa2b461c76ca8",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "seanpoyner/smolcode-coder-dotnet-3b-tools",
+      "sha": "6c3521c59a73f32446583ba668fb7a19a53bf1f6",
+      "parameter_count_reported": 3397103616
+    },
+    {
+      "model_id": "seanpoyner/smolcode-coder-java-3b-tools",
+      "sha": "a634c09072ed253a5f596477c99a1615d5907397",
+      "parameter_count_reported": 3397103616
+    },
+    {
+      "model_id": "seanpoyner/smolcode-coder-powershell-1.5b-tools",
+      "sha": "13d9f0e00d9d794b226f380c3b97d18b7c7bb088",
+      "parameter_count_reported": 1777088000
+    },
+    {
+      "model_id": "seanpoyner/smolcode-coder-powershell-3b-tools",
+      "sha": "7f0e6e56a382dd3aadf01be2c05273324f99a67e",
+      "parameter_count_reported": 3397103616
+    },
+    {
+      "model_id": "seanpoyner/smolcode-coder-rust-3b-tools",
+      "sha": "f56f1376130c9145045fb2ab0d1d6907e68175fb",
+      "parameter_count_reported": 3397103616
+    },
+    {
+      "model_id": "segolilylabs/Lily-Cybersecurity-7B-v0.2",
+      "sha": "1f97cc4e50401717e0ebee7780284a8ad113793e",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "senseable/WestLake-7B-v2",
+      "sha": "41625004c47628837678859753b94c50c82f3bec",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "shazzadulimun/NDP-Nemotron-3-Nano-4B-tool-calling",
+      "sha": "4f395994e7becc22e801370c34180d736dc93eeb",
+      "parameter_count_reported": 3973556832
+    },
+    {
+      "model_id": "siva-0104/qwen2.5-1.5b-toolcall-abstain-v6",
+      "sha": "d5599277b3aab286b990691656e86895066102a5",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "siva-0104/qwen2.5-3b-toolcall-abstain-v6",
+      "sha": "e06a14040151543c8ac77ba59ce4421256bac2c1",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "skt/A.X-4.0-Light",
+      "sha": "ba21c20ea1b31ded1ec3e2fb432335077dc4be98",
+      "parameter_count_reported": 7259624960
+    },
+    {
+      "model_id": "skt/ko-gpt-trinity-1.2B-v0.5",
+      "sha": "2c9a93e78a61a52de058b66246f6acbd7b7c33b0",
+      "parameter_count_reported": 1187721984
+    },
+    {
+      "model_id": "sourcepirate/falcon-h1-0.5b-cyber",
+      "sha": "6857eb237369325c7a18b7ec7a0817e3991df0dd",
+      "parameter_count_reported": 521411104
+    },
+    {
+      "model_id": "squ11z1/Mythos-nano",
+      "sha": "96c26ef74aed9dd3b082820002cb2dd43c7f5713",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "stabilityai/stable-code-3b",
+      "sha": "5cee3fa2905e7a03c4a1b0bc02f39da7ceaa6cb5",
+      "parameter_count_reported": 2795443200
+    },
+    {
+      "model_id": "stabilityai/stable-code-instruct-3b",
+      "sha": "20e21f0e817b72499c8585d86a139c0fd011adba",
+      "parameter_count_reported": 2795443200
+    },
+    {
+      "model_id": "stabilityai/stablecode-completion-alpha-3b-4k",
+      "sha": "7ccb1408b35c33832be9760138d621196e524866",
+      "parameter_count_reported": 3306181952
+    },
+    {
+      "model_id": "stabilityai/stablelm-2-1_6b",
+      "sha": "f499ead74c53749bd93cebc6ce8bc0d7bdf1eaef",
+      "parameter_count_reported": 1644515328
+    },
+    {
+      "model_id": "stabilityai/stablelm-2-zephyr-1_6b",
+      "sha": "2f275b1127d59fc31e4f7c7426d528768ada9ea4",
+      "parameter_count_reported": 1644515328
+    },
+    {
+      "model_id": "stabilityai/stablelm-3b-4e1t",
+      "sha": "fa4a6a92fca83c3b4223a3c9bf792887090ebfba",
+      "parameter_count_reported": 2795443200
+    },
+    {
+      "model_id": "stabilityai/stablelm-zephyr-3b",
+      "sha": "fe1fd5e36ccb8cb2cb1dc225ab6d2962692b9837",
+      "parameter_count_reported": 2795443200
+    },
+    {
+      "model_id": "starvector/starvector-1b-im2svg",
+      "sha": "380ab95d25a8e9ab1dc825debe238b4953ae13b9",
+      "parameter_count_reported": 1434095620
+    },
+    {
+      "model_id": "starvector/starvector-8b-im2svg",
+      "sha": "518beea8dcb5f7a37c5911e92d1d62a76beee7f9",
+      "parameter_count_reported": 7507080192
+    },
+    {
+      "model_id": "superwhisper/s1-mini",
+      "sha": "88f6b15896c73bbb13a3b596e0afe8ea0d5150b4",
+      "parameter_count_reported": 751632384
+    },
+    {
+      "model_id": "syzymon/long_llama_3b",
+      "sha": "1b9bdd9b8308ae0e9a11c666cbd3e4e87517b5a6",
+      "parameter_count_reported": 3426474900
+    },
+    {
+      "model_id": "tablinum/Moon-Beam-2-8B-A1B",
+      "sha": "397ae33fed03fab950fc55c9c9840d83ec4591c6",
+      "parameter_count_reported": 7893392800
+    },
+    {
+      "model_id": "tablinum/Moon-Beam-2-8B-A1B-MLX-8bit-Research-Preview",
+      "sha": "7180f7af0069e9656ac440dc83b7d79f47e45e55",
+      "parameter_count_reported": 7893355648
+    },
+    {
+      "model_id": "tablinum/Moon-Beam-2-8B-A1B-MLX-Research-Preview",
+      "sha": "7de34730888164a7f5242be3e50955eb7c370da6",
+      "parameter_count_reported": 7893392800
+    },
+    {
+      "model_id": "teapotai/teapotllm",
+      "sha": "a6fd26303e6039e17a251292fd35cc93aefa4122",
+      "parameter_count_reported": 783150080
+    },
+    {
+      "model_id": "teknium/OpenHermes-2.5-Mistral-7B",
+      "sha": "24c0bea14d53e6f67f1fbe2eca5bfe7cae389b33",
+      "parameter_count_reported": 7241748480
+    },
+    {
+      "model_id": "tencent/Penguin-VL-2B",
+      "sha": "26ac2ceac1179ec3eda106cbb88e9eb909e68d4e",
+      "parameter_count_reported": 2167941120
+    },
+    {
+      "model_id": "tencent/Qwen3.8-27B-DSpine-b16",
+      "sha": "260a6c23070ca873ff1a5f33b7119ac3f6a245ee",
+      "parameter_count_reported": 2025912064
+    },
+    {
+      "model_id": "tencent/Youtu-LLM-2B",
+      "sha": "d69af0fc88814aafe7528eda55b63283c7790931",
+      "parameter_count_reported": 1961560064
+    },
+    {
+      "model_id": "teng-pan/Agent-R2-4B",
+      "sha": "0e709ecc8883b47b450feb552016c74dade9a313",
+      "parameter_count_reported": 4411424256
+    },
+    {
+      "model_id": "thecyclone/qwen3-0.6b-tool-calling",
+      "sha": "138b94bb9e8d8adc1700f1d3a54dc0ba4cce0e34",
+      "parameter_count_reported": 596049920
+    },
+    {
+      "model_id": "thkim0305-SNU/Safety_Tuning-Qwen3.5-4B-SFT121-GRPO-Mixture8-binary-lr1e-6-kl0.001-p15-k8-gfvak-argmax-step65",
+      "sha": "83bc9379f9b1544adaa607670a76f1d5d7f3a652",
+      "parameter_count_reported": 4659865088
+    },
+    {
+      "model_id": "thkim0305-SNU/Safety_Tuning-Qwen3.5-4B-SFT482-GRPO-Mixture8-binary-lr1e-6-kl0.001-p15-k8-gfvak-argmax-step520",
+      "sha": "3ccb260347ff84fc260c0d64c944c9ae0d809a90",
+      "parameter_count_reported": 4659865088
+    },
+    {
+      "model_id": "tiiuae/Falcon-H1-0.5B-Base",
+      "sha": "59fb76e8c5d3fc7441b062be638e1ba0afd5c687",
+      "parameter_count_reported": 521411104
+    },
+    {
+      "model_id": "tiiuae/Falcon-H1R-7B",
+      "sha": "a6f74bf181389908efd6970878d7ee2b42f5d417",
+      "parameter_count_reported": 7585648736
+    },
+    {
+      "model_id": "tiiuae/Falcon3-1B-Instruct",
+      "sha": "28ba2251970a01dd1edc7ba7dad2eb71216ccfdf",
+      "parameter_count_reported": 1669408768
+    },
+    {
+      "model_id": "tiiuae/Falcon3-3B-Instruct",
+      "sha": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+      "parameter_count_reported": 3227655168
+    },
+    {
+      "model_id": "tiiuae/falcon-7b",
+      "sha": "ec89142b67d748a1865ea4451372db8313ada0d8",
+      "parameter_count_reported": 7217189760
+    },
+    {
+      "model_id": "tiiuae/falcon-7b-instruct",
+      "sha": "8782b5c5d8c9290412416618f36a133653e85285",
+      "parameter_count_reported": 7217189760
+    },
+    {
+      "model_id": "tiiuae/falcon-mamba-7b",
+      "sha": "080ad94b3619e2c2d0afa59bafdc6113465b7006",
+      "parameter_count_reported": 7272665088
+    },
+    {
+      "model_id": "tincans-ai/gazelle-v0.2",
+      "sha": "5b422d19f4486875fe19e5110f7ea21010c11b0c",
+      "parameter_count_reported": 7369676672
+    },
+    {
+      "model_id": "togethercomputer/StripedHyena-Nous-7B",
+      "sha": "d8a5c9f5698bf7253c8e76b41efc3d2e65abfd09",
+      "parameter_count_reported": 7646024704
+    },
+    {
+      "model_id": "togethercomputer/evo-1-131k-base",
+      "sha": "78c715ab81852e02ec3b1c7e795dc7250d8c7625",
+      "parameter_count_reported": 6452781248
+    },
+    {
+      "model_id": "tomg-group-umd/huginn-0125",
+      "sha": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "parameter_count_reported": 3911400096
+    },
+    {
+      "model_id": "twinkle-ai/gemma-3-4B-T1-it",
+      "sha": "63b2bb819a7885b476c2ff98a418de8400661f9d",
+      "parameter_count_reported": 3880263168
+    },
+    {
+      "model_id": "typhoon-ai/typhoon-7b",
+      "sha": "546cbbc382830f622661a930c2e1faa87b6873fb",
+      "parameter_count_reported": 7268102144
+    },
+    {
+      "model_id": "unsloth/Llama-3.2-1B",
+      "sha": "9535bd9b1d1dea6acafbdc4813b728796aeb28da",
+      "parameter_count_reported": 1235814400
+    },
+    {
+      "model_id": "unsloth/Llama-3.2-1B-Instruct",
+      "sha": "5a8abab4a5d6f164389b1079fb721cfab8d7126c",
+      "parameter_count_reported": 1235814400
+    },
+    {
+      "model_id": "unsloth/Llama-3.2-1B-Instruct-bnb-4bit",
+      "sha": "fcecd050a91025151bbf518e41a5577c356efdce",
+      "parameter_count_reported": 1266351458
+    },
+    {
+      "model_id": "unsloth/Llama-3.2-1B-Instruct-unsloth-bnb-4bit",
+      "sha": "8eb7999dc1d92775e7b5f75754a29c3fbdb32723",
+      "parameter_count_reported": 1264773672
+    },
+    {
+      "model_id": "unsloth/Llama-3.2-3B",
+      "sha": "d4446454d87d51aa42e1fb174f25acc5f8762331",
+      "parameter_count_reported": 3212749824
+    },
+    {
+      "model_id": "unsloth/Llama-3.2-3B-Instruct",
+      "sha": "006f5dcd1393c3add266de40994ba96225e9689d",
+      "parameter_count_reported": 3212749824
+    },
+    {
+      "model_id": "unsloth/Llama-3.2-3B-Instruct-bnb-4bit",
+      "sha": "bb1d317a108579fb40e646af8924a5e7ec5604b1",
+      "parameter_count_reported": 3301123016
+    },
+    {
+      "model_id": "unsloth/Llama-3.2-3B-Instruct-unsloth-bnb-4bit",
+      "sha": "19846d3f624f3eb96f3bdd275620c6bc7e21e1f8",
+      "parameter_count_reported": 3298757260
+    },
+    {
+      "model_id": "unsloth/Llama-3.2-3B-bnb-4bit",
+      "sha": "cd129a0e0b128fe4fb01e1bdca5e9af6a0c9a5d6",
+      "parameter_count_reported": 3301123026
+    },
+    {
+      "model_id": "unsloth/NVIDIA-Nemotron-3-Nano-4B",
+      "sha": "b604b1379531cfac85a3cb195c387cc698aabdeb",
+      "parameter_count_reported": 3973556832
+    },
+    {
+      "model_id": "unsloth/Phi-3-mini-4k-instruct",
+      "sha": "636c707430a5509c80b1aa51d05c127ed339a975",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "unsloth/Phi-3-mini-4k-instruct-bnb-4bit",
+      "sha": "81453e5718775630581ab9950e6c0ccf0d7a4177",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "unsloth/Phi-3.5-mini-instruct",
+      "sha": "e2a5ff0249e5054a2a67ab3b6a4f30abb737c7c4",
+      "parameter_count_reported": 3821079552
+    },
+    {
+      "model_id": "unsloth/Phi-4-mini-instruct",
+      "sha": "75becc471c56fc34761ec998615ca6f8535c5a61",
+      "parameter_count_reported": 3836021760
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-0.5B-Instruct-bnb-4bit",
+      "sha": "216d96b52c97a3c8294776df8477592f6828981c",
+      "parameter_count_reported": 505339710
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-0.5B-Instruct-unsloth-bnb-4bit",
+      "sha": "10413c288cb9629acdf60b3e0229f3ba75efe413",
+      "parameter_count_reported": 503634940
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-1.5B-Instruct",
+      "sha": "b2e27ed8774d78eb2ee474cfe99d2d3b5fae11e5",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit",
+      "sha": "d2f2dd02b071701d5100a04a7a49d6fb0bd305b7",
+      "parameter_count_reported": 1584858476
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-1.5B-Instruct-unsloth-bnb-4bit",
+      "sha": "3d254dbee5e3beae81bb8a717ad3a03427a09d26",
+      "parameter_count_reported": 1576741182
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-1.5B-unsloth-bnb-4bit",
+      "sha": "c1ea14ccfb9a82f6913933183fbee80331cb18d2",
+      "parameter_count_reported": 1579330356
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-3B-Instruct",
+      "sha": "7548fff1f997f57b2e9e8ab1ec7be96949b00ed0",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-3B-Instruct-bnb-4bit",
+      "sha": "2672b588848527e456d320c11926c794539f47d5",
+      "parameter_count_reported": 3172967424
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-3B-Instruct-unsloth-bnb-4bit",
+      "sha": "21d7790b1332196a5cf65ba72f2b46b659f74ddf",
+      "parameter_count_reported": 3166608872
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-7B-Instruct",
+      "sha": "a75c9dc945567a9b6f568b8503a0307731607bee",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+      "sha": "bdd404162d94997f390efbfa660eb3f21cbbc81d",
+      "parameter_count_reported": 7820050908
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-7B-Instruct-unsloth-bnb-4bit",
+      "sha": "b849156629a5c8d6e9f95ed2e4ec8bda3507938e",
+      "parameter_count_reported": 7786310038
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-Coder-1.5B-Instruct-bnb-4bit",
+      "sha": "992519aff1d7e99c87d9ebfa5eddb302e66cde3f",
+      "parameter_count_reported": 1584858598
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-Coder-3B-Instruct",
+      "sha": "02b0e3a17b955797ac3f169d15576aac65d962fd",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit",
+      "sha": "84f4805873850233fe5b2b156d3e3435425b4098",
+      "parameter_count_reported": 3172967424
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-Coder-7B-Instruct",
+      "sha": "3fd3aab092612530a892ff49027dfd4f39046ec3",
+      "parameter_count_reported": 7615616512
+    },
+    {
+      "model_id": "unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit",
+      "sha": "4858886f896bd05db823557fc5cbc4ac28342af7",
+      "parameter_count_reported": 7820050928
+    },
+    {
+      "model_id": "unsloth/Qwen3-0.6B-Base",
+      "sha": "bb9061da4d541093b20453a403e205510037d5a9",
+      "parameter_count_reported": 596049920
+    },
+    {
+      "model_id": "unsloth/Qwen3-0.6B-unsloth-bnb-4bit",
+      "sha": "e86f5289a2ca40ab7114071959dc2079cf97cb3c",
+      "parameter_count_reported": 609164690
+    },
+    {
+      "model_id": "unsloth/Qwen3-1.7B-unsloth-bnb-4bit",
+      "sha": "a972f4304f86a0a705d35b378d7a7675d58063a7",
+      "parameter_count_reported": 1763638076
+    },
+    {
+      "model_id": "unsloth/Qwen3-4B-Base",
+      "sha": "0573b584bc6b32adc84bb9c91bf9b71bea71fc40",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "unsloth/Qwen3-4B-Instruct-2507",
+      "sha": "992063681dc2f7de4ee976110199552935cad284",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "unsloth/Qwen3-4B-Instruct-2507-unsloth-bnb-4bit",
+      "sha": "7744afa8566e264af1a92a806d8d9aae00cc7c78",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "unsloth/Qwen3-4B-unsloth-bnb-4bit",
+      "sha": "bbe12ebf9362b3bcbf44e826e4c98910f2c02e72",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "unsloth/gemma-2-2b",
+      "sha": "25319945f7fd83b8b903e12081777b7eef2ba993",
+      "parameter_count_reported": 2614341888
+    },
+    {
+      "model_id": "unsloth/gemma-2-2b-bnb-4bit",
+      "sha": "341a487bce54fbeb136e13786461a1e66ec3ffbc",
+      "parameter_count_reported": 2614341888
+    },
+    {
+      "model_id": "unsloth/gemma-2-2b-it",
+      "sha": "457f2e15bf550c227ce6ad86e2ec108d3e42c106",
+      "parameter_count_reported": 2614341888
+    },
+    {
+      "model_id": "unsloth/gemma-2-2b-it-bnb-4bit",
+      "sha": "cfc3a78e491db11ed6fd461d9ce8ba921de01602",
+      "parameter_count_reported": 2614341888
+    },
+    {
+      "model_id": "unsloth/gemma-2b-it",
+      "sha": "5ae754dee0b5cbf7f7fb39a7731aefa6b7987c2d",
+      "parameter_count_reported": 2506172416
+    },
+    {
+      "model_id": "unsloth/gemma-3-1b-it",
+      "sha": "5b11413a10db4e486ef16a20101fd028f8f2499c",
+      "parameter_count_reported": 999885952
+    },
+    {
+      "model_id": "unsloth/gemma-3-1b-it-unsloth-bnb-4bit",
+      "sha": "bfae90ad90f41a9be81bd68255d733bb80c97159",
+      "parameter_count_reported": 1021095818
+    },
+    {
+      "model_id": "unsloth/llama-2-7b-chat",
+      "sha": "a6d63d7c9ac31fd7e6d31e66ee0d1c784a489fcf",
+      "parameter_count_reported": 6738415616
+    },
+    {
+      "model_id": "unsloth/mistral-7b-v0.3-bnb-4bit",
+      "sha": "cd23ad17d3fbbd4fce2ad35e61ae612e6052b4b5",
+      "parameter_count_reported": 7466691914
+    },
+    {
+      "model_id": "utter-project/EuroLLM-1.7B-Instruct",
+      "sha": "a25c7fa65fc2a644e6270b8940dbe295b51da681",
+      "parameter_count_reported": 1656850432
+    },
+    {
+      "model_id": "uukuguy/speechless-zephyr-code-functionary-7b",
+      "sha": "d66fc775ece679966e352195c42444e9c70af7fa",
+      "parameter_count_reported": 7241732096
+    },
+    {
+      "model_id": "vedantjadhav701/Vidya-4B-v1",
+      "sha": "90be1a5b65d145cd4d0826affa8fb8a911ca3e9d",
+      "parameter_count_reported": 7941100874
+    },
+    {
+      "model_id": "vngrs/Kumru-2B",
+      "sha": "0b3cf37f657ef4013bdc99598545f5d317bd7397",
+      "parameter_count_reported": 2375138304
+    },
+    {
+      "model_id": "vonjack/hrm-text-code-tools-sft",
+      "sha": "57462bd6ded335d6161ea55d700307c4c06c07bb",
+      "parameter_count_reported": 1182795264
+    },
+    {
+      "model_id": "webAI-Official/TwIL-LM",
+      "sha": "39dc16b470906718d61f9036e4c10b4e65fbbe0d",
+      "parameter_count_reported": 1711376384
+    },
+    {
+      "model_id": "webAI-Official/TwIL-LM3",
+      "sha": "8ae76904e5d23c09b5eb23bf13370fa950355eb5",
+      "parameter_count_reported": 3075098624
+    },
+    {
+      "model_id": "webAI-Official/TwIL-LM3-Pro",
+      "sha": "2277cb8a2ffb809b03486c1cdaa559ed323e49bf",
+      "parameter_count_reported": 3659737600
+    },
+    {
+      "model_id": "wesjos/Qwen3-4B-toolcall",
+      "sha": "b0a0100fbd6e4389f9e1fee75edfcfb765ea8499",
+      "parameter_count_reported": 4022468096
+    },
+    {
+      "model_id": "willchow66/ToolRL-DR-Full-Qwen2.5-3B",
+      "sha": "caf3c8dfd3f9914d056892c3ab740d35ee9a0eab",
+      "parameter_count_reported": 3397103616
+    },
+    {
+      "model_id": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+      "sha": "858daf75a6eb9b7be435ee7ac1e41c60ca369e48",
+      "parameter_count_reported": 4539265536
+    },
+    {
+      "model_id": "xtools-at/LFM3-1.7B-AgentOrange-Claude-Code-2xMerge",
+      "sha": "e950dc87ad87876a6a98a57b337ad9d7cec9ff77",
+      "parameter_count_reported": 1728801536
+    },
+    {
+      "model_id": "yemmygold/Qwen2.5-3B-Instruct_Function_Calling_xLAM",
+      "sha": "feea6e7b00840d5d1e142928cdd65f5f11ed5152",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "ystemsrx/Qwen2-Boundless",
+      "sha": "7ab7a62351bc1ff3c897da90aa882b1304191f8c",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "ystemsrx/Qwen2.5-Sex",
+      "sha": "bd58b56caf9ff631efa38bfb88d93739c0516a5b",
+      "parameter_count_reported": 1543714304
+    },
+    {
+      "model_id": "yulan-team/YuLan-Mini",
+      "sha": "46dde1e2ae1fced35e82a024de397ea31e06881c",
+      "parameter_count_reported": 2424375168
+    },
+    {
+      "model_id": "z-lab/LLaMA3.1-8B-Instruct-DFlash-UltraChat",
+      "sha": "d3af30def9601abdd10810aba220d692f0e803f0",
+      "parameter_count_reported": 1048626432
+    },
+    {
+      "model_id": "z-lab/Qwen3-4B-DFlash-b16",
+      "sha": "b74e3a329c4d963783143b1e970d95b002be72bd",
+      "parameter_count_reported": 537427200
+    },
+    {
+      "model_id": "z-lab/Qwen3-8B-DFlash-b16",
+      "sha": "9b41424b7109f9c5413454f481b09a82b85333f4",
+      "parameter_count_reported": 1048626432
+    },
+    {
+      "model_id": "z-lab/Qwen3.5-27B-DFlash",
+      "sha": "25ee0025ff950496a634e100b75c2db4515e9824",
+      "parameter_count_reported": 2128682496
+    },
+    {
+      "model_id": "z-lab/Qwen3.5-4B-DFlash",
+      "sha": "9a1996ccf887b79ab3af4fcbf8c1d1f4b5658bcf",
+      "parameter_count_reported": 634425856
+    },
+    {
+      "model_id": "z-lab/Qwen3.5-9B-DFlash",
+      "sha": "5fc3b3d474760f18c516db87d84c37edbfd3ede6",
+      "parameter_count_reported": 1291904512
+    },
+    {
+      "model_id": "z-lab/Qwen3.6-27B-DFlash",
+      "sha": "0919688658996800f86b895034249700e9481106",
+      "parameter_count_reported": 1730213120
+    },
+    {
+      "model_id": "z-lab/Qwen3.8-27B-DFlash2",
+      "sha": "50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
+      "parameter_count_reported": 1924404480
+    },
+    {
+      "model_id": "z-lab/gemma-4-31B-it-DFlash",
+      "sha": "eabd648301ce28583cc14757912e5e0f84e152e1",
+      "parameter_count_reported": 1535967488
+    },
+    {
+      "model_id": "zemelee/qwen2.5-jailbreak",
+      "sha": "dbb502ceca8c4b3760ae78249a60410a11518905",
+      "parameter_count_reported": 3085938688
+    },
+    {
+      "model_id": "zgpu-ai/zlm-v1-tool-decisions",
+      "sha": "5e88bed6fc203109dc05f9ba2584d68cb24e0fd3",
+      "parameter_count_reported": 596049920
+    },
+    {
+      "model_id": "zyr-AGENT/ZY-S2",
+      "sha": "49a0f83754f84fd6d1e0a711e318a75fdd1ccd9d",
+      "parameter_count_reported": 1543714304
+    }
+  ]
+}

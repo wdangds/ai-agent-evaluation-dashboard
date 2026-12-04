@@ -1,0 +1,57 @@
+name: dataset profiles
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dataset-profiles
+  cancel-in-progress: false
+
+jobs:
+  profile-bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements-profiling.txt
+            requirements-orchestration.txt
+      - run: pip install -r requirements-orchestration.txt
+      - uses: actions/cache@v4
+        with:
+          path: data/raw/dataset_profiles/cache
+          key: dataset-profile-inputs-${{ hashFiles('config/dataset_bundle.json') }}
+      - name: Run Prefect bundle flow and optionally publish hosted PostgreSQL
+        env:
+          DATASET_DATABASE_URL: ${{ secrets.DATASET_DATABASE_URL }}
+          PREFECT_API_URL: ${{ secrets.PREFECT_API_URL }}
+          PREFECT_API_KEY: ${{ secrets.PREFECT_API_KEY }}
+          PREFECT_SERVER_ANALYTICS_ENABLED: 'false'
+          TOKENIZERS_PARALLELISM: 'false'
+        shell: bash
+        run: |
+          # Optional Cloud credentials; without them Prefect uses a local API.
+          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
+          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          pipeline_target=none
+          if [[ -n "${DATASET_DATABASE_URL:-}" ]]; then
+            pipeline_target=hosted
+          fi
+          python -m src.orchestration.dataset_flow --workers 2 --target "$pipeline_target"
+      - name: Preserve reports, failed-source evidence and row indices
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dataset-profile-reports-${{ github.run_id }}
+          path: data/processed/dataset_profiles/
+          if-no-files-found: warn
+          retention-days: 30

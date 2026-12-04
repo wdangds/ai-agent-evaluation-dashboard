@@ -1,5 +1,8 @@
 # Secrets -- never commit these
 .env
+.env.*
+!.env.example
+!.env.hosted.example
 *.key
 credentials.json
 
@@ -23,6 +26,7 @@ __pycache__/
 
 # Environments
 .venv/
+.venv-*/
 venv/
 env/
 
@@ -32,3 +36,4 @@ Thumbs.db
 
 # Hugging Face model weights
 model_store/
+.ruff_cache/

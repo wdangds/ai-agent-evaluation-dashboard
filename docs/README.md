@@ -1,12 +1,19 @@
-# Documentation
+# Project documentation
 
-Your database documentation lives here, or is linked from here if you host it
-on dbdocs.io or GitHub Pages.
+- [MODEL_REVIEW.md](MODEL_REVIEW.md): completed metadata review of 758 candidates, family mapping, deferrals, evidence and the 48-model next-stage queue.
+- [MODEL_COHORT.md](MODEL_COHORT.md): expanded API discovery, diverse full-study cohort design, and limits of model-count-based validity claims.
+- [EVALUATION_PROTOCOL.md](EVALUATION_PROTOCOL.md): v0.1 model/dataset eligibility rules, pilot design, scoring and failure accounting; full eligibility is not yet enforced; discovery now performs only a preliminary metadata screen.
+- [ROADMAP.md](ROADMAP.md): folder audit, completed cleanup, ordered implementation checklist and acceptance criteria.
+- [ARCHITECTURE.md](ARCHITECTURE.md): proposed API -> storage -> profiling/HPC -> dashboard flow, database extensions and hosting decisions.
+- [HPC.md](HPC.md): UVA public allocation/GPU findings and provisional model sizing.
+- [PREFLIGHT.md](PREFLIGHT.md): step-by-step container, template and single-GPU development checks before scored evaluation.
+- [DATASET_NEXT_STEPS.md](DATASET_NEXT_STEPS.md): CPU-side source review, BFCL profiling, evaluator checks and the first database path while GPU jobs queue.
+- [DATASET_PIPELINE.md](DATASET_PIPELINE.md): implemented multi-dataset CLI, measurements, validation gates, PostgreSQL replay and weekly workflow setup.
+- [DATASET_PROFILE_REPORT.md](DATASET_PROFILE_REPORT.md): generated statistical report from the pinned bundle's full selected-file scans.
+- [DASHBOARD.md](DASHBOARD.md): local Dash startup, read-only PostgreSQL views, filtering, CSV exports and deployment boundaries.
+- [ORCHESTRATION.md](ORCHESTRATION.md): verified Supabase publication, complete Prefect Cloud refresh, private configuration and weekly GitHub activation steps.
+- [database_schema.dbml](database_schema.dbml): seven legacy metadata tables plus four additive profiling tables, column meanings and relationships. Render with a DBML viewer such as dbdiagram; no public schema site has been deployed.
 
-It should list, for every table: each feature's name, its data type, whether
-it's a primary or foreign key, and a short note saying what the feature
-*means* — not what it's called. `member_id — the member id` is not a note.
+The SQLAlchemy schemas in `src/db.py` and `src/datasets/profile_store.py`, with migration 001 for profile tables, are the implementation sources. Model versions, model evaluation jobs/results and a general orchestration queue remain proposed extensions.
 
-Include an ER diagram showing the relationship between your tables.
-
-**Link:** [your dbdocs.io or GitHub Pages URL]
+Generated profile tables and data sheets now accompany the dataset bundle run. Keep metadata-only sources separate from computed content findings.
