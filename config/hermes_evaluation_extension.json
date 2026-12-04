@@ -1,0 +1,13 @@
+{
+  "extension_protocol_id": "agent-tool-eval-hermes-extension-v1",
+  "defined_on": "2026-12-04",
+  "parent_protocol_id": "agent-tool-eval-two-model-v0.2",
+  "parent_freeze_id": "f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c",
+  "parent_execution_id": "2b38ac41fc5304756be4f700ce4c0ca39db710be54be76d4915ce21451abc531",
+  "model_key": "hermes2",
+  "expected_container_sha256": "bb740b2aa0d92d9873c1bccbeacc8a8373f8634f8d8dea45785ac3df61798681",
+  "reason": "The deferred Hermes GPU smoke job completed successfully. Admission follows infrastructure availability; no scored outputs were consulted.",
+  "sample_rule": "Reuse every original selected ID in original order. Fail if any Hermes prompt exceeds the original budget; do not resample or drop items.",
+  "generation_rule": "Use the complete unchanged parent generation settings and scorer; no training, prompt tuning, repairs or quality retries.",
+  "submission_rule": "Hermes-only execution in a separate upload directory. Existing two-model jobs and checkpoints retain their original execution identity."
+}

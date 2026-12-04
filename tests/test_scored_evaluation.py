@@ -15,8 +15,11 @@ import pytest
 from src.config import PROJECT_ROOT
 from src.evaluation.checkpoints import Journal, bind, exclusive, read_record
 from src.evaluation.execution_bundle import (
+    EXTENSION_FILES,
+    EXTENSION_SCHEMA,
     RUNNER_FILES,
     digest,
+    execution_models,
     package,
     read_json,
     read_rows,
@@ -234,13 +237,14 @@ def test_wall_budget_leaves_unseen_items(tmp_path):
 
 def populate(root, results, model_key, state="completed"):
     execution, manifest, directory = verify_execution(root)
-    model = next(m for m in manifest["models"] if m["key"] == model_key)
+    models = execution_models(execution, manifest, root)
+    model = next(m for m in models if m["key"] == model_key)
     target = results / execution["execution_id"] / model_key
     gate = {
         "execution_id": execution["execution_id"],
         "container_sha256": "c" * 64,
         "versions": {"synthetic": "test"},
-        "tokenization_sha256": {m["key"]: "t" * 64 for m in manifest["models"]},
+        "tokenization_sha256": {m["key"]: "t" * 64 for m in models},
     }
     bind(target / "runtime_gate.json", gate)
     request = request_binding(execution, manifest, model, gate)
@@ -421,3 +425,136 @@ def test_generation_classifies_eos_cap_and_deadline(monkeypatch, new_ids, elapse
     assert result["state"] == expected
     assert result["generation_seconds"] == elapsed
     assert result["first_generation_in_process"] is True and backend.first is False
+
+
+def extension_archive(bundled, tmp_path):
+    root, frozen, _, _ = bundled
+    project = tmp_path / "project"
+    for name in EXTENSION_FILES:
+        target = project / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(PROJECT_ROOT / name, target)
+    parent = read_json(frozen / "manifest.json")
+    protocol_path = project / "config/hermes_evaluation_extension.json"
+    protocol = read_json(protocol_path)
+    protocol["parent_freeze_id"] = parent["freeze_id"]
+    protocol_path.write_text(json_text(protocol))
+    tokenizer = project / "data/raw/evaluation_tokenizers/hermes2" / ("b" * 40)
+    tokenizer.mkdir(parents=True)
+    (tokenizer / "config.json").write_text("{}")
+    prompts = (frozen / "prompts-smollm2.jsonl").read_text()
+    extension = tmp_path / "extension"
+    extension.mkdir()
+    (extension / "prompts-hermes2.jsonl").write_text(prompts)
+    payload = {
+        "schema": "agent-evaluation-extension-v1",
+        "protocol": protocol,
+        "protocol_sha256": sha256(protocol_path),
+        "parent_freeze_id": parent["freeze_id"],
+        "selected_ids_sha256": digest(parent["selected_ids"]),
+        "generation_sha256": digest(parent["protocol"]["generation"]),
+        "selected_examples": 200,
+        "prompts_sha256": sha256(extension / "prompts-hermes2.jsonl"),
+        "model": {
+            "key": "hermes2",
+            "model_id": "synthetic/hermes2",
+            "revision": "b" * 40,
+            "files": {"config.json": sha256(tokenizer / "config.json")},
+        },
+    }
+    (extension / "manifest.json").write_text(
+        json_text({**payload, "extension_id": digest(payload)})
+    )
+    archive = tmp_path / "hermes.tar.gz"
+    receipt = package(frozen, archive, project, extension=extension)
+    with tarfile.open(archive) as stream:
+        assert not any(name.endswith("gold.jsonl") for name in stream.getnames())
+        stream.extractall(tmp_path / "hermes-unpacked", filter="data")
+    return tmp_path / "hermes-unpacked/agent-scored-evaluation", extension, receipt
+
+
+def test_hermes_extension_preserves_parent_and_scores_only_added_model(bundled, tmp_path):
+    old_root, frozen, receipt, _ = bundled
+    original_manifest = (frozen / "manifest.json").read_bytes()
+    root, _, added = extension_archive(bundled, tmp_path)
+    execution, parent, directory = verify_execution(root)
+    assert execution["schema"] == EXTENSION_SCHEMA
+    assert execution["execution_id"] != receipt["execution_id"]
+    assert execution["execution_id"] == added["execution_id"]
+    assert [m["key"] for m in execution_models(execution, parent, root)] == ["hermes2"]
+    assert [p["id"] for p in read_rows(directory / "prompts-hermes2.jsonl")] == parent[
+        "selected_ids"
+    ]
+    assert (frozen / "manifest.json").read_bytes() == original_manifest
+    assert verify_execution(old_root)[0]["execution_id"] == receipt["execution_id"]
+    results = tmp_path / "hermes-results"
+    populate(root, results, "hermes2")
+    report, cases = score(frozen, root, results)
+    assert report["execution_complete"] is True and report["comparison_ready"] is False
+    assert report["extension_id"] == execution["extension_id"]
+    assert report["models"][0]["accuracy"] == 1 and len(cases) == 200
+
+
+def test_extension_refuses_generation_or_sample_change(bundled, tmp_path):
+    _, frozen, _, _ = bundled
+    _, extension, _ = extension_archive(bundled, tmp_path)
+    manifest = read_json(extension / "manifest.json")
+    manifest["generation_sha256"] = digest({"max_new_tokens": 1})
+    manifest["extension_id"] = digest({k: v for k, v in manifest.items() if k != "extension_id"})
+    (extension / "manifest.json").write_text(json_text(manifest))
+    with pytest.raises(ValueError, match="extension binding"):
+        package(frozen, tmp_path / "bad.tar.gz", tmp_path / "project", extension=extension)
+
+
+def test_existing_sample_is_never_reselected_for_hermes():
+    from src.evaluation.hermes_extension import render_existing
+
+    class LongTokenizer:
+        def apply_chat_template(self, *_args, **_kwargs):
+            return "synthetic"
+
+        def __call__(self, *_args, **_kwargs):
+            return {"input_ids": [1] * 7681}
+
+    item = {"id": "synthetic", "messages": [{"role": "user", "content": "test"}], "tools": []}
+    with pytest.raises(ValueError, match="refusing to resample"):
+        render_existing(
+            [item],
+            LongTokenizer(),
+            {"template_kwargs": {}},
+            {"max_rendered_input_tokens": 7680, "context_tokens": 8192, "max_new_tokens": 512},
+        )
+
+
+def test_hermes_submit_defaults_to_one_model_and_rejects_parent_keys(bundled, tmp_path):
+    root, _, _ = extension_archive(bundled, tmp_path)
+    (root / "runtime_gate.json").write_text("{}")
+    bin_dir = tmp_path / "hermes-bin"
+    bin_dir.mkdir()
+    stub = bin_dir / "sbatch"
+    stub.write_text('#!/bin/bash\nprintf "%s\\n" "$@"\n')
+    stub.chmod(0o755)
+    env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}"}
+    command = ["bash", str(root / "scripts/hpc/submit_evaluation.sh"), "--test-only"]
+    result = subprocess.run(command, env=env, capture_output=True, text=True, check=True)
+    assert "--array=0-0%1" in result.stdout and result.stdout.splitlines()[-1] == "hermes2"
+    rejected = subprocess.run(command + ["smollm2"], env=env, capture_output=True, text=True)
+    assert rejected.returncode == 2 and "not in this frozen pilot" in rejected.stderr
+
+
+def test_hermes_runtime_requires_previously_validated_container(bundled, tmp_path, monkeypatch):
+    from src.evaluation import gpu_backend
+
+    root, _, _ = extension_archive(bundled, tmp_path)
+    execution, parent, directory = verify_execution(root)
+    image = parent["protocol"]["hpc_target"]["container"]
+    monkeypatch.setattr(gpu_backend, "versions", lambda manifest: {"synthetic": "test"})
+    monkeypatch.setattr(gpu_backend, "tokenizer_inputs", lambda *args: (None, None, "tokens"))
+    monkeypatch.setattr(gpu_backend, "sha256", lambda path: "different_container")
+    with pytest.raises(ValueError, match="container already validated"):
+        gpu_backend.validate_runtime(root, execution, parent, directory, image)
+    protocol = read_json(root / "config/hermes_evaluation_extension.json")
+    monkeypatch.setattr(gpu_backend, "sha256", lambda path: protocol["expected_container_sha256"])
+    gate = gpu_backend.validate_runtime(root, execution, parent, directory, image)
+    assert gate["container_sha256"] == protocol["expected_container_sha256"]
+    assert gate["tokenization_sha256"] == {"hermes2": "tokens"}
