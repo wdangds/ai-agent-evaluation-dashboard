@@ -99,3 +99,7 @@ Verify its success in GitHub and Prefect Cloud, the new run in Supabase, and tha
 ## Model evidence branch
 
 The same weekly clock now has an independent CPU-only model evidence job and Prefect flow. It replays the two-model deployment cohort and existing smoke observations; newly collected original reports can be imported separately without waiting for another GPU job. See [MODEL_PIPELINE.md](MODEL_PIPELINE.md) for the exact boundary, schema and collection commands. Scored GPU evaluation and automatic UVA queue polling remain pending.
+
+## Discovery and coverage branch
+
+The same Monday clock also runs `src.orchestration.catalog_flow`: bounded HF model/dataset discovery, explicit curated head checks, immutable metadata snapshots and Supabase publication. The dashboard's Discovery & coverage view combines those snapshots with imported scored results by exact revision. Metadata refreshes do not submit UVA jobs or download all weights; selected Slurm jobs own weight downloads. See [DISCOVERY_CATALOG.md](DISCOVERY_CATALOG.md) for status definitions, first schema initialization, limits and replay commands.

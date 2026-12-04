@@ -153,7 +153,7 @@ def test_model_view_and_real_dash_callback_show_evidence_not_accuracy(database, 
     assert "2 selected" in rendered
     assert "User transcription" in rendered
     assert "Hermes" in rendered and "deferred" in rendered
-    assert "Benchmark score" in rendered and "Pending" in rendered
+    assert "Scored evaluation" in rendered and "Evidence unavailable" in rendered
     assert "3.24 GiB" in rendered and "4.75 GiB" in rendered
     app = create_app(engine=database)
     refreshed = post_callback(app, "poll", [0, 0])
