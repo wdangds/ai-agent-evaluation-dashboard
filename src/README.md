@@ -22,6 +22,11 @@ Use `python -m src.<package>.<module>` from the repository root.
 | `evaluation.bfcl_scorer` | Hash-checked unmodified upstream Python matcher with explicit import wiring and project abstention rule |
 | `evaluation.validate_scorer` | Synthetic scorer/adapter validation before sample freeze |
 | `evaluation.frozen_bundle` | Atomic immutable artifacts and independent checksum/ID/quota verification |
+| `evaluation.execution_bundle` | Private reproducible HPC transfer archive; no gold, credentials or weights |
+| `evaluation.checkpoints` | Exclusive writers, atomic per-item journals and bounded resume attempts |
+| `evaluation.scored_runner` | Frozen execution validation, CPU runtime gate and resumable model orchestration |
+| `evaluation.gpu_backend` | Lazy pinned GPU inference, template/weight/runtime checks and budget outcomes |
+| `evaluation.score_results` | Local gold join, pinned scoring and explicit incomplete coverage |
 | `evaluation.model_bundle` | Validate the two-model deployment plan and collect pinned smoke evidence |
 | `evaluation.model_store` | Immutable model versions/bundles, atomic import and Supabase RLS checks |
 | `evaluation.model_pipeline` | CPU-only bundled evidence import into local PostgreSQL or Supabase |
