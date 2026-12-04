@@ -6,6 +6,7 @@ and manually transcribed observations remain distinguishable evidence types.
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from src.config import PROJECT_ROOT
@@ -128,6 +129,19 @@ def build_bundle(plan_path=DEFAULT_PLAN, reports_dir=DEFAULT_REPORTS):
             if status not in ("gpu_smoke_pass", "error"):
                 raise ValueError("Unknown GPU preflight status")
             if status == "gpu_smoke_pass":
+                model = row["model"]
+                if (
+                    result.get("template_kwargs") != model["template_kwargs"]
+                    or result.get("dtype") != "torch.bfloat16"
+                    or result.get("seed") != manifest["seed"]
+                    or result.get("max_new_tokens") != manifest["max_new_tokens"]
+                    or result.get("actual_parameters") != model["reported_parameters"]
+                    or not result.get("gpu")
+                    or not re.fullmatch(r"[0-9a-f]{64}", result.get("chat_template_sha256", ""))
+                ):
+                    raise ValueError(
+                        "Smoke pass runtime settings do not match the pinned preflight"
+                    )
                 tasks = result.get("tasks", [])
                 if len(tasks) != len(expected_tasks) or {t["id"] for t in tasks} != expected_tasks:
                     raise ValueError("Smoke pass must contain every development task exactly once")

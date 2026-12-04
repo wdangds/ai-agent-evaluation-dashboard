@@ -36,6 +36,13 @@ def original_report(tmp_path):
                 "model_id": row["model"]["model_id"],
                 "revision": row["model"]["revision"],
                 "status": "gpu_smoke_pass",
+                "template_kwargs": row["model"]["template_kwargs"],
+                "dtype": "torch.bfloat16",
+                "seed": 42,
+                "max_new_tokens": 128,
+                "actual_parameters": row["model"]["reported_parameters"],
+                "gpu": "NVIDIA RTX A6000",
+                "chat_template_sha256": "a" * 64,
                 "tasks": [
                     {"id": key, "output": '{"calls": []}'}
                     for key in ("dev_add", "dev_choose", "dev_no_tool")
@@ -69,13 +76,17 @@ def test_invalid_cohort_plan_rejected(tmp_path):
         build_bundle(path, tmp_path / "reports")
 
 
-@pytest.mark.parametrize("corruption", ["revision", "runner", "missing_task", "missing_output"])
+@pytest.mark.parametrize(
+    "corruption", ["revision", "runner", "missing_task", "missing_output", "runtime"]
+)
 def test_report_corruption_rejected_before_database(corruption, tmp_path):
     report, path = original_report(tmp_path)
     if corruption == "revision":
         report["models"][0]["revision"] = "f" * 40
     elif corruption == "runner":
         report["runner_sha256"] = "0" * 64
+    elif corruption == "runtime":
+        report["models"][0]["dtype"] = "torch.float16"
     elif corruption == "missing_task":
         report["models"][0]["tasks"].pop()
     else:

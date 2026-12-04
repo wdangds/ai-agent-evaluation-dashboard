@@ -4,7 +4,7 @@ December 4, 2026. The engineering pilot uses **SmolLM2-1.7B-Instruct** and **Gra
 
 `config/model_deployment_pilot.json` selects the cohort without changing the earlier three-model preflight manifest or invalidating its report hashes. The accepted evaluation policy still describes the originally proposed three-model scored pilot. A scored two-model experiment needs a new resolved protocol, with all shared examples and scoring bindings frozen before inference. The present bundle contains **no benchmark scores**.
 
-Verified locally on December 4: **86 tests passed**; Supabase publication and idempotent replay returned **1 bundle / 3 versions / 3 links**; all four model tables have RLS enabled; hosted read transactions report `transaction_read_only=on`. The CPU-only Prefect Cloud model flow completed successfully. Original report files have not yet been collected from UVA.
+Verified locally on December 4: **87 tests passed**; Supabase publication and idempotent replay returned **1 bundle / 3 versions / 3 links**; all four model tables have RLS enabled; hosted read transactions report `transaction_read_only=on`. The CPU-only Prefect Cloud model flow completed successfully. Original report files have not yet been collected from UVA.
 
 ## Implemented pipeline
 
@@ -21,7 +21,7 @@ flowchart LR
 
 The weekly model job is independent of dataset profiling. It validates/replays the committed observation evidence and stores one immutable bundle per content identity. It does not submit Slurm jobs, wait for the queue, download weights, train, or infer model accuracy. New remote HPC results require collection and explicit import; unattended UVA authentication/SSH/polling has not been configured.
 
-`src.evaluation.model_bundle` validates pinned cohort membership, revisions, preflight manifest/fixture/runner hashes, report mode/status and development-task completeness. One invalid file fails the bundle before database writes. Identical copied reports are deduplicated. JSON envelopes and task correctness are not scored by this importer.
+`src.evaluation.model_bundle` validates pinned cohort membership, revisions, preflight manifest/fixture/runner hashes, report mode/status, pinned runtime settings and development-task completeness. One invalid file fails the bundle before database writes. Identical copied reports are deduplicated. JSON envelopes and task correctness are not scored by this importer.
 
 Original report hash checks establish integrity against recorded inputs, not independent authentication of the reporting machine. Existing observations are explicitly marked **user transcription**, with `original_report_verified=false`. Original reports imported later remain distinguishable. Source report hashes and resource summaries are retained; private remote paths, prompts, generated text and credentials are omitted from the dashboard payload.
 

@@ -9,7 +9,7 @@
   "deferred_models": [
     "hermes2"
   ],
-  "tests_passed": 86,
+  "tests_passed": 87,
   "supabase_totals": {
     "model_pilot_bundles": 1,
     "model_pilot_versions": 3,
