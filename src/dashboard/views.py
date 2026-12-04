@@ -577,7 +577,7 @@ def methodology(snapshot):
 
 
 def model_overview(snapshot):
-    heading = section_header("Model deployment pilot", "Two models. One evidence pipeline.")
+    heading = section_header("Model development", "GPU smoke evidence")
     if snapshot.get("state") != "ready":
         return html.Div(
             [
@@ -620,7 +620,11 @@ def model_overview(snapshot):
                 f"{resources['peak_cuda_allocated_bytes'] / 1024**3:.2f} GiB"
                 if resources.get("peak_cuda_allocated_bytes") is not None
                 else "—",
-                "Pending",
+                {
+                    "evaluated": "Evaluated",
+                    "partially_evaluated": "Partially evaluated",
+                    "not_evaluated": "Not evaluated",
+                }.get(row.get("evaluation_status"), "Evidence unavailable"),
             ]
         )
     selected = sum(row["deployment_status"] == "selected" for row in snapshot["models"])
@@ -630,11 +634,11 @@ def model_overview(snapshot):
             html.Article(
                 [
                     html.Span(
-                        f"{selected} selected · scored evaluation pending", className="badge"
+                        f"{selected} selected in the historical deployment pilot", className="badge"
                     ),
                     html.H3("Checkpoints and development evidence"),
                     html.P(
-                        "GPU smoke checks establish that a checkpoint can load and generate. Benchmark accuracy remains pending; these observations are not ranked."
+                        "GPU smoke checks establish that a checkpoint can load and generate. Scored status comes from imported benchmark results; see Discovery & coverage for the expanded catalog and scores."
                     ),
                     table(
                         [
@@ -645,7 +649,7 @@ def model_overview(snapshot):
                             "Evidence",
                             "Slurm job",
                             "Peak GPU allocation",
-                            "Benchmark score",
+                            "Scored evaluation",
                         ],
                         rows,
                     ),
@@ -677,21 +681,23 @@ def model_overview(snapshot):
             ),
             html.Article(
                 [
-                    html.H3("Next: freeze and score the shared evaluation"),
+                    html.H3("Manual UVA evaluation, automatic status updates"),
                     html.Ol(
                         [
                             html.Li(
-                                "Collect the two original HPC reports together; importing them needs no new GPU allocation."
+                                "Review discovered candidates and prepare a pinned exploration or evaluation bundle."
                             ),
                             html.Li(
-                                "Finish eligibility and source reviews, freeze the common 200 BFCL examples, and validate the pinned scorer and prompted adapter."
+                                "Submit approved GPU jobs manually on UVA and export their completed reports."
                             ),
                             html.Li(
-                                "Submit one bundled Slurm array, record job IDs, and collect scored outputs after completion. Queue time stays outside the weekly import."
+                                "Import validated scored results into PostgreSQL. Model and dataset coverage updates on the next dashboard refresh."
                             ),
                         ]
                     ),
-                    html.P(f"Hermes is deferred: {snapshot['deferred_reason']}"),
+                    html.P(
+                        f"Historical pilot record — Hermes was deferred: {snapshot['deferred_reason']}"
+                    ),
                     html.P(
                         "This two-model engineering pilot supports pipeline deployment. Broader family comparisons require a larger reviewed cohort.",
                         className="muted",

@@ -1,0 +1,231 @@
+"""Bounded public metadata refresh. Model weights and dataset contents stay on approved paths."""
+
+import json
+import re
+from datetime import UTC, datetime
+
+import requests
+
+from src.config import PROJECT_ROOT
+from src.evaluation.execution_bundle import digest
+
+CONFIG = PROJECT_ROOT / "config/catalog_refresh.json"
+
+
+def revision(value):
+    return value if isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}", value) else None
+
+
+def entry(kind, repository, sha, *, origin, **metadata):
+    if kind not in {"model", "dataset"} or not repository or not revision(sha):
+        raise ValueError("Catalog entries require a repository and immutable revision")
+    identity = {"kind": kind, "repository": repository, "revision": sha}
+    return {**identity, "entry_id": digest(identity), "origins": [origin], **metadata}
+
+
+def card_dict(info):
+    value = getattr(info, "card_data", None)
+    return value.to_dict() if hasattr(value, "to_dict") else value or {}
+
+
+def dataset_record(info, origin):
+    card = card_dict(info)
+    return entry(
+        "dataset",
+        info.id,
+        info.sha,
+        origin=origin,
+        source_url=f"https://huggingface.co/datasets/{info.id}/tree/{info.sha}",
+        downloads=getattr(info, "downloads", None),
+        likes=getattr(info, "likes", None),
+        license_reported=card.get("license"),
+        access="gated" if getattr(info, "gated", False) else "public",
+        scope="Discovery candidate; purpose, terms, schema and reference quality need review.",
+        review_status="needs_review",
+    )
+
+
+def model_record(row, origin, config):
+    from src.models.discovery import screen_record
+
+    screen = screen_record(
+        row,
+        {
+            "min_total_parameters_inclusive": config["model_min_parameters"],
+            "max_total_parameters_inclusive": config["model_max_parameters"],
+        },
+    )
+    if screen["status"] == "outside_initial_cohort":
+        return None
+    return entry(
+        "model",
+        row["model_id"],
+        row["sha"],
+        origin=origin,
+        source_url=f"https://huggingface.co/{row['model_id']}/tree/{row['sha']}",
+        parameter_count_reported=row.get("parameter_count_reported"),
+        downloads=row.get("downloads"),
+        likes=row.get("likes"),
+        license_reported=row.get("license_reported"),
+        review_status=screen["status"],
+        reason_codes=screen["reason_codes"],
+        family_group="Unreviewed",
+        access="public" if row.get("private") is False and row.get("gated") is False else "unknown",
+        scope="Tool-use candidate; full eligibility review pending.",
+    )
+
+
+def curated_entries():
+    """Pinned engineering selections remain visible even when outside bounded search results."""
+    models = json.loads((PROJECT_ROOT / "config/model_exploration.json").read_text())["models"]
+    preflight = json.loads((PROJECT_ROOT / "config/pilot_preflight.json").read_text())["models"]
+    sources = json.loads((PROJECT_ROOT / "config/dataset_bundle.json").read_text())["sources"]
+    rows = []
+    for model in models + preflight:
+        rows.append(
+            entry(
+                "model",
+                model["model_id"],
+                model["revision"],
+                origin="reviewed_pin",
+                source_url=f"https://huggingface.co/{model['model_id']}/tree/{model['revision']}",
+                parameter_count_reported=model.get("reported_parameters"),
+                family_group=model.get("family_group", "Unreviewed"),
+                license_reported=model.get("license_declared"),
+                review_status="adapter_review_deferred"
+                if model.get("deferred_reason")
+                else "pinned_engineering_candidate",
+                scope=model.get(
+                    "deferred_reason",
+                    "Pinned engineering candidate; evaluation approval remains separate.",
+                ),
+            )
+        )
+    for source in sources:
+        repository = source["metadata_url"].split("/api/datasets/")[-1].split("/revision/")[0]
+        if source["source_key"] == "bfcl_github_v4":
+            repository = "github:ShishirPatil/gorilla/bfcl-v4"
+            url = f"https://github.com/ShishirPatil/gorilla/tree/{source['revision']}/berkeley-function-call-leaderboard/bfcl_eval/data"
+        else:
+            url = f"https://huggingface.co/datasets/{repository}/tree/{source['revision']}"
+        rows.append(
+            entry(
+                "dataset",
+                repository,
+                source["revision"],
+                origin="profile_pin",
+                source_url=url,
+                canonical_id=source["canonical_id"],
+                profile_source_key=source["source_key"],
+                review_status="profiling_selected" if source["units"] else "metadata_only",
+                scope=source.get(
+                    "metadata_only_reason", f"Selected for {source['purpose']} profiling."
+                ),
+                purpose=source["purpose"],
+            )
+        )
+    return rows
+
+
+def collect(config_path=CONFIG, *, api=None, get=None):
+    from huggingface_hub import HfApi
+
+    from src.models.discovery import collect_catalog, model_to_dict
+
+    config = json.loads(config_path.read_text())
+    if (
+        not 1 <= config["model_limit_per_query"] <= 200
+        or not 1 <= config["dataset_limit_per_query"] <= 100
+    ):
+        raise ValueError("Catalog query limits exceed bounded refresh policy")
+    api, get = api or HfApi(token=False), get or requests.get
+    observed = datetime.now(UTC)
+    rows, failures, queries = {}, [], []
+
+    def add(row):
+        if row is None:
+            return
+        old = rows.get(row["entry_id"])
+        rows[row["entry_id"]] = {
+            **(old or {}),
+            **row,
+            "origins": sorted(set((old or {}).get("origins", [])) | set(row["origins"])),
+        }
+
+    def failure(name, error):
+        failures.append({"query": name, "error_type": type(error).__name__})
+
+    found, observations, errors = collect_catalog(api, config["model_limit_per_query"])
+    for error in errors:
+        failures.append({"query": error["query"], "error_type": error["error_type"]})
+    queries.extend(
+        {k: v for k, v in row.items() if k not in {"records", "error"}} for row in observations
+    )
+    for row in found:
+        try:
+            add(model_record(row, "weekly_search", config))
+        except ValueError as error:
+            failure("model_revision_missing", error)
+    for term in config["dataset_search_terms"]:
+        count = 0
+        try:
+            for info in api.list_datasets(
+                search=term,
+                sort="last_modified",
+                limit=config["dataset_limit_per_query"],
+                expand=["sha", "downloads", "likes", "cardData", "gated"],
+            ):
+                count += 1
+                add(dataset_record(info, f"search:{term}"))
+        except Exception as error:
+            failure(f"datasets:{term}", error)
+        queries.append(
+            {
+                "dataset_search": term,
+                "returned": count,
+                "limit": config["dataset_limit_per_query"],
+                "reached_cap": count == config["dataset_limit_per_query"],
+            }
+        )
+    pins = curated_entries()
+    # Check current heads explicitly for curated repositories, independent of query rank.
+    for kind, repository in sorted({(r["kind"], r["repository"]) for r in pins}):
+        try:
+            if repository.startswith("github:"):
+                response = get(
+                    "https://api.github.com/repos/ShishirPatil/gorilla/commits/main", timeout=30
+                )
+                response.raise_for_status()
+                head = response.json()["sha"]
+                add(
+                    entry(
+                        "dataset",
+                        repository,
+                        head,
+                        origin="weekly_head",
+                        source_url=f"https://github.com/ShishirPatil/gorilla/tree/{head}/berkeley-function-call-leaderboard/bfcl_eval/data",
+                        review_status="needs_review",
+                        scope="Current upstream revision; selected profiling/evaluation pins remain unchanged.",
+                    )
+                )
+            elif kind == "model":
+                row = model_record(model_to_dict(api.model_info(repository)), "weekly_head", config)
+                add(row)
+            else:
+                add(dataset_record(api.dataset_info(repository), "weekly_head"))
+        except Exception as error:
+            failure(f"head:{kind}:{repository}", error)
+    for row in pins:
+        add(row)
+    payload = {
+        "schema": "agent-discovery-catalog-v1",
+        "run_id": observed.strftime("%Y%m%dT%H%M%S%fZ"),
+        "observed_at": observed.isoformat(),
+        "status": "partial" if failures else "complete",
+        "configuration_sha256": digest(config),
+        "queries": queries,
+        "failures": failures,
+        "records": sorted(rows.values(), key=lambda r: (r["kind"], r["repository"], r["revision"])),
+        "scope": "Bounded nonrandom discovery, not a census. Metadata only; no weights or dataset rows downloaded. Source pins never advance automatically.",
+    }
+    return {**payload, "report_sha256": digest(payload)}

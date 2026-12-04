@@ -9,7 +9,14 @@ from pathlib import Path
 from dash import Dash, Input, Output, State, dcc, html
 from dash.exceptions import PreventUpdate
 
-from src.dashboard.data import NAMES, filtered_units, load_model_snapshot, load_snapshot
+from src.dashboard.catalog import catalog_overview
+from src.dashboard.data import (
+    NAMES,
+    filtered_units,
+    load_catalog_snapshot,
+    load_model_snapshot,
+    load_snapshot,
+)
 from src.dashboard.views import (
     comparison_figure,
     comparison_table,
@@ -36,6 +43,7 @@ def layout():
         [
             dcc.Store(id="snapshot"),
             dcc.Store(id="model-snapshot"),
+            dcc.Store(id="catalog-snapshot"),
             dcc.Interval(id="poll", interval=60_000, n_intervals=0),
             dcc.Download(id="csv-download"),
             html.Header(
@@ -87,6 +95,12 @@ def layout():
                         parent_className="tab-container",
                         children=[
                             dcc.Tab(
+                                label="Discovery & coverage",
+                                value="catalog",
+                                className="nav-tab",
+                                selected_className="nav-tab-active",
+                            ),
+                            dcc.Tab(
                                 label="Dataset explorer",
                                 value="datasets",
                                 className="nav-tab",
@@ -105,7 +119,7 @@ def layout():
                                 selected_className="nav-tab-active",
                             ),
                             dcc.Tab(
-                                label="Model evaluations",
+                                label="GPU smoke evidence",
                                 value="models",
                                 className="nav-tab",
                                 selected_className="nav-tab-active",
@@ -253,6 +267,42 @@ def layout():
                     html.Section(id="pipeline-page", style={"display": "none"}),
                     html.Section(id="methodology-page", style={"display": "none"}),
                     html.Section(id="models-page", style={"display": "none"}),
+                    html.Section(
+                        [
+                            html.Div(
+                                [
+                                    dropdown(
+                                        "catalog-kind",
+                                        "Catalog",
+                                        [
+                                            {"label": "Models", "value": "model"},
+                                            {"label": "Datasets", "value": "dataset"},
+                                        ],
+                                        "model",
+                                    ),
+                                    dropdown(
+                                        "catalog-status",
+                                        "Scored evaluation",
+                                        [
+                                            {"label": "All statuses", "value": "all"},
+                                            {"label": "Not evaluated", "value": "not_evaluated"},
+                                            {
+                                                "label": "Partially evaluated",
+                                                "value": "partially_evaluated",
+                                            },
+                                            {"label": "Evaluated", "value": "evaluated"},
+                                            {"label": "Evidence unavailable", "value": "unknown"},
+                                        ],
+                                        "all",
+                                    ),
+                                ],
+                                className="filter-grid",
+                            ),
+                            html.Div(id="catalog-content"),
+                        ],
+                        id="catalog-page",
+                        style={"display": "none"},
+                    ),
                     html.Footer(
                         [
                             html.Strong("AGENT ATLAS"),
@@ -332,6 +382,7 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
     @app.callback(
         Output("snapshot", "data"),
         Output("model-snapshot", "data"),
+        Output("catalog-snapshot", "data"),
         Input("poll", "n_intervals"),
         Input("refresh", "n_clicks"),
     )
@@ -339,7 +390,17 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
         return (
             load_snapshot(engine, local_compose=local_compose, hosted=hosted),
             load_model_snapshot(engine, local_compose=local_compose, hosted=hosted),
+            load_catalog_snapshot(engine, local_compose=local_compose, hosted=hosted),
         )
+
+    @app.callback(
+        Output("catalog-content", "children"),
+        Input("catalog-snapshot", "data"),
+        Input("catalog-kind", "value"),
+        Input("catalog-status", "value"),
+    )
+    def render_catalog(snapshot, kind, status):
+        return catalog_overview(snapshot or {}, kind, status)
 
     @app.callback(Output("models-page", "children"), Input("model-snapshot", "data"))
     def render_models(snapshot):
@@ -409,14 +470,14 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
     @app.callback(
         *[
             Output(f"{page}-page", "style")
-            for page in ("datasets", "pipeline", "methodology", "models")
+            for page in ("datasets", "pipeline", "methodology", "models", "catalog")
         ],
         Input("view", "value"),
     )
     def switch_page(selected):
         return [
             {"display": "block" if selected == page else "none"}
-            for page in ("datasets", "pipeline", "methodology", "models")
+            for page in ("datasets", "pipeline", "methodology", "models", "catalog")
         ]
 
     @app.callback(

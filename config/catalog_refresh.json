@@ -1,0 +1,14 @@
+{
+  "catalog_id": "agent-discovery-v1",
+  "model_limit_per_query": 50,
+  "dataset_limit_per_query": 40,
+  "dataset_search_terms": ["tool", "function-calling", "agent", "BFCL", "ToolACE", "APIGen"],
+  "model_min_parameters": 500000000,
+  "model_max_parameters": 8000000000,
+  "evaluation_sources": [
+    {
+      "dataset_id": "github:ShishirPatil/gorilla/bfcl-v4",
+      "url_prefix": "https://raw.githubusercontent.com/ShishirPatil/gorilla/{revision}/berkeley-function-call-leaderboard/bfcl_eval/data/"
+    }
+  ]
+}

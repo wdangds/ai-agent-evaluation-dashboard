@@ -1,0 +1,23 @@
+{
+  "schema": "discovery-catalog-validation-v1",
+  "recorded_date": "2026-12-04",
+  "run_id": "20261204T180857772794Z",
+  "report_sha256": "e5a0cabfd7282fb27051adf702bb163a3b18899f245379db83ae7af0fbef6b83",
+  "status": "complete",
+  "entries": {
+    "dataset": 246,
+    "model": 420
+  },
+  "query_failures": 0,
+  "publication": "verified_supabase",
+  "rls": "verified_no_browser_policies",
+  "profiled_dataset_versions": 3,
+  "imported_scored_pairs": 0,
+  "evaluation_status_counts": {
+    "not_evaluated": 666
+  },
+  "local_tests_passed": 154,
+  "ruff": "passed",
+  "live_preview": "Verified model and dataset catalog selectors, counts and truthful evaluation markers against read-only Supabase.",
+  "scope": "Bounded public metadata discovery, not evaluation approval. No model weights, raw dataset rows or synthetic scored fixtures published."
+}

@@ -88,3 +88,37 @@ jobs:
           path: data/processed/model_pilot/
           if-no-files-found: warn
           retention-days: 30
+
+  discovery-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-orchestration.txt
+      - run: pip install -r requirements-orchestration.txt
+      - name: Refresh model and dataset metadata and publish revision coverage
+        env:
+          DATASET_DATABASE_URL: ${{ secrets.DATASET_DATABASE_URL }}
+          PREFECT_API_URL: ${{ secrets.PREFECT_API_URL }}
+          PREFECT_API_KEY: ${{ secrets.PREFECT_API_KEY }}
+          PREFECT_SERVER_ANALYTICS_ENABLED: 'false'
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+        shell: bash
+        run: |
+          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
+          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          pipeline_target=none
+          if [[ -n "${DATASET_DATABASE_URL:-}" ]]; then pipeline_target=hosted; fi
+          python -m src.orchestration.catalog_flow --target "$pipeline_target"
+      - name: Preserve discovery metadata and query coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-catalog-${{ github.run_id }}
+          path: data/processed/discovery_catalog/
+          if-no-files-found: warn
+          retention-days: 30

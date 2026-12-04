@@ -180,14 +180,56 @@ def summary(snapshot):
 
 
 def load_model_snapshot(engine=None, *, local_compose=False, hosted=False):
+    import json
+
+    from src.catalog.coverage import annotate, scored_coverage
+    from src.catalog.discovery import CONFIG, entry
     from src.evaluation.model_store import read_snapshot as read_models
 
     try:
-        return read_models(
+        selected_engine = engine if engine is not None else dashboard_engine(local_compose, hosted)
+        snapshot = read_models(selected_engine)
+        if snapshot.get("state") == "ready":
+            with selected_engine.connect() as connection:
+                evidence = scored_coverage(connection, json.loads(CONFIG.read_text()))
+            statuses = {
+                (r["repository"], r["revision"]): r["evaluation_status"]
+                for r in annotate(
+                    [
+                        entry(
+                            "model",
+                            row["model"]["model_id"],
+                            row["model"]["revision"],
+                            origin="smoke_evidence",
+                        )
+                        for row in snapshot["models"]
+                    ],
+                    evidence,
+                    None,
+                )
+                if r["kind"] == "model"
+            }
+            for row in snapshot["models"]:
+                row["evaluation_status"] = statuses[
+                    (row["model"]["model_id"], row["model"]["revision"])
+                ]
+        return snapshot
+    except Exception:
+        return {
+            "state": "unavailable",
+            "message": "Model evidence is unavailable. Run the model bundle import, then refresh.",
+        }
+
+
+def load_catalog_snapshot(engine=None, *, local_compose=False, hosted=False):
+    from src.catalog.coverage import read_snapshot as read_catalog
+
+    try:
+        return read_catalog(
             engine if engine is not None else dashboard_engine(local_compose, hosted)
         )
     except Exception:
         return {
             "state": "unavailable",
-            "message": "Model evidence is unavailable. Run the model bundle import, then refresh.",
+            "message": "The discovery catalog is unavailable. Check its weekly refresh and database schema.",
         }
