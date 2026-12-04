@@ -17,6 +17,8 @@ from src.dashboard.data import (
     load_model_snapshot,
     load_snapshot,
 )
+from src.dashboard.performance import layout as performance_layout
+from src.dashboard.performance import register_callbacks as register_performance_callbacks
 from src.dashboard.views import (
     comparison_figure,
     comparison_table,
@@ -94,6 +96,12 @@ def layout():
                         className="nav-tabs",
                         parent_className="tab-container",
                         children=[
+                            dcc.Tab(
+                                label="Performance",
+                                value="performance",
+                                className="nav-tab",
+                                selected_className="nav-tab-active",
+                            ),
                             dcc.Tab(
                                 label="Discovery & coverage",
                                 value="catalog",
@@ -268,6 +276,9 @@ def layout():
                     html.Section(id="methodology-page", style={"display": "none"}),
                     html.Section(id="models-page", style={"display": "none"}),
                     html.Section(
+                        performance_layout(), id="performance-page", style={"display": "none"}
+                    ),
+                    html.Section(
                         [
                             html.Div(
                                 [
@@ -378,6 +389,7 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
     app = Dash(__name__, assets_folder=str(Path(__file__).parent / "assets"))
     app.title = "Agent Atlas · Dataset Explorer"
     app.layout = layout
+    register_performance_callbacks(app)
 
     @app.callback(
         Output("snapshot", "data"),
@@ -470,14 +482,14 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
     @app.callback(
         *[
             Output(f"{page}-page", "style")
-            for page in ("datasets", "pipeline", "methodology", "models", "catalog")
+            for page in ("datasets", "pipeline", "methodology", "models", "catalog", "performance")
         ],
         Input("view", "value"),
     )
     def switch_page(selected):
         return [
             {"display": "block" if selected == page else "none"}
-            for page in ("datasets", "pipeline", "methodology", "models", "catalog")
+            for page in ("datasets", "pipeline", "methodology", "models", "catalog", "performance")
         ]
 
     @app.callback(

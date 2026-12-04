@@ -40,6 +40,7 @@ Use `python -m src.<package>.<module>` from the repository root.
 | `models.discovery` | Multi-query metadata catalog, preliminary screen, query provenance and revision registry; full evaluation approval remains pending |
 | `catalog.discovery`, `catalog.pipeline`, `catalog.store` | Bounded weekly model/dataset metadata, immutable snapshots and transactional PostgreSQL publication |
 | `catalog.coverage`, `dashboard.catalog` | Read-only exact-revision scored coverage, profiling markers, metadata history and searchable tables |
+| `dashboard.performance` | Empty/populated scatter and task heatmap views, count-weighted accuracy, comparable ranks and click details |
 | `orchestration.catalog_flow` | Independent Prefect metadata refresh and publication retries; no UVA queue access |
 | `models.exploration` | Bounded pinned small-model shortlist, tokenizer/config checks and reproducible UVA transfer bundle |
 | `evaluation.exploration` | CPU runtime gate and resumable synthetic GPU checks for the exploration cohort |

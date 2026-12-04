@@ -7,6 +7,7 @@ from sqlalchemy import inspect, select
 
 from src.catalog.discovery import CONFIG, curated_entries, entry, revision
 from src.catalog.store import entries, runs
+from src.evaluation.execution_bundle import digest
 from src.evaluation.result_store import collections, models
 
 
@@ -68,6 +69,23 @@ def scored_coverage(connection, config):
             "collection_id": report["collection_id"],
             "scorer_id": report.get("scorer_id"),
             "categories": report["sample"].get("categories", []),
+            "category_metrics": summary.get("categories", {}),
+            "protocol_id": digest(
+                {
+                    "scorer_id": report.get("scorer_id"),
+                    "scoring_code_sha256": report.get("scoring_code_sha256"),
+                    "generation": report["sample"].get("generation"),
+                    "scorer_bindings": report["sample"].get("scorer_bindings"),
+                    "common_runtime": report.get("common_runtime"),
+                }
+            ),
+            "protocol_verified": bool(
+                report.get("scorer_id")
+                and report.get("scoring_code_sha256")
+                and report["sample"].get("generation")
+                and report["sample"].get("scorer_bindings")
+                and report.get("common_runtime")
+            ),
         }
         if old is None or (edge["complete"], captured) > (old["complete"], old["captured_cases"]):
             edges[key] = edge
