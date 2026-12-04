@@ -55,8 +55,6 @@ def scored_coverage(connection, config):
         )
         if not complete and not captured:
             continue
-        key = (model_id, sha, *dataset, report["freeze_id"], report.get("scorer_id"))
-        old = edges.get(key)
         edge = {
             "model_id": model_id,
             "model_revision": sha,
@@ -87,6 +85,15 @@ def scored_coverage(connection, config):
                 and report.get("common_runtime")
             ),
         }
+        key = (
+            model_id,
+            sha,
+            *dataset,
+            report["freeze_id"],
+            report.get("scorer_id"),
+            edge["protocol_id"],
+        )
+        old = edges.get(key)
         if old is None or (edge["complete"], captured) > (old["complete"], old["captured_cases"]):
             edges[key] = edge
     return list(edges.values())
