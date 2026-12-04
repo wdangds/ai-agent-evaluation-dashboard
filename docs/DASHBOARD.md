@@ -48,11 +48,33 @@ Queries choose the newest `completed` or `completed_with_findings` run by the pi
 
 Database imports are lazy, and PostgreSQL connections set read-only transactions, an eight-second connection timeout and an eight-second statement timeout. Queries perform no DDL or ingestion. Driver errors, credentials and private artifact paths are not exposed in browser payloads. An empty initialized database and an unavailable/uninitialized database have distinct messages. A failed refresh shows the connection state; it does not silently substitute local sample data.
 
-## Deployment boundary
+## Render deployment
 
-The existing Dockerfile runs `gunicorn src.app:server --bind 0.0.0.0:$PORT`. For a hosted web process, set `DATABASE_URL` to its reachable PostgreSQL connection with provider-required TLS settings. Do not use `--local-compose` in Render. For a host-side Gunicorn process only, `DASHBOARD_LOCAL_COMPOSE=1` enables the local mapping.
+The application logic stays in `src/app.py`. The root `app.py` re-exports the same Dash `app` and Flask `server`, so both `gunicorn app:server` and `gunicorn src.app:server` work when launched from the repository root. `app:server` means “import the Python module app, then serve its server attribute”; the Dash object itself is not the WSGI target. Gunicorn is already pinned in `requirements.txt`.
 
-`/healthz` is process liveness only; it does not claim database or pipeline health. Supabase publication and a full Prefect Cloud refresh are verified. The weekly GitHub workflow is active and its first manually triggered hosted run passed. The first scheduled Monday execution and Render deployment remain unverified. The UI labels that boundary explicitly. Supabase's pooler ignored session-startup read-only options in testing; the hosted connection therefore additionally enforces psycopg's per-transaction read-only setting, verified with `SHOW transaction_read_only`.
+For your existing GitHub-connected **Python** Render Web Service, use:
+
+| Setting | Value |
+|---|---|
+| Branch | `main` |
+| Root Directory | Leave empty (repository root) |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `gunicorn app:server --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120` |
+| Health Check Path | `/healthz` |
+| `DASHBOARD_DATABASE_TARGET` environment variable | `hosted` |
+| `DATASET_DATABASE_URL` environment variable | Your private Supabase PostgreSQL Session pooler URI; retain `sslmode=require` |
+
+Copy the database URI from your private local configuration directly into Render's Environment settings, never into GitHub code, build commands, logs or chat. Supabase API keys do not replace the PostgreSQL URI. GitHub Actions secrets are not automatically available to Render. Remove/disable `DASHBOARD_LOCAL_COMPOSE` if it is set; Render must connect directly to Supabase rather than a local Docker database. Keep the root directory empty: setting it to `src` breaks package imports and omits root configuration files.
+
+`.python-version` requests the latest Python 3.12 patch on Render, matching the major/minor version used in Docker and CI. Remove an incompatible `PYTHON_VERSION` service override if present, because Render gives that environment variable precedence. If you specify `PYTHON_VERSION` manually instead, Render requires a full released patch version.
+
+After saving Settings/Environment, choose **Manual Deploy → Deploy latest commit** if the service does not redeploy automatically. A deployment that reports `No module named app` must use the new commit containing root `app.py`, or use the existing `src.app:server` path. A green `/healthz` only establishes that the web process is alive. Open Dataset explorer and Model evaluations to verify that both read Supabase; database errors are displayed safely instead of exposing credentials.
+
+`render.yaml` supplies equivalent Python/free-plan settings for a **new Blueprint** deployment, with the database URI entered privately during setup (`sync: false`). Adding this YAML does not automatically reconfigure an existing manually created service. Do not create a second service merely to apply these settings. [Render Flask deployment](https://render.com/docs/deploy-flask), [Blueprint specification](https://render.com/docs/blueprint-spec), [Python version selection](https://render.com/docs/python-version).
+
+If your existing Render service uses **Docker**, keep the repository root and let the Dockerfile run `gunicorn src.app:server`; there is no Python build/start command to set. Supply the same two hosted environment variables. Do not use `--local-compose` on Render. For a host-side Gunicorn process only, `DASHBOARD_LOCAL_COMPOSE=1` enables the local mapping.
+
+The root entry point and actual Gunicorn worker startup are verified locally. Render's live deployment remains unverified until its public service URL is checked. Supabase's pooler ignored session-startup read-only options in testing; the hosted connection additionally enforces psycopg's per-transaction read-only setting.
 
 ## Verification
 
