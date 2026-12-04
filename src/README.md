@@ -38,6 +38,8 @@ Use `python -m src.<package>.<module>` from the repository root.
 | `orchestration.model_flow` | Independent Prefect model evidence import; no GPU queue waiting |
 | `orchestration.github_setup` | Configure encrypted repository secrets using stdin, without logging credentials |
 | `models.discovery` | Multi-query metadata catalog, preliminary screen, query provenance and revision registry; full evaluation approval remains pending |
+| `models.exploration` | Bounded pinned small-model shortlist, tokenizer/config checks and reproducible UVA transfer bundle |
+| `evaluation.exploration` | CPU runtime gate and resumable synthetic GPU checks for the exploration cohort |
 | `models.evidence` | Cache public cards/configs/file inventories at pinned SHAs; optional shortlist license texts |
 | `models.lineage` | Fetch missing declared parent metadata; preserve inaccessible references |
 | `models.review` | Family graph, artifact/cohort triage, evidence exports and balanced review queue |

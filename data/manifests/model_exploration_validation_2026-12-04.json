@@ -1,0 +1,139 @@
+{
+  "archive_bytes": 23095001,
+  "archive_filename": "small-model-exploration-upload.tar.gz",
+  "archive_sha256": "5cdc6f7f1fd3cd4e9e15b1559797743aa553d81a4f359e18f87e92dd2833af28",
+  "benchmark_approved": false,
+  "deferred_candidates": [
+    {
+      "key": "danube3_05b",
+      "reason": "Official chat template rejects system messages required by the common synthetic adapter; separate adapter review needed."
+    }
+  ],
+  "existing_smoke_evidence_scope": "The two prior GPU smoke jobs are user-supplied historical evidence, not reruns under the new exploration binding.",
+  "exploration_id": "ab3c235b57e863069604e89fd2e15bb2cd20f24acc30f6699709f8123554cb94",
+  "families": {
+    "Danube": 1,
+    "Granite": 2,
+    "MiniCPM": 1,
+    "Nanbeige": 1,
+    "Phi": 1,
+    "Qwen": 2,
+    "SmolLM": 2
+  },
+  "models": [
+    {
+      "family_group": "SmolLM",
+      "key": "smollm2",
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "native_config_class": "transformers.models.llama.configuration_llama.LlamaConfig",
+      "previous_smoke_job_id": "23876228",
+      "reported_parameters": 1711376384,
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "status": "cpu_template_ready_gpu_check_pending"
+    },
+    {
+      "family_group": "Granite",
+      "key": "granite33",
+      "model_id": "ibm-granite/granite-3.3-2b-instruct",
+      "native_config_class": "transformers.models.granite.configuration_granite.GraniteConfig",
+      "previous_smoke_job_id": "23877201",
+      "reported_parameters": 2533539840,
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "status": "cpu_template_ready_gpu_check_pending"
+    },
+    {
+      "family_group": "Qwen",
+      "key": "qwen25_15b",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "native_config_class": "transformers.models.qwen2.configuration_qwen2.Qwen2Config",
+      "previous_smoke_job_id": null,
+      "reported_parameters": 1543714304,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "status": "cpu_template_ready_gpu_check_pending"
+    },
+    {
+      "family_group": "Qwen",
+      "key": "qwen3_06b",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "native_config_class": "transformers.models.qwen3.configuration_qwen3.Qwen3Config",
+      "previous_smoke_job_id": null,
+      "reported_parameters": 751632384,
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "status": "cpu_template_ready_gpu_check_pending"
+    },
+    {
+      "family_group": "Phi",
+      "key": "phi35_mini",
+      "model_id": "microsoft/Phi-3.5-mini-instruct",
+      "native_config_class": "transformers.models.phi3.configuration_phi3.Phi3Config",
+      "previous_smoke_job_id": null,
+      "reported_parameters": 3821079552,
+      "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+      "status": "cpu_template_ready_gpu_check_pending"
+    },
+    {
+      "family_group": "SmolLM",
+      "key": "smollm3",
+      "model_id": "HuggingFaceTB/SmolLM3-3B",
+      "native_config_class": "transformers.models.smollm3.configuration_smollm3.SmolLM3Config",
+      "previous_smoke_job_id": null,
+      "reported_parameters": 3075098624,
+      "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+      "status": "cpu_template_ready_gpu_check_pending"
+    },
+    {
+      "family_group": "Granite",
+      "key": "granite41",
+      "model_id": "ibm-granite/granite-4.1-3b",
+      "native_config_class": "transformers.models.granite.configuration_granite.GraniteConfig",
+      "previous_smoke_job_id": null,
+      "reported_parameters": 3402836480,
+      "revision": "c0650403e44e78ec0262dab1c90914c65b196c4e",
+      "status": "cpu_template_ready_gpu_check_pending"
+    },
+    {
+      "family_group": "Danube",
+      "key": "danube_18b",
+      "model_id": "h2oai/h2o-danube-1.8b-chat",
+      "native_config_class": "transformers.models.mistral.configuration_mistral.MistralConfig",
+      "previous_smoke_job_id": null,
+      "reported_parameters": 1831201280,
+      "revision": "ff4789b36ed0875184b8c67697e434dbd63bb04f",
+      "status": "cpu_template_ready_gpu_check_pending"
+    },
+    {
+      "family_group": "Nanbeige",
+      "key": "nanbeige41",
+      "model_id": "Nanbeige/Nanbeige4.1-3B",
+      "native_config_class": "transformers.models.llama.configuration_llama.LlamaConfig",
+      "previous_smoke_job_id": null,
+      "reported_parameters": 3933637120,
+      "revision": "9c4555c37921c0982af8fffeee1e0a6e6b953c4f",
+      "status": "cpu_template_ready_gpu_check_pending"
+    },
+    {
+      "family_group": "MiniCPM",
+      "key": "minicpm5_1b",
+      "model_id": "openbmb/MiniCPM5-1B",
+      "native_config_class": "transformers.models.llama.configuration_llama.LlamaConfig",
+      "previous_smoke_job_id": null,
+      "reported_parameters": 1080632832,
+      "revision": "ac83f813ba7da263c51a9f3ec37c2072597e54af",
+      "status": "cpu_template_ready_gpu_check_pending"
+    }
+  ],
+  "new_gpu_checks": 8,
+  "preparation_failures": [],
+  "prepared_models": 10,
+  "purpose": "CPU metadata/template preparation and local validation only; no new UVA GPU jobs submitted by this preparation.",
+  "recorded_date": "2026-12-04",
+  "schema": "small-model-exploration-validation-v1",
+  "validation": {
+    "local_weights_downloaded": false,
+    "new_gpu_checks_run": 0,
+    "offline_replay_archive_sha256_match": true,
+    "pytest_passed": 147,
+    "ruff_check": "passed",
+    "ruff_format_check": "passed"
+  }
+}
