@@ -57,3 +57,7 @@ The existing Dockerfile runs `gunicorn src.app:server --bind 0.0.0.0:$PORT`. For
 ## Verification
 
 `tests/test_dashboard.py` exercises isolated bundle selection, failed-run history, SELECT-only queries, missing/incomplete database handling, unknown metrics, reference semantics and Dash callback HTTP responses, including CSV filtering. Live local PostgreSQL checks verify the bundle totals and `transaction_read_only=on`. Browser checks cover the responsive layout and core interactions. No scored model results are implied by this verification.
+
+## Model deployment view
+
+The Model evaluations tab reads the model evidence tables independently of dataset availability. It shows two selected checkpoints and deferred Hermes, pinned revisions, family labels, smoke status, evidence provenance, Slurm IDs and observed memory. Benchmark scores stay Pending. Import once with `python -m src.evaluation.model_pipeline --target hosted --init-db`; see [MODEL_PIPELINE.md](MODEL_PIPELINE.md).

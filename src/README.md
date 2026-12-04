@@ -16,6 +16,10 @@ Use `python -m src.<package>.<module>` from the repository root.
 | `datasets.profile_database` | Load a saved whole-bundle report, route a host connection to local Compose and verify persisted profile links |
 | `datasets.hosted_database` | Private Supabase/Neon connection, additive Supabase RLS migration, saved-bundle publication and read-only verification |
 | `orchestration.dataset_flow` | Prefect tasks for bundle checks, extraction/profiling, database replay/retries and latest-complete publication |
+| `evaluation.model_bundle` | Validate the two-model deployment plan and collect pinned smoke evidence |
+| `evaluation.model_store` | Immutable model versions/bundles, atomic import and Supabase RLS checks |
+| `evaluation.model_pipeline` | CPU-only bundled evidence import into local PostgreSQL or Supabase |
+| `orchestration.model_flow` | Independent Prefect model evidence import; no GPU queue waiting |
 | `orchestration.github_setup` | Configure encrypted repository secrets using stdin, without logging credentials |
 | `models.discovery` | Multi-query metadata catalog, preliminary screen, query provenance and revision registry; full evaluation approval remains pending |
 | `models.evidence` | Cache public cards/configs/file inventories at pinned SHAs; optional shortlist license texts |

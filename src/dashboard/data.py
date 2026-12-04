@@ -177,3 +177,17 @@ def summary(snapshot):
         "rows": sum(unit["metrics"].get("rows_seen", 0) for unit in units),
         "review": sum(unit.get("status") == "needs_review" for unit in units),
     }
+
+
+def load_model_snapshot(engine=None, *, local_compose=False, hosted=False):
+    from src.evaluation.model_store import read_snapshot as read_models
+
+    try:
+        return read_models(
+            engine if engine is not None else dashboard_engine(local_compose, hosted)
+        )
+    except Exception:
+        return {
+            "state": "unavailable",
+            "message": "Model evidence is unavailable. Run the model bundle import, then refresh.",
+        }

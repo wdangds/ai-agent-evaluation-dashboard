@@ -95,3 +95,7 @@ gh run list --workflow dataset-profiles.yml --repo wdangds/ai-agent-evaluation-d
 ```
 
 Verify its success in GitHub and Prefect Cloud, the new run in Supabase, and that Dash displays it. The workflow retains report evidence for 30 days and serializes overlapping runs. Without a database secret it generates reports only; without Cloud secrets it uses a temporary local Prefect API, so run states are not retained in your Cloud workspace. GitHub scheduling is best effort and runs the default branch. [Prefect workflow documentation](https://www.prefect.io/docs/v3/how-to-guides/workflows/write-and-run), [GitHub scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
+## Model evidence branch
+
+The same weekly clock now has an independent CPU-only model evidence job and Prefect flow. It replays the two-model deployment cohort and existing smoke observations; newly collected original reports can be imported separately without waiting for another GPU job. See [MODEL_PIPELINE.md](MODEL_PIPELINE.md) for the exact boundary, schema and collection commands. Scored GPU evaluation and automatic UVA queue polling remain pending.

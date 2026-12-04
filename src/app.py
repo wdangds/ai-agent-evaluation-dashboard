@@ -9,12 +9,12 @@ from pathlib import Path
 from dash import Dash, Input, Output, State, dcc, html
 from dash.exceptions import PreventUpdate
 
-from src.dashboard.data import NAMES, filtered_units, load_snapshot
+from src.dashboard.data import NAMES, filtered_units, load_model_snapshot, load_snapshot
 from src.dashboard.views import (
     comparison_figure,
     comparison_table,
     methodology,
-    models_empty,
+    model_overview,
     overview,
     pipeline_details,
     profile_details,
@@ -35,6 +35,7 @@ def layout():
     return html.Div(
         [
             dcc.Store(id="snapshot"),
+            dcc.Store(id="model-snapshot"),
             dcc.Interval(id="poll", interval=60_000, n_intervals=0),
             dcc.Download(id="csv-download"),
             html.Header(
@@ -251,7 +252,7 @@ def layout():
                     ),
                     html.Section(id="pipeline-page", style={"display": "none"}),
                     html.Section(id="methodology-page", style={"display": "none"}),
-                    html.Section(models_empty(), id="models-page", style={"display": "none"}),
+                    html.Section(id="models-page", style={"display": "none"}),
                     html.Footer(
                         [
                             html.Strong("AGENT ATLAS"),
@@ -329,10 +330,20 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
     app.layout = layout
 
     @app.callback(
-        Output("snapshot", "data"), Input("poll", "n_intervals"), Input("refresh", "n_clicks")
+        Output("snapshot", "data"),
+        Output("model-snapshot", "data"),
+        Input("poll", "n_intervals"),
+        Input("refresh", "n_clicks"),
     )
     def refresh(_poll, _clicks):
-        return load_snapshot(engine, local_compose=local_compose, hosted=hosted)
+        return (
+            load_snapshot(engine, local_compose=local_compose, hosted=hosted),
+            load_model_snapshot(engine, local_compose=local_compose, hosted=hosted),
+        )
+
+    @app.callback(Output("models-page", "children"), Input("model-snapshot", "data"))
+    def render_models(snapshot):
+        return model_overview(snapshot or {})
 
     @app.callback(
         Output("overview", "children"),

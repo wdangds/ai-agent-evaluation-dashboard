@@ -5,13 +5,13 @@ A data engineering project with two connected goals:
 1. Evaluate moderate-size Hugging Face models on agent tasks and function/tool calling using UVA HPC.
 2. Discover, verify, profile, and document datasets for those tasks, including their coverage and limitations.
 
-The Dash dashboard now reads PostgreSQL to show dataset profiles, validation findings, pinned sources, and pipeline history. Model evaluations have an explicitly pending page until scored results exist. **The dashboard reads local PostgreSQL or Supabase; Render web deployment remains pending.** See the [dashboard runbook](docs/DASHBOARD.md).
+The Dash dashboard now reads PostgreSQL to show dataset profiles, validation findings, pinned sources, and pipeline history. The model view shows a two-model deployment pilot, pinned checkpoints and development evidence; benchmark scores remain pending. **The dashboard reads local PostgreSQL or Supabase; Render web deployment remains pending.** See the [dashboard runbook](docs/DASHBOARD.md).
 
 Read [the eligibility rules and pilot protocol](docs/EVALUATION_PROTOCOL.md) for the initial research design. The rules are accepted; discovery performs a preliminary metadata screen, while full eligibility approval remains pending. See [model cohort expansion](docs/MODEL_COHORT.md) for the full-study design and [the completed candidate review](docs/MODEL_REVIEW.md) for evidence-backed family mapping and the next-stage queue.
 
 See [the audit and ordered checklist](docs/ROADMAP.md), [the target architecture](docs/ARCHITECTURE.md), and [UVA HPC findings](docs/HPC.md).
 
-Current development status: SmolLM2 and Granite have passed synthetic GPU smoke checks on UVA; Hermes/Mistral 7B is pending. These are infrastructure checks, not benchmark scores. The [dataset bundle pipeline](docs/DATASET_PIPELINE.md) profiles BFCL, ToolACE and Glaive together, retaining metadata-only sources separately. On December 4, 2026, the complete Prefect flow successfully refreshed these profiles and published them to Supabase. See the [orchestration runbook](docs/ORCHESTRATION.md) and [generated statistical report](docs/DATASET_PROFILE_REPORT.md).
+Current development status: SmolLM2 and Granite have passed synthetic GPU smoke checks on UVA; Hermes/Mistral 7B is deferred due to queue time. See the [two-model evidence pipeline](docs/MODEL_PIPELINE.md) for bundled collection, validation, database import and dashboard steps. These are infrastructure checks, not benchmark scores. The [dataset bundle pipeline](docs/DATASET_PIPELINE.md) profiles BFCL, ToolACE and Glaive together, retaining metadata-only sources separately. On December 4, 2026, the complete Prefect flow successfully refreshed these profiles and published them to Supabase. See the [orchestration runbook](docs/ORCHESTRATION.md) and [generated statistical report](docs/DATASET_PROFILE_REPORT.md).
 
 ## What this project does
 
@@ -60,9 +60,9 @@ Old `python src/find_new_benchmarks.py` and similar script commands remain avail
 
 PostgreSQL with SQLAlchemy and psycopg 3. The seven legacy metadata tables are defined in [src/db.py](src/db.py). Four additive profiling tables are defined by [migration 001](migrations/001_dataset_profiles.sql) and [profile_store.py](src/datasets/profile_store.py): migration history, pipeline runs, immutable profile versions and run/profile links. See [the schema documentation](docs/database_schema.dbml).
 
-The loader creates missing tables, then loads records transactionally. **`create_all()` does not migrate existing tables.** Back up any existing database and compare it with the schema before using the refactored pipeline. Versioned migrations and model/evaluation/profile tables are still required. The exploratory notebook uses `to_sql(if_exists="replace")`; use the Python loader for repeatable ingestion.
+The loader creates missing tables, then loads records transactionally. **`create_all()` does not migrate existing tables.** Back up any existing database and compare it with the schema before using the refactored pipeline. Profile and model evidence migrations are additive and checksum-recorded; scored evaluation job/result tables remain pending. The exploratory notebook uses `to_sql(if_exists="replace")`; use the Python loader for repeatable ingestion.
 
-Recommended deployment: local PostgreSQL in Docker, hosted PostgreSQL in Neon, and Dash on Render. Supabase is also PostgreSQL and can use the same SQLAlchemy interface with its provided connection settings. Keep weights, full datasets, and large prediction artifacts outside the database. See the hosting notes in [architecture](docs/ARCHITECTURE.md).
+Current storage uses local PostgreSQL in Docker and hosted PostgreSQL in Supabase. Dash deployment on Render remains pending; Neon is an alternative supported connection provider. Keep weights, full datasets, and large prediction artifacts outside the database. See the hosting notes in [architecture](docs/ARCHITECTURE.md).
 
 ## Running this yourself
 
