@@ -27,12 +27,8 @@ def artifact_id(kind, repository, revision):
     return digest({"kind": kind, "repository": repository, "revision": revision})
 
 
-def short_name(repository):
-    return repository.rsplit("/", 1)[-1]
-
-
 def artifact_label(repository, revision):
-    return f"{short_name(repository)} · {revision[:8]}"
+    return f"{repository} · {revision[:12]}"
 
 
 def measurement_rows(snapshot, task="overall", protocol="all"):
@@ -642,7 +638,7 @@ def register_callbacks(app):
         protocol = protocol or "all"
         count = len(measurement_rows(snapshot, task, protocol))
         note = (
-            f"{count} completed scored pair(s) available for this task/protocol. Charts update when validated results are imported."
+            f"{count} completed scored measurement(s) available for this task/protocol. Charts update when validated results are imported."
             if count
             else "Awaiting completed scored results. These are live analytical placeholders; no example scores or rankings are shown."
         )

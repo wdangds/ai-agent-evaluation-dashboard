@@ -16,7 +16,7 @@ from src.dashboard.performance import (
     ranking_table,
     scatter_figure,
 )
-from src.evaluation.result_store import collections
+from src.evaluation.result_store import collections, models
 from tests.test_catalog import imported
 from tests.test_dashboard import encoded, post_callback
 
@@ -95,7 +95,7 @@ def test_empty_placeholders_have_no_fake_points_scores_or_ranks():
         assert figure.layout.yaxis.range == (-3, 103)
     matrix = matrix_figure(data, [key("model", "org/model-a")], [key("dataset", "org/dataset-a")])
     assert len(matrix.data) == 0
-    assert matrix.layout.xaxis.ticktext == ("dataset-a · aaaaaaaa",)
+    assert matrix.layout.xaxis.ticktext == ("org/dataset-a · aaaaaaaaaaaa",)
     assert "No task ranking" in encoded(ranking_table(data, [], [], "overall", "all"))
     unavailable = deepcopy(data)
     unavailable["evaluation_evidence_state"] = "unavailable"
@@ -210,11 +210,19 @@ def test_database_coverage_exposes_metrics_and_separates_generation_protocols():
         assert first["protocol_verified"]
         assert "category_metrics" in first
         with engine.begin() as connection:
-            report["sample"]["generation"]["max_new_tokens"] = 128
-            connection.execute(collections.update().values(report=report))
+            alternate = dict(connection.execute(select(collections)).mappings().one())
+            alternate["collection_id"] = "alternate"
+            alternate["report"] = deepcopy(report)
+            alternate["report"]["collection_id"] = "alternate"
+            alternate["report"]["sample"]["generation"]["max_new_tokens"] = 128
+            connection.execute(collections.insert().values(alternate))
+            model = dict(connection.execute(select(models)).mappings().one())
+            connection.execute(models.insert().values({**model, "collection_id": "alternate"}))
         with engine.connect() as connection:
-            second = scored_coverage(connection, {"evaluation_sources": []})[0]
-        assert first["protocol_id"] != second["protocol_id"]
+            variants = scored_coverage(connection, {"evaluation_sources": []})
+        assert len(variants) == 2
+        assert first["protocol_id"] in {row["protocol_id"] for row in variants}
+        assert len({row["protocol_id"] for row in variants}) == 2
     finally:
         engine.dispose()
 
