@@ -33,9 +33,7 @@ def catalog_overview(snapshot, kind="model", status="all"):
                 "completed": row["completed_counterparts"]
                 if row["completed_counterparts"] is not None
                 else "Unknown",
-                "previous": "Yes — current revision needs its own evaluation"
-                if row["evaluated_other_revision"]
-                else "—",
+                "previous": "Yes" if row["evaluated_other_revision"] else "—",
                 "size": round(parameters / 1e9, 3) if parameters else None,
                 "family": row.get("family_group", "Unreviewed"),
                 "profile": row["profile_status"].replace("_", " ").capitalize(),
@@ -80,6 +78,7 @@ def catalog_overview(snapshot, kind="model", status="all"):
             r["captured_cases"],
             f"{r['accuracy']:.1%}" if r["accuracy"] is not None else "Pending",
             r["freeze_id"][:12],
+            r.get("scorer_id") or "Unknown",
         ]
         for r in snapshot.get("coverage", [])
     ]
@@ -152,6 +151,7 @@ def catalog_overview(snapshot, kind="model", status="all"):
                             "Captured cases",
                             "Accuracy",
                             "Frozen sample",
+                            "Scorer",
                         ],
                         coverage_rows,
                     )
