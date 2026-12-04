@@ -1,0 +1,28 @@
+{
+  "actual_benchmark_cases_inserted": 0,
+  "cohort_id": "three-checkpoint-bfcl-pilot-v1",
+  "dashboard_scored_view": "pending_actual_results_and_integration",
+  "expected_cases": 600,
+  "freeze_id": "f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c",
+  "hermes_archive_sha256": "6a484b67fcff1eb36defe780ac5c5052d3548a18715291eb6b45294b52a8db05",
+  "local_postgresql_schema": "initialized_empty",
+  "migration_sha256": {
+    "005_scored_results.sql": "43f143f1e73f34823775cc6a8f7a8267edaf2c2aaccf8a4f31f13bc102878444",
+    "006_supabase_scored_results_rls.sql": "ffbb504deef298ac37ca3085c8e223065789b4f51048d995b73ce7e05a628cc3"
+  },
+  "models": 3,
+  "original_two_model_archive_sha256": "393a17b1c28683578a53581cae26725d49e52e464e3c97d00c61eab661dac37a",
+  "prefect_flow": "agent-scored-results-collection",
+  "prefect_schedule": "manual_after_results_return",
+  "real_returned_archive_collection_tested": false,
+  "reported_slurm_arrays": [
+    "23918736",
+    "23919346"
+  ],
+  "status": "collection_pipeline_ready_awaiting_returned_results",
+  "style_checks_passed": true,
+  "supabase_browser_policies": 0,
+  "supabase_rls_tables_verified": 5,
+  "supabase_schema": "initialized_empty",
+  "tests_passed": 141
+}

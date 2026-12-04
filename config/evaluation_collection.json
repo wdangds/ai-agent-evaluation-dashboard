@@ -1,0 +1,21 @@
+{
+  "cohort_id": "three-checkpoint-bfcl-pilot-v1",
+  "freeze_id": "f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c",
+  "frozen_directory": "data/processed/evaluation/f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c",
+  "expected_model_keys": ["smollm2", "granite33", "hermes2"],
+  "executions": [
+    {
+      "execution_id": "2b38ac41fc5304756be4f700ce4c0ca39db710be54be76d4915ce21451abc531",
+      "execution_root": "data/processed/evaluation/upload/agent-scored-evaluation",
+      "model_keys": ["smollm2", "granite33"],
+      "slurm_array_job_id": "23918736"
+    },
+    {
+      "execution_id": "a89f0a4fc0a36621bb261a119be7067c208cd5445a9dc8fb00b2134c60058822",
+      "execution_root": "data/processed/evaluation/hermes-upload/agent-scored-evaluation",
+      "model_keys": ["hermes2"],
+      "slurm_array_job_id": "23919346"
+    }
+  ],
+  "job_observation": "User reported both arrays PENDING on 2026-12-04; this is a historical observation, not live scheduler polling."
+}

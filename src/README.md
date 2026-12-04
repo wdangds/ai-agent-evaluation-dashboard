@@ -28,6 +28,10 @@ Use `python -m src.<package>.<module>` from the repository root.
 | `evaluation.scored_runner` | Frozen execution validation, CPU runtime gate and resumable model orchestration |
 | `evaluation.gpu_backend` | Lazy pinned GPU inference, template/weight/runtime checks and budget outcomes |
 | `evaluation.score_results` | Local gold join, pinned scoring and explicit incomplete coverage |
+| `evaluation.collection` | Verify returned archives and reconcile the full three-model cohort |
+| `evaluation.result_store` | Transactional scored sample/collection/model/case storage with fixed-denominator validation |
+| `evaluation.result_pipeline` | Private local/hosted database publication and empty-schema preparation |
+| `orchestration.evaluation_flow` | CPU collection/scoring, database retry and complete-pointer promotion; no GPU waiting |
 | `evaluation.model_bundle` | Validate the two-model deployment plan and collect pinned smoke evidence |
 | `evaluation.model_store` | Immutable model versions/bundles, atomic import and Supabase RLS checks |
 | `evaluation.model_pipeline` | CPU-only bundled evidence import into local PostgreSQL or Supabase |
