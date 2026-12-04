@@ -97,6 +97,8 @@ Alternatively, start just the database with `docker compose up -d db`, then run 
 
 ### Dashboard / Render entry point
 
+The root `app.py` exports the WSGI `server` for Render’s `app:server` setting; the implementation stays in `src/app.py`. Leave Render’s Root Directory empty. See the [exact service and Supabase environment settings](docs/DASHBOARD.md#render-deployment). `render.yaml` is an optional Blueprint for a new service.
+
 ```bash
 # Mac/host terminal, with the existing Compose database running:
 .venv/bin/python -m src.app --local-compose
@@ -105,7 +107,7 @@ python -m src.app
 # Read the verified Supabase bundle using private DATASET_DATABASE_URL:
 python -m src.app --hosted
 # Render/Docker uses:
-gunicorn src.app:server --bind 0.0.0.0:$PORT
+gunicorn app:server --bind 0.0.0.0:$PORT
 ```
 
 Open [localhost:8050](http://localhost:8050). The explorer supports dataset/purpose/status filters, charts, profile details and a filtered CSV download. It reads one complete stored bundle and refreshes from PostgreSQL every minute. It never runs profiling, migrations or GPU jobs from web requests. See [startup, database loading and troubleshooting](docs/DASHBOARD.md).

@@ -33,7 +33,7 @@ Use `python -m src.<package>.<module>` from the repository root.
 | `dashboard.views` | Dataset comparisons, provenance, pipeline evidence and measurement definitions |
 | `assets/dashboard.css` | Responsive dashboard styling |
 
-Top-level scripts with the old names are compatibility wrappers. Keep business logic in the packages. Imports must not connect to a database, invoke an API, create directories, or change schema.
+The root `app.py` re-exports `src.app.server` for Render/Gunicorn; application code and assets remain in `src`. Top-level scripts with the old names are compatibility wrappers. Keep business logic in the packages. Imports must not connect to a database, invoke an API, create directories, or change schema.
 
 Keep raw observations immutable and derived outputs reproducible. Human review edits are an exception: preserve/back them up and eventually move decisions into a durable review-history table. `create_all()` creates missing tables but does not migrate existing schemas. Use the loader rather than the exploratory notebook's table replacement cells for recurring ingestion.
 

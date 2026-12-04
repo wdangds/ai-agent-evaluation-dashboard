@@ -14,6 +14,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
-      - run: ruff check src tests
-      - run: ruff format --check src tests
+      - run: ruff check app.py src tests
+      - run: ruff format --check app.py src tests
       - run: python -m pytest -v
