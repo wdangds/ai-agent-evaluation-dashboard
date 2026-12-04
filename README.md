@@ -5,7 +5,7 @@ A data engineering project with two connected goals:
 1. Evaluate moderate-size Hugging Face models on agent tasks and function/tool calling using UVA HPC.
 2. Discover, verify, profile, and document datasets for those tasks, including their coverage and limitations.
 
-The Dash dashboard now reads PostgreSQL to show dataset profiles, validation findings, pinned sources, and pipeline history. Model evaluations have an explicitly pending page until scored results exist. **The dashboard works locally; hosted deployment remains pending.** See the [dashboard runbook](docs/DASHBOARD.md).
+The Dash dashboard now reads PostgreSQL to show dataset profiles, validation findings, pinned sources, and pipeline history. Model evaluations have an explicitly pending page until scored results exist. **The dashboard reads local PostgreSQL or Supabase; Render web deployment remains pending.** See the [dashboard runbook](docs/DASHBOARD.md).
 
 Read [the eligibility rules and pilot protocol](docs/EVALUATION_PROTOCOL.md) for the initial research design. The rules are accepted; discovery performs a preliminary metadata screen, while full eligibility approval remains pending. See [model cohort expansion](docs/MODEL_COHORT.md) for the full-study design and [the completed candidate review](docs/MODEL_REVIEW.md) for evidence-backed family mapping and the next-stage queue.
 
@@ -17,7 +17,7 @@ Current development status: SmolLM2 and Granite have passed synthetic GPU smoke 
 
 The existing pipeline discovers model and dataset repositories on Hugging Face, normalizes dataset metadata into related tables, loads PostgreSQL, enriches dataset cards, and supports human review of benchmark identities. Model weights can be downloaded at a pinned revision.
 
-Dataset discovery is intentionally broader than the final evaluation suite. A repository matching a search term or carrying a Hugging Face benchmark tag is a **candidate**, not proof of agent relevance, quality, or official authorship. A pinned subset now has computed content profiles and a database-backed dataset explorer; scored HPC evaluation, training and deployment of weekly orchestration remain on the checklist.
+Dataset discovery is intentionally broader than the final evaluation suite. A repository matching a search term or carrying a Hugging Face benchmark tag is a **candidate**, not proof of agent relevance, quality, or official authorship. A pinned subset now has computed content profiles and a database-backed dataset explorer; scored HPC evaluation, training, broader catalog coverage and Render deployment remain on the checklist.
 
 ## Data sources
 
@@ -110,7 +110,7 @@ gunicorn src.app:server --bind 0.0.0.0:$PORT
 
 Open [localhost:8050](http://localhost:8050). The explorer supports dataset/purpose/status filters, charts, profile details and a filtered CSV download. It reads one complete stored bundle and refreshes from PostgreSQL every minute. It never runs profiling, migrations or GPU jobs from web requests. See [startup, database loading and troubleshooting](docs/DASHBOARD.md).
 
-The Docker command starts Gunicorn and honors Render's `PORT`. Supabase database publication and manual Prefect Cloud flow execution are verified. Render deployment and activation of the weekly GitHub workflow remain pending; see [ORCHESTRATION.md](docs/ORCHESTRATION.md).
+The Docker command starts Gunicorn and honors Render's `PORT`. Supabase database publication and manual Prefect Cloud flow execution are verified. The weekly GitHub workflow is active and its first hosted run passed; Render deployment remains pending. See [ORCHESTRATION.md](docs/ORCHESTRATION.md).
 
 ### Tests
 
@@ -155,7 +155,7 @@ docs/                    audit, roadmap, architecture, HPC notes, DBML
 
 ## Limitations
 
-The original folder audit on December 3, 2026 found 299 dataset candidates (all unreviewed) and 13 discovered model records. Expanded model-discovery counts are discussed in `docs/MODEL_COHORT.md`; metadata records do not establish evaluation eligibility. Two synthetic GPU smoke checks and a three-dataset content-profiling bundle are demonstrated, including a complete online Prefect refresh into Supabase. There are still no scored model benchmark results or training runs. Broad dataset catalog expansion, Render deployment and activation of the weekly GitHub workflow remain pending.
+The original folder audit on December 3, 2026 found 299 dataset candidates (all unreviewed) and 13 discovered model records. Expanded model-discovery counts are discussed in `docs/MODEL_COHORT.md`; metadata records do not establish evaluation eligibility. Two synthetic GPU smoke checks and a three-dataset content-profiling bundle are demonstrated, including a complete online Prefect refresh into Supabase. There are still no scored model benchmark results or training runs. Broad dataset catalog expansion and Render deployment remain pending. The Monday 07:17 UTC GitHub/Prefect refresh is active and its manual verification passed.
 
 Model discovery now collects across size strata, popular and recent listings, and tool/instruction keywords; it records reported size/license/base-model evidence without approving evaluation. Agent relevance, verification of reported parameters, architecture/runtime support, license terms, memory requirements, and evaluation scheduling for new revisions remain pending. A provisional 0.5–8B parameter scope is a project design choice, not a UVA policy limit.
 

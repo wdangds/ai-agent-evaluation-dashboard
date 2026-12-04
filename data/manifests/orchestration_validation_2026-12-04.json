@@ -1,0 +1,51 @@
+{
+  "scope": "Supabase dataset profiling, Prefect Cloud orchestration, and weekly GitHub activation",
+  "verified_on": "2026-12-04",
+  "implementation_pr": "https://github.com/wdangds/ai-agent-evaluation-dashboard/pull/1",
+  "implementation_commit": "da3a85cbc2658965e1b3bb0c3f16157f8690b099",
+  "github_workflow": {
+    "state": "active",
+    "cron": "17 7 * * 1",
+    "timezone": "UTC",
+    "first_manual_run": "https://github.com/wdangds/ai-agent-evaluation-dashboard/actions/runs/47277151696",
+    "conclusion": "success",
+    "elapsed_seconds": 89,
+    "report_artifact_bytes": 10220999,
+    "retention_days": 30,
+    "first_scheduled_monday_run_observed": false,
+    "configured_secret_names": ["DATASET_DATABASE_URL", "PREFECT_API_URL", "PREFECT_API_KEY"]
+  },
+  "prefect_cloud": {
+    "full_online_local_runner": "Completed",
+    "saved_report_replay": "Completed",
+    "github_hosted_runner": "Completed",
+    "credential_values_in_flow_parameters": false
+  },
+  "supabase": {
+    "latest_run_id": "20261204T055352697263Z",
+    "profile_runs": 3,
+    "profile_versions": 6,
+    "run_profile_links": 18,
+    "profiled_datasets": 3,
+    "profiled_files": 6,
+    "rows_scanned_per_run": 125300,
+    "profile_tables_with_rls_enabled": 4,
+    "anonymous_api_http_status": 200,
+    "anonymous_profile_rows_visible": 0,
+    "dashboard_transaction_read_only": "on"
+  },
+  "checks": {
+    "project_tests_passed": 76,
+    "isolated_release_tests_passed": 76,
+    "github_ci": "passed",
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "release_credential_scan": "passed"
+  },
+  "remaining_work": [
+    "Observe the first scheduled Monday run",
+    "Expand and review the broader dataset catalog",
+    "Deploy the Dash web service to Render",
+    "Run official scored model evaluation on UVA HPC"
+  ]
+}

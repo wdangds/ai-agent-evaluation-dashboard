@@ -29,7 +29,7 @@ flowchart TD
     FLOW --> COLLECT
 ```
 
-The current implementation covers Hub discovery, normalization, metadata loading, card enrichment, manual benchmark review, model downloading, and a pinned HF/GitHub dataset profiling bundle with transactional profile storage. The Dash explorer reads those stored profiles and source evidence from local PostgreSQL or Supabase; see [DASHBOARD.md](DASHBOARD.md). A complete Prefect Cloud flow refreshed source APIs, profiled the bundle and published Supabase successfully on December 4, 2026. A weekly/manual GitHub trigger is prepared locally but not deployed. Scored model evaluation, a general HPC bridge and Render web hosting remain planned. See [ORCHESTRATION.md](ORCHESTRATION.md).
+The current implementation covers Hub discovery, normalization, metadata loading, card enrichment, manual benchmark review, model downloading, and a pinned HF/GitHub dataset profiling bundle with transactional profile storage. The Dash explorer reads those stored profiles and source evidence from local PostgreSQL or Supabase; see [DASHBOARD.md](DASHBOARD.md). A complete Prefect Cloud flow refreshed source APIs, profiled the bundle and published Supabase successfully on December 4, 2026. The weekly/manual GitHub trigger is active on the default branch; its first hosted run passed and published a third bundle run to Supabase. Scored model evaluation, a general HPC bridge and Render web hosting remain planned. See [ORCHESTRATION.md](ORCHESTRATION.md).
 
 ## Keep the two research outputs distinct
 
