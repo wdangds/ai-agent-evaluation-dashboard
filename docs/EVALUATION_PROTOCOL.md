@@ -1,5 +1,7 @@
 # Eligibility rules and evaluation protocol v0.1
 
+The active two-model baseline amendment and completed CPU preparation are documented in [EVALUATION_PREPARATION.md](EVALUATION_PREPARATION.md) and `config/pilot_evaluation.json` (v0.2). The three-model proposal below is retained as the historical v0.1 design.
+
 Defined December 3, 2026. This document sets the initial project policy and pilot design. Numerical budgets are project choices, not UVA allocation limits. The policy is recorded in `config/evaluation_policy.json`; the user has accepted the rules, and discovery performs a preliminary size/access/metadata screen only; full eligibility checks are not yet enforced. No model or dataset is approved just because this document exists.
 
 For expansion beyond the three-model pipeline pilot, see [MODEL_COHORT.md](MODEL_COHORT.md): target 30–60 reviewed checkpoints with family/size diversity. The counts below describe the original local snapshot before expanded discovery.

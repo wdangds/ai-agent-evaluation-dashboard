@@ -1,5 +1,6 @@
 # Project documentation
 
+- [EVALUATION_PREPARATION.md](EVALUATION_PREPARATION.md): completed two-model protocol amendment, deterministic shared 200-example freeze, pinned upstream matcher, synthetic validation and CPU replay commands.
 - [MODEL_PIPELINE.md](MODEL_PIPELINE.md): two-model deployment plan, validated smoke evidence bundle, additive model tables, weekly import and original HPC report collection.
 - [MODEL_REVIEW.md](MODEL_REVIEW.md): completed metadata review of 758 candidates, family mapping, deferrals, evidence and the 48-model next-stage queue.
 - [MODEL_COHORT.md](MODEL_COHORT.md): expanded API discovery, diverse full-study cohort design, and limits of model-count-based validity claims.

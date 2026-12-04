@@ -43,7 +43,12 @@
     }
   ],
   "source_relationship": "Author-associated sources for one canonical benchmark; exact version/file equivalence is unverified. Do not count these as two independent benchmarks.",
-  "pilot_categories_proposed": ["simple_python", "multiple", "parallel", "irrelevance"],
+  "pilot_categories_proposed": [
+    "simple_python",
+    "multiple",
+    "parallel",
+    "irrelevance"
+  ],
   "pilot_selection": {
     "examples_per_category": 50,
     "seed": 42,
@@ -58,5 +63,6 @@
     "Keep publisher-reported and locally computed statistics separate; mark sample/full coverage.",
     "Bind the official evaluator and test JSON syntax, response schema and tool semantics independently.",
     "Freeze the shared 200-example manifest after eligibility/context checks and before inspecting model outputs."
-  ]
+  ],
+  "historical_record_note": "Original planning record. Implemented profiling uses config/dataset_bundle.json; active two-model scoring preparation uses config/pilot_evaluation.json and docs/EVALUATION_PREPARATION.md."
 }

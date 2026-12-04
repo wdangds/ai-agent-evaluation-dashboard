@@ -17,3 +17,5 @@ Run `python -m pytest -q` from the repository root after installing `requirement
 Profile pipeline and saved-bundle tests cover replay/rollback, source gates, malformed inputs and cache integrity; see `docs/DATASET_PIPELINE.md`. Hosted automation and official model scoring still need integration checks. The original class-template member/fact CSVs are retained for reference but are not project test data.
 
 `test_model_pipeline.py` covers cohort pins, bad report rejection, evidence provenance, duplicate reports, transactional/idempotent replay, retained original reports and actual model dashboard callbacks. It does not require a GPU or score the synthetic smoke tasks.
+
+`test_evaluation_preparation.py` checks synthetic scoring cases, strict output parsing, deterministic shared selection, context exclusions, deduplication/quotas, gold separation, immutable artifact replay/tampering, failed-pointer preservation and upstream source integrity. It runs offline without Transformers, weights or GPU access.

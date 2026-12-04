@@ -1,0 +1,4 @@
+# Isolated CPU preparation/scoring environment; no torch or model weights.
+# Tokenizer/chat-template versions match the successful UVA preflight.
+-r requirements-preflight.txt
+requests==2.34.2

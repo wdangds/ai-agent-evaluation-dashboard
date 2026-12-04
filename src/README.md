@@ -16,6 +16,12 @@ Use `python -m src.<package>.<module>` from the repository root.
 | `datasets.profile_database` | Load a saved whole-bundle report, route a host connection to local Compose and verify persisted profile links |
 | `datasets.hosted_database` | Private Supabase/Neon connection, additive Supabase RLS migration, saved-bundle publication and read-only verification |
 | `orchestration.dataset_flow` | Prefect tasks for bundle checks, extraction/profiling, database replay/retries and latest-complete publication |
+| `evaluation.prepare` | CPU-only model/source review, shared-tokenizer context checks and immutable evaluation freeze |
+| `evaluation.sampling` | Deterministic cross-model pool, exact duplicate handling and category-balanced selection |
+| `evaluation.adapter` | Versioned prompted JSON interface and strict response parsing; no tool execution |
+| `evaluation.bfcl_scorer` | Hash-checked unmodified upstream Python matcher with explicit import wiring and project abstention rule |
+| `evaluation.validate_scorer` | Synthetic scorer/adapter validation before sample freeze |
+| `evaluation.frozen_bundle` | Atomic immutable artifacts and independent checksum/ID/quota verification |
 | `evaluation.model_bundle` | Validate the two-model deployment plan and collect pinned smoke evidence |
 | `evaluation.model_store` | Immutable model versions/bundles, atomic import and Supabase RLS checks |
 | `evaluation.model_pipeline` | CPU-only bundled evidence import into local PostgreSQL or Supabase |

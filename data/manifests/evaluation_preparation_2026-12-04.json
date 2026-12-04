@@ -1,0 +1,45 @@
+{
+  "date_local": "2026-12-04",
+  "purpose": "CPU preparation proof; not model benchmark results.",
+  "protocol_id": "agent-tool-eval-two-model-v0.2",
+  "freeze_id": "f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c",
+  "source_revision": "f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+  "model_revisions": {
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct": "31b70e2e869a7173562077fd711b654946d38674",
+    "ibm-granite/granite-3.3-2b-instruct": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+  },
+  "selection": {
+    "candidate_rows": 1040,
+    "eligible_by_category": {
+      "irrelevance": 240,
+      "multiple": 200,
+      "parallel": 200,
+      "simple_python": 400
+    },
+    "eligible_rows": 1040,
+    "exclusions_by_reason": {},
+    "max_selected_input_tokens": {
+      "granite33": 781,
+      "smollm2": 780
+    },
+    "planned_generations": 400,
+    "selected_by_category": {
+      "irrelevance": 50,
+      "multiple": 50,
+      "parallel": 50,
+      "simple_python": 50
+    },
+    "selected_rows": 200,
+    "source_rows": 1040
+  },
+  "scorer_cases_passed": 27,
+  "scorer_cases_total": 27,
+  "tests_passed": 104,
+  "offline_replay": "Two unchanged offline runs reused the exact same immutable identity and selected IDs",
+  "model_weights_downloaded": 0,
+  "gpu_jobs_submitted": 0,
+  "model_generations_performed": 0,
+  "scored_model_accuracy": null,
+  "abstention_rule": "Only syntactically valid strict calls=[] earns credit. Malformed or text-only output fails; unlike the upstream permissive decoder-failure rule.",
+  "artifact_paths": "Private local data/processed/evaluation/<freeze_id>; raw content not published."
+}

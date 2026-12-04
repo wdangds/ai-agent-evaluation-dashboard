@@ -1,0 +1,8 @@
+Berkeley Function Calling Leaderboard (BFCL)
+Source: ShishirPatil/gorilla, Berkeley Sky Computing Lab.
+Authors listed upstream: Huanzhi Mao and Shishir Patil.
+Pinned revision: f7cf7359b7ac615a0b294831c5ba2bc95ee4a000.
+The three Python source files are unmodified. See LICENSE and PROVENANCE.json.
+The project-specific CPU import wiring, strict JSON adapter and stricter
+abstention rule live separately in src/evaluation; these are not an official
+BFCL leaderboard implementation or score.
