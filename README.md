@@ -5,9 +5,11 @@ A data engineering project with two connected goals:
 1. Evaluate moderate-size Hugging Face models on agent tasks and function/tool calling using UVA HPC.
 2. Discover, verify, profile, and document datasets for those tasks, including their coverage and limitations.
 
-The Dash dashboard now reads PostgreSQL to show dataset profiles, validation findings, pinned sources, and pipeline history. The model view shows a two-model deployment pilot, pinned checkpoints and development evidence; benchmark scores remain pending. **The dashboard reads local PostgreSQL or Supabase; Render web deployment remains pending.** See the [dashboard runbook](docs/DASHBOARD.md).
+The Dash dashboard now reads PostgreSQL to show dataset profiles, validation findings, pinned sources, and pipeline history. The model view shows a two-model deployment pilot, pinned checkpoints and development evidence; benchmark scores remain pending. **The [live Render dashboard](https://ai-agent-evaluation-dashboard-dio8.onrender.com/) reads Supabase successfully.** See the [dashboard runbook](docs/DASHBOARD.md).
 
 Read [the eligibility rules and pilot protocol](docs/EVALUATION_PROTOCOL.md) for the initial research design. The rules are accepted; discovery performs a preliminary metadata screen, while full eligibility approval remains pending. See [model cohort expansion](docs/MODEL_COHORT.md) for the full-study design and [the completed candidate review](docs/MODEL_REVIEW.md) for evidence-backed family mapping and the next-stage queue.
+
+The [two-model evaluation preparation](docs/EVALUATION_PREPARATION.md) now freezes 200 shared BFCL examples and validates the scorer/adapter on 27 synthetic cases; scored model inference remains pending.
 
 See [the audit and ordered checklist](docs/ROADMAP.md), [the target architecture](docs/ARCHITECTURE.md), and [UVA HPC findings](docs/HPC.md).
 

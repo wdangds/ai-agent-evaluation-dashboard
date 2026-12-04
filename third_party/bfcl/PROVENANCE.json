@@ -1,0 +1,27 @@
+{
+  "repository": "ShishirPatil/gorilla",
+  "revision": "f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+  "license": "Apache-2.0",
+  "files": {
+    "ast_checker.py": {
+      "sha256": "2aae7a68461a8f76c0be3894c8901b66b56967a1989d3ab066051e3fb97f1538",
+      "upstream_path": "berkeley-function-call-leaderboard/bfcl_eval/eval_checker/ast_eval/ast_checker.py",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/ast_eval/ast_checker.py"
+    },
+    "enums.py": {
+      "sha256": "2182becfa2a1d071ee1db30db593b4758c6bf866aa12d2d4b8daf09175ea518a",
+      "upstream_path": "berkeley-function-call-leaderboard/bfcl_eval/constants/enums.py",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/constants/enums.py"
+    },
+    "type_mappings.py": {
+      "sha256": "1702fb67afbe2c492608e58e2b7d02e46381f50166b47f3c952f76e34c7cd3bd",
+      "upstream_path": "berkeley-function-call-leaderboard/bfcl_eval/constants/type_mappings.py",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/constants/type_mappings.py"
+    },
+    "LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/LICENSE"
+    }
+  }
+}

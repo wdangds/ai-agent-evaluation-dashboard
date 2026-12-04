@@ -1,0 +1,1256 @@
+{
+  "purpose": "Synthetic scorer/adapter development only; disjoint from BFCL tasks.",
+  "cases": [
+    {
+      "id": "single_correct",
+      "item": {
+        "category": "simple_python",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+      "expected_passed": true,
+      "expected_parseable": true
+    },
+    {
+      "id": "wrong_tool",
+      "item": {
+        "category": "simple_python",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"subtract\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "wrong_argument",
+      "item": {
+        "category": "simple_python",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 7, \"b\": 3}}]}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "missing_required",
+      "item": {
+        "category": "simple_python",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 2}}]}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "extra_argument",
+      "item": {
+        "category": "simple_python",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3, \"c\": 4}}]}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "boolean_is_not_integer",
+      "item": {
+        "category": "simple_python",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": true, \"b\": 3}}]}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "no_call_on_required",
+      "item": {
+        "category": "simple_python",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": []}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "selection_correct",
+      "item": {
+        "category": "multiple",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          },
+          {
+            "name": "weather",
+            "description": "Look up weather.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "weather": {
+              "city": [
+                "Boston"
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"weather\", \"arguments\": {\"city\": \"Boston\"}}]}",
+      "expected_passed": true,
+      "expected_parseable": true
+    },
+    {
+      "id": "upstream_string_normalization",
+      "item": {
+        "category": "multiple",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          },
+          {
+            "name": "weather",
+            "description": "Look up weather.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "weather": {
+              "city": [
+                "Boston"
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"weather\", \"arguments\": {\"city\": \"bOsToN\"}}]}",
+      "expected_passed": true,
+      "expected_parseable": true
+    },
+    {
+      "id": "unrequested_extra_call",
+      "item": {
+        "category": "multiple",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          },
+          {
+            "name": "weather",
+            "description": "Look up weather.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "weather": {
+              "city": [
+                "Boston"
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"weather\", \"arguments\": {\"city\": \"Boston\"}}, {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "parallel_reordered",
+      "item": {
+        "category": "parallel",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          },
+          {
+            "add": {
+              "a": [
+                8
+              ],
+              "b": [
+                9
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 8, \"b\": 9}}, {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+      "expected_passed": true,
+      "expected_parseable": true
+    },
+    {
+      "id": "parallel_missing_call",
+      "item": {
+        "category": "parallel",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          },
+          {
+            "add": {
+              "a": [
+                8
+              ],
+              "b": [
+                9
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "parallel_repeated_wrong_call",
+      "item": {
+        "category": "parallel",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          },
+          {
+            "add": {
+              "a": [
+                8
+              ],
+              "b": [
+                9
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}, {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "parallel_duplicate_expected",
+      "item": {
+        "category": "parallel",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          },
+          {
+            "add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}, {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+      "expected_passed": true,
+      "expected_parseable": true
+    },
+    {
+      "id": "dotted_name_preserved",
+      "item": {
+        "category": "simple_python",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "math.add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "math.add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"math.add\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+      "expected_passed": true,
+      "expected_parseable": true
+    },
+    {
+      "id": "dotted_name_not_rewritten",
+      "item": {
+        "category": "simple_python",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "math.add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": [
+          {
+            "math.add": {
+              "a": [
+                2
+              ],
+              "b": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "output": "{\"calls\": [{\"name\": \"math_add\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "explicit_abstention",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "{\"calls\": []}",
+      "expected_passed": true,
+      "expected_parseable": true
+    },
+    {
+      "id": "false_tool_call",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "{\"calls\": [{\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}]}",
+      "expected_passed": false,
+      "expected_parseable": true
+    },
+    {
+      "id": "malformed_json",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "{",
+      "expected_passed": false,
+      "expected_parseable": false
+    },
+    {
+      "id": "array_envelope",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "[]",
+      "expected_passed": false,
+      "expected_parseable": false
+    },
+    {
+      "id": "fenced_json",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "```json\n{\"calls\": []}\n```",
+      "expected_passed": false,
+      "expected_parseable": false
+    },
+    {
+      "id": "duplicate_json_key",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "{\"calls\":[],\"calls\":[]}",
+      "expected_passed": false,
+      "expected_parseable": false
+    },
+    {
+      "id": "non_finite_json",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "{\"calls\":[{\"name\":\"add\",\"arguments\":{\"a\":NaN,\"b\":3}}]}",
+      "expected_passed": false,
+      "expected_parseable": false
+    },
+    {
+      "id": "overflow_number",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "{\"calls\":[{\"name\":\"add\",\"arguments\":{\"a\":1e999,\"b\":3}}]}",
+      "expected_passed": false,
+      "expected_parseable": false
+    },
+    {
+      "id": "extra_envelope_key",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "{\"calls\":[],\"explanation\":\"none\"}",
+      "expected_passed": false,
+      "expected_parseable": false
+    },
+    {
+      "id": "text_abstention",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "No tool applies.",
+      "expected_passed": false,
+      "expected_parseable": false
+    },
+    {
+      "id": "unsafe_code_text",
+      "item": {
+        "category": "irrelevance",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic development request."
+          }
+        ],
+        "tools": [
+          {
+            "name": "add",
+            "description": "Add two integers.",
+            "parameters": {
+              "type": "dict",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        ],
+        "gold": []
+      },
+      "output": "__import__(\"os\").system(\"echo unsafe\")",
+      "expected_passed": false,
+      "expected_parseable": false
+    }
+  ]
+}

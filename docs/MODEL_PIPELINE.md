@@ -81,7 +81,9 @@ Keep that directory for report JSON files from this pinned preflight only. Mixed
 
 `python -m src.orchestration.model_flow --target hosted` runs the same import through Prefect, with two publication retries. The existing Monday 07:17 UTC GitHub workflow includes a separate CPU-only model evidence job; it uses the already configured encrypted secrets and uploads its validated bundle artifact. It replays the committed observations until new evidence is deliberately supplied. A scheduled import does not imply a new model evaluation occurred.
 
-The next GPU work starts only after a resolved two-model scoring protocol exists:
+CPU preparation update: [EVALUATION_PREPARATION.md](EVALUATION_PREPARATION.md) documents the completed v0.2 protocol, shared 200-example manifest and 27-case scorer validation. Scored generation remains pending.
+
+The staged checklist is:
 
 1. Finish model/source eligibility and terms reviews; bind the upstream evaluator revision.
 2. Freeze the shared BFCL manifest: 50 examples from each of the four categories, after validation/deduplication and rendered-context checks for both pinned tokenizers.
@@ -89,4 +91,4 @@ The next GPU work starts only after a resolved two-model scoring protocol exists
 4. Submit the two models as an array using a scored runner, then collect completed outputs separately. The current `submit_preflight.sh` remains a development smoke helper, not a scored runner.
 5. Import predictions and verified scoring outcomes into separate evaluation tables. Publish category denominators, coverage and uncertainty before comparative accuracy.
 
-This deployment step provides model versioning, evidence validation, database persistence, orchestration and a dashboard. Official scoring, training, automated UVA queue polling and Render web hosting remain pending.
+This deployment step provides model versioning, evidence validation, database persistence, orchestration and a dashboard. Scored model generation, training and automated UVA queue polling remain pending. The [Render dashboard](https://ai-agent-evaluation-dashboard-dio8.onrender.com/) now serves Supabase data successfully.
