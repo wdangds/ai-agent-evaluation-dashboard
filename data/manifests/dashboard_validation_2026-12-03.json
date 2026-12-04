@@ -1,0 +1,42 @@
+{
+  "scope": "Local database-backed Dash dataset explorer; no hosted deployment or scored model evaluation",
+  "displayed_run_id": "20261204T025412704062Z",
+  "observed_counts": {
+    "profiled_canonical_datasets": 3,
+    "profiled_files": 6,
+    "rows_scanned": 125300,
+    "files_needing_review": 2
+  },
+  "database": {
+    "service": "Existing local Compose PostgreSQL",
+    "transaction_read_only": "on",
+    "dashboard_writes": false
+  },
+  "automated_validation": {
+    "project_tests_passed": 62,
+    "dashboard_tests_passed": 6,
+    "ruff_check_src_tests": "passed",
+    "ruff_format_check_src_tests": "passed",
+    "git_diff_check": "passed"
+  },
+  "browser_validation": {
+    "desktop_viewport": [1366, 1100],
+    "mobile_viewport": [375, 900],
+    "profile_counts_match_database": true,
+    "glaive_selection_and_findings": "passed",
+    "filtered_csv": {"rows": 1, "dataset": "glaive", "rows_seen": 112960, "invalid_rows": 7},
+    "token_chart_switch": "passed",
+    "chart_clear_of_profile_details": true,
+    "selection_preserved_on_refresh": true,
+    "xlam_metadata_only": "passed",
+    "pipeline_navigation": "passed",
+    "model_evaluation_pending_state": "passed",
+    "observed_browser_console_errors": 0
+  },
+  "remaining_integration_checks": [
+    "Hosted PostgreSQL connection and completed bundle import",
+    "Weekly workflow execution against the hosted database",
+    "Render deployment and hosted dashboard verification",
+    "Official scored model evaluation and result ingestion"
+  ]
+}

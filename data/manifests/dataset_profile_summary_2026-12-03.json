@@ -1,0 +1,712 @@
+{
+  "purpose": "Computed aggregate dataset profiles, not benchmark model scores.",
+  "run_id": "20261204T024921323007Z",
+  "bundle_id": "agent-dataset-profile-v0.1",
+  "report_sha256": "61fffc454271c39cfa89ced454bf945ef68e8665b200954181e0d0e34ead2474",
+  "bundle_sha256": "90b67b6df728553104da1e7f9556ea78c0b0739c14491e321f2ea92a767126eb",
+  "profiler_sha256": "e097518aa6972b22406ba347b283bec89c3dc6829782e1e19b240f533955e0a6",
+  "coverage": {
+    "canonical_catalog_entries": 4,
+    "profiled_canonical_datasets": 3,
+    "profiled_units": 6,
+    "planned_units": 6
+  },
+  "status": "completed_with_findings",
+  "rows_seen": 125300,
+  "units": [
+    {
+      "unit_key": "bfcl_v4_irrelevance",
+      "canonical_id": "bfcl",
+      "purpose": "evaluation",
+      "status": "validated",
+      "spec": {
+        "unit_key": "bfcl_v4_irrelevance",
+        "adapter": "bfcl",
+        "category": "irrelevance",
+        "split": "upstream_evaluation_category",
+        "format": "jsonl",
+        "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_irrelevance.json",
+        "reference_kind": "category_no_call_rule",
+        "source_key": "bfcl_github_v4",
+        "revision": "f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+        "license": "Apache-2.0",
+        "languages_reported": [
+          "en"
+        ]
+      },
+      "metrics": {
+        "rows_seen": 240,
+        "json_parsed_rows": 240,
+        "valid_rows": 240,
+        "invalid_rows": 0,
+        "duplicate_id_rows": 0,
+        "duplicate_initial_input_rows": 0,
+        "duplicate_record_rows": 0,
+        "reference_present_rows": 240,
+        "empty_tool_rows": 0,
+        "reference_coverage": 1.0,
+        "reference_kind": "category_no_call_rule",
+        "orphan_gold_ids": null,
+        "distributions": {
+          "initial_input_characters": {
+            "n": 240,
+            "p50": 623.5,
+            "p90": 757.1,
+            "p95": 821.3,
+            "max": 1173
+          },
+          "conversation_characters": {
+            "n": 240,
+            "p50": 47.0,
+            "p90": 72.1,
+            "p95": 90.04999999999998,
+            "max": 168
+          },
+          "tool_count": {
+            "n": 240,
+            "p50": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "max": 1
+          },
+          "message_count": {
+            "n": 240,
+            "p50": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "max": 1
+          },
+          "required_arguments_per_tool": {
+            "n": 240,
+            "p50": 2.0,
+            "p90": 3.0,
+            "p95": 3.0,
+            "max": 4
+          },
+          "initial_input_tokens": {
+            "n": 240,
+            "p50": 166.0,
+            "p90": 200.2,
+            "p95": 212.04999999999998,
+            "max": 298
+          }
+        },
+        "top_level_field_types": {
+          "function:list": 240,
+          "id:str": 240,
+          "question:list": 240
+        },
+        "issues": {},
+        "id_kind": "native"
+      },
+      "input_sha256": "2b6ed4c2e992cdcf5f1678a701851f944bef7550ee026ed1ddb89efed5be01a6",
+      "gold_sha256": null
+    },
+    {
+      "unit_key": "bfcl_v4_multiple",
+      "canonical_id": "bfcl",
+      "purpose": "evaluation",
+      "status": "validated",
+      "spec": {
+        "unit_key": "bfcl_v4_multiple",
+        "adapter": "bfcl",
+        "category": "multiple",
+        "split": "upstream_evaluation_category",
+        "format": "jsonl",
+        "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json",
+        "reference_kind": "upstream_gold_alternatives",
+        "gold_url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_multiple.json",
+        "source_key": "bfcl_github_v4",
+        "revision": "f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+        "license": "Apache-2.0",
+        "languages_reported": [
+          "en"
+        ]
+      },
+      "metrics": {
+        "rows_seen": 200,
+        "json_parsed_rows": 200,
+        "valid_rows": 200,
+        "invalid_rows": 0,
+        "duplicate_id_rows": 0,
+        "duplicate_initial_input_rows": 0,
+        "duplicate_record_rows": 0,
+        "reference_present_rows": 200,
+        "empty_tool_rows": 0,
+        "reference_coverage": 1.0,
+        "reference_kind": "upstream_gold_alternatives",
+        "orphan_gold_ids": 0,
+        "distributions": {
+          "initial_input_characters": {
+            "n": 200,
+            "p50": 1500.5,
+            "p90": 2245.4,
+            "p95": 2381.7999999999993,
+            "max": 2952
+          },
+          "conversation_characters": {
+            "n": 200,
+            "p50": 80.0,
+            "p90": 126.0,
+            "p95": 145.0,
+            "max": 194
+          },
+          "tool_count": {
+            "n": 200,
+            "p50": 3.0,
+            "p90": 4.0,
+            "p95": 4.0,
+            "max": 4
+          },
+          "message_count": {
+            "n": 200,
+            "p50": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "max": 1
+          },
+          "required_arguments_per_tool": {
+            "n": 557,
+            "p50": 2.0,
+            "p90": 3.0,
+            "p95": 3.0,
+            "max": 5
+          },
+          "initial_input_tokens": {
+            "n": 200,
+            "p50": 389.0,
+            "p90": 575.2,
+            "p95": 617.05,
+            "max": 803
+          }
+        },
+        "top_level_field_types": {
+          "function:list": 200,
+          "id:str": 200,
+          "question:list": 200
+        },
+        "issues": {},
+        "id_kind": "native"
+      },
+      "input_sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+      "gold_sha256": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047"
+    },
+    {
+      "unit_key": "bfcl_v4_parallel",
+      "canonical_id": "bfcl",
+      "purpose": "evaluation",
+      "status": "validated",
+      "spec": {
+        "unit_key": "bfcl_v4_parallel",
+        "adapter": "bfcl",
+        "category": "parallel",
+        "split": "upstream_evaluation_category",
+        "format": "jsonl",
+        "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_parallel.json",
+        "reference_kind": "upstream_gold_alternatives",
+        "gold_url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_parallel.json",
+        "source_key": "bfcl_github_v4",
+        "revision": "f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+        "license": "Apache-2.0",
+        "languages_reported": [
+          "en"
+        ]
+      },
+      "metrics": {
+        "rows_seen": 200,
+        "json_parsed_rows": 200,
+        "valid_rows": 200,
+        "invalid_rows": 0,
+        "duplicate_id_rows": 0,
+        "duplicate_initial_input_rows": 0,
+        "duplicate_record_rows": 0,
+        "reference_present_rows": 200,
+        "empty_tool_rows": 0,
+        "reference_coverage": 1.0,
+        "reference_kind": "upstream_gold_alternatives",
+        "orphan_gold_ids": 0,
+        "distributions": {
+          "initial_input_characters": {
+            "n": 200,
+            "p50": 810.5,
+            "p90": 1120.8999999999999,
+            "p95": 1226.0,
+            "max": 1509
+          },
+          "conversation_characters": {
+            "n": 200,
+            "p50": 219.0,
+            "p90": 453.59999999999997,
+            "p95": 563.1999999999999,
+            "max": 740
+          },
+          "tool_count": {
+            "n": 200,
+            "p50": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "max": 1
+          },
+          "message_count": {
+            "n": 200,
+            "p50": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "max": 1
+          },
+          "required_arguments_per_tool": {
+            "n": 200,
+            "p50": 2.0,
+            "p90": 3.0,
+            "p95": 3.0,
+            "max": 6
+          },
+          "initial_input_tokens": {
+            "n": 200,
+            "p50": 210.0,
+            "p90": 291.1,
+            "p95": 316.2999999999999,
+            "max": 361
+          }
+        },
+        "top_level_field_types": {
+          "function:list": 200,
+          "id:str": 200,
+          "question:list": 200
+        },
+        "issues": {},
+        "id_kind": "native"
+      },
+      "input_sha256": "19f51a82eff42e5d62541aa500115a056eb78f437c2ba1f10415fd7c8e5dda84",
+      "gold_sha256": "8a6aa19c1adddc6a5a2f7e40f9dbf30cc7e95815e7b830c90589ab318229e0f0"
+    },
+    {
+      "unit_key": "bfcl_v4_simple_python",
+      "canonical_id": "bfcl",
+      "purpose": "evaluation",
+      "status": "validated",
+      "spec": {
+        "unit_key": "bfcl_v4_simple_python",
+        "adapter": "bfcl",
+        "category": "simple_python",
+        "split": "upstream_evaluation_category",
+        "format": "jsonl",
+        "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json",
+        "reference_kind": "upstream_gold_alternatives",
+        "gold_url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json",
+        "source_key": "bfcl_github_v4",
+        "revision": "f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+        "license": "Apache-2.0",
+        "languages_reported": [
+          "en"
+        ]
+      },
+      "metrics": {
+        "rows_seen": 400,
+        "json_parsed_rows": 400,
+        "valid_rows": 400,
+        "invalid_rows": 0,
+        "duplicate_id_rows": 0,
+        "duplicate_initial_input_rows": 0,
+        "duplicate_record_rows": 0,
+        "reference_present_rows": 400,
+        "empty_tool_rows": 0,
+        "reference_coverage": 1.0,
+        "reference_kind": "upstream_gold_alternatives",
+        "orphan_gold_ids": 0,
+        "distributions": {
+          "initial_input_characters": {
+            "n": 400,
+            "p50": 663.5,
+            "p90": 856.3000000000001,
+            "p95": 917.05,
+            "max": 1256
+          },
+          "conversation_characters": {
+            "n": 400,
+            "p50": 78.0,
+            "p90": 125.10000000000002,
+            "p95": 142.0,
+            "max": 268
+          },
+          "tool_count": {
+            "n": 400,
+            "p50": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "max": 1
+          },
+          "message_count": {
+            "n": 400,
+            "p50": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "max": 1
+          },
+          "required_arguments_per_tool": {
+            "n": 400,
+            "p50": 2.0,
+            "p90": 3.0,
+            "p95": 3.0499999999999545,
+            "max": 5
+          },
+          "initial_input_tokens": {
+            "n": 400,
+            "p50": 173.0,
+            "p90": 225.10000000000002,
+            "p95": 240.0,
+            "max": 332
+          }
+        },
+        "top_level_field_types": {
+          "function:list": 400,
+          "id:str": 400,
+          "question:list": 400
+        },
+        "issues": {},
+        "id_kind": "native"
+      },
+      "input_sha256": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+      "gold_sha256": "90cd5bc653690ee8e459b5b3f3fc9458606f7f3fcbf795bb51b7dc581f8c86dc"
+    },
+    {
+      "unit_key": "glaive_train",
+      "canonical_id": "glaive",
+      "purpose": "training",
+      "status": "needs_review",
+      "spec": {
+        "unit_key": "glaive_train",
+        "adapter": "glaive",
+        "category": "tool_use_dialogue",
+        "split": "training_collection",
+        "format": "json_array",
+        "url": "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2/resolve/e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac/glaive-function-calling-v2.json",
+        "reference_kind": "training_assistant_response",
+        "source_key": "glaive",
+        "revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+        "license": "Apache-2.0",
+        "languages_reported": [
+          "en"
+        ]
+      },
+      "metrics": {
+        "rows_seen": 112960,
+        "json_parsed_rows": 112960,
+        "valid_rows": 112953,
+        "invalid_rows": 7,
+        "duplicate_id_rows": 0,
+        "duplicate_initial_input_rows": 27642,
+        "duplicate_record_rows": 8917,
+        "reference_present_rows": 112953,
+        "empty_tool_rows": 34598,
+        "reference_coverage": 1.0,
+        "reference_kind": "training_assistant_response",
+        "orphan_gold_ids": null,
+        "distributions": {
+          "initial_input_characters": {
+            "n": 112953,
+            "p50": 484.0,
+            "p90": 859.0,
+            "p95": 998.0,
+            "max": 8579
+          },
+          "conversation_characters": {
+            "n": 112953,
+            "p50": 1583.0,
+            "p90": 4460.0,
+            "p95": 5556.399999999994,
+            "max": 16433
+          },
+          "tool_count": {
+            "n": 112953,
+            "p50": 1.0,
+            "p90": 2.0,
+            "p95": 2.0,
+            "max": 2
+          },
+          "message_count": {
+            "n": 112953,
+            "p50": 6.0,
+            "p90": 10.0,
+            "p95": 10.0,
+            "max": 22
+          },
+          "required_arguments_per_tool": {
+            "n": 93345,
+            "p50": 2.0,
+            "p90": 3.0,
+            "p95": 3.0,
+            "max": 6
+          },
+          "initial_input_tokens": {
+            "n": 112953,
+            "p50": 127.0,
+            "p90": 226.0,
+            "p95": 262.0,
+            "max": 6081
+          }
+        },
+        "top_level_field_types": {
+          "chat:str": 112960,
+          "system:str": 112960
+        },
+        "issues": {
+          "invalid_required_argument_schema": 6,
+          "invalid_tool_structure": 7,
+          "required_argument_not_in_properties": 4
+        },
+        "id_kind": "source_row_position"
+      },
+      "input_sha256": "e9b5d671812b5ca2fbd7b625a37d5c99a19576c37252cdc806defe256aea6dad",
+      "gold_sha256": null
+    },
+    {
+      "unit_key": "toolace_train",
+      "canonical_id": "toolace",
+      "purpose": "training",
+      "status": "needs_review",
+      "spec": {
+        "unit_key": "toolace_train",
+        "adapter": "toolace",
+        "category": "tool_use_dialogue",
+        "split": "training_collection",
+        "format": "json_array",
+        "url": "https://huggingface.co/datasets/Team-ACE/ToolACE/resolve/6bda777c88d21e5a204703c1ee45597a8fa4f734/data.json",
+        "reference_kind": "training_assistant_response",
+        "source_key": "toolace",
+        "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734",
+        "license": "Apache-2.0",
+        "languages_reported": [
+          "en",
+          "zh"
+        ]
+      },
+      "metrics": {
+        "rows_seen": 11300,
+        "json_parsed_rows": 11300,
+        "valid_rows": 11300,
+        "invalid_rows": 0,
+        "duplicate_id_rows": 0,
+        "duplicate_initial_input_rows": 39,
+        "duplicate_record_rows": 3,
+        "reference_present_rows": 11300,
+        "empty_tool_rows": 748,
+        "reference_coverage": 1.0,
+        "reference_kind": "training_assistant_response",
+        "orphan_gold_ids": null,
+        "distributions": {
+          "initial_input_characters": {
+            "n": 11300,
+            "p50": 1687.0,
+            "p90": 3274.1000000000004,
+            "p95": 3779.149999999998,
+            "max": 9145
+          },
+          "conversation_characters": {
+            "n": 11300,
+            "p50": 2587.5,
+            "p90": 4652.300000000001,
+            "p95": 5572.049999999999,
+            "max": 15622
+          },
+          "tool_count": {
+            "n": 11300,
+            "p50": 3.0,
+            "p90": 6.0,
+            "p95": 6.0,
+            "max": 9
+          },
+          "message_count": {
+            "n": 11300,
+            "p50": 2.0,
+            "p90": 2.0,
+            "p95": 6.0,
+            "max": 12
+          },
+          "required_arguments_per_tool": {
+            "n": 33756,
+            "p50": 1.0,
+            "p90": 3.0,
+            "p95": 3.0,
+            "max": 18
+          },
+          "initial_input_tokens": {
+            "n": 11300,
+            "p50": 441.0,
+            "p90": 852.0,
+            "p95": 992.0,
+            "max": 2494
+          }
+        },
+        "top_level_field_types": {
+          "conversations:list": 11300,
+          "system:str": 11300
+        },
+        "issues": {
+          "required_argument_not_in_properties": 1
+        },
+        "id_kind": "source_row_position"
+      },
+      "input_sha256": "ba12c083fca7e8da48c67ad5b895e495447da7c66e39a2e19742c082e6cb537e",
+      "gold_sha256": null
+    }
+  ],
+  "source_revisions": [
+    {
+      "source_key": "bfcl_github_v4",
+      "revision": "f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+      "head_revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+      "revision_update_available": true,
+      "status": "ready"
+    },
+    {
+      "source_key": "toolace",
+      "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734",
+      "head_revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734",
+      "revision_update_available": false,
+      "status": "ready"
+    },
+    {
+      "source_key": "glaive",
+      "revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+      "head_revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+      "revision_update_available": false,
+      "status": "ready"
+    },
+    {
+      "source_key": "bfcl_hf",
+      "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+      "head_revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+      "revision_update_available": false,
+      "status": "metadata_only"
+    },
+    {
+      "source_key": "xlam",
+      "revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+      "head_revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+      "revision_update_available": false,
+      "status": "metadata_only"
+    }
+  ],
+  "overlaps": [
+    {
+      "left": "bfcl_v4_irrelevance",
+      "right": "bfcl_v4_multiple",
+      "unique_initial_inputs_left": 240,
+      "unique_initial_inputs_right": 200,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_irrelevance",
+      "right": "bfcl_v4_parallel",
+      "unique_initial_inputs_left": 240,
+      "unique_initial_inputs_right": 200,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_irrelevance",
+      "right": "bfcl_v4_simple_python",
+      "unique_initial_inputs_left": 240,
+      "unique_initial_inputs_right": 400,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_irrelevance",
+      "right": "glaive_train",
+      "unique_initial_inputs_left": 240,
+      "unique_initial_inputs_right": 85311,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_irrelevance",
+      "right": "toolace_train",
+      "unique_initial_inputs_left": 240,
+      "unique_initial_inputs_right": 11261,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_multiple",
+      "right": "bfcl_v4_parallel",
+      "unique_initial_inputs_left": 200,
+      "unique_initial_inputs_right": 200,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_multiple",
+      "right": "bfcl_v4_simple_python",
+      "unique_initial_inputs_left": 200,
+      "unique_initial_inputs_right": 400,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_multiple",
+      "right": "glaive_train",
+      "unique_initial_inputs_left": 200,
+      "unique_initial_inputs_right": 85311,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_multiple",
+      "right": "toolace_train",
+      "unique_initial_inputs_left": 200,
+      "unique_initial_inputs_right": 11261,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_parallel",
+      "right": "bfcl_v4_simple_python",
+      "unique_initial_inputs_left": 200,
+      "unique_initial_inputs_right": 400,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_parallel",
+      "right": "glaive_train",
+      "unique_initial_inputs_left": 200,
+      "unique_initial_inputs_right": 85311,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_parallel",
+      "right": "toolace_train",
+      "unique_initial_inputs_left": 200,
+      "unique_initial_inputs_right": 11261,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_simple_python",
+      "right": "glaive_train",
+      "unique_initial_inputs_left": 400,
+      "unique_initial_inputs_right": 85311,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "bfcl_v4_simple_python",
+      "right": "toolace_train",
+      "unique_initial_inputs_left": 400,
+      "unique_initial_inputs_right": 11261,
+      "shared_unique_initial_inputs": 0
+    },
+    {
+      "left": "glaive_train",
+      "right": "toolace_train",
+      "unique_initial_inputs_left": 85311,
+      "unique_initial_inputs_right": 11261,
+      "shared_unique_initial_inputs": 0
+    }
+  ],
+  "definitions": [
+    "Initial input = canonical JSON of messages before the first assistant response plus parsed tool definitions, excluding system prose. Token lengths use the pinned tokenizer without special/chat-template tokens; they do not establish model context fit.",
+    "Conversation characters = system text plus every parsed message's content, including reference responses. Glaive roles are recovered heuristically from transcript markers.",
+    "Input duplicates/overlap hash NFC text with collapsed whitespace, sorted object keys and preserved list order; exact initial-input equality is not proof of training contamination. Record duplicates use the full source row except its id.",
+    "Reference coverage denominator = structurally valid rows. BFCL uses joined gold IDs or the explicit no-call category rule; training datasets use assistant-response presence, not verified gold semantics.",
+    "Schema validation checks container/message/tool structure and required-argument definitions. It does not execute functions, check tool availability or establish official benchmark pass rates.",
+    "Native IDs are retained for BFCL; training files use revision-bound source-row positions. Unknown statistics are null, never inferred zero."
+  ],
+  "limitations": [
+    "Only manifest-selected files are profiled; the broader discovery catalog remains unreviewed.",
+    "Languages and dataset purposes are publisher labels; no language detector or near-duplicate search is applied.",
+    "Dataset code and generated tools are never executed. Official BFCL scoring, model-training exposure and semantic gold validation remain separate work.",
+    "Metadata-only and gated sources are counted separately from successfully profiled canonical datasets."
+  ]
+}

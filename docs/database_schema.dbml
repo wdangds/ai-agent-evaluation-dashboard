@@ -1,0 +1,116 @@
+Project ai_agent_evaluation_dashboard {
+  database_type: 'PostgreSQL'
+  Note: 'Hugging Face benchmark discovery, enrichment, and verification database.'
+}
+
+Table dataset_profile_migrations {
+  version text [pk]
+  sha256 text [not null, note: 'Checksum of the applied additive profiling migration.']
+}
+
+Table dataset_profile_runs {
+  run_id text [pk, note: 'Unique UTC profiling attempt ID.']
+  status text [not null, note: 'completed, completed_with_findings or failed.']
+  report json [not null, note: 'Run provenance, API evidence, tokenizer/version bindings, quality findings and artifact directory.']
+}
+
+Table dataset_profile_versions {
+  profile_id text [pk, note: 'Hash of source specification, input/gold bytes, profiler and tokenizer.']
+  canonical_id text [not null, note: 'Bundle canonical identity; independent of legacy identity approval.']
+  unit_key text [not null, note: 'Selected dataset category/config/file identity.']
+  profile json [not null, note: 'Stable source binding and computed profile metrics; raw rows remain outside PostgreSQL.']
+}
+
+Table dataset_profile_run_units {
+  run_id text [not null]
+  unit_key text [not null]
+  profile_id text [not null]
+  indexes {
+    (run_id, unit_key) [pk]
+  }
+}
+
+Ref: dataset_profile_runs.run_id < dataset_profile_run_units.run_id
+Ref: dataset_profile_versions.profile_id < dataset_profile_run_units.profile_id
+
+Table hf_dataset_sources {
+  hf_dataset_id text [pk, note: 'Stable Hugging Face dataset repository identifier, such as owner/dataset.']
+  source_url text [not null, note: 'Canonical URL for the Hugging Face dataset repository.']
+  created_at timestamptz [note: 'Time the repository was created on Hugging Face.']
+  official_hf_benchmark boolean [not null, note: 'Whether Hugging Face marks the dataset as a benchmark.']
+  verification_status text [not null, note: 'Local review state, such as unreviewed, verified, or rejected.']
+
+  Note: 'One stable record per discovered Hugging Face dataset source.'
+}
+
+Table tags {
+  tag text [pk, note: 'Unique Hugging Face tag value.']
+
+  Note: 'Deduplicated vocabulary of tags attached to dataset sources.'
+}
+
+Table source_tags {
+  hf_dataset_id text [pk, not null, note: 'Dataset source participating in the tag assignment.']
+  tag text [pk, not null, note: 'Tag assigned to the dataset source.']
+
+  Note: 'Junction table implementing the many-to-many relationship between dataset sources and tags. The two columns form a composite primary key.'
+}
+
+Table source_snapshots {
+  hf_dataset_id text [pk, not null, note: 'Dataset source observed during the collection run.']
+  collected_at timestamptz [pk, not null, note: 'Time this observation was collected.']
+  last_modified timestamptz [note: 'Repository modification time reported by Hugging Face.']
+  sha text [note: 'Repository commit SHA observed during the collection run.']
+  downloads bigint [note: 'Download count reported at collection time.']
+  likes bigint [note: 'Like count reported at collection time.']
+
+  Note: 'Historical observations for each source. Dataset ID and collection time form a composite primary key.'
+}
+
+Table hf_source_details {
+  hf_dataset_id text [pk, note: 'Dataset source whose latest enriched metadata is stored here.']
+  repo_sha text [note: 'Repository revision from which these details were extracted.']
+  pretty_name text [note: 'Human-readable dataset name from the dataset card.']
+  description text [note: 'Dataset description, truncated for database storage.']
+  license text [note: 'License value reported in the dataset card.']
+  languages jsonb [note: 'Languages declared in the dataset card.']
+  task_categories jsonb [note: 'Task categories declared in the dataset card.']
+  size_categories jsonb [note: 'Dataset size categories declared in the dataset card.']
+  arxiv_ids jsonb [note: 'ArXiv identifiers extracted from repository tags.']
+  card_metadata jsonb [note: 'Complete structured metadata parsed from the dataset card.']
+  card_excerpt text [note: 'Truncated README text used during benchmark review.']
+  readme_status text [note: 'Whether a README was available during enrichment.']
+  enriched_at timestamptz [note: 'Time the enrichment record was produced.']
+
+  Note: 'Optional one-to-one enrichment record for a dataset source. Re-enrichment updates the existing row.'
+}
+
+Table benchmarks {
+  benchmark_key text [pk, note: 'Stable local identifier for a verified benchmark.']
+  name text [not null, note: 'Human-readable benchmark name.']
+  paper_url text [note: 'URL of the benchmark paper, when known.']
+  github_url text [note: 'URL of the benchmark code repository, when known.']
+
+  Note: 'Canonical registry of manually verified benchmarks.'
+}
+
+Table benchmark_sources {
+  hf_dataset_id text [pk, note: 'Verified dataset source. A primary key here limits each source to at most one benchmark.']
+  benchmark_key text [not null, note: 'Canonical benchmark represented by this source.']
+
+  Note: 'Associates each verified Hugging Face source with one benchmark. A benchmark may be represented by many sources.'
+}
+
+// One dataset source can have many historical snapshots; each snapshot belongs to one source.
+Ref: hf_dataset_sources.hf_dataset_id < source_snapshots.hf_dataset_id
+
+// A source has zero or one current detail row; each detail row belongs to exactly one source.
+Ref: hf_dataset_sources.hf_dataset_id - hf_source_details.hf_dataset_id
+
+// These two one-to-many links implement the source-to-tag many-to-many relationship.
+Ref: hf_dataset_sources.hf_dataset_id < source_tags.hf_dataset_id
+Ref: tags.tag < source_tags.tag
+
+// A source has zero or one benchmark assignment; a benchmark can have many assigned sources.
+Ref: hf_dataset_sources.hf_dataset_id - benchmark_sources.hf_dataset_id
+Ref: benchmarks.benchmark_key < benchmark_sources.benchmark_key

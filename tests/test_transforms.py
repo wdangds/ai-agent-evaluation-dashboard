@@ -1,29 +1,47 @@
-"""
-Unit tests for your transformation functions.
+"""Offline checks on the real benchmark normalization code."""
 
-Pandera checks the data; these check the code. They need fixtures, not
-data files -- known input, known output.
-"""
+import copy
+import json
+from pathlib import Path
 
 import pytest
 
-
-def years_between(start: str, end: str) -> int:
-    """Placeholder. Import your real function instead."""
-    from datetime import date
-    s = date.fromisoformat(start)
-    e = date.fromisoformat(end)
-    return (e - s).days // 365
+from src.datasets.transform import normalize_snapshot
 
 
-def test_whole_years():
-    assert years_between("2015-01-06", "2026-01-06") == 11
+@pytest.fixture
+def snapshot():
+    path = Path(__file__).resolve().parents[1] / "data/sample/benchmark_snapshot.json"
+    return json.loads(path.read_text())
 
 
-def test_same_day_is_zero():
-    assert years_between("2026-01-06", "2026-01-06") == 0
+def test_normalization_preserves_provenance_and_deduplicates_tags(snapshot):
+    original = copy.deepcopy(snapshot)
+    tables = normalize_snapshot(snapshot)
+    assert len(tables["hf_dataset_sources"]) == 2
+    assert len(tables["source_snapshots"]) == 2
+    assert len(tables["tags"]) == 2
+    assert len(tables["source_tags"]) == 3
+    assert {r["collected_at"] for r in tables["source_snapshots"]} == {snapshot["collected_at"]}
+    assert tables["source_snapshots"][0]["sha"] == "test-revision-1"
+    assert snapshot == original
+    assert normalize_snapshot(snapshot) == tables
 
 
-@pytest.mark.skip(reason="replace with a test of your own matching logic")
-def test_fuzzy_match_rejects_below_threshold():
-    ...
+def test_duplicate_source_ids_are_rejected(snapshot):
+    snapshot["records"].append(snapshot["records"][0])
+    with pytest.raises(ValueError, match="Duplicate"):
+        normalize_snapshot(snapshot)
+
+
+def test_old_status_spelling_is_read_without_losing_reviews(snapshot):
+    first = snapshot["records"][0]
+    first["verfication_status"] = first.pop("verification_status")
+    first["verfication_status"] = "verified"
+    tables = normalize_snapshot(snapshot)
+    assert tables["hf_dataset_sources"][0]["verification_status"] == "verified"
+
+
+def test_empty_snapshot_produces_empty_tables(snapshot):
+    snapshot["records"] = []
+    assert all(not records for records in normalize_snapshot(snapshot).values())

@@ -1,0 +1,48 @@
+{
+  "preflight_id": "development-smoke-v1",
+  "purpose": "Infrastructure/template development only; not a held-out benchmark or evaluation approval.",
+  "models": [
+    {
+      "key": "smollm2",
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "family_group": "SmolLM",
+      "reported_parameters": 1711376384,
+      "template_kwargs": {},
+      "license_declared": "apache-2.0",
+      "status": "development_preflight_candidate",
+      "source_card": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/blob/31b70e2e869a7173562077fd711b654946d38674/README.md"
+    },
+    {
+      "key": "granite33",
+      "model_id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "family_group": "Granite",
+      "reported_parameters": 2533539840,
+      "template_kwargs": {
+        "thinking": false
+      },
+      "license_declared": "apache-2.0",
+      "status": "development_preflight_candidate",
+      "source_card": "https://huggingface.co/ibm-granite/granite-3.3-2b-instruct/blob/707f574c62054322f6b5b04b6d075f0a8f05e0f0/README.md"
+    },
+    {
+      "key": "hermes2",
+      "model_id": "NousResearch/Hermes-2-Pro-Mistral-7B",
+      "revision": "24dbda51d986efa05201eec7a093ac91fc5519cf",
+      "family_group": "Mistral",
+      "reported_parameters": 7241994240,
+      "template_kwargs": {},
+      "license_declared": "apache-2.0",
+      "status": "development_preflight_candidate",
+      "source_card": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B/blob/24dbda51d986efa05201eec7a093ac91fc5519cf/README.md"
+    }
+  ],
+  "context_tokens": 8192,
+  "max_new_tokens": 128,
+  "seed": 42,
+  "dtype": "bfloat16",
+  "interface": "prompted",
+  "fixtures": "data/sample/preflight_tasks.json",
+  "license_terms_review": "Pending for model and upstream sources; declarations are not automatic clearance."
+}

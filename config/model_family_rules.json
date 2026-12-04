@@ -1,0 +1,135 @@
+{
+  "version": "family-rules-v1",
+  "method": "Publisher checkpoint anchors plus declared parent graph; architecture alone never assigns a family.",
+  "caveat": "Broad family groups are conservative sampling groups, not a claim of independent training or a verified historical parent revision.",
+  "anchors": [
+    {
+      "family_group": "Qwen",
+      "publisher_id_pattern": "^Qwen/(?:Qwen|CodeQwen)"
+    },
+    {
+      "family_group": "Llama",
+      "publisher_id_pattern": "^meta-llama/(?:Meta-)?Llama"
+    },
+    {
+      "family_group": "SmolLM",
+      "publisher_id_pattern": "^HuggingFaceTB/SmolLM"
+    },
+    {
+      "family_group": "LFM",
+      "publisher_id_pattern": "^LiquidAI/LFM"
+    },
+    {
+      "family_group": "Granite",
+      "publisher_id_pattern": "^ibm-granite/granite"
+    },
+    {
+      "family_group": "Phi",
+      "publisher_id_pattern": "^microsoft/(?:Phi|phi)[-_.]"
+    },
+    {
+      "family_group": "Aion",
+      "publisher_id_pattern": "^microsoft/Aion"
+    },
+    {
+      "family_group": "Mistral",
+      "publisher_id_pattern": "^mistralai/Mistral"
+    },
+    {
+      "family_group": "DeepSeek-Coder",
+      "publisher_id_pattern": "^deepseek-ai/deepseek-coder"
+    },
+    {
+      "family_group": "DeepSeek-LLM",
+      "publisher_id_pattern": "^deepseek-ai/deepseek-llm"
+    },
+    {
+      "family_group": "OLMo",
+      "publisher_id_pattern": "^allenai/(?:OLMo|Olmo)"
+    },
+    {
+      "family_group": "Bolmo",
+      "publisher_id_pattern": "^allenai/Bolmo"
+    },
+    {
+      "family_group": "Danube",
+      "publisher_id_pattern": "^h2oai/h2o-danube"
+    },
+    {
+      "family_group": "StableLM",
+      "publisher_id_pattern": "^stabilityai/(?:stablelm|stable-code|stablecode)"
+    },
+    {
+      "family_group": "Falcon",
+      "publisher_id_pattern": "^tiiuae/[Ff]alcon"
+    },
+    {
+      "family_group": "OpenELM",
+      "publisher_id_pattern": "^apple/OpenELM"
+    },
+    {
+      "family_group": "MiniCPM",
+      "publisher_id_pattern": "^openbmb/MiniCPM"
+    },
+    {
+      "family_group": "TinyLlama",
+      "publisher_id_pattern": "^TinyLlama/TinyLlama"
+    },
+    {
+      "family_group": "Pythia",
+      "publisher_id_pattern": "^EleutherAI/pythia"
+    },
+    {
+      "family_group": "GPT-J",
+      "publisher_id_pattern": "^EleutherAI/gpt-j"
+    },
+    {
+      "family_group": "GPT-Neo",
+      "publisher_id_pattern": "^EleutherAI/gpt-neo-"
+    },
+    {
+      "family_group": "BLOOM",
+      "publisher_id_pattern": "^bigscience/bloom"
+    },
+    {
+      "family_group": "Gemma",
+      "publisher_id_pattern": "^google/(?:gemma|codegemma|recurrentgemma)"
+    },
+    {
+      "family_group": "EXAONE",
+      "publisher_id_pattern": "^LGAI-EXAONE/EXAONE"
+    },
+    {
+      "family_group": "Yi",
+      "publisher_id_pattern": "^01-ai/Yi"
+    },
+    {
+      "family_group": "InternLM",
+      "publisher_id_pattern": "^internlm/internlm"
+    },
+    {
+      "family_group": "Baichuan",
+      "publisher_id_pattern": "^baichuan-inc/Baichuan"
+    },
+    {
+      "family_group": "MPT",
+      "publisher_id_pattern": "^mosaicml/mpt"
+    },
+    {
+      "family_group": "RedPajama",
+      "publisher_id_pattern": "^togethercomputer/RedPajama"
+    },
+    {
+      "family_group": "Cerebras-GPT",
+      "publisher_id_pattern": "^cerebras/Cerebras-GPT"
+    },
+    {
+      "family_group": "Nanbeige",
+      "publisher_id_pattern": "^Nanbeige/Nanbeige"
+    },
+    {
+      "family_group": "GPT-2",
+      "publisher_id_pattern": "^(?:openai-community/|openai/)?gpt2"
+    }
+  ]
+}

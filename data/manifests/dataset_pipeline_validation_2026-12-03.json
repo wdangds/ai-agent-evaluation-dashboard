@@ -1,0 +1,21 @@
+{
+  "verified_on_local": "2026-12-03",
+  "scope": "Dataset profiling bundle, not model benchmark scoring",
+  "python": "3.13.5",
+  "offline_regression_tests_passed": 53,
+  "lint_and_format_passed": true,
+  "live_bundle_extraction_passed": true,
+  "final_offline_bundle_run_id": "20261204T024921323007Z",
+  "final_profiler_sha256": "e097518aa6972b22406ba347b283bec89c3dc6829782e1e19b240f533955e0a6",
+  "full_selected_input_rows": 125300,
+  "input_units": 6,
+  "api_response_bodies_preserved": 10,
+  "postgresql_server_version": "16.16",
+  "postgresql_environment": "Temporary isolated localhost Docker container; existing project database not used",
+  "migration_replay_passed": true,
+  "report_replay_no_duplicates": true,
+  "conflicting_profile_transaction_rollback_passed": true,
+  "weekly_workflow_yaml_parsed": true,
+  "weekly_workflow_deployed": false,
+  "pipeline_status": "completed_with_findings"
+}

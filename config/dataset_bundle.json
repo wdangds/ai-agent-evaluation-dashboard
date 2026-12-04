@@ -1,0 +1,159 @@
+{
+  "bundle_id": "agent-dataset-profile-v0.1",
+  "defined_on": "2026-12-03",
+  "scope": "Three canonical datasets with six selected content units; xLAM metadata only. No training data is relabeled as a test benchmark.",
+  "tokenizer": {
+    "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/resolve/31b70e2e869a7173562077fd711b654946d38674/tokenizer.json",
+    "measurement": "Initial input plus tools, no model chat template or special tokens."
+  },
+  "sources": [
+    {
+      "source_key": "bfcl_github_v4",
+      "canonical_id": "bfcl",
+      "purpose": "evaluation",
+      "revision": "f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+      "metadata_url": "https://api.github.com/repos/ShishirPatil/gorilla/git/commits/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+      "content_download_allowed": true,
+      "languages_reported": [
+        "en"
+      ],
+      "license_evidence": {
+        "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "license": "Apache-2.0",
+        "reviewer": "Codex source-document inspection",
+        "reviewed_on": "2026-12-03",
+        "scope": "Local descriptive research profiling with attribution; no model-evaluation eligibility approval or raw-data redistribution."
+      },
+      "units": [
+        {
+          "unit_key": "bfcl_v4_simple_python",
+          "adapter": "bfcl",
+          "category": "simple_python",
+          "split": "upstream_evaluation_category",
+          "format": "jsonl",
+          "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json",
+          "reference_kind": "upstream_gold_alternatives",
+          "gold_url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json"
+        },
+        {
+          "unit_key": "bfcl_v4_multiple",
+          "adapter": "bfcl",
+          "category": "multiple",
+          "split": "upstream_evaluation_category",
+          "format": "jsonl",
+          "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json",
+          "reference_kind": "upstream_gold_alternatives",
+          "gold_url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_multiple.json"
+        },
+        {
+          "unit_key": "bfcl_v4_parallel",
+          "adapter": "bfcl",
+          "category": "parallel",
+          "split": "upstream_evaluation_category",
+          "format": "jsonl",
+          "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_parallel.json",
+          "reference_kind": "upstream_gold_alternatives",
+          "gold_url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_parallel.json"
+        },
+        {
+          "unit_key": "bfcl_v4_irrelevance",
+          "adapter": "bfcl",
+          "category": "irrelevance",
+          "split": "upstream_evaluation_category",
+          "format": "jsonl",
+          "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_irrelevance.json",
+          "reference_kind": "category_no_call_rule"
+        }
+      ],
+      "head_metadata_url": "https://api.github.com/repos/ShishirPatil/gorilla/commits/main"
+    },
+    {
+      "source_key": "toolace",
+      "canonical_id": "toolace",
+      "purpose": "training",
+      "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734",
+      "metadata_url": "https://huggingface.co/api/datasets/Team-ACE/ToolACE/revision/6bda777c88d21e5a204703c1ee45597a8fa4f734",
+      "content_download_allowed": true,
+      "languages_reported": [
+        "en",
+        "zh"
+      ],
+      "license_evidence": {
+        "url": "https://huggingface.co/datasets/Team-ACE/ToolACE/resolve/6bda777c88d21e5a204703c1ee45597a8fa4f734/README.md",
+        "sha256": "4e82e47712cfdc0bc86b3b0c6b03f5f2f00a1ca54ccfa696276833743c85e460",
+        "license": "Apache-2.0",
+        "reviewer": "Codex source-document inspection",
+        "reviewed_on": "2026-12-03",
+        "scope": "Local descriptive research profiling with attribution; no model-evaluation eligibility approval or raw-data redistribution."
+      },
+      "units": [
+        {
+          "unit_key": "toolace_train",
+          "adapter": "toolace",
+          "category": "tool_use_dialogue",
+          "split": "training_collection",
+          "format": "json_array",
+          "url": "https://huggingface.co/datasets/Team-ACE/ToolACE/resolve/6bda777c88d21e5a204703c1ee45597a8fa4f734/data.json",
+          "reference_kind": "training_assistant_response"
+        }
+      ],
+      "head_metadata_url": "https://huggingface.co/api/datasets/Team-ACE/ToolACE"
+    },
+    {
+      "source_key": "glaive",
+      "canonical_id": "glaive",
+      "purpose": "training",
+      "revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+      "metadata_url": "https://huggingface.co/api/datasets/glaiveai/glaive-function-calling-v2/revision/e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+      "content_download_allowed": true,
+      "languages_reported": [
+        "en"
+      ],
+      "license_evidence": {
+        "url": "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2/resolve/e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac/README.md",
+        "sha256": "39c78f1f56b86fcd159cadeb8feda8a9333db6ef5ca0ce6830731ac3c666838e",
+        "license": "Apache-2.0",
+        "reviewer": "Codex source-document inspection",
+        "reviewed_on": "2026-12-03",
+        "scope": "Local descriptive research profiling with attribution; no model-evaluation eligibility approval or raw-data redistribution."
+      },
+      "units": [
+        {
+          "unit_key": "glaive_train",
+          "adapter": "glaive",
+          "category": "tool_use_dialogue",
+          "split": "training_collection",
+          "format": "json_array",
+          "url": "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2/resolve/e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac/glaive-function-calling-v2.json",
+          "reference_kind": "training_assistant_response"
+        }
+      ],
+      "head_metadata_url": "https://huggingface.co/api/datasets/glaiveai/glaive-function-calling-v2"
+    },
+    {
+      "source_key": "bfcl_hf",
+      "canonical_id": "bfcl",
+      "purpose": "evaluation",
+      "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+      "metadata_url": "https://huggingface.co/api/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/revision/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+      "content_download_allowed": false,
+      "metadata_only_reason": "HF source records a different BFCL release; equivalence to selected GitHub V4 files is unverified.",
+      "units": [],
+      "head_metadata_url": "https://huggingface.co/api/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard"
+    },
+    {
+      "source_key": "xlam",
+      "canonical_id": "xlam",
+      "purpose": "training",
+      "revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+      "metadata_url": "https://huggingface.co/api/datasets/Salesforce/xlam-function-calling-60k/revision/26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+      "content_download_allowed": false,
+      "metadata_only_reason": "HF API reports gated=auto; content is deferred until the user establishes authorized access.",
+      "units": [],
+      "head_metadata_url": "https://huggingface.co/api/datasets/Salesforce/xlam-function-calling-60k"
+    }
+  ]
+}

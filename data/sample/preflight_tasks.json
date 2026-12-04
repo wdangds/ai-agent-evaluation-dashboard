@@ -1,0 +1,95 @@
+{
+  "purpose": "Synthetic development fixtures; exclude from reported held-out evaluation.",
+  "tasks": [
+    {
+      "id": "dev_add",
+      "request": "Add 2 and 3 using the available tool.",
+      "tools": [
+        {
+          "name": "add",
+          "description": "Add two integers.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "integer"
+              },
+              "b": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "a",
+              "b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev_choose",
+      "request": "What is the weather in Boston?",
+      "tools": [
+        {
+          "name": "add",
+          "description": "Add two integers.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "integer"
+              },
+              "b": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "name": "weather",
+          "description": "Look up weather for a city.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev_no_tool",
+      "request": "Paint a watercolor portrait. None of the available tools can do this.",
+      "tools": [
+        {
+          "name": "add",
+          "description": "Add two integers.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "integer"
+              },
+              "b": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "a",
+              "b"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

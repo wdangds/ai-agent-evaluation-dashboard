@@ -1,0 +1,25 @@
+{
+  "source": "synthetic-test-fixture",
+  "collected_at": "2026-10-23T12:00:00+00:00",
+  "records": [
+    {
+      "hf_dataset_id": "example/tool-calls",
+      "source_url": "https://huggingface.co/datasets/example/tool-calls",
+      "sha": "test-revision-1",
+      "downloads": 100,
+      "likes": 5,
+      "official_hf_benchmark": true,
+      "verification_status": "unreviewed",
+      "tags": ["tool-use", "language:en", "tool-use"]
+    },
+    {
+      "hf_dataset_id": "example/agent-tasks",
+      "source_url": "https://huggingface.co/datasets/example/agent-tasks",
+      "sha": "test-revision-2",
+      "downloads": 20,
+      "likes": 1,
+      "official_hf_benchmark": false,
+      "tags": ["tool-use"]
+    }
+  ]
+}

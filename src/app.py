@@ -1,32 +1,461 @@
-"""
-Dash app. Render runs this with gunicorn, which needs `server` at module level.
+"""Database-backed Dash explorer. Run locally with --local-compose."""
 
-Replace everything below with your own dashboard. Only two things must survive:
-the `server = app.server` line, and reading the port from the environment.
-"""
-
+import argparse
+import csv
+import io
 import os
+from pathlib import Path
 
-import pandas as pd
-from dash import Dash, dcc, html
+from dash import Dash, Input, Output, State, dcc, html
+from dash.exceptions import PreventUpdate
 
-app = Dash(__name__)
-server = app.server          # gunicorn entry point -- Render needs this
-
-df = pd.read_csv("data/sample/members_sample.csv")
-
-app.layout = html.Div(
-    [
-        html.H1("Replace me"),
-        html.P("If you can read this on a Render URL, deployment works."),
-        dcc.Dropdown(
-            id="entity",
-            options=[{"label": n, "value": i} for i, n in zip(df["id"], df["name"])],
-            value=df["id"].iloc[0],
-        ),
-        html.Div(id="detail"),
-    ]
+from src.dashboard.data import NAMES, filtered_units, load_snapshot
+from src.dashboard.views import (
+    comparison_figure,
+    comparison_table,
+    methodology,
+    models_empty,
+    overview,
+    pipeline_details,
+    profile_details,
 )
 
+
+def dropdown(identifier, title, options, value):
+    return html.Div(
+        [
+            html.Label(title, htmlFor=identifier),
+            dcc.Dropdown(id=identifier, options=options, value=value, clearable=False),
+        ],
+        className="filter-field",
+    )
+
+
+def layout():
+    return html.Div(
+        [
+            dcc.Store(id="snapshot"),
+            dcc.Interval(id="poll", interval=60_000, n_intervals=0),
+            dcc.Download(id="csv-download"),
+            html.Header(
+                html.Div(
+                    [
+                        html.A(
+                            [html.Span("A", className="brand-mark"), html.Span("AGENT ATLAS")],
+                            href="/",
+                            className="brand",
+                        ),
+                        html.Span("DATA & EVALUATION OBSERVATORY", className="header-caption"),
+                        html.Span("Research workspace", className="workspace-tag"),
+                    ],
+                    className="header-inner",
+                ),
+                className="site-header",
+            ),
+            html.Main(
+                [
+                    html.Div(
+                        [
+                            html.Div(
+                                [
+                                    html.P(
+                                        "Hugging Face · UVA HPC · Data engineering",
+                                        className="eyebrow",
+                                    ),
+                                    html.H1("Know the data. Measure the agents."),
+                                    html.P(
+                                        "Explore the datasets behind reliable tool-use evaluation, with every finding tied to its source.",
+                                        className="hero-copy",
+                                    ),
+                                ]
+                            ),
+                            html.Button(
+                                "Refresh data",
+                                id="refresh",
+                                n_clicks=0,
+                                className="button button-primary",
+                            ),
+                        ],
+                        className="hero",
+                    ),
+                    dcc.Loading(html.Div(id="overview"), type="circle", delay_show=350),
+                    dcc.Tabs(
+                        id="view",
+                        value="datasets",
+                        className="nav-tabs",
+                        parent_className="tab-container",
+                        children=[
+                            dcc.Tab(
+                                label="Dataset explorer",
+                                value="datasets",
+                                className="nav-tab",
+                                selected_className="nav-tab-active",
+                            ),
+                            dcc.Tab(
+                                label="Pipeline & sources",
+                                value="pipeline",
+                                className="nav-tab",
+                                selected_className="nav-tab-active",
+                            ),
+                            dcc.Tab(
+                                label="Methodology",
+                                value="methodology",
+                                className="nav-tab",
+                                selected_className="nav-tab-active",
+                            ),
+                            dcc.Tab(
+                                label="Model evaluations",
+                                value="models",
+                                className="nav-tab",
+                                selected_className="nav-tab-active",
+                            ),
+                        ],
+                    ),
+                    html.Section(
+                        [
+                            section_intro(),
+                            html.Div(
+                                [
+                                    dropdown(
+                                        "dataset-filter",
+                                        "Dataset",
+                                        [{"label": "All datasets", "value": "all"}],
+                                        "all",
+                                    ),
+                                    dropdown(
+                                        "purpose-filter",
+                                        "Intended use",
+                                        [
+                                            {"label": "All purposes", "value": "all"},
+                                            {
+                                                "label": "Evaluation candidate",
+                                                "value": "evaluation",
+                                            },
+                                            {"label": "Training", "value": "training"},
+                                        ],
+                                        "all",
+                                    ),
+                                    dropdown(
+                                        "status-filter",
+                                        "Validation",
+                                        [
+                                            {"label": "All statuses", "value": "all"},
+                                            {"label": "Structure validated", "value": "validated"},
+                                            {"label": "Needs review", "value": "needs_review"},
+                                        ],
+                                        "all",
+                                    ),
+                                    dropdown(
+                                        "sort",
+                                        "Sort files",
+                                        [
+                                            {"label": "Dataset name", "value": "dataset"},
+                                            {"label": "Rows scanned", "value": "rows"},
+                                            {"label": "Repeated inputs", "value": "duplicates"},
+                                        ],
+                                        "dataset",
+                                    ),
+                                ],
+                                className="filter-grid",
+                            ),
+                            html.Article(
+                                [
+                                    html.Div(
+                                        [
+                                            html.H3("Selected file comparison"),
+                                            html.Button(
+                                                "Download CSV",
+                                                id="download",
+                                                n_clicks=0,
+                                                className="button",
+                                            ),
+                                        ],
+                                        className="panel-heading",
+                                    ),
+                                    html.P(id="matching-count", className="muted"),
+                                    html.Div(id="comparison"),
+                                    html.P(
+                                        "¹ References / structurally valid rows. Training response presence differs from verified gold. ² Diagnostic token lengths; not rendered model-context lengths. Repeated inputs and repeated records use different definitions.",
+                                        className="footnote",
+                                    ),
+                                ],
+                                className="panel",
+                            ),
+                            html.Article(
+                                [
+                                    html.Div(
+                                        [
+                                            html.Div(
+                                                [
+                                                    html.P(
+                                                        "Compare selected files",
+                                                        className="eyebrow",
+                                                    ),
+                                                    html.H3("Size, length & repetition"),
+                                                ]
+                                            ),
+                                            dropdown(
+                                                "chart-metric",
+                                                "Measurement",
+                                                [
+                                                    {"label": "Rows scanned", "value": "rows"},
+                                                    {
+                                                        "label": "Initial-input tokens · p95",
+                                                        "value": "tokens",
+                                                    },
+                                                    {
+                                                        "label": "Repeated input rate",
+                                                        "value": "duplicates",
+                                                    },
+                                                ],
+                                                "rows",
+                                            ),
+                                        ],
+                                        className="panel-heading",
+                                    ),
+                                    dcc.Graph(
+                                        id="comparison-chart",
+                                        config={"displayModeBar": False, "responsive": True},
+                                        style={"height": 350},
+                                    ),
+                                    html.P(
+                                        "File-level aggregates only. Quantiles are not pooled across files, and row counts do not measure dataset quality.",
+                                        className="footnote",
+                                    ),
+                                ],
+                                className="panel",
+                            ),
+                            html.Article(
+                                [
+                                    html.Div(
+                                        [
+                                            html.Div(
+                                                [
+                                                    html.P(
+                                                        "Inspect the evidence", className="eyebrow"
+                                                    ),
+                                                    html.H3("Profile details"),
+                                                ]
+                                            ),
+                                            dropdown("profile-choice", "Selected file", [], None),
+                                        ],
+                                        className="panel-heading",
+                                    ),
+                                    html.Div(id="profile-details"),
+                                ],
+                                className="panel",
+                                id="profile-section",
+                            ),
+                        ],
+                        id="datasets-page",
+                    ),
+                    html.Section(id="pipeline-page", style={"display": "none"}),
+                    html.Section(id="methodology-page", style={"display": "none"}),
+                    html.Section(models_empty(), id="models-page", style={"display": "none"}),
+                    html.Footer(
+                        [
+                            html.Strong("AGENT ATLAS"),
+                            html.Span("Source evidence first. Reproducible comparisons next."),
+                            html.Span("Dash + PostgreSQL"),
+                        ]
+                    ),
+                ],
+                className="main-shell",
+            ),
+        ]
+    )
+
+
+def section_intro():
+    return html.Div(
+        [
+            html.Div(
+                [
+                    html.P("Dataset intelligence", className="eyebrow"),
+                    html.H2("Explore the profiling bundle"),
+                ]
+            ),
+            html.P(
+                "Structural validation describes the data. Evaluation readiness requires a separate review.",
+                className="muted",
+            ),
+        ],
+        className="section-heading",
+    )
+
+
+def comparison_csv(units):
+    output = io.StringIO()
+    columns = [
+        "canonical_dataset",
+        "file",
+        "purpose",
+        "status",
+        "rows_seen",
+        "valid_rows",
+        "invalid_rows",
+        "duplicate_initial_input_rows",
+        "duplicate_record_rows",
+        "reference_coverage",
+        "reference_present_rows",
+        "reference_kind",
+        "initial_input_tokens_p95",
+        "revision",
+        "profile_id",
+    ]
+    writer = csv.DictWriter(output, fieldnames=columns)
+    writer.writeheader()
+    for unit in units:
+        metrics = unit["metrics"]
+        row = {key: metrics.get(key) for key in columns if key in metrics}
+        row.update(
+            canonical_dataset=unit["canonical_id"],
+            file=unit["unit_key"],
+            purpose=unit.get("purpose"),
+            status=unit.get("status"),
+            initial_input_tokens_p95=metrics.get("distributions", {})
+            .get("initial_input_tokens", {})
+            .get("p95"),
+            revision=unit["spec"].get("revision"),
+            profile_id=unit["profile_id"],
+        )
+        writer.writerow(row)
+    return output.getvalue()
+
+
+def create_app(*, engine=None, local_compose=False, hosted=False):
+    app = Dash(__name__, assets_folder=str(Path(__file__).parent / "assets"))
+    app.title = "Agent Atlas · Dataset Explorer"
+    app.layout = layout
+
+    @app.callback(
+        Output("snapshot", "data"), Input("poll", "n_intervals"), Input("refresh", "n_clicks")
+    )
+    def refresh(_poll, _clicks):
+        return load_snapshot(engine, local_compose=local_compose, hosted=hosted)
+
+    @app.callback(
+        Output("overview", "children"),
+        Output("dataset-filter", "options"),
+        Output("pipeline-page", "children"),
+        Output("methodology-page", "children"),
+        Input("snapshot", "data"),
+    )
+    def render_snapshot(snapshot):
+        snapshot = snapshot or {}
+        ids = sorted({unit["canonical_id"] for unit in snapshot.get("units", [])})
+        options = [{"label": "All datasets", "value": "all"}] + [
+            {"label": NAMES.get(key, key), "value": key} for key in ids
+        ]
+        return overview(snapshot), options, pipeline_details(snapshot), methodology(snapshot)
+
+    @app.callback(
+        Output("comparison", "children"),
+        Output("comparison-chart", "figure"),
+        Output("comparison-chart", "style"),
+        Output("profile-choice", "options"),
+        Output("profile-choice", "value"),
+        Output("matching-count", "children"),
+        Input("snapshot", "data"),
+        Input("dataset-filter", "value"),
+        Input("purpose-filter", "value"),
+        Input("status-filter", "value"),
+        Input("sort", "value"),
+        Input("chart-metric", "value"),
+        State("profile-choice", "value"),
+    )
+    def render_comparison(snapshot, dataset, purpose, status, sort, metric, selected):
+        units = filtered_units(snapshot or {}, dataset, purpose, status, sort)
+        options = [
+            {
+                "label": f"{NAMES.get(unit['canonical_id'], unit['canonical_id'])} · {unit['spec'].get('category', unit['unit_key']).replace('_', ' ')}",
+                "value": unit["unit_key"],
+            }
+            for unit in units
+        ]
+        keys = {unit["unit_key"] for unit in units}
+        choice = selected if selected in keys else units[0]["unit_key"] if units else None
+        files = len(units)
+        datasets = len({unit["canonical_id"] for unit in units})
+        count = f"{files} file {'profile' if files == 1 else 'profiles'} · {datasets} canonical {'dataset' if datasets == 1 else 'datasets'} in this view"
+        return (
+            comparison_table(units),
+            comparison_figure(units, metric),
+            {"height": max(265, len(units) * 38 + 65)},
+            options,
+            choice,
+            count,
+        )
+
+    @app.callback(
+        Output("profile-details", "children"),
+        Input("snapshot", "data"),
+        Input("profile-choice", "value"),
+    )
+    def render_profile(snapshot, choice):
+        return profile_details(snapshot or {}, choice)
+
+    @app.callback(
+        *[
+            Output(f"{page}-page", "style")
+            for page in ("datasets", "pipeline", "methodology", "models")
+        ],
+        Input("view", "value"),
+    )
+    def switch_page(selected):
+        return [
+            {"display": "block" if selected == page else "none"}
+            for page in ("datasets", "pipeline", "methodology", "models")
+        ]
+
+    @app.callback(
+        Output("csv-download", "data"),
+        Input("download", "n_clicks"),
+        State("snapshot", "data"),
+        State("dataset-filter", "value"),
+        State("purpose-filter", "value"),
+        State("status-filter", "value"),
+        State("sort", "value"),
+        prevent_initial_call=True,
+    )
+    def download_csv(clicks, snapshot, dataset, purpose, status, sort):
+        if not clicks or not snapshot or snapshot.get("state") != "ready":
+            raise PreventUpdate
+        units = filtered_units(snapshot, dataset, purpose, status, sort)
+        return dcc.send_string(comparison_csv(units), f"dataset-profiles-{snapshot['run_id']}.csv")
+
+    @app.server.get("/healthz")
+    def health():
+        return {"status": "ok"}
+
+    return app
+
+
+app = create_app(
+    local_compose=os.getenv("DASHBOARD_LOCAL_COMPOSE") == "1",
+    hosted=os.getenv("DASHBOARD_DATABASE_TARGET") == "hosted",
+)
+server = app.server
+
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8050)), debug=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    destination = parser.add_mutually_exclusive_group()
+    destination.add_argument(
+        "--local-compose",
+        action="store_true",
+        help="Connect through Docker's published db port from the host",
+    )
+    destination.add_argument(
+        "--hosted",
+        action="store_true",
+        help="Read Supabase/Neon using private DATASET_DATABASE_URL",
+    )
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8050)))
+    args = parser.parse_args()
+    if args.local_compose:
+        app = create_app(local_compose=True)
+    elif args.hosted:
+        app = create_app(hosted=True)
+    app.run(host=args.host, port=args.port, debug=False)

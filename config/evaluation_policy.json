@@ -1,0 +1,203 @@
+{
+  "policy_id": "agent-tool-eval-v0.1",
+  "defined_on": "2026-12-03",
+  "status": "accepted_partial_metadata_screen_only",
+  "protocol_document": "docs/EVALUATION_PROTOCOL.md",
+  "model_cohort": {
+    "min_total_parameters_inclusive": 500000000,
+    "max_total_parameters_inclusive": 8000000000,
+    "architectures": [
+      "dense_text_generation"
+    ],
+    "require_public_ungated_weights": true,
+    "require_complete_checkpoint": true,
+    "require_license_review": true,
+    "require_immutable_revision": true,
+    "require_instruction_interface": true,
+    "require_native_tool_support": false,
+    "require_runtime_smoke_check": true,
+    "require_non_thinking_mode": true,
+    "minimum_downloads": null,
+    "missing_evidence_status": "needs_review",
+    "quantized_main_cohort": false,
+    "adapter_only_main_cohort": false
+  },
+  "dataset_catalog": {
+    "task_labels": [
+      "single_call",
+      "tool_selection",
+      "parallel_calls",
+      "abstention",
+      "multi_turn",
+      "planning_task_completion",
+      "environment_agent"
+    ],
+    "allow_training_only": true,
+    "allow_metadata_only": true,
+    "languages": "all_with_labels",
+    "require_canonical_source_review": true,
+    "missing_or_unclear_license_content_download_allowed": false,
+    "count_mirrors_as_independent_benchmarks": false
+  },
+  "pilot": {
+    "benchmark_candidate": "BFCL",
+    "language": "English",
+    "modality": "text",
+    "offline": true,
+    "training": "released_checkpoint_baseline",
+    "model_count": 3,
+    "model_size_strata_parameters": [
+      {
+        "min_inclusive": 500000000,
+        "max_exclusive": 2000000000
+      },
+      {
+        "min_inclusive": 2000000000,
+        "max_exclusive": 4000000000
+      },
+      {
+        "min_inclusive": 4000000000,
+        "max_inclusive": 8000000000
+      }
+    ],
+    "categories": [
+      "simple_python",
+      "multiple",
+      "parallel",
+      "irrelevance"
+    ],
+    "examples_per_category": 50,
+    "total_examples": 200,
+    "minimum_pool_per_category": 50,
+    "sample_seed": 42,
+    "selection": "ascending_sha256_utf8_seed_colon_category_colon_example_id_then_id",
+    "pool": "deduplicated_valid_english_items_fitting_all_selected_model_rendered_contexts",
+    "primary_interface": "prompted",
+    "native_interface": "separate_extension_protocol",
+    "generations_per_example": 1,
+    "do_sample": false,
+    "generation_seed": 42,
+    "few_shot_examples": 0,
+    "context_tokens": 8192,
+    "max_rendered_input_tokens": 7680,
+    "max_new_tokens": 512,
+    "precision": "bf16_or_a_separately_frozen_fp16_protocol",
+    "batch_size": 1,
+    "concurrency": 1,
+    "item_inference_timeout_seconds": 120,
+    "max_additional_infrastructure_retries": 2,
+    "retry_incorrect_outputs": false,
+    "repair_malformed_outputs": false,
+    "resource_proposal": {
+      "gpu_count": 1,
+      "gpu_type": "A100_40GB_pending_account_confirmation",
+      "cpu_cores": 4,
+      "host_memory_gb": 32,
+      "job_walltime_seconds": 7200
+    },
+    "metrics": [
+      "per_category_official_pass_rate",
+      "correct_abstention_rate",
+      "false_tool_call_rate",
+      "output_parseability",
+      "schema_validity_diagnostic",
+      "failure_counts",
+      "latency_p50_p95",
+      "output_tokens_per_second",
+      "peak_gpu_memory",
+      "coverage"
+    ],
+    "accuracy_interval": "95_percent_Wilson_item_level_descriptive",
+    "publish_comparable_accuracy_requires_complete_scoring": true,
+    "official_leaderboard_score": false
+  },
+  "unresolved_run_bindings": {
+    "model_ids_and_shas": [],
+    "dataset_source_and_revision": null,
+    "dataset_config_and_split": null,
+    "evaluator_revision": null,
+    "runtime_and_environment_manifest": null,
+    "adapter_parser_prompt_revisions": null,
+    "sample_manifest_sha256": null,
+    "confirmed_precision": null,
+    "confirmed_hpc_allocation_and_gpu": null
+  },
+  "run_readiness": "blocked_until_bindings_and_reviews_complete",
+  "decision_fields": {
+    "catalog_status": [
+      "needs_review",
+      "included",
+      "excluded"
+    ],
+    "evaluation_status": [
+      "needs_review",
+      "eligible",
+      "deferred",
+      "excluded"
+    ],
+    "content_status": [
+      "metadata_only",
+      "sampled",
+      "complete"
+    ],
+    "required_evidence": [
+      "policy_id",
+      "reviewer",
+      "reviewed_at",
+      "reason_codes",
+      "evidence_references"
+    ]
+  },
+  "reason_codes": [
+    "M_PARAMETER_COUNT_UNKNOWN",
+    "M_SIZE_OUTSIDE_COHORT",
+    "M_ACCESS_PENDING",
+    "M_LICENSE_REVIEW_PENDING",
+    "M_NOT_INSTRUCTION_CAPABLE",
+    "M_ADAPTER_UNSUPPORTED",
+    "M_RUNTIME_PENDING",
+    "M_CONTEXT_TOO_SHORT",
+    "M_QUANTIZED_TRACK_DEFERRED",
+    "M_MOE_TRACK_DEFERRED",
+    "M_ADAPTER_ONLY_DEFERRED",
+    "M_REASONING_MODE_INCOMPATIBLE",
+    "D_UNRELATED_TASK",
+    "D_NOT_TASK_DATA",
+    "D_SOURCE_IDENTITY_PENDING",
+    "D_LICENSE_REVIEW_PENDING",
+    "D_TRAIN_ONLY",
+    "D_ACCESS_PENDING",
+    "D_GOLD_OR_EVALUATOR_MISSING",
+    "D_ENVIRONMENT_DEFERRED",
+    "D_LANGUAGE_OUTSIDE_PILOT",
+    "D_CONTEXT_OUTSIDE_PILOT",
+    "D_MALFORMED_INPUT",
+    "D_DUPLICATE_VARIANT",
+    "D_KNOWN_TEST_TRAIN_OVERLAP",
+    "RUN_IMMUTABLE_BINDINGS_MISSING",
+    "M_MODALITY_OUTSIDE_PILOT",
+    "M_TASK_OUTSIDE_PILOT",
+    "M_CONTEXT_UNKNOWN",
+    "M_LINEAGE_REVIEW_PENDING",
+    "M_INSTRUCTION_EVIDENCE_PENDING",
+    "M_WEIGHT_LAYOUT_UNCONFIRMED",
+    "M_EVIDENCE_INCOMPLETE",
+    "M_CUSTOM_CODE_REVIEW_PENDING",
+    "M_QUANTIZATION_EVIDENCE_CONFLICT"
+  ],
+  "study_sampling": {
+    "status": "target_design_pending_reviewed_pool",
+    "target_checkpoint_count_min": 30,
+    "target_checkpoint_count_max": 60,
+    "minimum_family_target": 6,
+    "preferred_family_target": 8,
+    "target_max_family_fraction": 0.25,
+    "target_max_derivatives_per_exact_parent": 3,
+    "size_strata": "same_as_pilot",
+    "balance_instruction_and_tool_specialists_when_available": true,
+    "selection_seed": 42,
+    "selection_requires_frozen_reviewed_pool": true,
+    "sample_size_is_statistical_guarantee": false,
+    "protocol_document": "docs/MODEL_COHORT.md"
+  }
+}

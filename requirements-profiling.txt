@@ -1,0 +1,6 @@
+# CPU-only API ingestion, profiling and PostgreSQL storage. No model runtime.
+requests==2.34.2
+python-dotenv==1.2.3
+sqlalchemy==2.0.54
+psycopg[binary]==3.3.5
+tokenizers==0.23.3
