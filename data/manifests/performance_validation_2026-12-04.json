@@ -1,0 +1,26 @@
+{
+  "schema": "performance-view-validation-v1",
+  "recorded_date": "2026-12-04",
+  "purpose": "Analytical chart scaffolding; no synthetic scores published.",
+  "views": [
+    "model_across_datasets_scatter",
+    "dataset_across_models_scatter",
+    "task_model_dataset_heatmap"
+  ],
+  "actual_scored_pairs": 0,
+  "empty_state_verified_against_hosted_database": true,
+  "local_tests_passed": 162,
+  "synthetic_fixture_tests": 8,
+  "verified_behaviors": [
+    "point_details",
+    "weighted_task_totals",
+    "zero_accuracy",
+    "blank_missing_pairs",
+    "sample_protocol_separation",
+    "tied_ranks",
+    "stale_click_rejection",
+    "real_dash_callbacks"
+  ],
+  "ruff_check": "passed",
+  "ruff_format_check": "passed"
+}

@@ -19,6 +19,8 @@ The [small-model exploration scripts](docs/MODEL_EXPLORATION.md) prepare up to t
 
 The [weekly discovery catalog](docs/DISCOVERY_CATALOG.md) refreshes public Hugging Face model/dataset metadata into Supabase. Dashboard coverage is derived from exact-revision imported scored runs, independently of profiling and GPU smoke checks. New revisions remain unevaluated until their manual UVA results are imported.
 
+The [Performance views](docs/PERFORMANCE.md) provide model/dataset scatter plots with point details and a task-specific model × dataset heatmap. Charts remain explicit placeholders until complete scored results arrive; rankings compare selected models within the same dataset, frozen sample and protocol.
+
 See [the audit and ordered checklist](docs/ROADMAP.md), [the target architecture](docs/ARCHITECTURE.md), and [UVA HPC findings](docs/HPC.md).
 
 Current development status: SmolLM2, Granite and Hermes/Mistral 7B have passed synthetic GPU smoke checks on UVA. The historical [two-model evidence pipeline](docs/MODEL_PIPELINE.md) supplies the current database/dashboard development view; Hermes is admitted separately by the extension above. These are infrastructure checks, not benchmark scores. The [dataset bundle pipeline](docs/DATASET_PIPELINE.md) profiles BFCL, ToolACE and Glaive together, retaining metadata-only sources separately. On December 4, 2026, the complete Prefect flow successfully refreshed these profiles and published them to Supabase. See the [orchestration runbook](docs/ORCHESTRATION.md) and [generated statistical report](docs/DATASET_PROFILE_REPORT.md).
