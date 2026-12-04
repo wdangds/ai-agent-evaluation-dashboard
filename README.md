@@ -13,6 +13,8 @@ The [two-model evaluation preparation](docs/EVALUATION_PREPARATION.md) freezes 2
 
 Hermes subsequently completed its queued GPU smoke check. The [Hermes extension](docs/HERMES_EVALUATION.md) admits it on the exact same frozen 200 IDs, with a separate Hermes-only submission and execution identity. Existing two-model jobs/results are preserved; no scored results have been returned yet.
 
+The [result collection pipeline](docs/RESULT_COLLECTION.md) prepares the next stage while GPU jobs queue: verify both returned archives, reconcile and score the 600-case cohort, load immutable results into PostgreSQL/Supabase, and promote a complete collection through a CPU-only Prefect flow. Empty schema preparation does not publish benchmark scores.
+
 See [the audit and ordered checklist](docs/ROADMAP.md), [the target architecture](docs/ARCHITECTURE.md), and [UVA HPC findings](docs/HPC.md).
 
 Current development status: SmolLM2, Granite and Hermes/Mistral 7B have passed synthetic GPU smoke checks on UVA. The historical [two-model evidence pipeline](docs/MODEL_PIPELINE.md) supplies the current database/dashboard development view; Hermes is admitted separately by the extension above. These are infrastructure checks, not benchmark scores. The [dataset bundle pipeline](docs/DATASET_PIPELINE.md) profiles BFCL, ToolACE and Glaive together, retaining metadata-only sources separately. On December 4, 2026, the complete Prefect flow successfully refreshed these profiles and published them to Supabase. See the [orchestration runbook](docs/ORCHESTRATION.md) and [generated statistical report](docs/DATASET_PROFILE_REPORT.md).

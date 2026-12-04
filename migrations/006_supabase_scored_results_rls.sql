@@ -1,0 +1,5 @@
+ALTER TABLE evaluation_result_migrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE evaluation_samples ENABLE ROW LEVEL SECURITY;
+ALTER TABLE evaluation_collections ENABLE ROW LEVEL SECURITY;
+ALTER TABLE evaluation_model_results ENABLE ROW LEVEL SECURITY;
+ALTER TABLE evaluation_case_results ENABLE ROW LEVEL SECURITY;
