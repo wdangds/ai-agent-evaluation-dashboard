@@ -29,16 +29,28 @@ For Docker, the existing `compose.yaml` supplies `db:5432` internally. Use `dock
 
 | Page | Contents |
 |---|---|
-| Dataset explorer | Bundle-wide dataset/file/row/review counts; dataset, purpose and validation filters; sorting; row, token-p95 and repeated-input-rate charts; provenance and validation details for the selected file |
+| Dataset explorer | Unified discovery catalog and evaluation coverage, structurally validated datasets first; clickable profiles for every version, including unverified discoveries; selected-file comparisons, charts, CSV and detailed measured profiles |
+| Model discovery | Weekly model metadata, family/size/review labels, exact-version evaluation markers and refresh history |
+| Performance | Model/dataset scatter plots and task ranking heatmaps; clear pending states until scored results are imported |
 | Pipeline & sources | Run timestamps and hashes, online/offline mode, tokenizer identity, recent stored attempts, pinned source revisions, metadata fetch timestamps, access scope, upstream-change flags and exact input overlap |
 | Methodology | Definitions and limitations from the stored run |
-| Model evaluations | Explicit pending state; development smoke checks are not ranked as benchmark accuracy |
+| GPU smoke evidence | Historical development smoke checks, separate from scored benchmark accuracy |
 
-The initial stored bundle has **three profiled datasets, six selected files and 125,300 scanned rows**, with two files needing review. The catalog additionally contains xLAM metadata; content was not downloaded. BFCL's HF metadata source and GitHub content source belong to the same canonical benchmark.
+The initial stored bundle has **three profiled datasets, six selected files and 125,300 scanned rows**, with two files needing review. The catalog additionally contains xLAM metadata; content was not downloaded. BFCL's HF mirror and selected GitHub V4 source retain separate version identities; their evidence is not interchangeable.
 
 The overview always describes the whole displayed bundle. Table/chart/detail filters describe the selected subset. CSV download exports the filtered files, preserves missing measurements as empty cells, and includes purpose, reference denominators, revision and profile identity. It contains aggregates only.
 
 Reference coverage means gold-ID/rule coverage for BFCL and assistant-response presence for training datasets. Token quantiles use the profiling tokenizer without model chat templates. Quantiles are never averaged or pooled across files. Duplicate counts are additional occurrences, and exact overlap cannot establish whether model training contained similar examples.
+
+## Dataset profiles and discovery
+
+Dataset discovery now lives in **Dataset explorer**. The initial catalog order is: current structurally validated file sets, current profiled sets with findings, previously profiled versions, then metadata-only discoveries. Users can search and sort table columns; clicking any row selects its immutable dataset version and scrolls to its profile. Automatic polling preserves the reading position. The version selector lists the same catalog. **All profiled datasets** restores the bundle-wide file comparison. File purpose/validation/sort controls affect the measured file panels, not the metadata catalog.
+
+Each dataset has a readable overview even before content profiling: a shortened plain-text publisher description, languages, task categories, declared size, license/access, available split counts and column names, measured file checks, imported scored coverage, and a pinned source link. Missing publisher fields say **Not reported**. Descriptions and split counts remain publisher declarations; configuration counts are never summed into a total or presented as locally verified. Large metadata lists are bounded. No generated scores or invented descriptions are used.
+
+The profile shows measured rows and selected files only when source identity **and revision** match the current profiling bundle. New upstream revisions and mirrors do not inherit those measurements. Unprofiled versions show an explicit pending check state and hide the file comparison/detail panels. A catalog outage preserves available measured profiles; missing score evidence remains unknown rather than zero. The browser remains read-only.
+
+`src/dashboard/datasets.py` joins metadata with file evidence for presentation. Weekly discovery uses `src/catalog/dataset_metadata.py` to normalize useful card fields; pinned HF metadata is fetched at the pinned revision independently of the current repository head. New fields use existing JSON records and need no database migration. See [DISCOVERY_CATALOG.md](DISCOVERY_CATALOG.md).
 
 ## Refresh and failure behavior
 
@@ -68,7 +80,7 @@ Copy the database URI from your private local configuration directly into Render
 
 `.python-version` requests the latest Python 3.12 patch on Render, matching the major/minor version used in Docker and CI. Remove an incompatible `PYTHON_VERSION` service override if present, because Render gives that environment variable precedence. If you specify `PYTHON_VERSION` manually instead, Render requires a full released patch version.
 
-After saving Settings/Environment, choose **Manual Deploy → Deploy latest commit** if the service does not redeploy automatically. A deployment that reports `No module named app` must use the new commit containing root `app.py`, or use the existing `src.app:server` path. A green `/healthz` only establishes that the web process is alive. Open Dataset explorer and Model evaluations to verify that both read Supabase; database errors are displayed safely instead of exposing credentials.
+After saving Settings/Environment, choose **Manual Deploy → Deploy latest commit** if the service does not redeploy automatically. A deployment that reports `No module named app` must use the new commit containing root `app.py`, or use the existing `src.app:server` path. A green `/healthz` only establishes that the web process is alive. Open Dataset explorer and GPU smoke evidence to verify that both read Supabase; database errors are displayed safely instead of exposing credentials.
 
 `render.yaml` supplies equivalent Python/free-plan settings for a **new Blueprint** deployment, with the database URI entered privately during setup (`sync: false`). Adding this YAML does not automatically reconfigure an existing manually created service. Do not create a second service merely to apply these settings. [Render Flask deployment](https://render.com/docs/deploy-flask), [Blueprint specification](https://render.com/docs/blueprint-spec), [Python version selection](https://render.com/docs/python-version).
 
@@ -82,4 +94,4 @@ The root entry point and actual Gunicorn worker startup are verified locally. Re
 
 ## Model deployment view
 
-The Model evaluations tab reads the model evidence tables independently of dataset availability. It shows two selected checkpoints and deferred Hermes, pinned revisions, family labels, smoke status, evidence provenance, Slurm IDs and observed memory. Benchmark scores stay Pending. Import once with `python -m src.evaluation.model_pipeline --target hosted --init-db`; see [MODEL_PIPELINE.md](MODEL_PIPELINE.md).
+The GPU smoke evidence tab reads the model evidence tables independently of dataset availability. It shows two selected checkpoints and deferred Hermes, pinned revisions, family labels, smoke status, evidence provenance, Slurm IDs and observed memory. Benchmark scores stay Pending. Import once with `python -m src.evaluation.model_pipeline --target hosted --init-db`; see [MODEL_PIPELINE.md](MODEL_PIPELINE.md).

@@ -6,10 +6,12 @@ from datetime import UTC, datetime
 
 import requests
 
+from src.catalog.dataset_metadata import dataset_metadata
 from src.config import PROJECT_ROOT
 from src.evaluation.execution_bundle import digest
 
 CONFIG = PROJECT_ROOT / "config/catalog_refresh.json"
+DATASET_FIELDS = ["sha", "downloads", "likes", "cardData", "gated", "description", "lastModified"]
 
 
 def revision(value):
@@ -42,6 +44,7 @@ def dataset_record(info, origin):
         access="gated" if getattr(info, "gated", False) else "public",
         scope="Discovery candidate; purpose, terms, schema and reference quality need review.",
         review_status="needs_review",
+        **dataset_metadata(info),
     )
 
 
@@ -122,6 +125,12 @@ def curated_entries():
                     "metadata_only_reason", f"Selected for {source['purpose']} profiling."
                 ),
                 purpose=source["purpose"],
+                **(
+                    {"languages_reported": source["languages_reported"]}
+                    if source.get("languages_reported")
+                    else {}
+                ),
+                license_evidence=source.get("license_evidence"),
             )
         )
     return rows
@@ -173,7 +182,7 @@ def collect(config_path=CONFIG, *, api=None, get=None):
                 search=term,
                 sort="last_modified",
                 limit=config["dataset_limit_per_query"],
-                expand=["sha", "downloads", "likes", "cardData", "gated"],
+                expand=DATASET_FIELDS,
             ):
                 count += 1
                 add(dataset_record(info, f"search:{term}"))
@@ -212,10 +221,25 @@ def collect(config_path=CONFIG, *, api=None, get=None):
                 row = model_record(model_to_dict(api.model_info(repository)), "weekly_head", config)
                 add(row)
             else:
-                add(dataset_record(api.dataset_info(repository), "weekly_head"))
+                add(
+                    dataset_record(
+                        api.dataset_info(repository, timeout=30, expand=DATASET_FIELDS),
+                        "weekly_head",
+                    )
+                )
         except Exception as error:
             failure(f"head:{kind}:{repository}", error)
     for row in pins:
+        if row["kind"] == "dataset" and not row["repository"].startswith("github:"):
+            try:
+                info = api.dataset_info(
+                    row["repository"], revision=row["revision"], timeout=30, expand=DATASET_FIELDS
+                )
+                if info.sha != row["revision"]:
+                    raise ValueError("Pinned metadata revision mismatch")
+                add(dataset_record(info, "pinned_metadata"))
+            except Exception as error:
+                failure(f"pin:dataset:{row['repository']}", error)
         add(row)
     payload = {
         "schema": "agent-discovery-catalog-v1",

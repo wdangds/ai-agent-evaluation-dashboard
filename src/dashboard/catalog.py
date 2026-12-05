@@ -86,7 +86,9 @@ def catalog_overview(snapshot, kind="model", status="all"):
         [
             section_header(
                 "Weekly discovery",
-                "Models, datasets & evaluation coverage",
+                "Model discovery & evaluation coverage"
+                if kind == "model"
+                else "Dataset discovery & evaluation coverage",
                 f"Last complete refresh: {date_text(snapshot['observed_at'])}",
             ),
             html.Article(

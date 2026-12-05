@@ -156,7 +156,11 @@ def filtered_units(snapshot, dataset="all", purpose="all", status="all", sort="d
     units = [
         unit
         for unit in snapshot.get("units", [])
-        if (dataset == "all" or unit["canonical_id"] == dataset)
+        if (
+            dataset == "all"
+            or unit["canonical_id"] == dataset
+            or unit.get("catalog_entry_id") == dataset
+        )
         and (purpose == "all" or unit.get("purpose") == purpose)
         and (status == "all" or unit.get("status") == status)
     ]
