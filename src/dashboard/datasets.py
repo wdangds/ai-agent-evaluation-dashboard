@@ -107,7 +107,7 @@ def merge_snapshot(snapshot, catalog):
         ):
             row.update(
                 content_preview=preview,
-                preview_run_id=previews.get("run_id"),
+                preview_run_id=preview.get("evidence_run_id", previews.get("run_id")),
                 preview_observed_at=previews.get("observed_at"),
             )
         units = [u for u in result.get("units", []) if u["catalog_entry_id"] == row["entry_id"]]

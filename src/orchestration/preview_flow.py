@@ -11,6 +11,7 @@ from src.catalog.coverage import read_snapshot as read_catalog
 from src.config import PROJECT_ROOT
 from src.datasets import preview_store
 from src.datasets.hosted_database import provider_for
+from src.datasets.preview_rate import paced_requests
 from src.datasets.preview_reporting import write_reports
 from src.datasets.previews import CONFIG, OUTPUT, run
 from src.evaluation.checkpoints import atomic_json
@@ -40,7 +41,8 @@ def freeze_catalog(target, snapshot_path=None):
 
 @task(name="profile-discovered-dataset-bundle", timeout_seconds=2400, **TASK_OPTIONS)
 def profile_discoveries(snapshot, policy_path, output, cached):
-    return str(run(snapshot, policy_path=Path(policy_path), output=Path(output), cached=cached))
+    with paced_requests():
+        return str(run(snapshot, policy_path=Path(policy_path), output=Path(output), cached=cached))
 
 
 @task(name="publish-dataset-previews", retries=2, retry_delay_seconds=[5, 15], **TASK_OPTIONS)

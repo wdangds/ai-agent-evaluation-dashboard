@@ -18,6 +18,8 @@ REASONS = {
     "parquet_row_group_memory_limit": "The first Parquet row group exceeded the memory limit.",
     "json_object_requires_complete_file": "This JSON container needs a complete download before its rows can be parsed.",
     "ReadTimeout": "The source did not respond within the network timeout.",
+    "HfHubHTTPError": "The Hub API returned an HTTP error; a later paced refresh will retry it.",
+    "RepositoryNotFoundError": "The repository is no longer anonymously available at this source identity.",
     "HTTPError": "The source returned an HTTP error; a later refresh will retry it.",
     "JSONDecodeError": "The JSON content could not be parsed as a supported row container.",
     "ArrowInvalid": "The Parquet structure could not be parsed.",
@@ -51,6 +53,17 @@ def preview_details(row):
                 "Preview inventory updated: " + date_text(row.get("preview_observed_at")),
                 className="muted",
             ),
+            html.P(
+                "Earlier successful evidence is retained. Latest attempt: "
+                + PREVIEW_LABELS.get(
+                    preview["latest_attempt"]["status"], preview["latest_attempt"]["status"]
+                )
+                + ". Reason: "
+                + str(preview["latest_attempt"].get("reason"))
+                + "."
+            )
+            if preview.get("latest_attempt")
+            else None,
             html.Div(
                 [
                     html.P(

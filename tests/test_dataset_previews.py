@@ -324,3 +324,44 @@ def test_gzip_samples_are_bounded_in_decompressed_bytes_and_do_not_open_archives
     remote, _ = remote_bytes(gzip.compress(b"query,answer\nhi,ok\n"))
     rows, errors, metadata = read_file(remote, "train.csv.gz", 200, 1_000_000)
     assert rows == [{"query": "hi", "answer": "ok"}] and metadata["entire_stream_decoded"] is True
+
+
+def test_later_api_failure_preserves_earlier_same_version_evidence_and_attempt():
+    engine = create_engine("sqlite://")
+    preview_store.initialize(engine)
+    first = report()
+    preview_store.persist(engine, first)
+    later = deepcopy(first)
+    later["run_id"] = "20261206"
+    later["records"][0].update(status="error", reason="HfHubHTTPError")
+    later["records"][0].pop("metrics")
+    later["counts"] = {"error": 1}
+    later.pop("report_sha256")
+    later["report_sha256"] = digest(later)
+    preview_store.persist(engine, later)
+    with engine.connect() as connection:
+        display = preview_store.read_display(connection)
+    assert display["counts"] == {"sample_profiled": 1}
+    assert display["latest_attempt_counts"] == {"error": 1}
+    assert display["records"][0]["evidence_run_id"] == first["run_id"]
+    assert display["records"][0]["latest_attempt"]["status"] == "error"
+    assert display["records"][0]["metrics"]["sample_rows"] == 2
+    engine.dispose()
+
+
+def test_api_pacer_reserves_bounded_slots_without_network_or_real_sleep():
+    from src.datasets.preview_rate import Pacer
+
+    now = [10.0]
+    waits = []
+
+    def sleep(seconds):
+        waits.append(seconds)
+        now[0] += seconds
+
+    pacer = Pacer(per_minute=80, clock=lambda: now[0], sleep=sleep)
+    for _ in range(4):
+        pacer(None)
+    assert waits == [0.75, 0.75, 0.75]
+    with pytest.raises(ValueError):
+        Pacer(per_minute=1000)

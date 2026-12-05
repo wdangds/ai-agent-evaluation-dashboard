@@ -210,14 +210,21 @@ def read_snapshot(engine):
             raise ValueError("Incomplete stored catalog snapshot")
         evidence = scored_coverage(connection, config)
         profiled = profile_versions(connection)
-        from src.datasets.preview_store import read_snapshot as read_previews
+        from src.datasets.preview_store import read_display as read_previews
 
         try:
             with connection.begin_nested():
                 preview_report = read_previews(connection)
             previews = {
                 k: preview_report[k]
-                for k in ("state", "run_id", "observed_at", "counts", "records")
+                for k in (
+                    "state",
+                    "run_id",
+                    "observed_at",
+                    "counts",
+                    "latest_attempt_counts",
+                    "records",
+                )
                 if k in preview_report
             }
         except Exception:

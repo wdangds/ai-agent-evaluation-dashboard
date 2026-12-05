@@ -198,3 +198,60 @@ def read_snapshot(connection):
     if {r["entry_id"]: r for r in stored} != {r["entry_id"]: r for r in report["records"]}:
         raise ValueError("Stored preview inventory is incomplete")
     return {"state": "ready", **report}
+
+
+def read_display(connection):
+    """Prefer measured evidence over a later failed attempt; retain both provenances."""
+    from collections import Counter
+
+    from sqlalchemy import case
+
+    latest = read_snapshot(connection)
+    if latest.get("state") != "ready":
+        return latest
+    attempts = {r["entry_id"]: r for r in latest["records"]}
+    rank = case(
+        (entries.c.record["status"].as_string() == "sample_profiled", 0),
+        (entries.c.record["status"].as_string() == "schema_preview", 1),
+        (entries.c.record["status"].as_string() == "existing_full_profile", 2),
+        else_=3,
+    )
+    ranked = (
+        select(
+            entries.c.entry_id,
+            entries.c.record,
+            runs.c.run_id,
+            runs.c.observed_at,
+            func.row_number()
+            .over(partition_by=entries.c.entry_id, order_by=(rank, runs.c.run_id.desc()))
+            .label("position"),
+        )
+        .join(runs, runs.c.run_id == entries.c.run_id)
+        .where(
+            runs.c.status == "complete",
+            entries.c.entry_id.in_(list(attempts)),
+        )
+        .subquery()
+    )
+    best = connection.execute(select(ranked).where(ranked.c.position == 1)).mappings().all()
+    effective = []
+    for saved in best:
+        record = dict(saved["record"])
+        record.update(evidence_run_id=saved["run_id"], evidence_observed_at=saved["observed_at"])
+        if saved["run_id"] != latest["run_id"]:
+            attempt = attempts[record["entry_id"]]
+            record["latest_attempt"] = {
+                "run_id": latest["run_id"],
+                "observed_at": latest["observed_at"],
+                "status": attempt["status"],
+                "reason": attempt.get("reason"),
+            }
+        effective.append(record)
+    return {
+        "state": "ready",
+        "run_id": latest["run_id"],
+        "observed_at": latest["observed_at"],
+        "latest_attempt_counts": latest["counts"],
+        "counts": dict(Counter(r["status"] for r in effective)),
+        "records": effective,
+    }
