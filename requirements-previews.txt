@@ -1,2 +1,3 @@
 -r requirements-orchestration.txt
 pyarrow==26.0.1
+ijson==3.4.0.post0

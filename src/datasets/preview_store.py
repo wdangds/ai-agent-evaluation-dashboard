@@ -113,6 +113,8 @@ def validate(report):
             "sample_profiled",
             "schema_preview",
             "existing_full_profile",
+            "full_profiled",
+            "full_profiled_with_findings",
             "deferred",
             "error",
         }:
@@ -125,6 +127,30 @@ def validate(report):
                 raise ValueError("Invalid sampled profile coverage")
             if row.get("coverage") != "bounded_nonrandom_preview":
                 raise ValueError("Preview must not claim full coverage")
+        if row["status"] in {"full_profiled", "full_profiled_with_findings"}:
+            manifest, files = row.get("manifest", []), row.get("files", [])
+            if (
+                report["policy"].get("profiling_mode") != "full"
+                or row.get("coverage") != "all_rows_all_supported_manifest_files"
+                or row.get("complete_scan") is not True
+                or row.get("tree_complete") is not True
+                or not manifest
+                or len(manifest) != row.get("manifest_file_count")
+                or digest(manifest) != row.get("manifest_sha256")
+                or len(files) != len(manifest)
+                or {f["path"] for f in files} != {f["path"] for f in manifest}
+                or any(
+                    f.get("entire_file_scanned") is not True
+                    or f.get("status") != "scanned"
+                    or f.get("downloaded_bytes") != f["size_bytes"]
+                    or not f.get("sha256")
+                    for f in files
+                )
+                or sum(f["rows_scanned"] for f in files)
+                != row.get("metrics", {}).get("rows_scanned")
+                or not row.get("profile_id")
+            ):
+                raise ValueError("Full profile requires complete manifest and EOF evidence")
     if seen != set(expected):
         raise ValueError("Preview inventory identity mismatch")
     from collections import Counter
@@ -211,10 +237,16 @@ def read_display(connection):
         return latest
     attempts = {r["entry_id"]: r for r in latest["records"]}
     rank = case(
-        (entries.c.record["status"].as_string() == "sample_profiled", 0),
-        (entries.c.record["status"].as_string() == "schema_preview", 1),
-        (entries.c.record["status"].as_string() == "existing_full_profile", 2),
-        else_=3,
+        (
+            entries.c.record["status"]
+            .as_string()
+            .in_(["full_profiled", "full_profiled_with_findings"]),
+            0,
+        ),
+        (entries.c.record["status"].as_string() == "sample_profiled", 1),
+        (entries.c.record["status"].as_string() == "schema_preview", 2),
+        (entries.c.record["status"].as_string() == "existing_full_profile", 3),
+        else_=4,
     )
     ranked = (
         select(
