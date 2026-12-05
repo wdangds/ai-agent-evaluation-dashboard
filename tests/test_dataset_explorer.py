@@ -141,7 +141,7 @@ def test_profile_click_uses_stable_row_id_after_client_sort_or_filter():
     )
     assert response.status_code == 200
     result = response.get_json()["response"]
-    assert result["file-evidence"]["style"]["display"] == "none"
+    assert result["file-evidence"]["style"]["display"] == "block"
     assert "Metadata only" in json.dumps(result["dataset-profile"])
 
 

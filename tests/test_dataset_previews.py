@@ -251,9 +251,13 @@ def test_dashboard_preview_does_not_inherit_between_revisions_or_mark_evaluated(
     assert by_revision[OLD]["structure_status"] == "Sample profiled · unverified"
     assert by_revision[NEW]["structure_status"] == "Metadata only · unverified"
     assert all(r["evaluation_status"] == "not_evaluated" for r in by_revision.values())
-    text = encoded(dataset_profile(merged, dataset["entry_id"]))
-    assert "Content preview & sample diagnostics" in text and "1 parsed sample rows" in text
-    assert "nonrandom" in text and "No full-file measurements" in text
+    from src.dashboard.views import profile_details
+
+    text = encoded(dataset_profile(merged, dataset["entry_id"])) + encoded(
+        profile_details(merged, "discovery:" + dataset["entry_id"])
+    )
+    assert "Nonrandom content sample" in text and "1 parsed sample rows" in text
+    assert "nonrandom" in text and "sampled, partial and metadata-only evidence" in text
     assert "Metadata-only discovery does not download" not in text
 
 
