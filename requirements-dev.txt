@@ -1,2 +1,4 @@
 -r requirements.txt
 ruff==0.17.6
+
+pyarrow==26.0.1

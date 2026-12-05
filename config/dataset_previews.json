@@ -1,0 +1,25 @@
+{
+  "pipeline_id": "agent-dataset-preview-v1",
+  "max_rows_per_dataset": 200,
+  "max_files_per_dataset": 2,
+  "max_tree_entries": 1000,
+  "max_bytes_per_dataset": 8388608,
+  "max_bytes_per_run": 536870912,
+  "max_uncompressed_row_group_bytes": 67108864,
+  "workers": 4,
+  "sample_method": "First parseable rows from lexically selected supported files; nonrandom diagnostic sample, never an evaluation split.",
+  "supported_extensions": [
+    ".parquet",
+    ".jsonl",
+    ".ndjson",
+    ".json",
+    ".csv",
+    ".tsv",
+    ".jsonl.gz",
+    ".ndjson.gz",
+    ".csv.gz",
+    ".tsv.gz",
+    ".json.gz"
+  ],
+  "scope": "Anonymous public content preview only. No dataset scripts, tools, training or model inference. Terms and task eligibility still require review. Row contents are discarded after computing diagnostics; only aggregates and byte-range hashes are published."
+}

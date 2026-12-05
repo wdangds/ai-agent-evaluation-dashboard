@@ -19,3 +19,5 @@
 The implementation schemas are in `src/db.py`, `src/datasets/profile_store.py` and `src/evaluation/model_store.py`. Migrations 001–004 add profile/model evidence tables and Supabase RLS. Scored evaluation jobs/results and automated HPC queue polling remain proposed extensions.
 
 Generated profile tables and data sheets now accompany the dataset bundle run. Keep metadata-only sources separate from computed content findings.
+
+- [Catalog-wide dataset previews](DATASET_PREVIEWS.md): bounded CPU content samples, schema diagnostics, every-source outcomes and weekly orchestration.

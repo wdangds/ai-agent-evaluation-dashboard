@@ -7,6 +7,7 @@ from dash import dash_table, html
 from src.catalog.discovery import curated_entries
 from src.dashboard.catalog import STATUS
 from src.dashboard.data import NAMES
+from src.dashboard.dataset_previews import PREVIEW_LABELS, preview_details
 from src.dashboard.views import date_text, empty_state, number, source_link, table
 from src.evaluation.execution_bundle import digest
 
@@ -96,7 +97,19 @@ def merge_snapshot(snapshot, catalog):
                 "evaluation_status": "unknown",
                 "completed_counterparts": None,
             }
+    previews = catalog.get("dataset_previews", {})
+    preview_rows = {r["entry_id"]: r for r in previews.get("records", [])}
     for row in rows.values():
+        preview = preview_rows.get(row["entry_id"])
+        if preview and (preview["repository"], preview["revision"]) == (
+            row["repository"],
+            row["revision"],
+        ):
+            row.update(
+                content_preview=preview,
+                preview_run_id=preview.get("evidence_run_id", previews.get("run_id")),
+                preview_observed_at=previews.get("observed_at"),
+            )
         units = [u for u in result.get("units", []) if u["catalog_entry_id"] == row["entry_id"]]
         row["selected_file_count"] = len(units)
         row["structure_status"] = (
@@ -106,13 +119,18 @@ def merge_snapshot(snapshot, catalog):
             if units
             else "Previously profiled"
             if row.get("profile_status") == "profiled"
-            else "Metadata only · unverified"
+            else PREVIEW_LABELS.get((preview or {}).get("status"), "Metadata only · unverified")
         )
     priority = {
         "Structure validated": 0,
         "Profiled · findings to review": 1,
         "Previously profiled": 2,
-        "Metadata only · unverified": 3,
+        "Sample profiled · unverified": 3,
+        "Schema preview · rows deferred": 4,
+        "Preview deferred": 5,
+        "Preview failed · retry needed": 6,
+        "Existing full-file profile": 2,
+        "Metadata only · unverified": 7,
     }
     result["dataset_records"] = sorted(
         rows.values(),
@@ -210,6 +228,11 @@ def catalog_data(snapshot):
         for r in rows
     ]
     note = f"{len(rows)} dataset versions · {sum(bool(r['selected_file_count']) for r in rows)} with measured files in the current bundle."
+    sampled = sum((r.get("content_preview") or {}).get("status") == "sample_profiled" for r in rows)
+    schema_only = sum(
+        (r.get("content_preview") or {}).get("status") == "schema_preview" for r in rows
+    )
+    note += f" Content previews: {sampled} sampled, {schema_only} schema-only."
     if snapshot.get("catalog_state") != "ready":
         note += " Discovery metadata is unavailable; available file profiles remain visible."
     else:
@@ -286,7 +309,9 @@ def dataset_profile(snapshot, selected):
         )
         if units
         else html.P(
-            "No file measurements from this exact revision are available in the current profiling bundle. Content structure, duplicates, reference quality and suitability remain unverified. Metadata-only discovery does not download or evaluate this dataset."
+            "No full-file measurements from this exact revision are available in the current profiling bundle. See the separate content preview below. Full structure, reference quality and evaluation suitability remain unverified."
+            if row.get("content_preview")
+            else "No file measurements from this exact revision are available in the current profiling bundle. Content structure, duplicates, reference quality and suitability remain unverified. Metadata-only discovery does not download or evaluate this dataset."
         )
     )
     return html.Article(
@@ -386,6 +411,7 @@ def dataset_profile(snapshot, selected):
             ),
             html.H3("What we have checked"),
             checks,
+            preview_details(row),
             html.H3("Evaluation coverage"),
             html.P(
                 f"{row['completed_counterparts']} model {'version has' if row['completed_counterparts'] == 1 else 'versions have'} a complete scored run for this dataset revision."

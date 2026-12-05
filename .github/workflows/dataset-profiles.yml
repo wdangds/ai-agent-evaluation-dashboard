@@ -122,3 +122,44 @@ jobs:
           path: data/processed/discovery_catalog/
           if-no-files-found: warn
           retention-days: 30
+
+  dataset-previews:
+    needs: [discovery-catalog, profile-bundle]
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements-previews.txt
+            requirements-orchestration.txt
+            requirements-profiling.txt
+      - run: pip install -r requirements-previews.txt
+      - name: Profile the retained dataset catalog and publish bounded previews
+        env:
+          DATASET_DATABASE_URL: ${{ secrets.DATASET_DATABASE_URL }}
+          PREFECT_API_URL: ${{ secrets.PREFECT_API_URL }}
+          PREFECT_API_KEY: ${{ secrets.PREFECT_API_KEY }}
+          PREFECT_SERVER_ANALYTICS_ENABLED: 'false'
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        shell: bash
+        run: |
+          if [[ -z "${DATASET_DATABASE_URL:-}" ]]; then
+            echo 'Preview refresh skipped: a retained hosted catalog is not configured.'
+            exit 0
+          fi
+          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
+          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          python -m src.orchestration.preview_flow --target hosted
+      - name: Preserve preview inventory, diagnostics and failure reasons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dataset-previews-${{ github.run_id }}
+          path: data/processed/dataset_previews/
+          if-no-files-found: warn
+          retention-days: 30

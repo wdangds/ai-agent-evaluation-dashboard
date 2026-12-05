@@ -210,6 +210,25 @@ def read_snapshot(engine):
             raise ValueError("Incomplete stored catalog snapshot")
         evidence = scored_coverage(connection, config)
         profiled = profile_versions(connection)
+        from src.datasets.preview_store import read_display as read_previews
+
+        try:
+            with connection.begin_nested():
+                preview_report = read_previews(connection)
+            previews = {
+                k: preview_report[k]
+                for k in (
+                    "state",
+                    "run_id",
+                    "observed_at",
+                    "counts",
+                    "latest_attempt_counts",
+                    "records",
+                )
+                if k in preview_report
+            }
+        except Exception:
+            previews = {"state": "unavailable", "records": []}
         historical = connection.execute(
             select(entries.c.record, runs.c.observed_at)
             .join(runs, runs.c.run_id == entries.c.run_id)
@@ -238,4 +257,5 @@ def read_snapshot(engine):
         "evaluation_evidence_state": "unavailable" if evidence is None else "ready",
         "profile_evidence_state": "unavailable" if profiled is None else "ready",
         "coverage": evidence or [],
+        "dataset_previews": previews,
     }

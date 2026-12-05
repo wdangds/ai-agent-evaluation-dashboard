@@ -1,10 +1,10 @@
 # Weekly discovery and evaluation coverage
 
-The Monday 07:17 UTC GitHub workflow has three independent Prefect jobs: selected
+The Monday 07:17 UTC GitHub workflow has three source/evidence Prefect jobs: selected
 dataset content profiling, historical model development evidence, and public
 model/dataset metadata discovery. UVA GPU submission remains manual. No HPC
 credentials, login session, continuously running worker or model runtime is
-needed by the scheduled catalog job.
+needed by the scheduled catalog job. A fourth CPU preview job follows discovery and selected-file profiling; see [DATASET_PREVIEWS.md](DATASET_PREVIEWS.md).
 
 ## What refreshes
 
@@ -19,8 +19,7 @@ heads are checked explicitly.
 
 The scheduler downloads metadata, not every candidate's weights or dataset
 contents. The existing dataset profile branch downloads approved pinned content;
-new dataset discoveries remain unprofiled until their source/terms/adapter review
-is complete. The model exploration/evaluation Slurm jobs download selected pinned
+new discoveries receive bounded generic content previews where public passive files are available. Full schema-specific validation and evaluation still require source/terms/adapter review. The model exploration/evaluation Slurm jobs download selected pinned
 weights into UVA scratch storage when manually submitted. This keeps large model
 storage and GPU execution on UVA. Frozen revisions never advance automatically.
 

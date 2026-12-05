@@ -1,0 +1,3 @@
+ALTER TABLE dataset_preview_migrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE dataset_preview_runs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE dataset_preview_entries ENABLE ROW LEVEL SECURITY;
