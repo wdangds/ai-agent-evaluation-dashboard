@@ -222,7 +222,7 @@ def catalog_data(snapshot):
         }
         for r in rows
     ]
-    options = [{"label": "All profiled datasets · file comparison", "value": "all"}] + [
+    options = [{"label": "Reviewed profiling bundle · file comparison", "value": "all"}] + [
         {
             "label": f"{title(r)} · {r['revision'][:12]} · {r['structure_status']}",
             "value": r["entry_id"],
@@ -315,9 +315,9 @@ def dataset_profile(snapshot, selected):
         if units
         else html.P(
             (
-                "The reviewed schema-specific profiling bundle does not include this exact revision. Separate full data-file profiling is shown below; reference quality and evaluation suitability remain unverified."
+                "Full data-file profiling is available for this exact revision. Explore its comparison chart, provenance, validation findings and measured distributions below. Reference quality and evaluation suitability remain unverified."
                 if (row.get("content_preview") or {}).get("complete_scan")
-                else "No full-file measurements from this exact revision are available in the current profiling bundle. See the separate content preview below. Full structure, reference quality and evaluation suitability remain unverified."
+                else "See this revision’s measurement scope, comparison chart and profile details below. The profile distinguishes sampled, partial and metadata-only evidence. Full structure, reference quality and evaluation suitability remain unverified."
             )
             if row.get("content_preview")
             else "No file measurements from this exact revision are available in the current profiling bundle. Content structure, duplicates, reference quality and suitability remain unverified. Metadata-only discovery does not download or evaluate this dataset."
@@ -420,7 +420,7 @@ def dataset_profile(snapshot, selected):
             ),
             html.H3("What we have checked"),
             checks,
-            preview_details(row),
+            preview_details(row) if units else None,
             html.H3("Evaluation coverage"),
             html.P(
                 f"{row['completed_counterparts']} model {'version has' if row['completed_counterparts'] == 1 else 'versions have'} a complete scored run for this dataset revision."

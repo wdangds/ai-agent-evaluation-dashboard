@@ -46,7 +46,7 @@ TYPE_LABELS = {
 }
 
 
-def preview_details(row):
+def preview_details(row, *, compact=False):
     preview = row.get("content_preview")
     if not preview:
         return None
@@ -65,7 +65,11 @@ def preview_details(row):
     return html.Div(
         [
             html.H3(
-                "Full data-file profiling" if full_mode else "Content preview & sample diagnostics"
+                "Source files & scan coverage"
+                if compact
+                else "Full data-file profiling"
+                if full_mode
+                else "Content preview & sample diagnostics"
             ),
             html.P(PREVIEW_LABELS.get(preview["status"], preview["status"])),
             html.P(REASONS.get(preview.get("reason"), preview.get("reason"))),
@@ -102,7 +106,9 @@ def preview_details(row):
                     html.P(
                         f"{number(metrics[count_key])} parsed {'rows' if full_mode else 'sample rows'} · {number(metrics['object_rows'])} object rows · {number(metrics['non_object_rows'])} other values · {number(metrics[error_key])} parse errors {'across scanned files' if full_mode else 'in the inspected prefix'}."
                     ),
-                    table(
+                    None
+                    if compact
+                    else table(
                         [
                             "Data diagnostic" if full_mode else "Sample diagnostic",
                             "Value",

@@ -240,7 +240,11 @@ def test_full_evidence_survives_later_sample_and_is_not_model_evaluation(monkeyp
         {"state": "ready", "units": []},
         {"state": "ready", "records": [row], "dataset_previews": displayed},
     )
-    text = encoded(dataset_profile(merged, row["entry_id"]))
+    from src.dashboard.views import profile_details
+
+    text = encoded(dataset_profile(merged, row["entry_id"])) + encoded(
+        profile_details(merged, "discovery:" + row["entry_id"])
+    )
     assert "Full data-file profiling" in text and "1 / 1 manifest files" in text
     assert "1 parsed rows" in text and "1 parsed sample rows" not in text
     assert "No full-file measurements" not in text

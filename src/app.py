@@ -12,13 +12,12 @@ from dash.exceptions import PreventUpdate
 from src.dashboard.cache import SnapshotCache
 from src.dashboard.catalog import catalog_overview
 from src.dashboard.data import (
-    NAMES,
     dashboard_engine,
-    filtered_units,
     load_catalog_snapshot,
     load_model_snapshot,
     load_snapshot,
 )
+from src.dashboard.dataset_evidence import explorer_units, profile_name
 from src.dashboard.datasets import catalog_data, catalog_layout, dataset_profile, merge_snapshot
 from src.dashboard.performance import layout as performance_layout
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
@@ -150,12 +149,12 @@ def layout():
                                     dropdown(
                                         "dataset-filter",
                                         "Dataset version",
-                                        [{"label": "All datasets", "value": "all"}],
+                                        [{"label": "Reviewed profiling bundle", "value": "all"}],
                                         "all",
                                     ),
                                     dropdown(
                                         "purpose-filter",
-                                        "File purpose",
+                                        "Profile purpose",
                                         [
                                             {"label": "All purposes", "value": "all"},
                                             {
@@ -168,17 +167,36 @@ def layout():
                                     ),
                                     dropdown(
                                         "status-filter",
-                                        "File validation",
+                                        "Check status",
                                         [
                                             {"label": "All statuses", "value": "all"},
                                             {"label": "Structure validated", "value": "validated"},
                                             {"label": "Needs review", "value": "needs_review"},
+                                            {
+                                                "label": "Full manifest profiled",
+                                                "value": "full_profiled",
+                                            },
+                                            {
+                                                "label": "Full manifest · parse findings",
+                                                "value": "full_profiled_with_findings",
+                                            },
+                                            {
+                                                "label": "Sample profiled",
+                                                "value": "sample_profiled",
+                                            },
+                                            {
+                                                "label": "File metadata only",
+                                                "value": "schema_preview",
+                                            },
+                                            {"label": "Metadata only", "value": "metadata_only"},
+                                            {"label": "Deferred", "value": "deferred"},
+                                            {"label": "Failed attempt", "value": "error"},
                                         ],
                                         "all",
                                     ),
                                     dropdown(
                                         "sort",
-                                        "Sort files",
+                                        "Sort profiles",
                                         [
                                             {"label": "Dataset name", "value": "dataset"},
                                             {"label": "Rows scanned", "value": "rows"},
@@ -196,7 +214,7 @@ def layout():
                                         [
                                             html.Div(
                                                 [
-                                                    html.H3("Selected file comparison"),
+                                                    html.H3("Profile comparison"),
                                                     html.Button(
                                                         "Download CSV",
                                                         id="download",
@@ -209,7 +227,7 @@ def layout():
                                             html.P(id="matching-count", className="muted"),
                                             html.Div(id="comparison"),
                                             html.P(
-                                                "¹ References / structurally valid rows. Training response presence differs from verified gold. ² Diagnostic token lengths; not rendered model-context lengths. Repeated inputs and repeated records use different definitions.",
+                                                "¹ References / structurally valid rows when checked; generic discovery leaves this unknown. Training response presence differs from verified gold. ² Diagnostic token lengths exclude model chat templates. Each profile labels full-file, manifest, partial or sample coverage.",
                                                 className="footnote",
                                             ),
                                         ],
@@ -222,7 +240,7 @@ def layout():
                                                     html.Div(
                                                         [
                                                             html.P(
-                                                                "Compare selected files",
+                                                                "Explore measurements",
                                                                 className="eyebrow",
                                                             ),
                                                             html.H3("Size, length & repetition"),
@@ -259,7 +277,7 @@ def layout():
                                                 style={"height": 350},
                                             ),
                                             html.P(
-                                                "File-level aggregates only. Quantiles are not pooled across files, and row counts do not measure dataset quality.",
+                                                "Measurements use the scope shown in each profile. Repeated-input rates use scanned rows for reviewed files and recognized inputs for generic profiles. Sample statistics describe a nonrandom prefix. Quantiles are not pooled across files; row counts do not measure quality.",
                                                 className="footnote",
                                             ),
                                         ],
@@ -279,7 +297,10 @@ def layout():
                                                         ]
                                                     ),
                                                     dropdown(
-                                                        "profile-choice", "Selected file", [], None
+                                                        "profile-choice",
+                                                        "Selected profile",
+                                                        [],
+                                                        None,
                                                     ),
                                                 ],
                                                 className="panel-heading",
@@ -378,6 +399,9 @@ def comparison_csv(units):
         "initial_input_tokens_p95",
         "revision",
         "profile_id",
+        "measurement_scope",
+        "profile_kind",
+        "duplicate_input_denominator",
     ]
     writer = csv.DictWriter(output, fieldnames=columns)
     writer.writeheader()
@@ -394,6 +418,12 @@ def comparison_csv(units):
             .get("p95"),
             revision=unit["spec"].get("revision"),
             profile_id=unit["profile_id"],
+            reference_kind=unit["spec"].get("reference_kind"),
+            measurement_scope=unit.get("coverage"),
+            profile_kind="generic_discovery" if "discovery_row" in unit else "reviewed_file",
+            duplicate_input_denominator=metrics.get("duplicate_input_denominator")
+            if "discovery_row" in unit
+            else metrics.get("rows_seen"),
         )
         writer.writerow(row)
     return output.getvalue()
@@ -523,10 +553,10 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
         State("profile-choice", "value"),
     )
     def render_comparison(snapshot, dataset, purpose, status, sort, metric, selected):
-        units = filtered_units(snapshot or {}, dataset, purpose, status, sort)
+        units = explorer_units(snapshot or {}, dataset, purpose, status, sort)
         options = [
             {
-                "label": f"{NAMES.get(unit['canonical_id'], unit['canonical_id'])} · {unit['spec'].get('category', unit['unit_key']).replace('_', ' ')}",
+                "label": f"{profile_name(unit)} · {unit['spec'].get('category', unit['unit_key']).replace('_', ' ')}",
                 "value": unit["unit_key"],
             }
             for unit in units
@@ -535,7 +565,8 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
         choice = selected if selected in keys else units[0]["unit_key"] if units else None
         files = len(units)
         datasets = len({unit["canonical_id"] for unit in units})
-        count = f"{files} file {'profile' if files == 1 else 'profiles'} · {datasets} canonical {'dataset' if datasets == 1 else 'datasets'} in this view"
+        scope = "discovery" if any("discovery_row" in u for u in units) else "file"
+        count = f"{files} {scope} {'profile' if files == 1 else 'profiles'} · {datasets} {'dataset' if datasets == 1 else 'datasets'} in this view"
         return (
             comparison_table(units),
             comparison_figure(units, metric),
@@ -565,9 +596,11 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
     )
     def render_dataset_profile(selected, snapshot):
         snapshot = snapshot or {}
-        units = filtered_units(snapshot, selected)
         return dataset_profile(snapshot, selected), {
-            "display": "block" if selected == "all" or units else "none"
+            "display": "block"
+            if selected == "all"
+            or any(r["entry_id"] == selected for r in snapshot.get("dataset_records", []))
+            else "none"
         }
 
     @app.callback(
@@ -602,10 +635,14 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
         prevent_initial_call=True,
     )
     def download_csv(clicks, snapshot, dataset, purpose, status, sort):
-        if not clicks or not snapshot or snapshot.get("state") != "ready":
+        if not clicks or not snapshot:
             raise PreventUpdate
-        units = filtered_units(snapshot, dataset, purpose, status, sort)
-        return dcc.send_string(comparison_csv(units), f"dataset-profiles-{snapshot['run_id']}.csv")
+        units = explorer_units(snapshot, dataset, purpose, status, sort)
+        if not units:
+            raise PreventUpdate
+        return dcc.send_string(
+            comparison_csv(units), f"dataset-profiles-{snapshot.get('run_id') or 'discovery'}.csv"
+        )
 
     @app.server.get("/healthz")
     def health():
