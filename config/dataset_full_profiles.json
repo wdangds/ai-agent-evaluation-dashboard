@@ -1,0 +1,19 @@
+{
+  "pipeline_id": "agent-dataset-full-profile-v1",
+  "workers": 2,
+  "max_tree_entries": 20000,
+  "max_bytes_per_file": 2147483648,
+  "max_bytes_per_dataset": 8589934592,
+  "max_bytes_per_run": 34359738368,
+  "max_seconds_per_dataset": 1200,
+  "max_seconds_per_run": 8400,
+  "max_decompressed_bytes_per_file": 8589934592,
+  "max_uncompressed_row_group_bytes": 536870912,
+  "max_record_bytes": 16777216,
+  "max_columns": 1000,
+  "batch_rows": 128,
+  "supported_extensions": [".parquet", ".jsonl", ".ndjson", ".json", ".csv", ".tsv", ".jsonl.gz", ".ndjson.gz", ".csv.gz", ".tsv.gz", ".json.gz"],
+  "excluded_directories": [".github", "metadata", "logs", "results", "__pycache__"],
+  "excluded_basenames": ["dataset_info.json", "dataset_infos.json", "config.json", "metadata.json", "stats.json", "manifest.json", "condition_manifest.json", "metrics.json"],
+  "scope": "Every row in every supported non-metadata data file in the pinned repository tree. This is a file-manifest scope, not a claim of task suitability or unique examples across alternate exports/configurations. Unsupported files, exclusions and incomplete scans remain explicit. No row or file sampling."
+}

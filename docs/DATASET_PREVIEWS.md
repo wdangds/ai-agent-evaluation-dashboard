@@ -1,5 +1,7 @@
 # Catalog-wide dataset preview pipeline
 
+The weekly job now uses [automatic full data-file profiling](DATASET_FULL_PROFILES.md). This document describes the optional bounded preview command and earlier sample evidence, which remain available for diagnostics and history.
+
 The reviewed profiling bundle still performs schema-specific full scans of six selected files from three datasets. The discovery preview pipeline processes **every retained dataset version** independently, producing bounded content diagnostics where possible and a documented outcome everywhere else. It does not advance frozen evaluation inputs or replace the original profiling bundle.
 
 ## Pipeline

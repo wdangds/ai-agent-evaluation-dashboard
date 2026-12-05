@@ -20,4 +20,5 @@ The implementation schemas are in `src/db.py`, `src/datasets/profile_store.py` a
 
 Generated profile tables and data sheets now accompany the dataset bundle run. Keep metadata-only sources separate from computed content findings.
 
-- [Catalog-wide dataset previews](DATASET_PREVIEWS.md): bounded CPU content samples, schema diagnostics, every-source outcomes and weekly orchestration.
+- [Automatic full dataset-file profiling](DATASET_FULL_PROFILES.md): weekly full manifests, streaming statistics, revision reuse and explicit incomplete coverage.
+- [Catalog-wide dataset previews](DATASET_PREVIEWS.md): optional bounded CPU diagnostics and historical sample evidence.

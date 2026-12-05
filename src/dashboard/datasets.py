@@ -125,6 +125,8 @@ def merge_snapshot(snapshot, catalog):
         "Structure validated": 0,
         "Profiled · findings to review": 1,
         "Previously profiled": 2,
+        "Full manifest profiled · unverified": 2,
+        "Full manifest profiled · parse findings": 2,
         "Sample profiled · unverified": 3,
         "Schema preview · rows deferred": 4,
         "Preview deferred": 5,
@@ -232,7 +234,10 @@ def catalog_data(snapshot):
     schema_only = sum(
         (r.get("content_preview") or {}).get("status") == "schema_preview" for r in rows
     )
-    note += f" Content previews: {sampled} sampled, {schema_only} schema-only."
+    fully = sum((r.get("content_preview") or {}).get("complete_scan") is True for r in rows)
+    note += (
+        f" Content profiling: {fully} full manifests, {sampled} sampled, {schema_only} schema-only."
+    )
     if snapshot.get("catalog_state") != "ready":
         note += " Discovery metadata is unavailable; available file profiles remain visible."
     else:
@@ -309,7 +314,11 @@ def dataset_profile(snapshot, selected):
         )
         if units
         else html.P(
-            "No full-file measurements from this exact revision are available in the current profiling bundle. See the separate content preview below. Full structure, reference quality and evaluation suitability remain unverified."
+            (
+                "The reviewed schema-specific profiling bundle does not include this exact revision. Separate full data-file profiling is shown below; reference quality and evaluation suitability remain unverified."
+                if (row.get("content_preview") or {}).get("complete_scan")
+                else "No full-file measurements from this exact revision are available in the current profiling bundle. See the separate content preview below. Full structure, reference quality and evaluation suitability remain unverified."
+            )
             if row.get("content_preview")
             else "No file measurements from this exact revision are available in the current profiling bundle. Content structure, duplicates, reference quality and suitability remain unverified. Metadata-only discovery does not download or evaluate this dataset."
         )

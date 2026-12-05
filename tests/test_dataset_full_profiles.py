@@ -1,0 +1,323 @@
+"""Whole-file coverage, late failures, cross-shard metrics and reusable immutable evidence."""
+
+import gzip
+import json
+import time
+from copy import deepcopy
+from types import SimpleNamespace
+
+import ijson
+import pyarrow as pa
+import pyarrow.parquet as pq
+import pytest
+
+from src.catalog.discovery import entry
+from src.datasets import full_profiles, preview_store
+from src.datasets.full_io import DownloadGate, download, scan_file
+from src.datasets.full_metrics import FullMetrics, quantiles
+from src.datasets.preview_io import Budget, PreviewLimit
+from src.datasets.preview_metrics import profile_rows
+from src.evaluation.execution_bundle import digest, sha256
+
+
+def policy():
+    return json.loads(full_profiles.CONFIG.read_text())
+
+
+def test_streaming_metrics_match_existing_sample_definitions_across_shards(tmp_path):
+    rows = [
+        {"query": " a  b ", "x": 1},
+        {"query": "a b", "x": 1},
+        {"query": "new", "late": None},
+        7,
+    ]
+    metrics = FullMetrics(tmp_path / "hashes.sqlite", policy())
+    try:
+        for row in rows:
+            metrics.add(row)
+        full = metrics.result()
+        sample = profile_rows(rows)
+        for key in (
+            "object_rows",
+            "non_object_rows",
+            "columns",
+            "duplicate_record_rows",
+            "duplicate_initial_input_rows",
+            "initial_input_characters",
+            "initial_input_tokens",
+        ):
+            assert full[key] == sample[key]
+        assert full["rows_scanned"] == 4
+        assert full["duplicate_record_rows"] == 1
+        assert quantiles({1: 2, 7: 1})["p95"] == pytest.approx(6.4)
+    finally:
+        metrics.close()
+
+
+@pytest.mark.parametrize("kind", [".json", ".jsonl.gz", ".csv", ".parquet"])
+def test_full_parser_has_no_200_row_cap_and_reads_all_parquet_groups(tmp_path, kind):
+    path, rules = tmp_path / "input", policy()
+    rows = [{"query": f"q{i}"} for i in range(513)]
+    if kind == ".parquet":
+        pq.write_table(pa.Table.from_pylist(rows), path, row_group_size=41)
+    elif kind == ".json":
+        path.write_text(json.dumps(rows))
+    elif kind.endswith(".gz"):
+        path.write_bytes(gzip.compress("\n".join(map(json.dumps, rows)).encode()))
+    else:
+        path.write_text("query\n" + "\n".join(f"q{i}" for i in range(513)))
+    metrics = FullMetrics(tmp_path / "hashes.sqlite", rules)
+    try:
+        evidence = scan_file(path, "data" + kind, metrics, rules, time.monotonic() + 60)
+        assert evidence["entire_file_scanned"]
+        assert evidence["rows_scanned"] == metrics.result()["rows_scanned"] == 513
+        if kind == ".parquet":
+            assert evidence["row_groups"] == 13
+    finally:
+        metrics.close()
+
+
+def test_split_arrays_all_processed_and_late_malformed_json_never_complete(tmp_path):
+    path, rules = tmp_path / "input", policy()
+    metrics = FullMetrics(tmp_path / "hashes.sqlite", rules)
+    try:
+        path.write_text('{"train":[{"query":"a"}],"test":[{"query":"b"}],"metadata":1}')
+        assert (
+            scan_file(path, "data.json", metrics, rules, time.monotonic() + 60)["rows_scanned"] == 2
+        )
+        path.write_text('[{"query":"a"}, {"query":"b"}] TRAILING GARBAGE')
+        with pytest.raises(ijson.JSONError):
+            scan_file(path, "data.json", metrics, rules, time.monotonic() + 60)
+    finally:
+        metrics.close()
+
+
+def fake_source(monkeypatch, tmp_path, contents):
+    from huggingface_hub import RepoFile
+
+    row = entry("dataset", "test/full", "a" * 40, origin="test")
+    files = [
+        RepoFile(path=name, size=len(content), oid="b" * 40) for name, content in contents.items()
+    ]
+    api = SimpleNamespace(
+        dataset_info=lambda *a, **k: SimpleNamespace(
+            sha=row["revision"], private=False, gated=False
+        ),
+        list_repo_tree=lambda *a, **k: iter(files),
+    )
+
+    def download(url, size, path, budget, deadline, **kwargs):
+        budget.claim(size)
+        name = next(name for name in contents if url.endswith(name))
+        path.write_bytes(contents[name])
+        return {"downloaded_bytes": size, "sha256": sha256(path)}
+
+    monkeypatch.setattr(full_profiles, "download", download)
+    return row, api
+
+
+def test_complete_manifest_excludes_metadata_but_never_skips_profiled_sources(
+    monkeypatch, tmp_path
+):
+    row, api = fake_source(
+        monkeypatch,
+        tmp_path,
+        {
+            "train.jsonl": b'{"query":"same"}\n',
+            "test.jsonl": b'{"query":"same"}\n',
+            "metadata.json": b"{}",
+            "unsupported.arrow": b"abc",
+        },
+    )
+    row["profile_status"] = "profiled"
+    result = full_profiles.full_dataset(row, policy(), Budget(10000), api=api)
+    assert result["status"] == "full_profiled"
+    assert result["complete_scan"]
+    assert result["metrics"]["rows_scanned"] == 2
+    assert result["metrics"]["duplicate_record_rows"] == 1
+    assert result["manifest_file_count"] == 2
+    assert result["excluded_files"] == ["metadata.json"]
+    assert result["unsupported_files"] == ["unsupported.arrow"]
+
+
+def test_late_parse_findings_are_full_coverage_but_truncation_is_not(monkeypatch, tmp_path):
+    row, api = fake_source(monkeypatch, tmp_path, {"train.jsonl": b'{"query":"a"}\nBAD\n'})
+    result = full_profiles.full_dataset(row, policy(), Budget(10000), api=api)
+    assert result["status"] == "full_profiled_with_findings"
+    assert result["metrics"]["parse_errors"] == 1
+    row, api = fake_source(monkeypatch, tmp_path, {"train.json": b'[{"query":"a"},'})
+    result = full_profiles.full_dataset(row, policy(), Budget(10000), api=api)
+    assert result["status"] == "error" and not result["complete_scan"]
+    assert result["metrics"]["rows_scanned"] == 0  # unfinished-file transaction rolled back
+    assert not result["files"][0]["entire_file_scanned"]
+
+
+def test_sealed_checkpoint_reuse_and_storage_rejects_partial_coverage(monkeypatch, tmp_path):
+    row, api = fake_source(monkeypatch, tmp_path, {"train.jsonl": b'{"query":"a"}\n'})
+    real_scan, calls = full_profiles.full_dataset, []
+
+    def scan(*args, **kwargs):
+        calls.append(1)
+        return real_scan(*args, **kwargs, api=api)
+
+    monkeypatch.setattr(full_profiles, "full_dataset", scan)
+    snapshot = {"state": "ready", "run_id": "catalog-test", "records": [row]}
+    path = full_profiles.run(snapshot, output=tmp_path / "runs", use_tokens=False)
+    report = json.loads(path.read_text())
+    preview_store.validate(report)
+    again = json.loads(
+        full_profiles.run(snapshot, output=tmp_path / "runs", use_tokens=False).read_text()
+    )
+    assert len(calls) == 1 and again["records"][0]["reused_from_run"] == "local-checkpoint"
+    bad = deepcopy(report)
+    bad["records"][0]["files"][0]["entire_file_scanned"] = False
+    bad["report_sha256"] = digest({k: v for k, v in bad.items() if k != "report_sha256"})
+    with pytest.raises(ValueError, match="EOF"):
+        preview_store.validate(bad)
+
+
+def test_budget_failure_never_promotes_full_and_does_not_download(monkeypatch, tmp_path):
+    row, api = fake_source(monkeypatch, tmp_path, {"train.jsonl": b'{"query":"a"}\n'})
+    result = full_profiles.full_dataset(row, policy(), Budget(1), api=api)
+    assert result["status"] == "deferred" and result["reason"] == "run_byte_budget"
+    assert not result["complete_scan"] and result["metrics"]["rows_scanned"] == 0
+
+
+def test_full_evidence_survives_later_sample_and_is_not_model_evaluation(monkeypatch, tmp_path):
+    from sqlalchemy import create_engine
+
+    from src.dashboard.datasets import dataset_profile, merge_snapshot
+    from tests.test_dashboard import encoded
+
+    row, api = fake_source(monkeypatch, tmp_path, {"train.jsonl": b'{"query":"a"}\n'})
+    row.update(evaluation_status="not_evaluated", completed_counterparts=0)
+    original = full_profiles.full_dataset
+    monkeypatch.setattr(full_profiles, "full_dataset", lambda *a, **k: original(*a, **k, api=api))
+    report = json.loads(
+        full_profiles.run(
+            {"state": "ready", "run_id": "catalog", "records": [row]},
+            output=tmp_path / "runs",
+            use_tokens=False,
+        ).read_text()
+    )
+    engine = create_engine("sqlite://")
+    preview_store.metadata.create_all(engine)
+    with engine.begin() as connection:
+        connection.execute(
+            preview_store.migrations.insert().values(
+                version="009", sha256=sha256(preview_store.SCHEMA)
+            )
+        )
+    preview_store.persist(engine, report)
+    later = deepcopy(report)
+    later["run_id"] += "-later"
+    later["records"] = [
+        {
+            **row,
+            "status": "sample_profiled",
+            "coverage": "bounded_nonrandom_preview",
+            "metrics": profile_rows([{"query": "a"}]),
+            "profile_id": "sample",
+        }
+    ]
+    later["counts"] = {"sample_profiled": 1}
+    later["policy"] = {"max_rows_per_dataset": 200}
+    later["report_sha256"] = digest({k: v for k, v in later.items() if k != "report_sha256"})
+    preview_store.persist(engine, later)
+    with engine.connect() as connection:
+        displayed = preview_store.read_display(connection)
+    assert displayed["records"][0]["status"] == "full_profiled"
+    assert displayed["records"][0]["latest_attempt"]["status"] == "sample_profiled"
+    merged = merge_snapshot(
+        {"state": "ready", "units": []},
+        {"state": "ready", "records": [row], "dataset_previews": displayed},
+    )
+    text = encoded(dataset_profile(merged, row["entry_id"]))
+    assert "Full data-file profiling" in text and "1 / 1 manifest files" in text
+    assert "1 parsed rows" in text and "1 parsed sample rows" not in text
+    assert "No full-file measurements" not in text
+    assert merged["dataset_records"][0]["evaluation_status"] == "not_evaluated"
+
+
+def test_interrupted_manifest_resumes_at_next_file_with_exact_cross_file_duplicates(
+    monkeypatch, tmp_path
+):
+    row, api = fake_source(
+        monkeypatch,
+        tmp_path,
+        {"shard0.jsonl": b'{"query":"same"}\n', "shard1.jsonl": b'{"query":"same"}\n'},
+    )
+    original, calls = full_profiles.download, []
+
+    def sometimes_fails(url, *args, **kwargs):
+        calls.append(url)
+        if len(calls) == 2:
+            raise PreviewLimit("dataset_time_limit")
+        return original(url, *args, **kwargs)
+
+    monkeypatch.setattr(full_profiles, "download", sometimes_fails)
+    options = {"api": api, "workspace": tmp_path / "resume"}
+    first = full_profiles.full_dataset(row, policy(), Budget(10000), **options)
+    assert not first["complete_scan"] and first["metrics"]["rows_scanned"] == 1
+    second = full_profiles.full_dataset(row, policy(), Budget(10000), **options)
+    assert second["complete_scan"] and second["resumed_file_count"] == 1
+    assert second["metrics"]["rows_scanned"] == 2
+    assert second["metrics"]["duplicate_record_rows"] == 1
+    assert (
+        len(calls) == 3 and calls[0].endswith("shard0.jsonl") and calls[-1].endswith("shard1.jsonl")
+    )
+
+
+def test_shared_resolver_pacing_and_429_backoff_before_retry(tmp_path):
+    now, calls = [0.0], []
+    gate = DownloadGate(
+        per_minute=180,
+        clock=lambda: now[0],
+        sleep=lambda seconds: now.__setitem__(0, now[0] + seconds),
+    )
+
+    class Response:
+        def __init__(self, status):
+            self.status_code = status
+            self.headers = {"RateLimit": '"resolvers";r=0;t=2'}
+
+        def close(self):
+            pass
+
+        def raise_for_status(self):
+            assert self.status_code == 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def iter_content(self, *args):
+            yield b"abc"
+
+    def get(*args, **kwargs):
+        calls.append(now[0])
+        return Response(429 if len(calls) == 1 else 200)
+
+    result = download(
+        "https://huggingface.co/file",
+        3,
+        tmp_path / "file",
+        Budget(3),
+        time.monotonic() + 60,
+        get=get,
+        gate=gate,
+    )
+    assert result["downloaded_bytes"] == 3 and calls == [0, 3]
+    with pytest.raises(PreviewLimit, match="run_byte_budget"):
+        download(
+            "https://huggingface.co/file",
+            3,
+            tmp_path / "file",
+            Budget(1),
+            time.monotonic() + 60,
+            get=get,
+            gate=gate,
+        )
+    assert len(calls) == 2

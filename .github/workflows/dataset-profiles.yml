@@ -125,10 +125,11 @@ jobs:
           retention-days: 30
 
   dataset-previews:
+    name: full dataset profiles
     if: ${{ !cancelled() }}
     needs: [discovery-catalog, profile-bundle]
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 175
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -140,7 +141,13 @@ jobs:
             requirements-orchestration.txt
             requirements-profiling.txt
       - run: pip install -r requirements-previews.txt
-      - name: Profile the retained dataset catalog and publish bounded previews
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/processed/dataset_full_profiles/checkpoints
+          key: dataset-full-profiles-${{ runner.os }}-${{ hashFiles('config/dataset_full_profiles.json', 'src/datasets/full_*.py', 'src/datasets/preview_metrics.py') }}-${{ github.run_id }}
+          restore-keys: |
+            dataset-full-profiles-${{ runner.os }}-${{ hashFiles('config/dataset_full_profiles.json', 'src/datasets/full_*.py', 'src/datasets/preview_metrics.py') }}-
+      - name: Profile every supported data file and publish full coverage or explicit deferrals
         env:
           DATASET_DATABASE_URL: ${{ secrets.DATASET_DATABASE_URL }}
           PREFECT_API_URL: ${{ secrets.PREFECT_API_URL }}
@@ -151,17 +158,25 @@ jobs:
         shell: bash
         run: |
           if [[ -z "${DATASET_DATABASE_URL:-}" ]]; then
-            echo 'Preview refresh skipped: a retained hosted catalog is not configured.'
+            echo 'Full profiling skipped: a retained hosted catalog is not configured.'
             exit 0
           fi
           if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
           if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
-          python -m src.orchestration.preview_flow --target hosted
-      - name: Preserve preview inventory, diagnostics and failure reasons
+          python -m src.orchestration.full_profile_flow --target hosted
+      - name: Keep completed immutable checkpoints even after a publication failure
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/processed/dataset_full_profiles/checkpoints
+          key: dataset-full-profiles-${{ runner.os }}-${{ hashFiles('config/dataset_full_profiles.json', 'src/datasets/full_*.py', 'src/datasets/preview_metrics.py') }}-${{ github.run_id }}
+      - name: Preserve full profiling inventory, diagnostics and failure reasons
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dataset-previews-${{ github.run_id }}
-          path: data/processed/dataset_previews/
+          name: dataset-full-profiles-${{ github.run_id }}
+          path: |
+            data/processed/dataset_full_profiles/
+            !data/processed/dataset_full_profiles/checkpoints/incomplete/**
           if-no-files-found: warn
           retention-days: 30

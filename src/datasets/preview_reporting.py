@@ -10,6 +10,7 @@ def write_reports(report, directory):
         "repository",
         "revision",
         "status",
+        "rows_scanned",
         "sample_rows",
         "object_rows",
         "parse_errors_in_prefix",
@@ -32,7 +33,9 @@ def write_reports(report, directory):
                 }
             )
     lines = [
-        "# Dataset discovery preview bundle",
+        "# Dataset full profiling bundle"
+        if report["policy"].get("profiling_mode") == "full"
+        else "# Dataset discovery preview bundle",
         "",
         f"Run: `{report['run_id']}`. Catalog: `{report['catalog_run_id']}`.",
         "",
@@ -53,13 +56,13 @@ def write_reports(report, directory):
         "",
         "## Dataset outcomes",
         "",
-        "| Repository | Revision | Outcome | Sample rows | Recognized inputs | Repeated records |",
+        "| Repository | Revision | Outcome | Rows inspected | Recognized inputs | Repeated records |",
         "|---|---|---|---:|---:|---:|",
     ]
     for record in report["records"]:
         metrics = record.get("metrics", {})
         lines.append(
-            f"| {record['repository']} | {record['revision'][:12]} | {record['status'].replace('_', ' ')} | {metrics.get('sample_rows', '—')} | {metrics.get('recognized_input_rows', '—')} | {metrics.get('duplicate_record_rows', '—')} |"
+            f"| {record['repository']} | {record['revision'][:12]} | {record['status'].replace('_', ' ')} | {metrics.get('rows_scanned', metrics.get('sample_rows', '—'))} | {metrics.get('recognized_input_rows', '—')} | {metrics.get('duplicate_record_rows', '—')} |"
         )
     lines.extend(
         [
