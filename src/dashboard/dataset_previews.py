@@ -24,7 +24,7 @@ REASONS = {
     "dataset_read_budget": "The content exceeded this dataset’s download/time limit.",
     "run_byte_budget": "The bundle’s total download limit was reached.",
     "server_ignored_range": "The server did not honor a bounded byte-range request.",
-    "parquet_row_group_memory_limit": "The first Parquet row group exceeded the memory limit.",
+    "parquet_row_group_memory_limit": "A Parquet row group exceeded the memory limit.",
     "json_object_requires_complete_file": "This JSON container needs a complete download before its rows can be parsed.",
     "ReadTimeout": "The source did not respond within the network timeout.",
     "HfHubHTTPError": "The Hub API returned an HTTP error; a later paced refresh will retry it.",
@@ -81,7 +81,7 @@ def preview_details(row):
             if full_mode
             else None,
             html.P(
-                "Preview inventory updated: " + date_text(row.get("preview_observed_at")),
+                "Profile evidence updated: " + date_text(row.get("preview_observed_at")),
                 className="muted",
             ),
             html.P(
