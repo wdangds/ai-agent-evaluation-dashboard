@@ -96,10 +96,16 @@ def overview(snapshot):
         return empty_state(title, message)
     counts = summary(snapshot)
     coverage = snapshot.get("coverage") or {}
+    full_profiles = [
+        row["content_preview"]
+        for row in snapshot.get("dataset_records", [])
+        if (row.get("content_preview") or {}).get("complete_scan")
+    ]
+    catalog_rows = sum(profile["metrics"]["rows_scanned"] for profile in full_profiles)
     cards = [
         (
             counts["datasets"],
-            "Profiled datasets",
+            "Reviewed bundle datasets",
             f"{coverage.get('canonical_catalog_entries', '—')} in profiling bundle",
         ),
         (
@@ -133,6 +139,12 @@ def overview(snapshot):
                     for value, title, note in cards
                 ],
                 className="stat-grid",
+            ),
+            html.P(
+                f"Catalog-wide full profiling: {number(len(full_profiles))} dataset versions · "
+                f"{number(catalog_rows)} physical rows across complete supported-file manifests. "
+                "See Dataset explorer for each profile and incomplete-source status. These counts are separate from the reviewed bundle above; alternate exports and versions may repeat examples.",
+                className="muted",
             ),
         ]
     )

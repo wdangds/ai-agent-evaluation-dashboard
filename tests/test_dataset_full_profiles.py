@@ -237,6 +237,11 @@ def test_full_evidence_survives_later_sample_and_is_not_model_evaluation(monkeyp
     assert "1 parsed rows" in text and "1 parsed sample rows" not in text
     assert "No full-file measurements" not in text
     assert merged["dataset_records"][0]["evaluation_status"] == "not_evaluated"
+    from src.dashboard.views import overview
+
+    overview_text = encoded(overview({**merged, "status": "completed_with_findings"}))
+    assert "Reviewed bundle datasets" in overview_text
+    assert "Catalog-wide full profiling: 1 dataset versions" in overview_text
 
 
 def test_interrupted_manifest_resumes_at_next_file_with_exact_cross_file_duplicates(
