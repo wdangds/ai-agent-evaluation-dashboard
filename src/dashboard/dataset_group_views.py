@@ -6,6 +6,8 @@ from src.dashboard.catalog import STATUS
 from src.dashboard.data import PURPOSES
 from src.dashboard.dataset_group_analysis import analyze_collection
 from src.dashboard.dataset_groups import evidence_rank
+from src.dashboard.names import ExperimentNames, names_for
+from src.dashboard.provenance import run_details
 from src.dashboard.views import count_text, number, source_link, table
 
 
@@ -22,6 +24,8 @@ def collection_profile(snapshot, group):
     from src.dashboard.datasets import LANGUAGES, TASKS, text_values
 
     analysis = analyze_collection(snapshot, group)
+    names = names_for(snapshot)
+    experiments = ExperimentNames(snapshot.get("dataset_coverage", []))
     selected = {r["entry_id"] for r in analysis["representatives"]}
     members = sorted(
         group["members"],
@@ -141,7 +145,7 @@ def collection_profile(snapshot, group):
                         [
                             [
                                 source_link(r.get("source_url"), r["repository"]),
-                                html.Code(r["revision"][:12]),
+                                html.Code(r["revision"]),
                                 "Yes"
                                 if r["entry_id"] in selected
                                 else "Other revision · available separately",
@@ -165,18 +169,15 @@ def collection_profile(snapshot, group):
             table(
                 [
                     "Dataset",
-                    "Dataset revision",
                     "Model",
-                    "Model revision",
                     "Run coverage",
                     "Accuracy on frozen sample",
                 ],
                 [
                     [
-                        r["dataset_id"],
-                        html.Code(r["dataset_revision"][:12]),
-                        r["model_id"],
-                        html.Code(r["model_revision"][:12]),
+                        names.artifact("dataset", r["dataset_id"], r["dataset_revision"])
+                        + experiments.suffix(r),
+                        names.artifact("model", r["model_id"], r["model_revision"]),
                         "Complete" if r["complete"] else "Partial",
                         f"{r['accuracy']:.1%}" if r.get("accuracy") is not None else "Pending",
                     ]
@@ -187,6 +188,7 @@ def collection_profile(snapshot, group):
             else html.P(
                 "No exact-version scored runs are available for this collection. Unknown evidence is not a zero score."
             ),
+            run_details(analysis["coverage"]),
             html.P(
                 "Scores remain tied to each model, dataset revision, frozen sample and protocol. A run on one member does not mark the other members evaluated; no collection-wide accuracy is calculated.",
                 className="footnote",

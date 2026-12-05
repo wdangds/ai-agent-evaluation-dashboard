@@ -101,3 +101,20 @@ The root entry point and actual Gunicorn worker startup are verified locally. Re
 ## Model deployment view
 
 The GPU smoke evidence tab reads the model evidence tables independently of dataset availability. It shows two selected checkpoints and deferred Hermes, pinned revisions, family labels, smoke status, evidence provenance, Slurm IDs and observed memory. Benchmark scores stay Pending. Import once with `python -m src.evaluation.model_pipeline --target hosted --init-db`; see [MODEL_PIPELINE.md](MODEL_PIPELINE.md).
+
+## Readable model and dataset names
+
+Charts, selectors, rankings and coverage summaries show artifact names without
+revision hashes. Publisher titles take precedence over repository names; matching
+names from different repositories include the repository to distinguish them.
+Multiple revisions of a repository use `snapshot N`, and multiple frozen samples
+or protocols for a dataset version use `evaluation N`. These are deterministic
+labels within the displayed catalog, not chronological version numbers; they can
+change as the catalog grows. Immutable artifact IDs, plot click IDs and experiment
+grouping still use the full recorded identities. Scores are never combined by name.
+
+Click a performance point for its full revisions, frozen sample and protocol.
+Model discovery has an expandable **Model information & exact revisions** table;
+dataset profiles keep **Source & version** and the collection's expandable member
+inventory. Coverage summaries offer **Exact run identities & revisions**. These
+views reuse cached metadata and add no database queries or pipeline changes.

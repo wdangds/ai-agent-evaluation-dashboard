@@ -2,6 +2,8 @@
 
 from dash import dash_table, html
 
+from src.dashboard.names import ExperimentNames, names_for
+from src.dashboard.provenance import run_details
 from src.dashboard.views import date_text, empty_state, section_header, table
 
 STATUS = {
@@ -21,6 +23,8 @@ def catalog_overview(snapshot, kind="model", status="all"):
         )
     candidates = [r for r in snapshot["records"] if r["kind"] == kind]
     selected = [r for r in candidates if status == "all" or r["evaluation_status"] == status]
+    names = names_for(snapshot)
+    experiments = ExperimentNames(snapshot.get("coverage", []))
     data = []
     for row in selected:
         parameters = row.get("parameter_count_reported")
@@ -28,7 +32,7 @@ def catalog_overview(snapshot, kind="model", status="all"):
         data.append(
             {
                 "repository": row["repository"],
-                "revision": row["revision"],
+                "name": names.artifact(kind, row["repository"], row["revision"]),
                 "evaluation": STATUS[row["evaluation_status"]],
                 "completed": row["completed_counterparts"]
                 if row["completed_counterparts"] is not None
@@ -48,8 +52,8 @@ def catalog_overview(snapshot, kind="model", status="all"):
             }
         )
     columns = [
+        ("Name", "name"),
         ("Repository", "repository"),
-        ("Revision", "revision"),
         ("Scored evaluation", "evaluation"),
         ("Completed datasets" if kind == "model" else "Completed models", "completed"),
         ("Another revision evaluated", "previous"),
@@ -70,14 +74,12 @@ def catalog_overview(snapshot, kind="model", status="all"):
     completed = sum(r["evaluation_status"] == "evaluated" for r in candidates)
     coverage_rows = [
         [
-            r["model_id"],
-            r["model_revision"][:12],
-            r["dataset_id"],
-            r["dataset_revision"][:12],
+            names.artifact("model", r["model_id"], r["model_revision"]),
+            names.artifact("dataset", r["dataset_id"], r["dataset_revision"])
+            + experiments.suffix(r),
             "Complete" if r["complete"] else "Partial",
             r["captured_cases"],
             f"{r['accuracy']:.1%}" if r["accuracy"] is not None else "Pending",
-            r["freeze_id"][:12],
             r.get("scorer_id") or "Unknown",
         ]
         for r in snapshot.get("coverage", [])
@@ -136,6 +138,46 @@ def catalog_overview(snapshot, kind="model", status="all"):
                         tooltip_duration=None,
                         export_format="csv",
                     ),
+                    html.Details(
+                        [
+                            html.Summary(
+                                "Model information & exact revisions"
+                                if kind == "model"
+                                else "Dataset information & exact revisions"
+                            ),
+                            dash_table.DataTable(
+                                data=[
+                                    {
+                                        "name": names.artifact(
+                                            kind, r["repository"], r["revision"]
+                                        ),
+                                        "repository": r["repository"],
+                                        "revision": r["revision"],
+                                        "source": r.get("source_url") or "Unknown",
+                                    }
+                                    for r in selected
+                                ],
+                                columns=[
+                                    {"name": label, "id": key}
+                                    for label, key in [
+                                        ("Name", "name"),
+                                        ("Repository", "repository"),
+                                        ("Exact revision", "revision"),
+                                        ("Source", "source"),
+                                    ]
+                                ],
+                                page_size=10,
+                                filter_action="native",
+                                sort_action="native",
+                                style_table={"overflowX": "auto"},
+                                style_cell={
+                                    "textAlign": "left",
+                                    "padding": "10px",
+                                    "fontFamily": "inherit",
+                                },
+                            ),
+                        ]
+                    ),
                     html.P(snapshot["scope"], className="footnote"),
                 ],
                 className="panel",
@@ -146,13 +188,10 @@ def catalog_overview(snapshot, kind="model", status="all"):
                     table(
                         [
                             "Model",
-                            "Revision",
                             "Dataset",
-                            "Revision",
                             "Coverage",
                             "Captured cases",
                             "Accuracy",
-                            "Frozen sample",
                             "Scorer",
                         ],
                         coverage_rows,
@@ -163,6 +202,7 @@ def catalog_overview(snapshot, kind="model", status="all"):
                         if snapshot.get("evaluation_evidence_state") == "ready"
                         else "Scored evaluation evidence is unavailable; evaluation labels remain unknown."
                     ),
+                    run_details(snapshot.get("coverage", [])),
                     html.P(
                         "Scores describe the frozen subset and recorded protocol. They do not imply full-dataset coverage or an official leaderboard result.",
                         className="footnote",

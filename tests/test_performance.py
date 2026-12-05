@@ -95,7 +95,7 @@ def test_empty_placeholders_have_no_fake_points_scores_or_ranks():
         assert figure.layout.yaxis.range == (-3, 103)
     matrix = matrix_figure(data, [key("model", "org/model-a")], [key("dataset", "org/dataset-a")])
     assert len(matrix.data) == 0
-    assert matrix.layout.xaxis.ticktext == ("org/dataset-a · aaaaaaaaaaaa",)
+    assert matrix.layout.xaxis.ticktext == ("dataset-a",)
     assert "No task ranking" in encoded(ranking_table(data, [], [], "overall", "all"))
     unavailable = deepcopy(data)
     unavailable["evaluation_evidence_state"] = "unavailable"

@@ -12,6 +12,8 @@ from src.dashboard.dataset_group_analysis import analyze_collection
 from src.dashboard.dataset_group_views import collection_checks, collection_profile
 from src.dashboard.dataset_groups import find_collection, publisher_collections
 from src.dashboard.dataset_previews import PREVIEW_LABELS
+from src.dashboard.names import ExperimentNames, names_for
+from src.dashboard.provenance import run_details
 from src.dashboard.views import count_text, date_text, empty_state, number, source_link, table
 from src.evaluation.execution_bundle import digest
 
@@ -210,6 +212,7 @@ def catalog_layout():
 
 def catalog_data(snapshot):
     rows = snapshot.get("dataset_records", [])
+    names = names_for(snapshot)
     data = []
     options = [{"label": "All publisher collections", "value": "all"}]
     groups = publisher_collections(snapshot)
@@ -241,7 +244,7 @@ def catalog_data(snapshot):
         )
         options.extend(
             {
-                "label": f"↳ {title(r)} · {r['revision'][:12]} · {r['structure_status']}",
+                "label": f"↳ {names.artifact('dataset', r['repository'], r['revision'])} · {r['structure_status']}",
                 "value": r["entry_id"],
             }
             for r in members
@@ -290,6 +293,8 @@ def dataset_profile(snapshot, selected):
         for r in snapshot.get("dataset_coverage", [])
         if r["dataset_id"] == row["repository"] and r["dataset_revision"] == row["revision"]
     ]
+    names = names_for(snapshot)
+    experiments = ExperimentNames(snapshot.get("dataset_coverage", []))
     about = row.get("description_reported")
     if not about and units:
         categories = sorted(
@@ -323,7 +328,7 @@ def dataset_profile(snapshot, selected):
     return html.Article(
         [
             html.P("Dataset profile", className="eyebrow"),
-            html.H2(title(row)),
+            html.H2(names.artifact("dataset", row["repository"], row["revision"])),
             html.P(row["repository"], className="muted"),
             html.P(
                 [
@@ -428,11 +433,11 @@ def dataset_profile(snapshot, selected):
                 else "Scored evaluation evidence is unavailable; the completed model count is unknown."
             ),
             table(
-                ["Model", "Revision", "Run coverage", "Accuracy on frozen sample"],
+                ["Model", "Run coverage", "Accuracy on frozen sample"],
                 [
                     [
-                        r["model_id"],
-                        r["model_revision"][:12],
+                        names.artifact("model", r["model_id"], r["model_revision"])
+                        + experiments.suffix(r),
                         "Complete" if r["complete"] else "Partial",
                         f"{r['accuracy']:.1%}" if r.get("accuracy") is not None else "Pending",
                     ]
@@ -447,6 +452,7 @@ def dataset_profile(snapshot, selected):
                 "Evaluation covers the recorded frozen sample and protocol. See Performance for comparable task results.",
                 className="footnote",
             ),
+            run_details(coverage),
             html.H3("Source & version"),
             source_link(row.get("source_url"), "Open this dataset revision"),
             html.P(["Revision: ", html.Code(row["revision"])], className="dataset-revision"),
