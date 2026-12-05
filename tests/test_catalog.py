@@ -296,3 +296,32 @@ def test_unavailable_catalog_has_safe_error_and_empty_differs(database):
     missing = create_engine("sqlite://")
     assert load_catalog_snapshot(missing)["state"] == "unavailable"
     missing.dispose()
+
+
+def test_github_head_uses_workflow_token_only_on_known_endpoint_and_never_stores_it(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setenv("GITHUB_TOKEN", "synthetic-token-not-a-credential")
+    monkeypatch.setattr(
+        discovery, "curated_entries", lambda: [entry("dataset", DATASET, OLD, origin="pin")]
+    )
+    monkeypatch.setattr("src.models.discovery.collect_catalog", lambda *args: ([], [], []))
+
+    class API:
+        def list_datasets(self, **kwargs):
+            return []
+
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append((url, kwargs))
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"sha": NEW})
+
+    result = discovery.collect(api=API(), get=get)
+    assert result["status"] == "complete"
+    assert (
+        len(calls) == 1
+        and calls[0][0] == "https://api.github.com/repos/ShishirPatil/gorilla/commits/main"
+    )
+    assert calls[0][1]["headers"]["Authorization"] == "Bearer synthetic-token-not-a-credential"
+    assert "synthetic-token" not in json.dumps(result)

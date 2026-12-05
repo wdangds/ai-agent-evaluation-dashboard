@@ -1,6 +1,7 @@
 """Bounded public metadata refresh. Model weights and dataset contents stay on approved paths."""
 
 import json
+import os
 import re
 from datetime import UTC, datetime
 
@@ -201,8 +202,13 @@ def collect(config_path=CONFIG, *, api=None, get=None):
     for kind, repository in sorted({(r["kind"], r["repository"]) for r in pins}):
         try:
             if repository.startswith("github:"):
+                headers = {"Accept": "application/vnd.github+json"}
+                if token := os.getenv("GITHUB_TOKEN"):
+                    headers["Authorization"] = f"Bearer {token}"
                 response = get(
-                    "https://api.github.com/repos/ShishirPatil/gorilla/commits/main", timeout=30
+                    "https://api.github.com/repos/ShishirPatil/gorilla/commits/main",
+                    timeout=30,
+                    headers=headers,
                 )
                 response.raise_for_status()
                 head = response.json()["sha"]
