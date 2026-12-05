@@ -183,7 +183,7 @@ def summary(snapshot):
     }
 
 
-def load_model_snapshot(engine=None, *, local_compose=False, hosted=False):
+def load_model_snapshot(engine=None, *, local_compose=False, hosted=False, evidence=None):
     import json
 
     from src.catalog.coverage import annotate, scored_coverage
@@ -194,8 +194,9 @@ def load_model_snapshot(engine=None, *, local_compose=False, hosted=False):
         selected_engine = engine if engine is not None else dashboard_engine(local_compose, hosted)
         snapshot = read_models(selected_engine)
         if snapshot.get("state") == "ready":
-            with selected_engine.connect() as connection:
-                evidence = scored_coverage(connection, json.loads(CONFIG.read_text()))
+            if evidence is None:
+                with selected_engine.connect() as connection:
+                    evidence = scored_coverage(connection, json.loads(CONFIG.read_text()))
             statuses = {
                 (r["repository"], r["revision"]): r["evaluation_status"]
                 for r in annotate(
@@ -226,7 +227,7 @@ def load_model_snapshot(engine=None, *, local_compose=False, hosted=False):
 
 
 def load_catalog_snapshot(engine=None, *, local_compose=False, hosted=False):
-    from src.catalog.coverage import read_snapshot as read_catalog
+    from src.dashboard.repository import read_catalog
 
     try:
         return read_catalog(
