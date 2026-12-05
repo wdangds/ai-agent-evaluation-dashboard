@@ -84,6 +84,20 @@ evidence, independent of these descriptive labels. Performance rankings retain
 their existing five scorer-bound capabilities and require imported scored results;
 descriptive mappings cannot add scores or mark any dataset/model evaluated.
 
+`config/dataset_taxonomy.json` defines the project’s shared, versioned category
+vocabulary (`agent-capability-groups-v1`): **Function Calling**, **Tool-use Decisions**,
+**Agent Workflows & Planning**, **Information Retrieval**, **Coding**, **Safety &
+Security**, and **Structured Output**. A dataset can have several tags. The existing
+Capabilities column and profile line show these broad tags; detailed modes and
+their evidence remain in the existing information table. Publisher summaries count
+each member once per broad category, even when several of its modes map there.
+Pending sources display **Unclassified**, while sources without a relevant model
+task display **Not applicable**; neither is a task category or a zero capability.
+The mapping is derived from reviewed detailed tags, without dataset-name rules,
+parent inheritance, new database columns or changes to scoring. This is our project
+taxonomy, not a claim of an external standard. Update its version when category
+meanings change so future dataset additions use the same definitions.
+
 ## Status rules
 
 | Dashboard field | Rule |

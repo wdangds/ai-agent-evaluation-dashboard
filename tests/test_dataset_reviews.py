@@ -146,3 +146,48 @@ def test_mapped_capabilities_need_known_nonempty_distinct_ids(capabilities):
     row["capability_mapping"]["capabilities"] = capabilities
     with pytest.raises(ValueError, match="Invalid dataset capability mapping"):
         DatasetReviews({"schema": "dataset-documentation-reviews-v1", "records": [row]})
+
+
+def test_shared_taxonomy_is_multi_label_and_deduplicates_modes_within_each_category():
+    from src.catalog.dataset_metadata import CAPABILITY_DEFINITIONS, dataset_taxonomy
+    from src.dashboard.capabilities import dataset_category_mapping, dataset_category_text
+
+    taxonomy = dataset_taxonomy()
+    assert set(taxonomy.by_capability) == set(CAPABILITY_DEFINITIONS)
+    assert taxonomy.tags(["single_call", "tool_selection", "parallel_call"]) == ["function_calling"]
+    assert taxonomy.tags(["single_call", "abstention", "multi_turn"]) == [
+        "function_calling",
+        "tool_use_decisions",
+        "agent_workflows",
+    ]
+    snapshot = merge_snapshot(*shipped_snapshot())
+    for row in snapshot["dataset_records"]:
+        mapping = dataset_category_mapping(row)
+        assert len(mapping["categories"]) == len(set(mapping["categories"]))
+        assert set(mapping["categories"]) <= set(taxonomy.categories)
+        if mapping["status"] != "mapped":
+            assert not mapping["categories"]
+            assert dataset_category_text(row) in {"Unclassified", "Not applicable"}
+    bfcl = next(
+        r
+        for r in snapshot["dataset_records"]
+        if r.get("purpose") == "evaluation"
+        and r["repository"] == "github:ShishirPatil/gorilla/bfcl-v4"
+    )
+    assert "function_calling" in dataset_category_mapping(bfcl)["categories"]
+    assert "tool_use_decisions" in dataset_category_mapping(bfcl)["categories"]
+
+
+def test_shared_taxonomy_rejects_missing_duplicate_and_unknown_capabilities():
+    from src.catalog.dataset_metadata import DatasetTaxonomy
+
+    document = json.loads(Path("config/dataset_taxonomy.json").read_text())
+    missing = deepcopy(document)
+    missing["categories"][0]["capability_ids"].pop()
+    duplicate = deepcopy(document)
+    duplicate["categories"][1]["capability_ids"].append("single_call")
+    unknown = deepcopy(document)
+    unknown["categories"][0]["capability_ids"].append("dataset_specific_guess")
+    for invalid in (missing, duplicate, unknown):
+        with pytest.raises(ValueError):
+            DatasetTaxonomy(invalid)

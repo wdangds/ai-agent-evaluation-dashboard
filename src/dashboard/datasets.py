@@ -11,6 +11,7 @@ from src.dashboard.capabilities import (
     CAPABILITIES,
     dataset_capabilities,
     dataset_capability_text,
+    dataset_category_text,
     dataset_task_mapping,
 )
 from src.dashboard.catalog import STATUS
@@ -224,7 +225,7 @@ def catalog_data(snapshot):
                     and row["source_url"].startswith("https://")
                     else "N/A",
                     "structure": row["structure_status"],
-                    "capabilities": dataset_capability_text(row),
+                    "capabilities": dataset_category_text(row),
                     "rows": sum(observed)
                     if observed and all(n is not None for n in observed)
                     else None,
@@ -323,7 +324,7 @@ def dataset_profile(snapshot, selected):
                     REVIEW_PURPOSES.get(review.get("decision"), "Unreviewed"),
                 )
             ),
-            html.P("Capabilities: " + dataset_capability_text(row)),
+            html.P("Capabilities: " + dataset_category_text(row)),
             html.Div(
                 [
                     html.Div(
@@ -363,6 +364,7 @@ def dataset_profile(snapshot, selected):
                                         date_text(row.get("source_modified_at")),
                                     ],
                                     *review_fields(review),
+                                    ["Detailed capability tags", dataset_capability_text(row)],
                                     ["Capability mapping", dataset_task_mapping(row)["rationale"]],
                                     [
                                         "Measured capabilities",

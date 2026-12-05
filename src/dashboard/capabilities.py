@@ -3,7 +3,11 @@
 import json
 from functools import lru_cache
 
-from src.catalog.dataset_metadata import CAPABILITY_DEFINITIONS, SCORED_CAPABILITIES
+from src.catalog.dataset_metadata import (
+    CAPABILITY_DEFINITIONS,
+    SCORED_CAPABILITIES,
+    dataset_taxonomy,
+)
 from src.config import PROJECT_ROOT
 
 CAPABILITIES = {key: CAPABILITY_DEFINITIONS[key] for key in SCORED_CAPABILITIES}
@@ -92,3 +96,21 @@ def dataset_capability_text(row):
         ", ".join(CAPABILITY_DEFINITIONS[key]["label"] for key in mapping["capabilities"])
         + f" ({scope})"
     )
+
+
+def dataset_category_mapping(row):
+    mapping = dataset_task_mapping(row)
+    taxonomy = dataset_taxonomy()
+    return {
+        "taxonomy_id": taxonomy.taxonomy_id,
+        "status": mapping["status"],
+        "categories": taxonomy.tags(mapping["capabilities"]),
+    }
+
+
+def dataset_category_text(row):
+    mapping = dataset_category_mapping(row)
+    if mapping["status"] != "mapped":
+        return "Not applicable" if mapping["status"] == "not_applicable" else "Unclassified"
+    taxonomy = dataset_taxonomy()
+    return ", ".join(taxonomy.categories[key]["label"] for key in mapping["categories"])

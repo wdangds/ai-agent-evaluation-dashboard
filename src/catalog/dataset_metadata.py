@@ -1,6 +1,10 @@
 """Small, plain-language publisher metadata; no dataset contents or inferred quality."""
 
+import json
 import re
+from functools import lru_cache
+
+from src.config import PROJECT_ROOT
 
 # Shared task vocabulary. Catalog mappings describe content; only the five
 # scorer-bound keys below can appear in the existing performance comparisons.
@@ -73,6 +77,41 @@ SCORED_CAPABILITIES = (
     "abstention",
     "response_choice",
 )
+
+
+class DatasetTaxonomy:
+    """A versioned shared vocabulary; a dataset can have several unique category tags."""
+
+    def __init__(self, document):
+        self.taxonomy_id = document["taxonomy_id"]
+        self.categories = {}
+        self.by_capability = {}
+        for category in document["categories"]:
+            key = category["id"]
+            if (
+                key in self.categories
+                or not category.get("label")
+                or not category.get("description")
+            ):
+                raise ValueError("Invalid or duplicate dataset category")
+            self.categories[key] = category
+            for capability in category["capability_ids"]:
+                if capability not in CAPABILITY_DEFINITIONS or capability in self.by_capability:
+                    raise ValueError("Unknown or duplicate capability in dataset taxonomy")
+                self.by_capability[capability] = key
+        if set(self.by_capability) != set(CAPABILITY_DEFINITIONS):
+            raise ValueError("Every detailed capability needs one shared category")
+
+    def tags(self, capabilities):
+        if set(capabilities) - set(self.by_capability):
+            raise ValueError("Unknown dataset capability")
+        selected = {self.by_capability[key] for key in capabilities}
+        return [key for key in self.categories if key in selected]
+
+
+@lru_cache(maxsize=1)
+def dataset_taxonomy():
+    return DatasetTaxonomy(json.loads((PROJECT_ROOT / "config/dataset_taxonomy.json").read_text()))
 
 
 def plain_text(value, limit=1800):

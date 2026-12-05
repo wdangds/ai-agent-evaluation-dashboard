@@ -1,0 +1,49 @@
+{
+  "taxonomy_id": "agent-capability-groups-v1",
+  "defined_on": "2026-12-05",
+  "scope": "Project-defined, multi-label categories for describing dataset tasks. These tags are not evaluation metrics and do not establish comparable scores.",
+  "categories": [
+    {
+      "id": "function_calling",
+      "label": "Function Calling",
+      "description": "Produce function or tool calls with arguments, including single and parallel calls.",
+      "capability_ids": ["single_call", "tool_selection", "parallel_call", "function_calling"]
+    },
+    {
+      "id": "tool_use_decisions",
+      "label": "Tool-use Decisions",
+      "description": "Decide whether to use a tool, select a route or response, abstain, or ask for clarification.",
+      "capability_ids": ["abstention", "response_choice", "tool_routing", "clarification"]
+    },
+    {
+      "id": "agent_workflows",
+      "label": "Agent Workflows & Planning",
+      "description": "Carry out or plan multi-step tasks, multi-turn tool interactions, and agent coordination.",
+      "capability_ids": ["multi_turn", "agent_workflow", "agent_planning"]
+    },
+    {
+      "id": "information_retrieval",
+      "label": "Information Retrieval",
+      "description": "Find or recover information through search, browsing, source lookup, or agent memory.",
+      "capability_ids": ["information_retrieval"]
+    },
+    {
+      "id": "coding",
+      "label": "Coding",
+      "description": "Write, edit, debug, or analyze software in coding-agent tasks.",
+      "capability_ids": ["coding_agent"]
+    },
+    {
+      "id": "safety_security",
+      "label": "Safety & Security",
+      "description": "Judge or enforce safe agent behavior, resist attacks, and apply security controls.",
+      "capability_ids": ["agent_security"]
+    },
+    {
+      "id": "structured_output",
+      "label": "Structured Output",
+      "description": "Generate, complete, or validate an explicitly required output structure or format.",
+      "capability_ids": ["structured_output"]
+    }
+  ]
+}
