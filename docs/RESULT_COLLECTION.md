@@ -131,3 +131,19 @@ After actual results pass collection, connect the scored tables to dashboard
 coverage, category rates, uncertainty and failure views. The current dashboard's
 development smoke observations are not benchmark scores. Additional dataset
 profiling/documentation can proceed independently while the GPU jobs wait.
+
+
+## Expanded cohorts
+
+The original configuration above remains a three-model collection. Prepared
+expansions use the same scoring, Prefect flow and database tables, with their own
+`--config` and returned archives. Validation checks that every model key and
+execution matches the ordered declared source inventory and rejects duplicate
+model keys. It no longer restricts all collections to the original three keys.
+Frozen sample checks, per-category denominators, runtime compatibility and
+immutable-result checks still apply. No database migration is needed.
+
+The ten-checkpoint expansion has 2,000 captured outcomes (200 per checkpoint)
+on the same frozen BFCL subset. Truncated outputs remain in the denominator.
+These are project-specific subset scores under the recorded strict JSON protocol,
+not official full-dataset leaderboard scores.

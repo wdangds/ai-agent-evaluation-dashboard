@@ -314,3 +314,30 @@ def test_database_errors_are_redacted_and_connections_closed(monkeypatch, tmp_pa
         result_pipeline.publish(path, target="hosted")
     assert "secret-database-password" not in str(error.value)
     assert error.value.__suppress_context__ is True and engine.disposed is True
+
+
+def test_expanded_cohort_preserves_declared_execution_inventory(database, complete):
+    expanded = deepcopy(complete)
+    model = deepcopy(expanded["report"]["models"][0])
+    original_key = model["model_key"]
+    model.update(model_key="added_checkpoint", model_id="test/added", execution_id="d" * 64)
+    expanded["report"]["models"].append(model)
+    expanded["report"]["sources"].append(
+        {"execution_id": "d" * 64, "model_keys": ["added_checkpoint"], "extension_id": None}
+    )
+    added = [
+        {**row, "model_key": "added_checkpoint"}
+        for row in expanded["cases"]
+        if row["model_key"] == original_key
+    ]
+    expanded["cases"].extend(added)
+    expanded["report"]["expected_cases"] += len(added)
+    expanded["report"]["captured_cases"] += len(added)
+    reseal(expanded)
+    assert persist(database, expanded)["stored_totals"]["evaluation_model_results"] == 4
+    assert validate(expanded)[0]["captured_cases"] == 800
+    broken = deepcopy(expanded)
+    broken["report"]["models"][-1]["execution_id"] = "e" * 64
+    reseal(broken)
+    with pytest.raises(ValueError, match="declared execution cohort"):
+        validate(broken)

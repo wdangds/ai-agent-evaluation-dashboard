@@ -146,8 +146,14 @@ def validate(bundle):
     if categories != ["simple_python", "multiple", "parallel", "irrelevance"] or quota != 50:
         raise ValueError("Unexpected scored collection sample design")
     keys = [model["model_key"] for model in report["models"]]
-    if keys != ["smollm2", "granite33", "hermes2"]:
-        raise ValueError("This collection requires all three declared model keys")
+    declared = [
+        (source["execution_id"], key)
+        for source in report["sources"]
+        for key in source["model_keys"]
+    ]
+    actual = [(model["execution_id"], model["model_key"]) for model in report["models"]]
+    if not keys or len(keys) != len(set(keys)) or actual != declared:
+        raise ValueError("Model inventory must match the declared execution cohort")
     if set(r["model_key"] for r in rows) != set(keys):
         raise ValueError("Case/model inventory mismatch")
     captured = 0
