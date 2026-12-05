@@ -46,6 +46,25 @@ source-key mapping for the reviewed GitHub BFCL source. It keeps the HF mirror
 separate. Dataset profiles distinguish publisher declarations, selected-file
 structural checks, and scored evaluation coverage. See [DASHBOARD.md](DASHBOARD.md).
 
+`config/dataset_reviews.json` fills the existing profile descriptions and information
+table with revision-bound source reviews. The 2026-12-05 first pass covers 285
+repositories / 311 recorded versions: 22 research candidates, 95 training references,
+48 result/artifact collections, 57 outside-scope sources, and 3 existing scoped
+reviews. Another 63 need documentation and 23 need access clarification. These are
+documentation decisions, not schema-validation passes or model-evaluation approvals.
+Existing descriptions and reported metadata are retained; missing fields can be
+filled only from that version's source card. No new dashboard tab or section is added.
+
+`python -m src.catalog.reviews evidence` reads public, pinned cards sequentially and
+saves resumable evidence under `data/processed/dataset_reviews/evidence/`. It downloads
+documentation only, without querying PostgreSQL or executing dataset code. Source
+checksums are retained in the review manifest; raw cards stay out of the public
+repository. Inspect the evidence before editing decisions, then run
+`python -m src.catalog.reviews validate`. A missing card, gated source or schema-only
+card remains explicitly deferred. New discoveries and revisions await review;
+weekly ingestion never promotes them automatically. Review joins do not alter
+stored statistics, adapters, frozen HPC jobs, gold references or scored coverage.
+
 ## Status rules
 
 | Dashboard field | Rule |
