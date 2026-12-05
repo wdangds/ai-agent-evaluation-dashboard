@@ -6,7 +6,7 @@ from src.dashboard.catalog import STATUS
 from src.dashboard.data import PURPOSES
 from src.dashboard.dataset_group_analysis import analyze_collection
 from src.dashboard.dataset_groups import evidence_rank
-from src.dashboard.views import number, source_link, table
+from src.dashboard.views import count_text, number, source_link, table
 
 
 def collection_checks(analysis):
@@ -72,7 +72,7 @@ def collection_profile(snapshot, group):
             ),
             html.H3("What it contains"),
             html.P(
-                f"{analysis['repositories']} datasets from {group['owner']}. {collection_checks(analysis)}. Select a member profile below to inspect its evidence, just as you select a category within BFCL."
+                f"{count_text(analysis['repositories'], 'dataset')} from {group['owner']}. {collection_checks(analysis)}. Select a member profile below to inspect its evidence."
             ),
             table(
                 ["Publisher declarations", "Reported values"],
@@ -110,7 +110,7 @@ def collection_profile(snapshot, group):
                         PURPOSES.get(b["purpose"], "Unreviewed"),
                         f"{b['measured_profiles']} / {b['profiles']}",
                         number(b["rows"]),
-                        f"{number(b['repeated_inputs'])} / {number(b['eligible_inputs'])} ({b['repeat_profiles']} profiles)",
+                        f"{number(b['repeated_inputs'])} / {number(b['eligible_inputs'])} ({count_text(b['repeat_profiles'], 'profile')})",
                         f"{b['repeat_rate']:.1%}"
                         if b["repeat_rate"] is not None
                         else "Not measured",

@@ -245,15 +245,21 @@ def test_full_evidence_survives_later_sample_and_is_not_model_evaluation(monkeyp
     text = encoded(dataset_profile(merged, row["entry_id"])) + encoded(
         profile_details(merged, "discovery:" + row["entry_id"])
     )
-    assert "Full data-file profiling" in text and "1 / 1 manifest files" in text
-    assert "1 parsed rows" in text and "1 parsed sample rows" not in text
+    assert "Full supported-file manifest" in text and "1 / 1 manifest files" in text
+    from src.dashboard.dataset_evidence import explorer_units
+    from src.dashboard.dataset_profile_facts import profile_facts
+
+    facts = profile_facts(merged, explorer_units(merged, row["entry_id"])[0])
+    assert facts["rows"] == 1 and facts["scope"] == "Full supported-file manifest"
     assert "No full-file measurements" not in text
     assert merged["dataset_records"][0]["evaluation_status"] == "not_evaluated"
     from src.dashboard.views import overview
 
     overview_text = encoded(overview({**merged, "status": "completed_with_findings"}))
-    assert "Reviewed bundle datasets" in overview_text
-    assert "Catalog-wide full profiling: 1 dataset versions" in overview_text
+    assert (
+        "Publisher collections" in overview_text and "Datasets with measurements" in overview_text
+    )
+    assert "Reviewed bundle datasets" not in overview_text
 
 
 def test_interrupted_manifest_resumes_at_next_file_with_exact_cross_file_duplicates(

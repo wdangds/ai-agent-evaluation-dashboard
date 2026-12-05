@@ -6,12 +6,13 @@ from dash import dash_table, html
 
 from src.catalog.discovery import curated_entries
 from src.dashboard.catalog import STATUS
-from src.dashboard.data import NAMES
+from src.dashboard.data import NAMES, PURPOSES
+from src.dashboard.dataset_evidence import explorer_units
 from src.dashboard.dataset_group_analysis import analyze_collection
 from src.dashboard.dataset_group_views import collection_checks, collection_profile
 from src.dashboard.dataset_groups import find_collection, publisher_collections
-from src.dashboard.dataset_previews import PREVIEW_LABELS, preview_details
-from src.dashboard.views import date_text, empty_state, number, source_link, table
+from src.dashboard.dataset_previews import PREVIEW_LABELS
+from src.dashboard.views import count_text, date_text, empty_state, number, source_link, table
 from src.evaluation.execution_bundle import digest
 
 LANGUAGES = {
@@ -209,65 +210,43 @@ def catalog_layout():
 
 def catalog_data(snapshot):
     rows = snapshot.get("dataset_records", [])
-    versions = {
-        r["entry_id"]: {
-            "id": r["entry_id"],
-            "name": title(r),
-            "repository": r["repository"],
-            "repositories": 1,
-            "revision": r["revision"],
-            "structure": r["structure_status"],
-            "evaluation": STATUS.get(r.get("evaluation_status"), "Evidence unavailable"),
-            "completed": r.get("completed_counterparts")
-            if r.get("completed_counterparts") is not None
-            else "Unknown",
-            "license": text_values(
-                r.get("license_reported") or (r.get("license_evidence") or {}).get("license")
-            ),
-        }
-        for r in rows
-    }
     data = []
-    options = [{"label": "Reviewed profiling bundle · file comparison", "value": "all"}]
+    options = [{"label": "All publisher collections", "value": "all"}]
     groups = publisher_collections(snapshot)
     for group in groups:
         members = group["members"]
-        if len(members) > 1:
-            analysis = analyze_collection(snapshot, group)
-            data.append(
-                {
-                    "id": group["group_id"],
-                    "name": group["owner"] + " · collection",
-                    "repository": group["provider"] + ": " + group["owner"],
-                    "repositories": analysis["repositories"],
-                    "revision": f"{len(members)} versions",
-                    "structure": collection_checks(analysis),
-                    "evaluation": f"{analysis['evaluated_repositories']} / {analysis['repositories']} datasets evaluated"
-                    if analysis["evaluated_repositories"] is not None
-                    else "Evidence unavailable",
-                    "completed": analysis["complete_model_versions"]
-                    if analysis["complete_model_versions"] is not None
-                    else "Unknown",
-                    "license": "See member declarations",
-                }
-            )
-            options.append(
-                {
-                    "label": f"{group['owner']} · collection · {analysis['repositories']} datasets / {len(members)} versions",
-                    "value": group["group_id"],
-                }
-            )
-        else:
-            data.append(versions[members[0]["entry_id"]])
+        analysis = analyze_collection(snapshot, group)
+        data.append(
+            {
+                "id": group["group_id"],
+                "name": group["owner"] + " · collection",
+                "repository": group["provider"] + ": " + group["owner"],
+                "repositories": analysis["repositories"],
+                "revision": count_text(len(members), "version"),
+                "structure": collection_checks(analysis),
+                "evaluation": f"{analysis['evaluated_repositories']} / {analysis['repositories']} datasets evaluated"
+                if analysis["evaluated_repositories"] is not None
+                else "Evidence unavailable",
+                "completed": analysis["complete_model_versions"]
+                if analysis["complete_model_versions"] is not None
+                else "Unknown",
+                "license": "See member declarations",
+            }
+        )
+        options.append(
+            {
+                "label": f"{group['owner']} · collection · {count_text(analysis['repositories'], 'dataset')} / {count_text(len(members), 'version')}",
+                "value": group["group_id"],
+            }
+        )
         options.extend(
             {
-                "label": ("↳ " if len(members) > 1 else "")
-                + f"{title(r)} · {r['revision'][:12]} · {r['structure_status']}",
+                "label": f"↳ {title(r)} · {r['revision'][:12]} · {r['structure_status']}",
                 "value": r["entry_id"],
             }
             for r in members
         )
-    note = f"{len(groups)} publisher entries · {sum(len(g['members']) > 1 for g in groups)} collections · {len(rows)} dataset versions · {sum(bool(r['selected_file_count']) for r in rows)} with reviewed files in the current bundle."
+    note = f"{len(groups)} publisher collections · {len(rows)} dataset versions."
     sampled = sum((r.get("content_preview") or {}).get("status") == "sample_profiled" for r in rows)
     schema_only = sum(
         (r.get("content_preview") or {}).get("status") == "schema_preview" for r in rows
@@ -321,48 +300,25 @@ def dataset_profile(snapshot, selected):
         about
         or "The publisher has not supplied a readable description in the metadata collected for this revision. Inspect the linked source before deciding whether it fits your task."
     )
-    use = {
-        "training": "Selected for training-data profiling; responses are not verified test answers.",
-        "evaluation": "Selected as an evaluation candidate; benchmark approval is a separate review.",
-    }.get(
-        row.get("purpose"),
-        "Discovery candidate; intended use has not been reviewed by this project.",
+    use = (
+        "Recorded purpose: "
+        + PURPOSES.get(row.get("purpose"), "Unreviewed")
+        + ". Purpose and structure checks do not establish evaluation approval or answer correctness."
     )
     declared_splits = row.get("splits_reported") or []
-    checks = (
-        html.Div(
+    profiles = explorer_units(snapshot, selected)
+    checks = table(
+        ["Profile", "Measurement scope", "Check status", "Rows observed", "Invalid rows"],
+        [
             [
-                html.P(
-                    f"{len(units)} selected {'file' if len(units) == 1 else 'files'} · {number(sum(u['metrics'].get('rows_seen', 0) for u in units))} rows scanned in our current bundle."
-                ),
-                table(
-                    ["Selected file", "Data check", "Rows scanned", "Invalid rows"],
-                    [
-                        [
-                            u["unit_key"],
-                            u.get("status", "unknown").replace("_", " "),
-                            number(u["metrics"].get("rows_seen")),
-                            number(u["metrics"].get("invalid_rows")),
-                        ]
-                        for u in units
-                    ],
-                ),
-                html.P(
-                    "Measurements describe only these selected files. Inspect the file details below for repeated inputs, reference coverage and limitations. Training responses have not been verified as correct answers.",
-                    className="footnote",
-                ),
+                u["spec"].get("category", u["unit_key"]).replace("_", " "),
+                u.get("coverage", "Unknown").replace("_", " "),
+                u.get("status", "unknown").replace("_", " "),
+                number(u["metrics"].get("rows_seen")),
+                number(u["metrics"].get("invalid_rows")),
             ]
-        )
-        if units
-        else html.P(
-            (
-                "Full data-file profiling is available for this exact revision. Explore its comparison chart, provenance, validation findings and measured distributions below. Reference quality and evaluation suitability remain unverified."
-                if (row.get("content_preview") or {}).get("complete_scan")
-                else "See this revision’s measurement scope, comparison chart and profile details below. The profile distinguishes sampled, partial and metadata-only evidence. Full structure, reference quality and evaluation suitability remain unverified."
-            )
-            if row.get("content_preview")
-            else "No file measurements from this exact revision are available in the current profiling bundle. Content structure, duplicates, reference quality and suitability remain unverified. Metadata-only discovery does not download or evaluate this dataset."
-        )
+            for u in profiles
+        ],
     )
     return html.Article(
         [
@@ -461,7 +417,10 @@ def dataset_profile(snapshot, selected):
             ),
             html.H3("What we have checked"),
             checks,
-            preview_details(row) if units else None,
+            html.P(
+                "Counts describe each profile’s recorded scope. Unavailable measurements remain unknown. Inspect the shared profile details below for distributions, references and source files.",
+                className="footnote",
+            ),
             html.H3("Evaluation coverage"),
             html.P(
                 f"{row['completed_counterparts']} model {'version has' if row['completed_counterparts'] == 1 else 'versions have'} a complete scored run for this dataset revision."

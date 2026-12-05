@@ -256,8 +256,12 @@ def test_dashboard_preview_does_not_inherit_between_revisions_or_mark_evaluated(
     text = encoded(dataset_profile(merged, dataset["entry_id"])) + encoded(
         profile_details(merged, "discovery:" + dataset["entry_id"])
     )
-    assert "Nonrandom content sample" in text and "1 parsed sample rows" in text
-    assert "nonrandom" in text and "sampled, partial and metadata-only evidence" in text
+    from src.dashboard.dataset_evidence import explorer_units
+    from src.dashboard.dataset_profile_facts import profile_facts
+
+    facts = profile_facts(merged, explorer_units(merged, dataset["entry_id"])[0])
+    assert facts["rows"] == 1 and facts["scope"] == "Nonrandom content sample"
+    assert "nonrandom" in text and "recorded scope" in text
     assert "Metadata-only discovery does not download" not in text
 
 

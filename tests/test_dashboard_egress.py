@@ -7,8 +7,9 @@ from concurrent.futures import ThreadPoolExecutor
 from sqlalchemy import create_engine, event
 
 from src.dashboard.cache import SCHEMA, SnapshotCache
-from src.dashboard.dataset_previews import preview_details
+from src.dashboard.dataset_evidence import discovery_profile
 from src.dashboard.repository import read_catalog, read_previews
+from src.dashboard.views import profile_details
 from src.datasets import preview_store
 from tests.test_catalog import OLD, entry, report
 from tests.test_dashboard import database as database
@@ -145,8 +146,15 @@ def test_projection_preserves_full_denominators_and_previous_success_but_transfe
     assert row["latest_attempt"]["status"] == "error"
     assert row["evidence_run_id"] == "20260101"
     assert not {"manifest", "unsupported_files", "excluded_files"} & row.keys()
-    rendered = encoded(preview_details({"content_preview": row}))
-    assert "70 / 70" in rendered and "first 50 of 70" in rendered
+    record = {
+        "entry_id": row["entry_id"],
+        "repository": row["repository"],
+        "revision": row["revision"],
+        "content_preview": row,
+    }
+    profile = discovery_profile(record)
+    rendered = encoded(profile_details({"dataset_records": [record]}, profile["unit_key"]))
+    assert "70 / 70" in rendered and "70 recorded file outcomes; 50 shown" in rendered
     assert all(s.lstrip().startswith(("SELECT", "PRAGMA")) for s in statements)
     assert not any(s.startswith("SELECT dataset_preview_runs.report ") for s in statements)
     engine.dispose()
