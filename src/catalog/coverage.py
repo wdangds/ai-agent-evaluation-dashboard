@@ -19,6 +19,13 @@ def source_identity(source, config):
         prefix = rule["url_prefix"].format(revision=source["revision"])
         if all(unit.get("url", "").startswith(prefix) for unit in source["units"]):
             return rule["dataset_id"], source["revision"]
+    # Configurable suites carry their own pinned HF repository identity. A new
+    # reviewed source can therefore appear without adding a Python URL/name rule.
+    repository = source.get("repository")
+    if repository and len(repository.split("/")) == 2:
+        prefix = f"https://huggingface.co/datasets/{repository}/resolve/{source['revision']}/"
+        if all(unit.get("url", "").startswith(prefix) for unit in source["units"]):
+            return repository, source["revision"]
     return None
 
 
@@ -32,13 +39,41 @@ def scored_coverage(connection, config):
     }
     if not required <= names:
         return None
-    rows = connection.execute(
-        select(models.c.model_id, models.c.revision, models.c.summary, collections.c.report).join(
-            collections, collections.c.collection_id == models.c.collection_id
+    # Project analytical fields in SQL. Full reports include chunk provenance and
+    # all model summaries; fetching them once per joined model wastes database egress.
+    report_column = collections.c.report
+    fields = {
+        key: report_column[key].label(key)
+        for key in (
+            "freeze_id",
+            "collection_id",
+            "scorer_id",
+            "scoring_code_sha256",
+            "common_runtime",
         )
-    ).all()
+    }
+    sample_fields = {
+        key: report_column["sample"][key].label("sample_" + key)
+        for key in ("source", "categories", "generation", "scorer_bindings")
+    }
+    rows = (
+        connection.execute(
+            select(
+                models.c.model_id,
+                models.c.revision,
+                models.c.summary,
+                *fields.values(),
+                *sample_fields.values(),
+            ).join(collections, collections.c.collection_id == models.c.collection_id)
+        )
+        .mappings()
+        .all()
+    )
     edges = {}
-    for model_id, sha, summary, report in rows:
+    for saved in rows:
+        model_id, sha, summary = saved["model_id"], saved["revision"], saved["summary"]
+        report = {key: saved[key] for key in fields}
+        report["sample"] = {key: saved["sample_" + key] for key in sample_fields}
         source = (report.get("sample") or {}).get("source")
         dataset = source_identity(source, config)
         dataset = dataset or (
@@ -93,10 +128,24 @@ def scored_coverage(connection, config):
             report.get("scorer_id"),
             edge["protocol_id"],
         )
-        old = edges.get(key)
-        if old is None or (edge["complete"], captured) > (old["complete"], old["captured_cases"]):
-            edges[key] = edge
-    return list(edges.values())
+        variants = edges.get(key, [])
+        priority = (edge["complete"], captured)
+        old_priority = (
+            (variants[0]["complete"], variants[0]["captured_cases"]) if variants else None
+        )
+        if old_priority is None or priority > old_priority:
+            edges[key] = [edge]
+        elif priority == old_priority:
+            # Preserve disagreements for the analytical layer to withhold; never
+            # hide a conflicting repeated run by arbitrary database row order.
+            signature = digest({"accuracy": edge["accuracy"], "groups": edge["category_metrics"]})
+            if all(
+                digest({"accuracy": old["accuracy"], "groups": old["category_metrics"]})
+                != signature
+                for old in variants
+            ):
+                variants.append(edge)
+    return [edge for variants in edges.values() for edge in variants]
 
 
 def profile_versions(connection):

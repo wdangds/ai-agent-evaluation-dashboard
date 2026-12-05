@@ -14,25 +14,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import PROJECT_ROOT  # noqa: E402
 from src.dashboard.cache import SnapshotCache  # noqa: E402
-from src.dashboard.data import load_model_snapshot, load_snapshot  # noqa: E402
-from src.dashboard.repository import read_catalog, read_version  # noqa: E402
+from src.dashboard.repository import DashboardRepository  # noqa: E402
 from src.datasets.hosted_database import hosted_engine  # noqa: E402
 
 
 def export(engine, destination):
-    def load():
-        catalog = read_catalog(engine)
-        return {
-            "snapshot": load_snapshot(engine),
-            "models": load_model_snapshot(engine, evidence=catalog.get("coverage")),
-            "catalog": catalog,
-        }
-
-    cache = SnapshotCache(load, version_loader=lambda: read_version(engine))
+    repository = DashboardRepository(engine)
+    cache = SnapshotCache(repository.snapshot, version_loader=repository.version)
     values, status = cache.get()
     if status["state"] != "ready" or any(v.get("state") != "ready" for v in values.values()):
         raise ValueError("All real display sections must be available before exporting")
-    if read_version(engine) != cache.record["version"]:
+    if repository.version() != cache.record["version"]:
         raise ValueError(
             "A pipeline published during export; retry to capture a consistent version"
         )

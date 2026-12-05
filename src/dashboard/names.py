@@ -2,6 +2,14 @@
 
 from collections import defaultdict
 
+DATASET_NAMES = {
+    "github:ShishirPatil/gorilla/bfcl-v4": "BFCL V4",
+    "glaiveai/glaive-function-calling-v2": "Glaive Function Calling v2",
+    "Team-ACE/ToolACE": "ToolACE",
+    "Salesforce/APIGen-MT-5k": "APIGen-MT 5K",
+    "nvidia/When2Call": "When2Call",
+}
+
 
 class DisplayNames:
     def __init__(self, records):
@@ -24,7 +32,11 @@ class DisplayNames:
 
     @staticmethod
     def base(row):
-        return row.get("title_reported") or row["repository"].rsplit("/", 1)[-1]
+        return (
+            (DATASET_NAMES.get(row["repository"]) if row["kind"] == "dataset" else None)
+            or row.get("title_reported")
+            or row["repository"].rsplit("/", 1)[-1]
+        )
 
     def artifact(self, kind, repository, revision):
         return self.labels.get((kind, repository, revision), repository.rsplit("/", 1)[-1])

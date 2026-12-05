@@ -14,6 +14,7 @@ from pathlib import Path
 
 LOGGER = logging.getLogger(__name__)
 SCHEMA = "dashboard-display-cache-v1"
+SECTIONS = ("snapshot", "catalog")
 
 
 class SnapshotCache:
@@ -52,6 +53,10 @@ class SnapshotCache:
                     with opener(candidate, "rt") as stream:
                         saved = json.load(stream)
                     if saved.get("schema") == SCHEMA and isinstance(saved.get("sections"), dict):
+                        # Older seeds included smoke evidence, which the website no longer uses.
+                        saved["sections"] = {
+                            k: v for k, v in saved["sections"].items() if k in SECTIONS
+                        }
                         self.record = saved
                         break
                 except (OSError, ValueError):
@@ -91,7 +96,7 @@ class SnapshotCache:
                     values = {} if unchanged else self.loader()
                 except Exception:
                     values, version, unchanged = {}, None, False
-                for name in () if unchanged else ("snapshot", "models", "catalog"):
+                for name in () if unchanged else SECTIONS:
                     value = values.get(name, {"state": "unavailable"})
                     degraded = name == "catalog" and (
                         value.get("dataset_previews", {}).get("state") == "unavailable"

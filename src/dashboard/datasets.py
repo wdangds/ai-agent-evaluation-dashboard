@@ -2,19 +2,18 @@
 
 from copy import deepcopy
 
-from dash import dash_table, html
+from dash import html
 
 from src.catalog.discovery import curated_entries
+from src.dashboard.capabilities import CAPABILITIES, dataset_capabilities
 from src.dashboard.catalog import STATUS
+from src.dashboard.collection_views import collection_profile
+from src.dashboard.collections import find_collection, publisher_collections, representatives
+from src.dashboard.components import data_table
 from src.dashboard.data import NAMES, PURPOSES
-from src.dashboard.dataset_evidence import explorer_units
-from src.dashboard.dataset_group_analysis import analyze_collection
-from src.dashboard.dataset_group_views import collection_checks, collection_profile
-from src.dashboard.dataset_groups import find_collection, publisher_collections
-from src.dashboard.dataset_previews import PREVIEW_LABELS
 from src.dashboard.names import ExperimentNames, names_for
-from src.dashboard.provenance import run_details
-from src.dashboard.views import count_text, date_text, empty_state, number, source_link, table
+from src.dashboard.profiles import PREVIEW_LABELS, explorer_units
+from src.dashboard.views import date_text, empty_state, number, source_link, table
 from src.evaluation.execution_bundle import digest
 
 LANGUAGES = {
@@ -156,114 +155,77 @@ def merge_snapshot(snapshot, catalog):
 
 
 def catalog_layout():
+    columns = [
+        {"name": label, "id": key}
+        for label, key in (
+            ("Dataset", "name"),
+            ("Publisher", "publisher"),
+            ("Data Checks", "structure"),
+            ("Capabilities", "capabilities"),
+            ("Rows Observed", "rows"),
+            ("Evaluated Models", "completed"),
+            ("Last Source Update", "updated"),
+            ("License", "license"),
+        )
+    ]
+    columns.insert(2, {"name": "Source", "id": "source", "presentation": "markdown"})
     return html.Article(
         [
-            html.H3("Dataset catalog & coverage"),
-            html.P(
-                "Datasets sharing a publisher are grouped into one collection. Collections with reviewed members appear first. Click a row for member comparisons and aggregate analysis; exact versions remain available in the selector.",
-                className="muted",
-            ),
-            html.P(id="dataset-catalog-count", className="muted"),
-            dash_table.DataTable(
-                id="dataset-catalog-table",
-                data=[],
-                columns=[
-                    {"name": name, "id": key}
-                    for name, key in [
-                        ("Dataset / collection", "name"),
-                        ("Publisher / repository", "repository"),
-                        ("Repositories", "repositories"),
-                        ("Revision / versions", "revision"),
-                        ("Our data checks", "structure"),
-                        ("Scored evaluation", "evaluation"),
-                        ("Completed models", "completed"),
-                        ("License declaration", "license"),
-                    ]
-                ],
-                page_size=10,
-                page_action="native",
-                filter_action="native",
-                sort_action="native",
-                sort_mode="multi",
-                cell_selectable=True,
-                export_format="csv",
-                style_table={"overflowX": "auto"},
-                style_cell={
-                    "textAlign": "left",
-                    "fontFamily": "inherit",
-                    "padding": "12px",
-                    "fontSize": "13px",
-                    "maxWidth": "300px",
-                    "overflow": "hidden",
-                    "textOverflow": "ellipsis",
-                    "cursor": "pointer",
-                },
-                style_header={"fontWeight": "600", "backgroundColor": "#f3f6fa"},
-                tooltip_duration=None,
-            ),
-            html.P(
-                "A shared publisher is a browsing group, not evidence of equivalent tasks or independent samples. Scored coverage remains attached to exact member revisions.",
-                className="footnote",
-            ),
-        ],
-        className="panel",
+            html.P(id="dataset-catalog-count"),
+            data_table("dataset-catalog-table", columns),
+        ]
     )
 
 
 def catalog_data(snapshot):
-    rows = snapshot.get("dataset_records", [])
     names = names_for(snapshot)
-    data = []
-    options = [{"label": "All publisher collections", "value": "all"}]
     groups = publisher_collections(snapshot)
+    options = [{"label": "All Datasets", "value": "all"}]
+    data = []
     for group in groups:
-        members = group["members"]
-        analysis = analyze_collection(snapshot, group)
-        data.append(
-            {
-                "id": group["group_id"],
-                "name": group["owner"] + " · collection",
-                "repository": group["provider"] + ": " + group["owner"],
-                "repositories": analysis["repositories"],
-                "revision": count_text(len(members), "version"),
-                "structure": collection_checks(analysis),
-                "evaluation": f"{analysis['evaluated_repositories']} / {analysis['repositories']} datasets evaluated"
-                if analysis["evaluated_repositories"] is not None
-                else "Evidence unavailable",
-                "completed": analysis["complete_model_versions"]
-                if analysis["complete_model_versions"] is not None
-                else "Unknown",
-                "license": "See member declarations",
-            }
-        )
-        options.append(
-            {
-                "label": f"{group['owner']} · collection · {count_text(analysis['repositories'], 'dataset')} / {count_text(len(members), 'version')}",
-                "value": group["group_id"],
-            }
-        )
+        options.append({"label": group["owner"] + " (publisher)", "value": group["group_id"]})
+        for row in representatives(group):
+            profiles = explorer_units(snapshot, row["entry_id"])
+            # Physical scanned records in this version, not a claim of unique examples.
+            observed = [u["metrics"].get("rows_seen") for u in profiles]
+            license_value = row.get("license_reported") or (row.get("license_evidence") or {}).get(
+                "license"
+            )
+            data.append(
+                {
+                    "id": row["entry_id"],
+                    "name": names.artifact("dataset", row["repository"], row["revision"]),
+                    "publisher": group["owner"],
+                    "source": f"[Repository]({row['source_url']})"
+                    if isinstance(row.get("source_url"), str)
+                    and row["source_url"].startswith("https://")
+                    else "N/A",
+                    "structure": row["structure_status"],
+                    "capabilities": ", ".join(
+                        CAPABILITIES[c]["label"]
+                        for c in dataset_capabilities(
+                            row["repository"], measurements=row.get("coverage", [])
+                        )
+                    )
+                    or "Not mapped",
+                    "rows": sum(observed)
+                    if observed and all(n is not None for n in observed)
+                    else None,
+                    "completed": row.get("completed_counterparts"),
+                    "updated": date_text(row.get("source_modified_at")),
+                    "license": text_values(license_value),
+                }
+            )
         options.extend(
             {
-                "label": f"↳ {names.artifact('dataset', r['repository'], r['revision'])} · {r['structure_status']}",
+                "label": names.artifact("dataset", r["repository"], r["revision"]),
                 "value": r["entry_id"],
             }
-            for r in members
+            for r in group["members"]
         )
-    note = f"{len(groups)} publisher collections · {len(rows)} dataset versions."
-    sampled = sum((r.get("content_preview") or {}).get("status") == "sample_profiled" for r in rows)
-    schema_only = sum(
-        (r.get("content_preview") or {}).get("status") == "schema_preview" for r in rows
-    )
-    fully = sum((r.get("content_preview") or {}).get("complete_scan") is True for r in rows)
-    note += (
-        f" Content profiling: {fully} full manifests, {sampled} sampled, {schema_only} schema-only."
-    )
+    note = f"{len(data)} datasets · {len(snapshot.get('dataset_records', []))} recorded versions"
     if snapshot.get("catalog_state") != "ready":
-        note += " Discovery metadata is unavailable; available file profiles remain visible."
-    else:
-        note += (
-            f" Last complete discovery refresh: {date_text(snapshot.get('catalog_observed_at'))}."
-        )
+        note += " · discovery metadata unavailable"
     return data, options, note
 
 
@@ -278,6 +240,8 @@ def text_values(value, mapping=None):
 
 
 def dataset_profile(snapshot, selected):
+    if selected == "all" or not selected:
+        return html.Div()
     group = find_collection(snapshot, selected)
     if group is not None:
         return collection_profile(snapshot, group)
@@ -305,11 +269,6 @@ def dataset_profile(snapshot, selected):
         about
         or "The publisher has not supplied a readable description in the metadata collected for this revision. Inspect the linked source before deciding whether it fits your task."
     )
-    use = (
-        "Recorded purpose: "
-        + PURPOSES.get(row.get("purpose"), "Unreviewed")
-        + ". Purpose and structure checks do not establish evaluation approval or answer correctness."
-    )
     declared_splits = row.get("splits_reported") or []
     profiles = explorer_units(snapshot, selected)
     checks = table(
@@ -327,9 +286,7 @@ def dataset_profile(snapshot, selected):
     )
     return html.Article(
         [
-            html.P("Dataset profile", className="eyebrow"),
             html.H2(names.artifact("dataset", row["repository"], row["revision"])),
-            html.P(row["repository"], className="muted"),
             html.P(
                 [
                     html.Strong("Our data checks: "),
@@ -340,16 +297,20 @@ def dataset_profile(snapshot, selected):
                 ]
             ),
             html.H3("What it contains"),
-            html.P(
-                "Publisher’s description · shortened"
-                if row.get("description_reported")
-                else "Description from our selected files"
-                if units
-                else "Description unavailable",
-                className="eyebrow",
-            ),
             html.P(about, className="dataset-description"),
-            html.P(use),
+            html.P("Purpose: " + PURPOSES.get(row.get("purpose"), "Unreviewed")),
+            html.P(
+                "Capabilities: "
+                + (
+                    ", ".join(
+                        CAPABILITIES[c]["label"]
+                        for c in dataset_capabilities(
+                            row["repository"], measurements=row.get("coverage", [])
+                        )
+                    )
+                    or "Not mapped"
+                )
+            ),
             html.Div(
                 [
                     html.Div(
@@ -390,10 +351,6 @@ def dataset_profile(snapshot, selected):
                                     ],
                                 ],
                             ),
-                            html.P(
-                                "Publisher declarations describe the source; they are not measurements or a quality endorsement. Missing fields remain explicit.",
-                                className="footnote",
-                            ),
                         ]
                     ),
                     html.Div(
@@ -411,10 +368,6 @@ def dataset_profile(snapshot, selected):
                                 "Split names and row counts were not reported in the collected metadata."
                             ),
                             html.P("Reported columns: " + text_values(row.get("fields_reported"))),
-                            html.P(
-                                "Split counts are publisher-reported and may describe overlapping configurations; they are not added into a dataset total. Large metadata lists are shortened.",
-                                className="footnote",
-                            ),
                         ]
                     ),
                 ],
@@ -422,10 +375,6 @@ def dataset_profile(snapshot, selected):
             ),
             html.H3("What we have checked"),
             checks,
-            html.P(
-                "Counts describe each profile’s recorded scope. Unavailable measurements remain unknown. Inspect the shared profile details below for distributions, references and source files.",
-                className="footnote",
-            ),
             html.H3("Evaluation coverage"),
             html.P(
                 f"{row['completed_counterparts']} model {'version has' if row['completed_counterparts'] == 1 else 'versions have'} a complete scored run for this dataset revision."
@@ -448,22 +397,9 @@ def dataset_profile(snapshot, selected):
             else html.P(
                 "No imported scored runs are available for this exact version. Results will appear after UVA jobs finish and their reports are imported."
             ),
-            html.P(
-                "Evaluation covers the recorded frozen sample and protocol. See Performance for comparable task results.",
-                className="footnote",
-            ),
-            run_details(coverage),
             html.H3("Source & version"),
             source_link(row.get("source_url"), "Open this dataset revision"),
             html.P(["Revision: ", html.Code(row["revision"])], className="dataset-revision"),
-            html.P(
-                row.get("scope") or "Purpose, terms and reference quality still require review.",
-                className="muted",
-            ),
-            html.P(
-                "Other revisions and mirrors have separate evidence. Weekly discovery updates metadata; it does not advance frozen evaluation inputs.",
-                className="footnote",
-            ),
         ],
         className="panel",
         id="dataset-profile-card",

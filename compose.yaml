@@ -7,12 +7,10 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-project}
-      MODEL_STORAGE_DIR: /models
     ports:
       - "8050:8050"
     volumes:
       - .:/app
-      - ./model_store:/models
     depends_on:
       db:
         condition: service_healthy

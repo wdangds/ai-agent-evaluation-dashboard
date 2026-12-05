@@ -163,7 +163,7 @@ jobs:
           fi
           if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
           if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
-          python -m src.orchestration.full_profile_flow --target hosted
+          python -m src.orchestration.profiles full --target hosted
       - name: Keep completed immutable checkpoints even after a publication failure
         if: always()
         uses: actions/cache/save@v4

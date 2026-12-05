@@ -38,13 +38,13 @@ Gated/private sources are not bypassed. Requests remain anonymous and pinned to 
 pip install -r requirements-previews.txt
 
 # Freeze the retained catalog, scan full manifests and publish verified aggregates:
-python -m src.orchestration.full_profile_flow --target hosted
+python -m src.orchestration.profiles full --target hosted
 
 # Run a frozen catalog offline from PostgreSQL, while reading its public source files:
-python -m src.orchestration.full_profile_flow --target none --snapshot PATH_TO_CATALOG_SNAPSHOT
+python -m src.orchestration.profiles full --target none --snapshot PATH_TO_CATALOG_SNAPSHOT
 
 # Publish an already sealed inventory without downloading again:
-python -m src.orchestration.full_profile_flow --target hosted --report PATH_TO_REPORT
+python -m src.orchestration.profiles full --target hosted --report PATH_TO_REPORT
 ```
 
 Reports and checkpoints live in ignored `data/processed/dataset_full_profiles/`. Publication validates source identities, inventory completeness, manifest checksums, per-file EOF evidence and row-count reconciliation before a transaction. Existing append-only content-profile tables and RLS are reused; no historical migrations change. A publication failure never advances the completed pointer.

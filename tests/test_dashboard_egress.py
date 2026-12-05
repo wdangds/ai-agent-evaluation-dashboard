@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from sqlalchemy import create_engine, event
 
 from src.dashboard.cache import SCHEMA, SnapshotCache
-from src.dashboard.dataset_evidence import discovery_profile
+from src.dashboard.profiles import discovery_profile
 from src.dashboard.repository import read_catalog, read_previews
 from src.dashboard.views import profile_details
 from src.datasets import preview_store
@@ -17,9 +17,26 @@ from tests.test_dashboard import encoded, post_callback
 
 
 def sections():
-    return {
-        key: {"state": "ready", "run_id": "real-run"} for key in ("snapshot", "models", "catalog")
-    }
+    return {key: {"state": "ready", "run_id": "real-run"} for key in ("snapshot", "catalog")}
+
+
+def test_legacy_seed_discards_unused_smoke_model_payload(tmp_path):
+    seed = tmp_path / "snapshot.json"
+    saved = {**sections(), "models": {"state": "ready", "models": ["old-smoke-evidence"]}}
+    seed.write_text(
+        json.dumps(
+            {
+                "schema": SCHEMA,
+                "version": "same",
+                "sections": {k: {"fetched_at": 1000, "value": v} for k, v in saved.items()},
+            }
+        )
+    )
+    cache = SnapshotCache(lambda: {}, seed=seed, version_loader=lambda: "same", clock=lambda: 1000)
+    values, status = cache.get()
+    assert values == sections()
+    assert status["state"] == "ready"
+    assert "models" not in cache.record["sections"]
 
 
 def test_all_visitors_and_refresh_clicks_share_one_load_and_unchanged_versions_skip_reload():

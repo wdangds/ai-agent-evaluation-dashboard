@@ -11,8 +11,8 @@ import pytest
 
 from src.app import comparison_csv, create_app
 from src.dashboard.data import summary
-from src.dashboard.dataset_evidence import discovery_profile, explorer_units
 from src.dashboard.datasets import dataset_profile, merge_snapshot
+from src.dashboard.profiles import discovery_profile, explorer_units
 from src.dashboard.views import comparison_figure, comparison_table, profile_details
 from src.datasets.preview_metrics import profile_rows
 from tests.test_dashboard import encoded, post_callback
@@ -137,7 +137,7 @@ def test_every_shipped_dataset_renders_offline_in_the_shared_template():
     snapshot = merge_snapshot(sections["snapshot"]["value"], sections["catalog"]["value"])
     before = summary(snapshot)
     for row in snapshot["dataset_records"]:
-        assert "Dataset profile" in encoded(dataset_profile(snapshot, row["entry_id"]))
+        assert "dataset-profile-card" in encoded(dataset_profile(snapshot, row["entry_id"]))
         units = explorer_units(snapshot, row["entry_id"])
         assert units
         for unit in units:

@@ -1,0 +1,79 @@
+{
+  "extension_protocol_id": "agent-tool-eval-small-model-extension-v1",
+  "defined_on": "2026-12-05",
+  "parent_protocol_id": "agent-tool-eval-two-model-v0.2",
+  "parent_freeze_id": "f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c",
+  "expected_exploration_id": "ab3c235b57e863069604e89fd2e15bb2cd20f24acc30f6699709f8123554cb94",
+  "expected_exploration_archive_sha256": "418f4d95ecb5b6e0b44d28d50966868da9708495256ac51d31c4a75606c0187b",
+  "expected_container_sha256": "bb740b2aa0d92d9873c1bccbeacc8a8373f8634f8d8dea45785ac3df61798681",
+  "model_keys": [
+    "qwen25_15b",
+    "qwen3_06b",
+    "phi35_mini",
+    "smollm3",
+    "granite41",
+    "danube_18b",
+    "minicpm5_1b"
+  ],
+  "admission_review": {
+    "qwen25_15b": {
+      "mode": "ordinary_instruction_chat",
+      "license": "apache-2.0"
+    },
+    "qwen3_06b": {
+      "mode": "documented_switch",
+      "template_kwargs": {
+        "enable_thinking": false
+      },
+      "card_evidence": "Setting enable_thinking=False disables thinking mode",
+      "license": "apache-2.0"
+    },
+    "phi35_mini": {
+      "mode": "ordinary_instruction_chat",
+      "license": "mit"
+    },
+    "smollm3": {
+      "mode": "documented_switch",
+      "template_kwargs": {
+        "enable_thinking": false
+      },
+      "card_evidence": "enable_thinking=False",
+      "license": "apache-2.0"
+    },
+    "granite41": {
+      "mode": "ordinary_instruction_chat",
+      "license": "apache-2.0"
+    },
+    "danube_18b": {
+      "mode": "ordinary_instruction_chat",
+      "license": "apache-2.0"
+    },
+    "minicpm5_1b": {
+      "mode": "documented_switch",
+      "template_kwargs": {
+        "enable_thinking": false
+      },
+      "card_evidence": "enable_thinking=False",
+      "license": "apache-2.0"
+    }
+  },
+  "deferred": [
+    {
+      "model_key": "nanbeige41",
+      "reason": "documented_non_thinking_mode_not_established",
+      "basis": "The pinned card describes a reasoning-model lineage; neither its card nor default template documents an enable_thinking/non-thinking switch. The accepted main-cohort rule requires a compatible documented non-thinking mode. Keep smoke evidence; defer pending source/adapter review or a separate reasoning protocol.",
+      "decision_basis": "Publisher documentation and interface policy, independent of synthetic or benchmark answer correctness."
+    }
+  ],
+  "reuse_collection_config": "config/evaluation_collection.json",
+  "sample_rule": "Reuse all 200 original IDs, order and category quotas. Fail the preparation if any admitted checkpoint cannot fit; do not resample, drop cases or tune prompts.",
+  "generation_rule": "Use the unchanged parent prompted interface, greedy decoding, seed 42, BF16, 512 output tokens, 120-second item deadline and strict scorer. No training, output repair, reasoning stripping or quality retries.",
+  "terms_scope": "Pinned publisher license/card/config review for local research evaluation and aggregate reporting with attribution. Do not publicly redistribute weights, raw BFCL questions, answer keys or returned outputs.",
+  "selection_limitation": "Purposive infrastructure-qualified expansion after the original pilot was analyzed. This is an exploratory checkpoint comparison, not a newly held-out confirmatory study or a family/population sample.",
+  "template_clock": {
+    "model_key": "smollm3",
+    "date": "2026-12-04",
+    "format": "%d %B %Y",
+    "rule": "Replace only the single reviewed strftime_now date expression with a bound string literal when rendering. Preserve the official tokenizer/template files and original hash; additionally bind the derived rendering-template hash. Match the synthetic preparation date and remove machine date/timezone dependence, without changing task messages."
+  }
+}

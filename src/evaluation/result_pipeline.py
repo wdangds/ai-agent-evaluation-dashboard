@@ -4,19 +4,16 @@ import argparse
 import json
 from pathlib import Path
 
-from src.datasets.hosted_database import hosted_engine, provider_for
+from src.datasets.hosted_database import provider_for
+from src.db import Database
 from src.evaluation.execution_bundle import read_json
 from src.evaluation.result_store import initialize, persist, totals, validate
 
 
 def database(target):
-    if target == "hosted":
-        return hosted_engine()
-    if target == "local-compose":
-        from src.orchestration.dataset_flow import local_engine
-
-        return local_engine()
-    raise ValueError("Choose hosted or local-compose")
+    if target not in {"hosted", "local-compose"}:
+        raise ValueError("Choose hosted or local-compose")
+    return Database(target).engine()
 
 
 def publish(path=None, *, target, schema_only=False, init_db=False):

@@ -1,4 +1,4 @@
-"""Analytical placeholders and synthetic future results; nothing is published to Supabase."""
+"""Capability semantics, common-panel aggregation, missingness and real Dash callbacks."""
 
 from copy import deepcopy
 
@@ -6,19 +6,12 @@ from sqlalchemy import create_engine, select
 
 from src.catalog.coverage import scored_coverage
 from src.catalog.discovery import entry
-from src.dashboard.performance import (
-    artifact_id,
-    matrix_figure,
-    measurement_rows,
-    options_for,
-    point_details,
-    rank_rows,
-    ranking_table,
-    scatter_figure,
-)
-from src.evaluation.result_store import collections, models
+from src.dashboard.analytics import build_analysis, filter_models
+from src.dashboard.capabilities import BFCL, DECISION, REFERENCE, capability
+from src.dashboard.performance import charts, render
+from src.evaluation.result_store import collections
 from tests.test_catalog import imported
-from tests.test_dashboard import encoded, post_callback
+from tests.test_dashboard import post_callback
 
 REV = "a" * 40
 
@@ -51,7 +44,7 @@ def scored(
         "protocol_id": protocol,
         "protocol_verified": True,
         "freeze_id": freeze,
-        "scorer_id": "synthetic-scorer",
+        "scorer_id": BFCL,
         "collection_id": model + dataset + freeze + protocol,
     }
 
@@ -60,18 +53,18 @@ def snapshot(*edges):
     records = {}
     for edge in edges:
         for kind in ("model", "dataset"):
-            repository, sha = edge[f"{kind}_id"], edge[f"{kind}_revision"]
-            record = entry(
+            repo, sha = edge[f"{kind}_id"], edge[f"{kind}_revision"]
+            r = entry(
                 kind,
-                repository,
+                repo,
                 sha,
-                origin="reviewed_pin" if kind == "model" else "profile_pin",
-                source_url=f"https://huggingface.co/{repository}",
-                purpose="evaluation",
-                profile_status="profiled",
-                scope="Synthetic dataset description",
+                origin="test",
+                evaluation_status="evaluated",
+                completed_counterparts=1,
+                parameter_count_reported=1_500_000_000,
+                family_group="Test family",
             )
-            records[record["entry_id"]] = record
+            records[r["entry_id"]] = r
     return {
         "state": "ready",
         "evaluation_evidence_state": "ready",
@@ -80,175 +73,155 @@ def snapshot(*edges):
     }
 
 
-def key(kind, repository):
-    return artifact_id(kind, repository, REV)
+def test_mapping_requires_reviewed_scorer_and_does_not_invent_argument_or_execution_scores():
+    assert capability(BFCL, "multiple") == "tool_selection"
+    assert capability(BFCL, "parallel") == "parallel_call"
+    assert capability(REFERENCE, "irrelevance") is None
+    assert capability("unreviewed", "simple_python") is None
+    assert capability(DECISION, "decision_request_for_info") == "response_choice"
+    assert capability(BFCL, "multi_step") is None
 
 
-def test_empty_placeholders_have_no_fake_points_scores_or_ranks():
-    data = snapshot(scored())
-    data["coverage"] = []
-    assert measurement_rows(data) == []
-    for kind, repository in (("model", "org/model-a"), ("dataset", "org/dataset-a")):
-        figure = scatter_figure(data, kind, key(kind, repository))
-        assert len(figure.data) == 0
-        assert "No performance values plotted" in figure.layout.annotations[0].text
-        assert figure.layout.yaxis.range == (-3, 103)
-    matrix = matrix_figure(data, [key("model", "org/model-a")], [key("dataset", "org/dataset-a")])
-    assert len(matrix.data) == 0
-    assert matrix.layout.xaxis.ticktext == ("dataset-a",)
-    assert "No task ranking" in encoded(ranking_table(data, [], [], "overall", "all"))
-    unavailable = deepcopy(data)
-    unavailable["evaluation_evidence_state"] = "unavailable"
-    assert "unavailable" in scatter_figure(unavailable, "model", None).layout.annotations[0].text
+def test_sample_weighted_accuracy_zero_and_model_score_agree():
+    result = build_analysis(snapshot(scored(offset=10)))
+    row = result["models"][0]
+    assert row["evaluation_score"] == 40
+    assert row["scores"] == {
+        "single_call": 100.0,
+        "tool_selection": 50.0,
+        "parallel_call": 100 / 3,
+        "abstention": 25.0,
+    }
+    assert build_analysis(snapshot(scored()))["models"][0]["evaluation_score"] == 0
+    assert result["summary"] == {"models": 1, "datasets": 1, "capabilities": 4, "records": 100}
 
 
-def test_measurements_weight_denominators_preserve_zero_and_task_categories():
-    data = snapshot(scored(offset=10))
-    assert measurement_rows(data)[0]["score"] == 0.4
-    calls = measurement_rows(data, "function_calling")[0]
-    assert calls["passed"] == 30 and calls["total"] == 60 and calls["score"] == 0.5
-    assert measurement_rows(data, "simple_python")[0]["score"] == 1.0
-    assert measurement_rows(data, "irrelevance")[0]["score"] == 0.25
-    assert measurement_rows(data, "unsupported-agent-task") == []
-    zero = measurement_rows(snapshot(scored()))[0]
-    assert zero["score"] == 0
-    assert zero["interval"][0] == 0 and zero["interval"][1] > 0
-    assert measurement_rows(data, protocol="another-protocol") == []
+def test_identical_reruns_count_once_and_disagreeing_repeats_are_withheld():
+    edge = scored(offset=10)
+    result = build_analysis(snapshot(edge, {**edge, "collection_id": "another-import"}))
+    assert result["summary"]["records"] == 100
+    conflict = {**scored(offset=5), "collection_id": "conflicting"}
+    result = build_analysis(snapshot(edge, conflict))
+    assert result["summary"]["records"] == 0 and result["conflicts"] == 1
 
 
-def test_partial_unknown_and_invalid_denominators_are_withheld():
+def test_common_panel_prevents_overlapping_samples_and_filters_cannot_cherry_pick_panel():
+    a, b = scored(offset=10), scored("org/model-b", offset=5)
+    larger = deepcopy(a)
+    larger.update(freeze_id="new", collection_id="larger", captured_cases=200)
+    for g in larger["category_metrics"].values():
+        g["expected"] *= 2
+        g["captured"] *= 2
+        g["passed"] *= 2
+    data = snapshot(a, b, larger)
+    result = build_analysis(data)
+    assert result["summary"]["records"] == 200  # common two-model 100-item panel wins
+    assert len(filter_models(result, search="model-a")) == 1
+    assert result["models"][0]["evaluation_score"] == 40
+    bigger_b = deepcopy(larger)
+    bigger_b.update(model_id="org/model-b", collection_id="larger-b")
+    result = build_analysis(snapshot(a, b, larger, bigger_b))
+    assert result["summary"]["records"] == 400  # full common panel replaces, never adds
+
+
+def test_missing_invalid_and_diagnostic_evidence_never_become_zero_benchmark_scores():
     for mutate in (
         lambda e: e.update(complete=False),
         lambda e: e.update(protocol_verified=False),
-        lambda e: e.update(category_metrics={}),
         lambda e: e["category_metrics"]["parallel"].update(captured=29),
-        lambda e: e["category_metrics"]["parallel"].update(expected=0),
-        lambda e: e["category_metrics"]["parallel"].update(passed=100),
-        lambda e: e.update(accuracy=0.9),
+        lambda e: e.update(accuracy=0.99),
+        lambda e: e.update(dataset_id="unmapped-source:" + "f" * 64),
     ):
         edge = scored(offset=10)
         mutate(edge)
-        assert measurement_rows(snapshot(edge)) == []
-    edge = scored(offset=10)
-    del edge["category_metrics"]["parallel"]
-    assert measurement_rows(snapshot(edge), "function_calling") == []
+        assert not build_analysis(snapshot(edge))["models"]
+    diagnostic = scored(offset=10)
+    diagnostic.update(scorer_id=REFERENCE)
+    diagnostic["categories"].remove("irrelevance")
+    diagnostic["category_metrics"].pop("irrelevance")
+    diagnostic.update(captured_cases=60, accuracy=0.5)
+    result = build_analysis(snapshot(diagnostic))
+    assert result["models"][0]["completed_datasets"] == 1
+    assert result["models"][0]["evaluation_score"] is None
+    assert result["summary"]["models"] == 0
+    assert filter_models(result) == []
 
 
-def test_ranks_keep_ties_and_separate_samples_datasets_and_protocols():
-    data = snapshot(
-        scored(offset=10),
-        scored("org/model-b", offset=10),
-        scored("org/model-c", offset=0),
-        scored("org/model-c", freeze="other-sample", offset=20),
-        scored("org/model-c", protocol="other-protocol", offset=20),
-        scored("org/model-c", dataset="org/dataset-b", offset=20),
-    )
-    rows = rank_rows(measurement_rows(data))
-    group = [
-        r
-        for r in rows
-        if r["freeze_id"] == "f" * 64
-        and r["protocol_id"] == "p" * 64
-        and r["dataset_id"] == "org/dataset-a"
-    ]
-    assert [r["rank"] for r in group] == [1, 1, 3]
-    assert all(r["peers"] == 3 for r in group)
-    assert all(r["rank"] == 1 and r["peers"] == 1 for r in rows if r not in group)
+def test_incompatible_datasets_do_not_generate_overall_or_pooled_capability_score():
+    result = build_analysis(snapshot(scored(offset=10), scored(dataset="other/dataset", offset=20)))
+    row = result["models"][0]
+    assert all(v is None for v in row["scores"].values())
+    assert row["evaluation_score"] is None
 
 
-def test_matrix_preserves_missing_pairs_and_zero_and_click_details():
-    data = snapshot(scored(), scored("org/model-b", dataset="org/dataset-b", offset=10))
-    data["records"].append(entry("model", "org/unevaluated", REV, origin="weekly_search"))
-    data["records"].append(entry("dataset", "org/unmeasured", REV, origin="weekly_search"))
-    models = [key("model", r) for r in ("org/model-a", "org/model-b", "org/unevaluated")]
-    datasets = [key("dataset", r) for r in ("org/dataset-a", "org/dataset-b", "org/unmeasured")]
-    figure = matrix_figure(data, models, datasets)
-    assert figure.data[0].z[0][0] == 0.0
-    assert figure.data[0].z[0][1] is None
-    assert len(figure.data[0].z) == 3 and len(figure.data[0].z[0]) == 3
-    assert all(value is None for value in figure.data[0].z[2])
-    assert figure.data[0].zmin == 0 and figure.data[0].zmax == 100
-    click = {"points": [{"customdata": list(figure.data[0].customdata[0][0])}]}
-    detail = encoded(point_details(click, figure.to_dict(), data))
-    assert "org/dataset-a" in detail and "Synthetic dataset description" in detail
-    assert "0.0%" in detail and "Dataset revision" in detail and "synthetic-scorer" in detail
-    gap = {"points": [{"customdata": [None, "overall"]}]}
-    assert "unmeasured or no longer visible" in encoded(point_details(gap, figure.to_dict(), data))
+def test_empty_charts_have_no_fake_scores_and_real_figures_use_fixed_score_scale():
+    assert not charts([], [])[0].data
+    result = build_analysis(snapshot(scored(offset=10)))
+    matrix, comparison = charts(result["models"], result["capabilities"])
+    assert matrix.data[0].zmin == 0 and matrix.data[0].zmax == 100
+    assert comparison.layout.xaxis.range == (0, 100)
+    assert "0.0" not in str(render(snapshot())[2])
 
 
-def test_scatter_both_directions_error_bars_and_stale_selection():
-    data = snapshot(
-        scored(offset=10),
-        scored(dataset="org/dataset-b", offset=20),
-        scored("org/model-b", offset=5),
-    )
-    model = scatter_figure(data, "model", key("model", "org/model-a"))
-    assert sum(len(trace.y) for trace in model.data) == 2
-    dataset = scatter_figure(data, "dataset", key("dataset", "org/dataset-a"))
-    assert sum(len(trace.y) for trace in dataset.data) == 2
-    assert all(trace.mode == "markers" and trace.error_y.symmetric is False for trace in model.data)
-    click = {"points": [{"customdata": list(model.data[0].customdata[0])}]}
-    filtered = scatter_figure(data, "model", key("model", "org/model-b"))
-    assert "no longer visible" in encoded(point_details(click, filtered.to_dict(), data))
-    for invalid in (None, {}, {"points": []}, {"points": [{"customdata": "malformed"}]}):
-        assert "Inspect a scored point" in encoded(point_details(invalid, model.to_dict(), data))
-
-
-def test_database_coverage_exposes_metrics_and_separates_generation_protocols():
+def test_database_projection_keeps_protocol_identity_without_transferring_full_report():
     engine = create_engine("sqlite://")
-    try:
-        imported(engine, complete=True, collection_id="complete")
-        with engine.begin() as connection:
-            report = connection.scalar(select(collections.c.report))
-            report.update(scoring_code_sha256="c" * 64, common_runtime={"gpu": "synthetic"})
-            report["sample"].update(
-                generation={"max_new_tokens": 512}, scorer_bindings={"scorer": "s" * 64}
-            )
-            connection.execute(collections.update().values(report=report))
-        with engine.connect() as connection:
-            first = scored_coverage(connection, {"evaluation_sources": []})[0]
-        assert first["protocol_verified"]
-        assert "category_metrics" in first
-        with engine.begin() as connection:
-            alternate = dict(connection.execute(select(collections)).mappings().one())
-            alternate["collection_id"] = "alternate"
-            alternate["report"] = deepcopy(report)
-            alternate["report"]["collection_id"] = "alternate"
-            alternate["report"]["sample"]["generation"]["max_new_tokens"] = 128
-            connection.execute(collections.insert().values(alternate))
-            model = dict(connection.execute(select(models)).mappings().one())
-            connection.execute(models.insert().values({**model, "collection_id": "alternate"}))
-        with engine.connect() as connection:
-            variants = scored_coverage(connection, {"evaluation_sources": []})
-        assert len(variants) == 2
-        assert first["protocol_id"] in {row["protocol_id"] for row in variants}
-        assert len({row["protocol_id"] for row in variants}) == 2
-    finally:
-        engine.dispose()
+    imported(engine, complete=True, collection_id="complete")
+    with engine.begin() as c:
+        report = c.scalar(select(collections.c.report))
+        report.update(
+            scoring_code_sha256="c" * 64,
+            common_runtime={"gpu": "synthetic"},
+            unneeded_large_history="x" * 100000,
+        )
+        report["sample"].update(
+            generation={"max_new_tokens": 512}, scorer_bindings={"scorer": "s" * 64}
+        )
+        c.execute(collections.update().values(report=report))
+    with engine.connect() as c:
+        edge = scored_coverage(c, {"evaluation_sources": []})[0]
+    assert edge["protocol_verified"] and "category_metrics" in edge
+    assert "unneeded_large_history" not in str(edge)
+    engine.dispose()
 
 
-def test_real_dash_callbacks_select_plot_and_inspect_future_data():
+def test_real_callback_renders_capabilities_and_navigation():
     from src.app import create_app
 
-    data = snapshot(scored(offset=10), scored("org/model-b", offset=5))
     app = create_app(engine=create_engine("sqlite://"))
-    assert app.server.test_client().get("/_dash-layout").status_code == 200
-    choices = post_callback(app, "catalog-snapshot", [data], [None, None, "all", None, None])
-    model = choices["perf-model"]["value"]
-    dataset = choices["perf-dataset"]["value"]
-    models = choices["perf-matrix-models"]["value"]
-    datasets = choices["perf-matrix-datasets"]["value"]
-    assert model in {o["value"] for o in options_for(data, "model")}
-    rendered = post_callback(
-        app, "perf-task", [data, model, dataset, "overall", "all", models, datasets]
-    )
-    figure = rendered["perf-model-chart"]["figure"]
-    assert figure["data"][0]["y"] == [40.0]
-    click = {"points": [{"customdata": figure["data"][0]["customdata"][0]}]}
-    detail = post_callback(app, "perf-model-chart", [click, figure], [data])
-    assert "org/dataset-a" in encoded(detail)
-    choices = post_callback(app, "catalog-snapshot", [data], [model, dataset, "all", [], []])
-    assert choices["perf-matrix-models"]["value"] == []
+    data = snapshot(scored(offset=10))
+    result = post_callback(app, "performance-family", [data, "all", "all", "", None])
+    assert result["capability-leaderboard"]["data"][0]["tool_selection"] == 50.0
+    assert len(result["capability-heatmap"]["figure"]["data"]) == 1
     styles = post_callback(app, "view", ["performance"])
     assert styles["performance-page"]["style"]["display"] == "block"
     assert styles["catalog-page"]["style"]["display"] == "none"
+
+
+def test_response_choice_combines_disjoint_counts_and_coverage_remains_partial():
+    choice = scored("org/decision-model", dataset="nvidia/When2Call")
+    choice.update(
+        scorer_id=DECISION,
+        categories=["decision_tool_call", "decision_cannot_answer"],
+        category_metrics={
+            "decision_tool_call": {"expected": 10, "captured": 10, "passed": 10},
+            "decision_cannot_answer": {"expected": 30, "captured": 30, "passed": 0},
+        },
+        captured_cases=40,
+        accuracy=0.25,
+    )
+    analysis = build_analysis(snapshot(scored(offset=10), choice))
+    row = next(r for r in analysis["models"] if r["identity"][0] == "org/decision-model")
+    assert row["scores"]["response_choice"] == 25
+    assert row["scores"]["single_call"] is None
+    assert row["coverage"] == "1 / 5" and not row["complete_coverage"]
+    assert row["evaluation_score"] is None
+
+
+def test_unavailable_evidence_is_unknown_rather_than_zero_evaluated_models():
+    from tests.test_dashboard import encoded
+
+    data = snapshot(scored())
+    data["evaluation_evidence_state"] = "unavailable"
+    output = render(data)
+    assert "N/A" in encoded(output[0])
+    assert "unavailable" in output[-1]

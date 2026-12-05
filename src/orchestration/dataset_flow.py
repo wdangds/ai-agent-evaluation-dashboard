@@ -6,14 +6,11 @@ there is no second schedule or continuously running worker to maintain.
 
 import argparse
 import json
-import subprocess
 from pathlib import Path
 
 from prefect import flow, task
-from prefect.cache_policies import NO_CACHE
 from prefect.runtime import flow_run
 from prefect.settings import PREFECT_HOME, PREFECT_SERVER_ANALYTICS_ENABLED, temporary_settings
-from sqlalchemy import create_engine
 
 from src.config import PROJECT_ROOT
 from src.datasets.hosted_database import (
@@ -23,11 +20,10 @@ from src.datasets.hosted_database import (
     provider_for,
 )
 from src.datasets.pipeline import DEFAULT_BUNDLE, run_bundle, validate_bundle
-from src.datasets.profile_database import local_compose_url, verify_stored_bundle
+from src.datasets.profile_database import verify_stored_bundle
 from src.datasets.profile_store import initialize, persist
-from src.db import get_engine
-
-TASK_OPTIONS = {"cache_policy": NO_CACHE, "persist_result": False, "log_prints": False}
+from src.db import Database
+from src.orchestration import TASK_OPTIONS
 
 
 @task(name="validate-bundle", **TASK_OPTIONS)
@@ -65,22 +61,7 @@ def inspect_report(report_path):
 
 
 def local_engine():
-    configured = get_engine()
-    url = configured.url
-    configured.dispose()
-    result = subprocess.run(
-        ["docker", "compose", "port", "db", "5432"],
-        cwd=PROJECT_ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=10,
-    )
-    return create_engine(
-        local_compose_url(url, result.stdout),
-        hide_parameters=True,
-        connect_args={"connect_timeout": 8},
-    )
+    return Database("local-compose").engine()
 
 
 @task(name="persist-and-verify-bundle", retries=2, retry_delay_seconds=[5, 15], **TASK_OPTIONS)

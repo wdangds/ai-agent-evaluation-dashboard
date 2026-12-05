@@ -1,0 +1,160 @@
+"""BFCL-style publisher collection overview and scoped, reproducible analysis."""
+
+from dash import html
+
+from src.dashboard.catalog import STATUS
+from src.dashboard.collections import analyze_collection, evidence_rank
+from src.dashboard.components import stat_strip
+from src.dashboard.data import PURPOSES
+from src.dashboard.names import ExperimentNames, names_for
+from src.dashboard.views import count_text, number, source_link, table
+
+
+def collection_checks(analysis):
+    counts = analysis["quality_counts"]
+    reviewed = counts.get(0, 0) + counts.get(1, 0)
+    full = counts.get(2, 0)
+    other = analysis["repositories"] - reviewed - full
+    return f"{reviewed} reviewed · {full} full scans · {other} other/pending"
+
+
+def collection_profile(snapshot, group):
+    # Reuse the individual-profile vocabulary without changing metadata ingestion.
+    from src.dashboard.datasets import LANGUAGES, TASKS, text_values
+
+    analysis = analyze_collection(snapshot, group)
+    names = names_for(snapshot)
+    experiments = ExperimentNames(snapshot.get("dataset_coverage", []))
+    selected = {r["entry_id"] for r in analysis["representatives"]}
+    members = sorted(
+        group["members"],
+        key=lambda r: (evidence_rank(r), r["repository"].casefold(), r["revision"]),
+    )
+
+    def declarations(field):
+        values = []
+        for row in members:
+            reported = row.get(field)
+            values.extend(reported if isinstance(reported, list) else [reported])
+        return sorted({value for value in values if isinstance(value, str) and value})
+
+    return html.Article(
+        [
+            html.H2(group["owner"] + " · datasets"),
+            html.P(
+                "Related by publishing account. Shared ownership does not establish the same task, independent examples, or common licensing."
+            ),
+            stat_strip(
+                [
+                    ("Member datasets", analysis["repositories"]),
+                    ("Recorded versions", analysis["versions"]),
+                    ("Datasets evaluated", analysis["evaluated_repositories"]),
+                    ("Evaluated model versions", analysis["complete_model_versions"]),
+                ]
+            ),
+            html.H3("What it contains"),
+            html.P(
+                f"{count_text(analysis['repositories'], 'dataset')} from {group['owner']}. {collection_checks(analysis)}. Select a member profile below to inspect its evidence."
+            ),
+            table(
+                ["Publisher declarations", "Reported values"],
+                [
+                    ["Languages", text_values(declarations("languages_reported"), LANGUAGES)],
+                    ["Task categories", text_values(declarations("tasks_reported"), TASKS)],
+                    ["Licenses across members", text_values(declarations("license_reported"))],
+                ],
+            ),
+            html.H3("Aggregate analysis · separated by measurement scope"),
+            html.P(
+                "One evidence-preferred revision per repository. Full scans, samples and partial scans remain separate."
+            ),
+            table(
+                [
+                    "Evidence / scope",
+                    "Purpose",
+                    "Profiles with row counts",
+                    "Physical rows observed",
+                    "Within-profile repeats / eligible inputs",
+                    "Repeat rate",
+                ],
+                [
+                    [
+                        html.Div(
+                            [
+                                html.Strong(b["kind"]),
+                                html.Span(b["scope"].replace("_", " "), className="cell-subtitle"),
+                            ]
+                        ),
+                        PURPOSES.get(b["purpose"], "Unreviewed"),
+                        f"{b['measured_profiles']} / {b['profiles']}",
+                        number(b["rows"]),
+                        f"{number(b['repeated_inputs'])} / {number(b['eligible_inputs'])} ({count_text(b['repeat_profiles'], 'profile')})",
+                        f"{b['repeat_rate']:.1%}"
+                        if b["repeat_rate"] is not None
+                        else "Not measured",
+                    ]
+                    for b in analysis["scopes"]
+                ],
+            ),
+            html.H3("Length & repetition comparisons"),
+            html.P(
+                "Compare member measurements below. Token percentiles retain their own scope and are not averaged."
+            ),
+            html.Details(
+                [
+                    html.Summary(f"Member datasets & exact revisions ({analysis['versions']})"),
+                    table(
+                        [
+                            "Dataset",
+                            "Revision",
+                            "Included in analysis",
+                            "Data checks",
+                            "Scored evaluation",
+                            "License declaration",
+                        ],
+                        [
+                            [
+                                source_link(r.get("source_url"), r["repository"]),
+                                html.Code(r["revision"]),
+                                "Yes"
+                                if r["entry_id"] in selected
+                                else "Other revision · available separately",
+                                r["structure_status"],
+                                STATUS.get(r.get("evaluation_status"), "Evidence unavailable"),
+                                text_values(
+                                    r.get("license_reported")
+                                    or (r.get("license_evidence") or {}).get("license")
+                                ),
+                            ]
+                            for r in members
+                        ],
+                    ),
+                ]
+            ),
+            html.H3("Evaluation coverage"),
+            table(
+                [
+                    "Dataset",
+                    "Model",
+                    "Run coverage",
+                    "Accuracy on frozen sample",
+                ],
+                [
+                    [
+                        names.artifact("dataset", r["dataset_id"], r["dataset_revision"])
+                        + experiments.suffix(r),
+                        names.artifact("model", r["model_id"], r["model_revision"]),
+                        "Complete" if r["complete"] else "Partial",
+                        f"{r['accuracy']:.1%}" if r.get("accuracy") is not None else "Pending",
+                    ]
+                    for r in analysis["coverage"]
+                ],
+            )
+            if analysis["coverage"]
+            else html.P(
+                "No exact-version scored runs are available for this collection. Unknown evidence is not a zero score."
+            ),
+        ],
+        className="panel",
+        id="dataset-profile-card",
+    )

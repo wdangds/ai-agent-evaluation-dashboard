@@ -4,6 +4,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import re
 import shutil
 import tarfile
 import tempfile
@@ -14,6 +15,13 @@ from src.config import PROJECT_ROOT
 
 SCHEMA = "agent-scored-execution-v1"
 EXTENSION_SCHEMA = "agent-scored-execution-extension-v1"
+COHORT_SCHEMA = "agent-scored-execution-cohort-extension-v1"
+COHORT_FILES = (
+    "src/evaluation/cohort_extension.py",
+    "src/evaluation/template_rendering.py",
+    "config/small_model_evaluation_extension.json",
+    "docs/SMALL_MODEL_EVALUATION.md",
+)
 EXTENSION_FILES = (
     "src/evaluation/hermes_extension.py",
     "config/hermes_evaluation_extension.json",
@@ -71,7 +79,58 @@ def execution_models(execution, manifest, root):
     if execution["schema"] == SCHEMA:
         return manifest["models"]
     extension = read_json(safe_path(root, execution["extension_directory"]) / "manifest.json")
-    return [extension["model"]]
+    return extension["models"] if execution["schema"] == COHORT_SCHEMA else [extension["model"]]
+
+
+def verify_cohort_extension(extension, manifest, prompts, protocol_path):
+    """Bind an explicit added cohort to the unchanged parent cases and generation rules."""
+    protocol = extension["protocol"]
+    models = extension["models"]
+    keys = [m["key"] for m in models]
+    if (
+        extension["schema"] != "agent-evaluation-cohort-extension-v1"
+        or digest({k: v for k, v in extension.items() if k != "extension_id"})
+        != extension["extension_id"]
+        or extension["parent_freeze_id"] != manifest["freeze_id"]
+        or protocol["parent_freeze_id"] != manifest["freeze_id"]
+        or protocol["parent_protocol_id"] != manifest["protocol"]["protocol_id"]
+        or extension["selected_ids_sha256"] != digest(manifest["selected_ids"])
+        or extension["generation_sha256"] != digest(manifest["protocol"]["generation"])
+        or extension["selected_examples"] != len(manifest["selected_ids"])
+        or not 1 <= len(keys) <= 10
+        or len(set(keys)) != len(keys)
+        or keys != protocol["model_keys"]
+        or set(keys) & {m["key"] for m in manifest["models"]}
+        or set(keys) & {m["model_key"] for m in protocol["deferred"]}
+        or any(not re.fullmatch(r"[a-z][a-z0-9_]{0,31}", key) for key in keys)
+        or extension["protocol_sha256"] != sha256(protocol_path)
+        or read_json(protocol_path) != protocol
+        or set(extension["prompts_sha256"]) != set(keys)
+        or extension["exploration_id"] != protocol["expected_exploration_id"]
+        or extension["exploration_archive_sha256"]
+        != protocol["expected_exploration_archive_sha256"]
+    ):
+        raise ValueError("Cohort extension binding mismatch")
+    for model in models:
+        clock = protocol.get("template_clock")
+        if model["key"] == (clock or {}).get("model_key"):
+            if model.get("render_clock") != {key: clock[key] for key in ("date", "format")}:
+                raise ValueError("Cohort template clock mismatch")
+        elif model.get("render_clock"):
+            raise ValueError("An unreviewed checkpoint received a template clock")
+        if (
+            not re.fullmatch(r"[0-9a-f]{40}", model["revision"])
+            or not 500_000_000 <= model["parameters"] <= 4_000_000_000
+            or model["max_position_embeddings"]
+            < manifest["protocol"]["generation"]["context_tokens"]
+            or model["license_declared"] != protocol["admission_review"][model["key"]]["license"]
+            or sha256(Path(prompts) / f"prompts-{model['key']}.jsonl")
+            != extension["prompts_sha256"][model["key"]]
+            or not re.fullmatch(r"[0-9a-f]{64}", model["tokenization_sha256"])
+            or model["expected_weight_files_sha256"].get("config.json")
+            != model["files"]["config.json"]
+        ):
+            raise ValueError("Cohort model evidence mismatch")
 
 
 def verify_extension(extension, manifest, prompt_path, protocol_path):
@@ -100,7 +159,7 @@ def verify_execution(root):
     root = Path(root)
     execution = read_json(root / "execution_manifest.json")
     if (
-        execution["schema"] not in {SCHEMA, EXTENSION_SCHEMA}
+        execution["schema"] not in {SCHEMA, EXTENSION_SCHEMA, COHORT_SCHEMA}
         or digest({k: v for k, v in execution.items() if k != "execution_id"})
         != execution["execution_id"]
         or (root / "EXECUTION_ID").read_text().strip() != execution["execution_id"]
@@ -156,6 +215,20 @@ def verify_execution(root):
         if (root / "MODEL_KEYS").read_text() != "hermes2\n":
             raise ValueError("Extension must submit only Hermes")
         models = [*models, extension["model"]]
+    elif execution["schema"] == COHORT_SCHEMA:
+        extension_name = f"{execution['extension_directory']}/manifest.json"
+        required.update({extension_name, "MODEL_KEYS", *COHORT_FILES})
+        extension = read_json(safe_path(root, extension_name))
+        if execution["extension_id"] != extension["extension_id"]:
+            raise ValueError("Execution cohort identity mismatch")
+        verify_cohort_extension(
+            extension, manifest, directory, root / "config/small_model_evaluation_extension.json"
+        )
+        keys = [m["key"] for m in extension["models"]]
+        if (root / "MODEL_KEYS").read_text() != "".join(key + "\n" for key in keys):
+            raise ValueError("Cohort model-key inventory mismatch")
+        required.update(f"{execution['evaluation_directory']}/prompts-{key}.jsonl" for key in keys)
+        models = [*models, *extension["models"]]
     for model in models:
         for name, expected in model["files"].items():
             relative = f"tokenizers/{model['key']}/{model['revision']}/{name}"
@@ -216,8 +289,12 @@ def package(frozen, output, project=PROJECT_ROOT, extension=None):
         sources = set(RUNNER_FILES) | set(manifest["bindings"])
         sources.update(manifest["configuration_bindings"])
         sources.add("config/pilot_evaluation.json")
+        addition = read_json(Path(extension) / "manifest.json") if extension is not None else None
+        cohort = (
+            addition is not None and addition["schema"] == "agent-evaluation-cohort-extension-v1"
+        )
         if extension is not None:
-            sources.update(EXTENSION_FILES)
+            sources.update(COHORT_FILES if cohort else EXTENSION_FILES)
         for name in sources:
             copy(safe_path(project, name), name)
         for name in {"manifest.json", *manifest["artifacts"]} - {"gold.jsonl"}:
@@ -226,18 +303,29 @@ def package(frozen, output, project=PROJECT_ROOT, extension=None):
         extra = {}
         if extension is not None:
             extension = Path(extension)
-            addition = read_json(extension / "manifest.json")
-            verify_extension(
-                addition,
-                manifest,
-                extension / "prompts-hermes2.jsonl",
-                project / "config/hermes_evaluation_extension.json",
-            )
+            if cohort:
+                verify_cohort_extension(
+                    addition,
+                    manifest,
+                    extension,
+                    project / "config/small_model_evaluation_extension.json",
+                )
+                added_models = addition["models"]
+            else:
+                verify_extension(
+                    addition,
+                    manifest,
+                    extension / "prompts-hermes2.jsonl",
+                    project / "config/hermes_evaluation_extension.json",
+                )
+                added_models = [addition["model"]]
             relative = f"extensions/{addition['extension_id']}"
             copy(extension / "manifest.json", f"{relative}/manifest.json")
-            copy(extension / "prompts-hermes2.jsonl", f"{evaluation}/prompts-hermes2.jsonl")
-            (root / "MODEL_KEYS").write_text("hermes2\n")
-            models = [*models, addition["model"]]
+            for model in added_models:
+                name = f"prompts-{model['key']}.jsonl"
+                copy(extension / name, f"{evaluation}/{name}")
+            (root / "MODEL_KEYS").write_text("".join(m["key"] + "\n" for m in added_models))
+            models = [*models, *added_models]
             extra = {"extension_id": addition["extension_id"], "extension_directory": relative}
         for model in models:
             base = f"{model['key']}/{model['revision']}"
@@ -247,7 +335,11 @@ def package(frozen, output, project=PROJECT_ROOT, extension=None):
                     f"tokenizers/{base}/{name}",
                 )
         payload = {
-            "schema": EXTENSION_SCHEMA if extension is not None else SCHEMA,
+            "schema": COHORT_SCHEMA
+            if cohort
+            else EXTENSION_SCHEMA
+            if extension is not None
+            else SCHEMA,
             **extra,
             "freeze_id": manifest["freeze_id"],
             "evaluation_directory": evaluation,

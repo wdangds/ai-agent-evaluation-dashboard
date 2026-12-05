@@ -1,0 +1,34 @@
+{
+  "status": "prepared_and_cpu_replayed",
+  "execution_id": "81a0d322670e53b38a5324701461df94269058a72b82bf831027f8590eb04236",
+  "archive_sha256": "6116bb83ebc8203f876c7b0a30af84d38f0e7dc83e59a0100ba8029e3ec6a84c",
+  "archive_bytes": 17911318,
+  "new_models": 7,
+  "new_generations": 1400,
+  "reused_generations": 600,
+  "combined_cases": 2000,
+  "workspace_tests_passed": 220,
+  "jobs_submitted": 0,
+  "database_writes": 0,
+  "frozen_source_bindings_unchanged": true,
+  "deferred_model_keys": [
+    "nanbeige41"
+  ],
+  "checks": [
+    "archive verified",
+    "original 600-case result bundle validated unchanged",
+    "all 1400 prompts replayed by scored GPU backend tokenizer path",
+    "Slurm and collection helper shell syntax checked",
+    "old two-model/Hermes execution formats remain supported"
+  ],
+  "implementation_sha256": {
+    "src/evaluation/cohort_extension.py": "df57f1f8d2e29051de25d2a6e627c4b1d7ca02161b8bf0ba80a089abc97a7978",
+    "src/evaluation/template_rendering.py": "5416dade5225ccb7b7acea98d08ff033c7f8972c77e0262ec86e9b38cb7a7915",
+    "src/evaluation/execution_bundle.py": "33cfa1a4a29edcb886960634012f7fb9c35a72ca849615626c718c1d168995fb",
+    "src/evaluation/gpu_backend.py": "82b3af36e54554efb514efb7d14369f9733634fc023e563b7785e02c2125470e",
+    "src/evaluation/collection.py": "defa52a1fe9130fe629ab89240709f76816fd6231444c57e5d9436f41b6efe8c",
+    "config/small_model_evaluation_extension.json": "2e75a41130a85307c279397173616de3e6fdd8fbdbc27198f0ffa235f6781c1d",
+    "scripts/hpc/submit_evaluation.sh": "eb68240c5abb53b486114b7a2fcf2bb688d26e19f9a2d4f396d5d6cbab40ae0d",
+    "scripts/hpc/evaluation.slurm": "b402ba101a9857fa99f9cd695b446faf11630dd2a074bf56e0d6dabcd1fc1e83"
+  }
+}

@@ -34,8 +34,9 @@ fi
 if (( $# == 0 )); then printf 'No frozen models available.\n' >&2; exit 2; fi
 evaluation_seen=" "
 for evaluation_model in "$@"; do
-    case "$evaluation_model" in smollm2|granite33|hermes2) ;; *)
-        printf 'Model not in this frozen pilot: %s\n' "$evaluation_model" >&2; exit 2 ;; esac
+    if [[ ! "$evaluation_model" =~ ^[a-z][a-z0-9_]{0,31}$ ]]; then
+        printf 'Invalid model key.\n' >&2; exit 2
+    fi
     if [[ "$evaluation_allowed" != *" $evaluation_model "* ]]; then
         printf 'Model not in this frozen pilot: %s\n' "$evaluation_model" >&2; exit 2
     fi

@@ -142,9 +142,36 @@ def validate(bundle):
     ):
         raise ValueError("Scored collection identity mismatch")
     categories = report["sample"]["categories"]
-    quota = report["sample"]["examples_per_category"]
-    if categories != ["simple_python", "multiple", "parallel", "irrelevance"] or quota != 50:
-        raise ValueError("Unexpected scored collection sample design")
+    sample = report["sample"]
+    if sample.get("design") in {
+        "five-dataset-ten-checkpoint-v1",
+        "full-eligible-ten-checkpoint-v2",
+        "configured-evaluation-suite-v3",
+        "configured-full-evaluation-v3",
+    }:
+        expected_counts = sample.get("category_counts", {})
+        if (
+            not categories
+            or len(categories) != len(set(categories))
+            or set(categories) != set(expected_counts)
+            or any(type(n) is not int or n <= 0 for n in expected_counts.values())
+            or (
+                sample["design"] == "five-dataset-ten-checkpoint-v1"
+                and sum(expected_counts.values()) != 500
+            )
+            or report["scorer_id"]
+            not in {
+                "bfcl-python-ast-strict-json-abstention-v1",
+                "training-reference-call-multiset-v1",
+                "when2call-mcq-generated-json-v1",
+            }
+        ):
+            raise ValueError("Unexpected suite sample design")
+    else:
+        quota = sample["examples_per_category"]
+        if categories != ["simple_python", "multiple", "parallel", "irrelevance"] or quota != 50:
+            raise ValueError("Unexpected scored collection sample design")
+        expected_counts = {c: quota for c in categories}
     keys = [model["model_key"] for model in report["models"]]
     declared = [
         (source["execution_id"], key)
@@ -224,7 +251,7 @@ def validate(bundle):
             or digest([{"id": row["item_id"], "category": row["category"]} for row in selected])
             != report["sample"]["selected_categories_sha256"]
             or (first_ids is not None and ids != first_ids)
-            or dict(Counter(r["category"] for r in selected)) != {c: quota for c in categories}
+            or dict(Counter(r["category"] for r in selected)) != expected_counts
         ):
             raise ValueError("Model cases differ from the frozen ordered IDs/categories")
         first_ids = ids
@@ -246,6 +273,7 @@ def validate(bundle):
             raise ValueError("Model summary disagrees with case states")
         expected_groups = {}
         for category in categories:
+            quota = expected_counts[category]
             group = [row for row in known if row["category"] == category]
             passed = sum(row["passed"] for row in group)
             expected_groups[category] = {
@@ -338,23 +366,26 @@ def persist(engine, bundle, *, supabase=False):
             .values([{"collection_id": identifier, **model} for model in report["models"]])
             .on_conflict_do_nothing()
         )
-        connection.execute(
-            insert_for(engine, cases)
-            .values(
-                [
-                    {
-                        "collection_id": identifier,
-                        "model_key": row["model_key"],
-                        "item_id": row["item_id"],
-                        "category": row["category"],
-                        "state": row["state"],
-                        "assessment": row,
-                    }
-                    for row in rows
-                ]
+        # Full eligible collections can exceed PostgreSQL's bind-parameter limit.
+        # Keep bounded inserts inside the same atomic collection transaction.
+        for offset in range(0, len(rows), 1000):
+            connection.execute(
+                insert_for(engine, cases)
+                .values(
+                    [
+                        {
+                            "collection_id": identifier,
+                            "model_key": row["model_key"],
+                            "item_id": row["item_id"],
+                            "category": row["category"],
+                            "state": row["state"],
+                            "assessment": row,
+                        }
+                        for row in rows[offset : offset + 1000]
+                    ]
+                )
+                .on_conflict_do_nothing()
             )
-            .on_conflict_do_nothing()
-        )
         stored_models = (
             connection.execute(select(models).where(models.c.collection_id == identifier))
             .mappings()

@@ -1,0 +1,183 @@
+{
+  "archive": "data/processed/evaluation/full-dataset-suite/full-dataset-upload.tar.gz",
+  "archive_bytes": 202687443,
+  "archive_sha256": "eb9df31e16f0ba888711eb357c97488bf56c04af586c85dd8eff110ca5db09ca",
+  "datasets": [
+    {
+      "category_counts": {
+        "irrelevance": 190,
+        "multiple": 150,
+        "parallel": 150,
+        "simple_python": 350
+      },
+      "dataset": "bfcl",
+      "eligible_records_per_model": 840,
+      "exclusions": {
+        "previous_sample": 200,
+        "structural": 0
+      },
+      "max_new_input_tokens": {
+        "danube_18b": 829,
+        "granite33": 795,
+        "granite41": 748,
+        "hermes2": 822,
+        "minicpm5_1b": 749,
+        "phi35_mini": 816,
+        "qwen25_15b": 757,
+        "qwen3_06b": 761,
+        "smollm2": 776,
+        "smollm3": 786
+      },
+      "new_array_tasks": 40,
+      "new_chunks": 4,
+      "new_generations": 3400,
+      "pilot_examples_per_model": 500,
+      "remaining_examples_per_model": 340,
+      "source_records": 1040
+    },
+    {
+      "category_counts": {
+        "multiple": 8745,
+        "simple_python": 12886
+      },
+      "dataset": "glaive",
+      "eligible_records_per_model": 21631,
+      "exclusions": {
+        "SyntaxError": 2508,
+        "duplicate_input": 11544,
+        "invalid_required_parameters": 3,
+        "invalid_tool_names": 351,
+        "invalid_tool_parameters": 3086,
+        "invalid_tool_structure": 7,
+        "missing_tools": 34598,
+        "no_reference_call": 39213,
+        "reference_argument_binding": 19
+      },
+      "max_new_input_tokens": {
+        "danube_18b": 596,
+        "granite33": 565,
+        "granite41": 566,
+        "hermes2": 593,
+        "minicpm5_1b": 562,
+        "phi35_mini": 583,
+        "qwen25_15b": 566,
+        "qwen3_06b": 570,
+        "smollm2": 580,
+        "smollm3": 604
+      },
+      "new_array_tasks": 2120,
+      "new_chunks": 212,
+      "new_generations": 211310,
+      "pilot_examples_per_model": 500,
+      "remaining_examples_per_model": 21131,
+      "source_records": 112960
+    },
+    {
+      "category_counts": {
+        "multiple": 3586,
+        "parallel": 3974,
+        "simple_python": 1409
+      },
+      "dataset": "toolace",
+      "eligible_records_per_model": 8969,
+      "exclusions": {
+        "SyntaxError": 100,
+        "ValueError": 93,
+        "duplicate_input": 34,
+        "invalid_required_parameters": 1,
+        "missing_tools": 748,
+        "unsupported_reference_format": 1355
+      },
+      "max_new_input_tokens": {
+        "danube_18b": 2872,
+        "granite33": 2734,
+        "granite41": 2561,
+        "hermes2": 2828,
+        "minicpm5_1b": 2506,
+        "phi35_mini": 2859,
+        "qwen25_15b": 2580,
+        "qwen3_06b": 2584,
+        "smollm2": 2597,
+        "smollm3": 2600
+      },
+      "new_array_tasks": 850,
+      "new_chunks": 85,
+      "new_generations": 84690,
+      "pilot_examples_per_model": 500,
+      "remaining_examples_per_model": 8469,
+      "source_records": 11300
+    },
+    {
+      "category_counts": {
+        "multiple": 3983
+      },
+      "dataset": "apigen",
+      "eligible_records_per_model": 3983,
+      "exclusions": {
+        "unknown_reference_tool": 993,
+        "unsupported_first_tool_action": 24
+      },
+      "max_new_input_tokens": {
+        "danube_18b": 5684,
+        "granite33": 5499,
+        "granite41": 5082,
+        "hermes2": 5564,
+        "minicpm5_1b": 5122,
+        "phi35_mini": 5671,
+        "qwen25_15b": 5217,
+        "qwen3_06b": 5221,
+        "smollm2": 5443,
+        "smollm3": 5120
+      },
+      "new_array_tasks": 350,
+      "new_chunks": 35,
+      "new_generations": 34830,
+      "pilot_examples_per_model": 500,
+      "remaining_examples_per_model": 3483,
+      "source_records": 5000
+    },
+    {
+      "category_counts": {
+        "decision_cannot_answer": 1295,
+        "decision_request_for_info": 1062,
+        "decision_tool_call": 1295
+      },
+      "dataset": "when2call",
+      "eligible_records_per_model": 3652,
+      "exclusions": {},
+      "max_new_input_tokens": {
+        "danube_18b": 5712,
+        "granite33": 5525,
+        "granite41": 5401,
+        "hermes2": 5681,
+        "minicpm5_1b": 5494,
+        "phi35_mini": 5699,
+        "qwen25_15b": 5418,
+        "qwen3_06b": 5422,
+        "smollm2": 5662,
+        "smollm3": 5439
+      },
+      "new_array_tasks": 320,
+      "new_chunks": 32,
+      "new_generations": 31520,
+      "pilot_examples_per_model": 500,
+      "remaining_examples_per_model": 3152,
+      "source_records": 3652
+    }
+  ],
+  "gpu_jobs_submitted": 0,
+  "model_count": 10,
+  "new_array_tasks": 3680,
+  "new_generations": 365750,
+  "pilot_prepared": "data/processed/evaluation/five-dataset-suite",
+  "status": "prepared",
+  "suite_sha256": "5d0fadbde8ba2f17ef3b50405acfdbd5e0c69f003718c755b5227f2e8c0416df",
+  "warning": "All eligible records in the declared single-action scope, not full official benchmark protocols. BFCL previous 200 remain a separate existing comparison.",
+  "verified_checks": [
+    "12 focused tests passed",
+    "Isolated transfer runner/planner imports passed",
+    "Temporary synthetic chunk and full aggregation return passed; no scores saved",
+    "Frozen file inventory, code bindings, source accounting and disjoint pilot reuse verified"
+  ],
+  "pilot_state": "submitted_or_running; preserve existing jobs and original preparation"
+}

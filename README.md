@@ -1,35 +1,25 @@
 # AI Agent Evaluation Dashboard
 
-A data engineering project with two connected goals:
+A data engineering platform for two related research outputs: model evaluation on supported agent/tool-calling tasks, and dataset discovery, profiling and documentation.
 
-1. Evaluate moderate-size Hugging Face models on agent tasks and function/tool calling using UVA HPC.
-2. Discover, verify, profile, and document datasets for those tasks, including their coverage and limitations.
+The dashboard has five pages: **Performance**, **Model Profiles**, **Dataset Profiles**, **Pipeline & Methodology**, and **About & Contributions**. Its shared analytical layer currently exposes ten scored model checkpoints on a frozen 200-example BFCL sample. Catalog discoveries, training-reference diagnostics and infrastructure smoke evidence remain distinct from benchmark performance.
 
-The Dash dashboard now reads PostgreSQL to show dataset profiles, validation findings, pinned sources, and pipeline history. The model view shows a two-model deployment pilot, pinned checkpoints and development evidence; benchmark scores remain pending. **The [live Render dashboard](https://ai-agent-evaluation-dashboard-dio8.onrender.com/) reads Supabase successfully.** See the [dashboard runbook](docs/DASHBOARD.md).
+Hugging Face/GitHub metadata and dataset profiles refresh through weekly GitHub Actions and Prefect flows. PostgreSQL runs in Docker locally and Supabase for hosting; Dash/Gunicorn serves the website on Render. GPU inference and private result transfer remain manual UVA Slurm operations. New results appear only after validated import; visiting the website never launches data ingestion or evaluation.
 
-Read [the eligibility rules and pilot protocol](docs/EVALUATION_PROTOCOL.md) for the initial research design. The rules are accepted; discovery performs a preliminary metadata screen, while full eligibility approval remains pending. See [model cohort expansion](docs/MODEL_COHORT.md) for the full-study design and [the completed candidate review](docs/MODEL_REVIEW.md) for evidence-backed family mapping and the next-stage queue.
+- [Dashboard runbook](docs/DASHBOARD.md)
+- [Implemented architecture](docs/ARCHITECTURE.md)
+- [Capability mappings and score methodology](docs/PERFORMANCE.md)
+- [Dashboard refactoring report](docs/DASHBOARD_REDESIGN.md)
+- [Full eligible dataset evaluation](docs/FULL_DATASET_EVALUATION.md)
+- [Orchestration and hosted configuration](docs/ORCHESTRATION.md)
 
-The [two-model evaluation preparation](docs/EVALUATION_PREPARATION.md) freezes 200 shared BFCL examples and validates the scorer/adapter on 27 synthetic cases. The [scored evaluation runner](docs/SCORED_EVALUATION.md) packages private prompts without gold, submits both models as a resumable UVA Slurm array, and scores returned results locally. Actual scored GPU inference remains pending.
-
-Hermes subsequently completed its queued GPU smoke check. The [Hermes extension](docs/HERMES_EVALUATION.md) admits it on the exact same frozen 200 IDs, with a separate Hermes-only submission and execution identity. Existing two-model jobs/results are preserved; no scored results have been returned yet.
-
-The [result collection pipeline](docs/RESULT_COLLECTION.md) prepares the next stage while GPU jobs queue: verify both returned archives, reconcile and score the 600-case cohort, load immutable results into PostgreSQL/Supabase, and promote a complete collection through a CPU-only Prefect flow. Empty schema preparation does not publish benchmark scores.
-
-The [small-model exploration scripts](docs/MODEL_EXPLORATION.md) prepare up to ten pinned 0.5–4B candidates across seven broad family groups. Two existing small-model smoke observations are reused; the default UVA array explores eight additional checkpoints on synthetic fixtures. This does not change the queued scored pilot or approve benchmark evaluation automatically.
-
-The [weekly discovery catalog](docs/DISCOVERY_CATALOG.md) refreshes public Hugging Face model/dataset metadata into Supabase. Dashboard coverage is derived from exact-revision imported scored runs, independently of profiling and GPU smoke checks. New revisions remain unevaluated until their manual UVA results are imported.
-
-The [Performance views](docs/PERFORMANCE.md) provide model/dataset scatter plots with point details and a task-specific model × dataset heatmap. Charts remain explicit placeholders until complete scored results arrive; rankings compare selected models within the same dataset, frozen sample and protocol.
-
-See [the audit and ordered checklist](docs/ROADMAP.md), [the target architecture](docs/ARCHITECTURE.md), and [UVA HPC findings](docs/HPC.md).
-
-Current development status: SmolLM2, Granite and Hermes/Mistral 7B have passed synthetic GPU smoke checks on UVA. The historical [two-model evidence pipeline](docs/MODEL_PIPELINE.md) supplies the current database/dashboard development view; Hermes is admitted separately by the extension above. These are infrastructure checks, not benchmark scores. The [dataset bundle pipeline](docs/DATASET_PIPELINE.md) profiles BFCL, ToolACE and Glaive together, retaining metadata-only sources separately. On December 4, 2026, the complete Prefect flow successfully refreshed these profiles and published them to Supabase. See the [orchestration runbook](docs/ORCHESTRATION.md) and [generated statistical report](docs/DATASET_PROFILE_REPORT.md).
+The [Render service](https://ai-agent-evaluation-dashboard-dio8.onrender.com/) runs the published GitHub release. Local changes require publication and deployment before appearing there.
 
 ## What this project does
 
 The existing pipeline discovers model and dataset repositories on Hugging Face, normalizes dataset metadata into related tables, loads PostgreSQL, enriches dataset cards, and supports human review of benchmark identities. Model weights can be downloaded at a pinned revision.
 
-Dataset discovery is intentionally broader than the final evaluation suite. A repository matching a search term or carrying a Hugging Face benchmark tag is a **candidate**, not proof of agent relevance, quality, or official authorship. A pinned subset now has computed content profiles and a database-backed dataset explorer; scored HPC execution, score ingestion, training and broader catalog coverage remain on the checklist.
+Dataset discovery is intentionally broader than the final evaluation suite. A repository matching a search term or carrying a Hugging Face benchmark tag is a **candidate**, not proof of agent relevance, quality, or official authorship. A pinned subset now has computed content profiles and a database-backed dataset explorer; scored inference and result ingestion are implemented for the reviewed protocol; model training and broader multi-turn evaluation remain outside the current scored study.
 
 ## Data sources
 
@@ -39,7 +29,7 @@ Dataset discovery is intentionally broader than the final evaluation suite. A re
 | Hugging Face revision-pinned files / Dataset Viewer | Rows, content statistics; optional Viewer schemas | Pinned JSON/JSONL profiling implemented for selected sources; Viewer integration remains planned | Pinned license evidence and access checks govern selected content |
 | Benchmark authors' GitHub REST API and pinned files | Code revisions, task definitions, provenance | Implemented for the BFCL profiling bundle, linked to its HF source under one benchmark identity | Repository/data terms and attribution retained in bundle evidence |
 
-The project template requires at least two related sources. Model and dataset endpoints on the same service may not satisfy that requirement: implement the GitHub source and confirm the interpretation with the instructor. Use publisher papers/cards for documentation and reconcile reported counts against locally computed counts.
+Hugging Face supplies model and dataset metadata; publisher GitHub releases supply independently pinned benchmark definitions and checker evidence. Publisher terms and attribution remain part of each reviewed source.
 
 Model discovery now unions 11 paginated queries capped at 200 results each by default; dataset keyword searches remain capped at 50. Neither is comprehensive. Add explicit search coverage, retry/backoff, raw response retention, and incremental processing before claiming broad coverage. Consult [Hub API documentation](https://huggingface.co/docs/huggingface_hub/en/package_reference/hf_api) and [GitHub rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api); respect response headers rather than hard-coding one quota.
 
@@ -66,7 +56,7 @@ python -m src.datasets.pipeline --init-db --load-db  # additive profile schema +
 
 The raw observation timestamp survives normalization and loading. Replaying the same observation does not create another historical observation. Routine source upserts preserve manual verification status. The review queue lives at `data/processed/benchmarks/review_queue.csv`; back up human edits because processed data is gitignored. A durable review/audit store is planned.
 
-Old `python src/find_new_benchmarks.py` and similar script commands remain available through compatibility entry points. New code should import the modules below.
+Use the package entry points below from the repository root. Obsolete standalone compatibility scripts have been removed; the versioned HPC collectors remain available for submitted jobs.
 
 ## Database
 
@@ -83,7 +73,7 @@ Use Python 3.12 (matching Docker and CI); the cleanup was also checked locally w
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-pipeline.txt
 cp .env.example .env
 ```
 
@@ -97,15 +87,22 @@ docker compose up --build
 
 The app runs on [localhost:8050](http://localhost:8050). PostgreSQL is reachable from the host at `localhost:5433` by default and from the app container at `db:5432`. Your existing host-port override is retained. PostgreSQL data persists in the `pgdata` volume.
 
-Run pipeline commands inside the container, for example:
+The app container installs only web dependencies. Run CPU pipeline commands in
+the local environment above, for example:
 
 ```bash
-docker compose exec app python -m src.datasets.discovery
-docker compose exec app python -m src.datasets.transform
-docker compose exec app python -m src.datasets.load
+python -m src.datasets.discovery
+python -m src.datasets.transform
+python -m src.datasets.load
 ```
 
 Alternatively, start just the database with `docker compose up -d db`, then run modules locally with the host `DATABASE_URL` from `.env.example`.
+
+`requirements.txt` is the small Render/Docker web runtime. `requirements-pipeline.txt`
+adds CPU discovery, profiling and Prefect; `requirements-dev.txt` adds test/lint tools.
+UVA evaluation continues to use its separate pinned requirements. For safe local
+housekeeping, preview `python scripts/clean_project.py`, then add `--apply`.
+See [cleanup scope and database audit](docs/PROJECT_CLEANUP.md).
 
 ### Dashboard / Render entry point
 

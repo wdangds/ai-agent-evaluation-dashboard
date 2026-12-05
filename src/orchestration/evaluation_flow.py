@@ -13,7 +13,7 @@ from src.evaluation.collection import CONFIG, collect
 from src.evaluation.execution_bundle import read_json
 from src.evaluation.result_pipeline import publish
 from src.evaluation.result_store import validate
-from src.orchestration.dataset_flow import TASK_OPTIONS
+from src.orchestration import TASK_OPTIONS
 
 
 @task(name="verify-score-returned-cohort", **TASK_OPTIONS)

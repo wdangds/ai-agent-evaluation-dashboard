@@ -1,0 +1,96 @@
+{
+  "suite_id": "configured-pilot-v3",
+  "sample_seed": 42,
+  "examples_per_dataset": 500,
+  "model_collection": "data/processed/scored_results/2d855eba56693bca2d507cf7be121fe28315f7d17a6833de5bf774962de01fc3/bundle.json",
+  "parent_frozen": "data/processed/evaluation/f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c",
+  "expected_container_sha256": "bb740b2aa0d92d9873c1bccbeacc8a8373f8634f8d8dea45785ac3df61798681",
+  "datasets": [
+    {
+      "key": "bfcl",
+      "repository": "github:ShishirPatil/gorilla/bfcl-v4",
+      "revision": "f7cf7359b7ac615a0b294831c5ba2bc95ee4a000",
+      "purpose": "evaluation",
+      "metric": "bfcl_ast_strict_json",
+      "license": "Apache-2.0",
+      "split": "four Python evaluation categories; previous 200 inputs excluded",
+      "adapter": "bfcl",
+      "source": {
+        "kind": "reviewed_bundle",
+        "source_key": "bfcl_github_v4",
+        "exclude_parent_sample": true
+      }
+    },
+    {
+      "key": "glaive",
+      "repository": "glaiveai/glaive-function-calling-v2",
+      "revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+      "purpose": "training_reference_diagnostic",
+      "metric": "exact_reference_call_multiset",
+      "license": "Apache-2.0",
+      "split": "training collection; first assistant call only",
+      "adapter": "glaive",
+      "source": {
+        "kind": "reviewed_bundle",
+        "source_key": "glaive"
+      }
+    },
+    {
+      "key": "toolace",
+      "repository": "Team-ACE/ToolACE",
+      "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734",
+      "purpose": "training_reference_diagnostic",
+      "metric": "exact_reference_call_multiset",
+      "license": "Apache-2.0",
+      "split": "training collection; first assistant call only",
+      "adapter": "toolace",
+      "source": {
+        "kind": "reviewed_bundle",
+        "source_key": "toolace"
+      }
+    },
+    {
+      "key": "apigen",
+      "repository": "Salesforce/APIGen-MT-5k",
+      "revision": "abc4a517d67c541f85f6470cbd8fd3186b36830e",
+      "purpose": "training_reference_diagnostic",
+      "metric": "exact_reference_call_multiset",
+      "license": "CC-BY-NC-4.0",
+      "split": "training collection; first tool action with preceding dialogue and policy",
+      "file": "apigen-mt_5k.json",
+      "format": "json_array",
+      "adapter": "apigen",
+      "source": {
+        "kind": "cached_huggingface",
+        "path": "data/raw/evaluation_suite_sources/apigen.json",
+        "metadata": "data/raw/evaluation_suite_sources/apigen-metadata.json",
+        "card": "data/raw/evaluation_suite_sources/apigen-README.md"
+      }
+    },
+    {
+      "key": "when2call",
+      "repository": "nvidia/When2Call",
+      "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+      "purpose": "evaluation",
+      "metric": "mcq_action_accuracy_strict_json",
+      "license": "CC-BY-4.0",
+      "split": "test/mcq",
+      "file": "test/when2call_test_mcq.jsonl",
+      "format": "jsonl",
+      "adapter": "when2call",
+      "source": {
+        "kind": "cached_huggingface",
+        "path": "data/raw/evaluation_suite_sources/when2call.jsonl",
+        "metadata": "data/raw/evaluation_suite_sources/when2call-metadata.json",
+        "card": "data/raw/evaluation_suite_sources/when2call-README.md"
+      }
+    }
+  ],
+  "terms_review": "Pinned publisher cards reviewed for local noncommercial academic evaluation with attribution. No redistribution of raw records, answers or weights. Training-origin diagnostics remain separate from benchmark test evidence.",
+  "interpretation": "Five source datasets, not five independent task populations. When2Call includes BFCL-derived examples. No global pooled accuracy. Single-action diagnostics do not establish multi-turn environment success.",
+  "model_manifests": [
+    "data/processed/evaluation/f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c/manifest.json",
+    "data/processed/evaluation/hermes-upload/agent-scored-evaluation/extensions/b7f8859f3785dade831f716c5c0a03cb6399081fda64fba31a8e68fb192e1868/manifest.json",
+    "data/processed/evaluation/small-model-extension/extensions/b3f707945b6b53a78abc5f1b3a7be2f4bd7f6fa3d8f97c2140372b2520bf0e58/manifest.json"
+  ]
+}

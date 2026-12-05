@@ -1,0 +1,76 @@
+[
+  {
+    "name": "Berkeley Function Calling Leaderboard",
+    "attribution": "Patil et al., ICML 2025",
+    "citation": "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models",
+    "url": "https://proceedings.mlr.press/v267/patil25a.html",
+    "source": "https://github.com/ShishirPatil/gorilla",
+    "license": "Apache-2.0 (pinned repository and vendored checker)",
+    "repository": "github:ShishirPatil/gorilla/bfcl-v4",
+    "scorer_id": "bfcl-python-ast-strict-json-abstention-v1",
+    "categories": [
+      "simple_python",
+      "multiple",
+      "parallel",
+      "irrelevance"
+    ]
+  },
+  {
+    "name": "Glaive function calling v2",
+    "attribution": "Glaive AI",
+    "citation": "Publisher dataset card; no separate publication citation is recorded",
+    "url": "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2",
+    "source": "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2",
+    "license": "Apache-2.0 (reviewed publisher declaration)",
+    "repository": "glaiveai/glaive-function-calling-v2",
+    "scorer_id": "training-reference-call-multiset-v1",
+    "categories": [
+      "simple_python",
+      "multiple"
+    ]
+  },
+  {
+    "name": "ToolACE",
+    "attribution": "Liu et al., 2024",
+    "citation": "ToolACE: Winning the Points of LLM Function Calling",
+    "url": "https://arxiv.org/abs/2409.00920",
+    "source": "https://huggingface.co/datasets/Team-ACE/ToolACE",
+    "license": "Apache-2.0 (reviewed publisher declaration)",
+    "repository": "Team-ACE/ToolACE",
+    "scorer_id": "training-reference-call-multiset-v1",
+    "categories": [
+      "simple_python",
+      "multiple",
+      "parallel"
+    ]
+  },
+  {
+    "name": "APIGen-MT",
+    "attribution": "Prabhakar et al., 2025",
+    "citation": "APIGen-MT: Agentic PIpeline for Multi-Turn Data Generation via Simulated Agent-Human Interplay",
+    "url": "https://arxiv.org/abs/2504.03601",
+    "source": "https://huggingface.co/datasets/Salesforce/APIGen-MT-5k",
+    "license": "CC-BY-NC-4.0; publisher card also records usage conditions",
+    "repository": "Salesforce/APIGen-MT-5k",
+    "scorer_id": "training-reference-call-multiset-v1",
+    "categories": [
+      "multiple"
+    ]
+  },
+  {
+    "name": "When2Call",
+    "attribution": "Ross, Mahabaleshwarkar and Suhara, NAACL 2025",
+    "citation": "When2Call: When (not) to Call Tools",
+    "url": "https://aclanthology.org/2025.naacl-long.174/",
+    "source": "https://github.com/NVIDIA/When2Call",
+    "license": "CC-BY-4.0 (reviewed publisher declaration)",
+    "repository": "nvidia/When2Call",
+    "scorer_id": "when2call-mcq-generated-json-v1",
+    "categories": [
+      "decision_direct",
+      "decision_tool_call",
+      "decision_request_for_info",
+      "decision_cannot_answer"
+    ]
+  }
+]
