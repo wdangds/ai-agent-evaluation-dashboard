@@ -5,6 +5,8 @@ from copy import deepcopy
 from dash import html
 
 from src.catalog.discovery import curated_entries
+from src.catalog.reviews import DECISIONS, dataset_reviews
+from src.catalog.reviews import PURPOSES as REVIEW_PURPOSES
 from src.dashboard.capabilities import CAPABILITIES, dataset_capabilities
 from src.dashboard.catalog import STATUS
 from src.dashboard.collection_views import collection_profile
@@ -37,6 +39,14 @@ LANGUAGES = {
     "id": "Indonesian",
     "ta": "Tamil",
     "te": "Telugu",
+    "bs": "Bosnian",
+    "da": "Danish",
+    "fo": "Faroese",
+    "is": "Icelandic",
+    "nb": "Norwegian Bokmål",
+    "nn": "Norwegian Nynorsk",
+    "sv": "Swedish",
+    "ms": "Malay",
     "skr": "Saraiki",
     "multilingual": "Multiple languages",
 }
@@ -105,6 +115,14 @@ def merge_snapshot(snapshot, catalog):
     previews = catalog.get("dataset_previews", {})
     preview_rows = {r["entry_id"]: r for r in previews.get("records", [])}
     for row in rows.values():
+        review = dataset_reviews().get(row["repository"], row["revision"])
+        if review:
+            row["documentation_review"] = review
+            if not row.get("purpose") and review.get("purpose"):
+                row["purpose"] = review["purpose"]
+            for field, value in review.get("metadata_fill", {}).items():
+                if not row.get(field):
+                    row[field] = deepcopy(value)
         preview = preview_rows.get(row["entry_id"])
         if preview and (preview["repository"], preview["revision"]) == (
             row["repository"],
@@ -259,7 +277,8 @@ def dataset_profile(snapshot, selected):
     ]
     names = names_for(snapshot)
     experiments = ExperimentNames(snapshot.get("dataset_coverage", []))
-    about = row.get("description_reported")
+    review = row.get("documentation_review") or {}
+    about = row.get("description_reported") or review.get("summary")
     if not about and units:
         categories = sorted(
             {u["spec"].get("category", u["unit_key"]).replace("_", " ") for u in units}
@@ -298,7 +317,13 @@ def dataset_profile(snapshot, selected):
             ),
             html.H3("What it contains"),
             html.P(about, className="dataset-description"),
-            html.P("Purpose: " + PURPOSES.get(row.get("purpose"), "Unreviewed")),
+            html.P(
+                "Purpose: "
+                + PURPOSES.get(
+                    row.get("purpose"),
+                    REVIEW_PURPOSES.get(review.get("decision"), "Unreviewed"),
+                )
+            ),
             html.P(
                 "Capabilities: "
                 + (
@@ -349,6 +374,7 @@ def dataset_profile(snapshot, selected):
                                         "Last source update",
                                         date_text(row.get("source_modified_at")),
                                     ],
+                                    *review_fields(review),
                                 ],
                             ),
                         ]
@@ -399,8 +425,27 @@ def dataset_profile(snapshot, selected):
             ),
             html.H3("Source & version"),
             source_link(row.get("source_url"), "Open this dataset revision"),
+            *[
+                source_link(
+                    e["url"], "Review source: " + e.get("kind", "source document").replace("_", " ")
+                )
+                for e in review.get("evidence", [])
+            ],
             html.P(["Revision: ", html.Code(row["revision"])], className="dataset-revision"),
         ],
         className="panel",
         id="dataset-profile-card",
     )
+
+
+def review_fields(review):
+    """Fill the existing information table; keep source review distinct from validation."""
+    if not review:
+        return [["Source review", "This exact version is awaiting review."]]
+    return [
+        ["Source review", DECISIONS[review["decision"]] + " · " + review["reviewed_on"]],
+        ["Useful for", review.get("use_case") or "Not established"],
+        ["References and answers", review["reference_notes"]],
+        ["Limitations", review["limitations"]],
+        ["Next step", review["next_step"]],
+    ]

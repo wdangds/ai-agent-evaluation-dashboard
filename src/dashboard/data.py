@@ -15,7 +15,12 @@ NAMES = {
     "glaive": "Glaive v2",
     "xlam": "xLAM / APIGen",
 }
-PURPOSES = {"evaluation": "Evaluation candidate", "training": "Training"}
+PURPOSES = {
+    "evaluation": "Evaluation candidate",
+    "training": "Training",
+    "research_artifact": "Research artifacts",
+    "domain_data": "Outside project scope",
+}
 
 
 @lru_cache(maxsize=3)

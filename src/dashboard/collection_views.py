@@ -2,6 +2,7 @@
 
 from dash import html
 
+from src.catalog.reviews import DECISIONS
 from src.dashboard.catalog import STATUS
 from src.dashboard.collections import analyze_collection, evidence_rank
 from src.dashboard.components import stat_strip
@@ -26,6 +27,11 @@ def collection_profile(snapshot, group):
     names = names_for(snapshot)
     experiments = ExperimentNames(snapshot.get("dataset_coverage", []))
     selected = {r["entry_id"] for r in analysis["representatives"]}
+    review_counts = {}
+    for row in analysis["representatives"]:
+        decision = (row.get("documentation_review") or {}).get("decision")
+        label = DECISIONS.get(decision, "Awaiting review")
+        review_counts[label] = review_counts.get(label, 0) + 1
     members = sorted(
         group["members"],
         key=lambda r: (evidence_rank(r), r["repository"].casefold(), r["revision"]),
@@ -62,6 +68,12 @@ def collection_profile(snapshot, group):
                     ["Languages", text_values(declarations("languages_reported"), LANGUAGES)],
                     ["Task categories", text_values(declarations("tasks_reported"), TASKS)],
                     ["Licenses across members", text_values(declarations("license_reported"))],
+                    [
+                        "Source review",
+                        "; ".join(
+                            f"{label}: {count}" for label, count in sorted(review_counts.items())
+                        ),
+                    ],
                 ],
             ),
             html.H3("Aggregate analysis · separated by measurement scope"),
