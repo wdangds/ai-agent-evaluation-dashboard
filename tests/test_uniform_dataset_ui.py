@@ -8,11 +8,10 @@ from copy import deepcopy
 from pathlib import Path
 
 from src.app import comparison_csv, create_app
-from src.dashboard.dataset_evidence import discovery_profile, explorer_units
-from src.dashboard.dataset_groups import publisher_collections
-from src.dashboard.dataset_profile_facts import profile_facts
+from src.dashboard.collections import publisher_collections
 from src.dashboard.datasets import catalog_data, dataset_profile, merge_snapshot
-from src.dashboard.views import CHART_LIMIT, comparison_figure, overview, profile_details
+from src.dashboard.profiles import discovery_profile, explorer_units, profile_facts
+from src.dashboard.views import CHART_LIMIT, comparison_figure, profile_details
 from tests.test_dashboard import encoded, post_callback, unit
 from tests.test_dataset_profile_template import discovered
 
@@ -42,19 +41,18 @@ def test_every_publisher_including_single_dataset_uses_identical_collection_sect
     snapshot = saved()
     data, options, _ = catalog_data(snapshot)
     groups = publisher_collections(snapshot)
-    assert {r["id"] for r in data} == {g["group_id"] for g in groups}
-    assert all(r["id"].startswith("publisher:") for r in data)
+    assert len(data) == 285
+    assert all(not r["id"].startswith("publisher:") for r in data)
     expected = None
     for group in groups:
         current = headings(dataset_profile(snapshot, group["group_id"]), "H3")
         expected = current if expected is None else expected
         assert current == expected
     assert {"publisher:hugging-face:team-ace", "publisher:hugging-face:glaiveai"} <= {
-        r["id"] for r in data
+        r["value"] for r in options
     }
     assert len(options) == 1 + len(groups) + len(snapshot["dataset_records"])
-    text = encoded(overview(snapshot))
-    assert "Publisher collections" in text and "Reviewed bundle datasets" not in text
+    assert options[0]["label"] == "All Datasets"
 
 
 def test_all_profiles_share_sections_without_losing_stored_evidence():
@@ -84,12 +82,13 @@ def test_all_catalog_callback_and_csv_include_more_than_the_legacy_bundle():
     )
     assert len(result["profile-choice"]["options"]) == len(profiles)
     assert len(result["comparison-chart"]["figure"]["data"]) == CHART_LIMIT
-    assert "Showing 50 of 288 profiles" in encoded(result["comparison"])
+    assert len(result["comparison"]["children"]["props"]["data"]) == 288
+    assert result["comparison"]["children"]["props"]["page_size"] == 15
     rows = list(csv.DictReader(io.StringIO(comparison_csv(profiles))))
     assert len(rows) == len(profiles)
     assert {r["member_repository"] for r in rows} == {u["member_repository"] for u in profiles}
     assert all(
-        trace["marker"]["color"] == "#256cbb"
+        "color" not in trace.get("marker", {})
         for trace in result["comparison-chart"]["figure"]["data"]
     )
 
@@ -98,7 +97,7 @@ def test_chart_limit_selects_measured_profiles_after_unmeasured_prefix():
     profiles = [unit(str(i), "source", 1, tokens=None if i < 30 else i) for i in range(55)]
     figure = comparison_figure(profiles, "tokens")
     assert len(figure.data) == CHART_LIMIT
-    assert {trace.x[0] for trace in figure.data} == set(range(30, 50))
+    assert {trace.x[0] for trace in figure.data} == set(range(30, 30 + CHART_LIMIT))
 
 
 def test_truncated_file_inventory_never_becomes_a_full_scan_count():

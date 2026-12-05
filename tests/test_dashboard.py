@@ -11,7 +11,7 @@ from sqlalchemy import create_engine, event
 
 from src.app import comparison_csv, create_app
 from src.dashboard.data import filtered_units, load_snapshot, read_snapshot, summary
-from src.dashboard.views import comparison_figure, profile_details, source_inventory
+from src.dashboard.views import comparison_figure, profile_details
 from src.datasets.profile_store import initialize, persist
 
 
@@ -128,8 +128,7 @@ def test_filters_unknown_tokens_and_reference_semantics(database):
     figure = comparison_figure(units, "tokens")
     assert not figure.data and "did not measure" in figure.layout.annotations[0].text
     assert "does not verify answer correctness" in encoded(profile_details(snapshot, "b"))
-    assert "Metadata only" in encoded(source_inventory(snapshot))
-    assert "Gated content not downloaded" in encoded(source_inventory(snapshot))
+    assert snapshot["sources"][0]["reason"] == "Gated content not downloaded"
     rows = list(csv.DictReader(io.StringIO(comparison_csv(units))))
     assert rows[0]["initial_input_tokens_p95"] == ""
     assert rows[0]["purpose"] == "training"

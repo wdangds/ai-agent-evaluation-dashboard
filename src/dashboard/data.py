@@ -1,15 +1,12 @@
 """Read a coherent stored bundle; dashboard requests never run ingestion or DDL."""
 
-import subprocess
 from copy import deepcopy
 from functools import lru_cache
 
-from sqlalchemy import create_engine, select
+from sqlalchemy import select
 
-from src.config import PROJECT_ROOT
-from src.datasets.profile_database import local_compose_url
 from src.datasets.profile_store import links, profiles, runs
-from src.db import get_engine
+from src.db import Database
 
 COMPLETE = ("completed", "completed_with_findings")
 NAMES = {
@@ -24,32 +21,10 @@ PURPOSES = {"evaluation": "Evaluation candidate", "training": "Training"}
 @lru_cache(maxsize=3)
 def dashboard_engine(local_compose=False, hosted=False):
     """Connect lazily, retaining private credentials only in server memory."""
-    if hosted:
-        if local_compose:
-            raise ValueError("Choose either the local Compose database or the hosted database")
-        from src.datasets.hosted_database import hosted_engine
-
-        return hosted_engine(read_only=True)
-    configured = get_engine()
-    url = configured.url
-    configured.dispose()
-    if local_compose:
-        published = subprocess.run(
-            ["docker", "compose", "port", "db", "5432"],
-            cwd=PROJECT_ROOT,
-            capture_output=True,
-            text=True,
-            check=True,
-            timeout=10,
-        )
-        url = local_compose_url(url, published.stdout)
-    options = {}
-    if url.get_backend_name() == "postgresql":
-        options = {
-            "connect_timeout": 8,
-            "options": "-c statement_timeout=8000 -c default_transaction_read_only=on",
-        }
-    return create_engine(url, connect_args=options, pool_pre_ping=True, hide_parameters=True)
+    if hosted and local_compose:
+        raise ValueError("Choose either the local Compose database or the hosted database")
+    target = "hosted" if hosted else "local-compose" if local_compose else "local"
+    return Database(target, read_only=True).engine()
 
 
 def read_snapshot(engine):

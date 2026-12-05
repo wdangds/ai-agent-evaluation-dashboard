@@ -40,16 +40,16 @@ Footer row counts describe individual files and are never summed into a whole-da
 
 ```bash
 # One-time additive preview schema/RLS initialization plus a new full inventory run:
-.venv/bin/python -m src.orchestration.preview_flow --target hosted --init-db
+.venv/bin/python -m src.orchestration.profiles preview --target hosted --init-db
 
 # Weekly/manual incremental run:
-.venv/bin/python -m src.orchestration.preview_flow --target hosted
+.venv/bin/python -m src.orchestration.profiles preview --target hosted
 
 # Run a frozen retained-catalog snapshot without database writes:
-.venv/bin/python -m src.orchestration.preview_flow --target none --snapshot PATH_TO_SNAPSHOT
+.venv/bin/python -m src.orchestration.profiles preview --target none --snapshot PATH_TO_SNAPSHOT
 
 # Publish an already sealed run without downloading content again:
-.venv/bin/python -m src.orchestration.preview_flow --target hosted --init-db --report PATH_TO_REPORT
+.venv/bin/python -m src.orchestration.profiles preview --target hosted --init-db --report PATH_TO_REPORT
 ```
 
 Install `requirements-previews.txt` in the CPU worker environment. PyArrow is pinned only for the preview worker/tests; the Render web process does not need it. Private PostgreSQL settings stay in the existing environment configuration. Reports/checkpoints live in ignored `data/processed/dataset_previews/RUN_ID/`; successful publication promotes `latest_complete.json`. Interrupted runs leave checkpoints and never promote an incomplete inventory.

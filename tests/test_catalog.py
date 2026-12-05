@@ -12,11 +12,10 @@ from src.catalog.coverage import annotate, read_snapshot, source_identity
 from src.catalog.discovery import entry
 from src.catalog.pipeline import promote, publish
 from src.catalog.store import entries, initialize, persist, runs, validate
-from src.dashboard.catalog import catalog_overview
 from src.dashboard.data import load_catalog_snapshot
 from src.evaluation.execution_bundle import digest
 from src.evaluation.result_store import collections, models, samples
-from tests.test_dashboard import encoded, post_callback
+from tests.test_dashboard import post_callback
 
 OLD, NEW = "a" * 40, "b" * 40
 DATASET = "github:ShishirPatil/gorilla/bfcl-v4"
@@ -161,10 +160,8 @@ def test_coverage_requires_complete_scored_pair_exact_versions_and_no_mirror_equ
     )
     assert snapshot["coverage"][0]["accuracy"] == 0.0
     assert len(snapshot["coverage"]) == 1
-    text = encoded(catalog_overview(snapshot, "dataset", "evaluated"))
-    assert '"completed": 1' in text
-    assert "0.0%" in text
-    assert "No scored evaluation results" not in text
+    # Coverage remains an exact-revision database property even though run inspection was removed.
+    assert status[("dataset", DATASET, OLD)]["completed_counterparts"] == 1
 
 
 def test_smoke_and_profiling_are_not_scored_evaluation_and_missing_evidence_is_unknown():
@@ -208,10 +205,10 @@ def test_catalog_dashboard_callback_and_database_read_only(database):
     assert refreshed["catalog-snapshot"]["data"]["state"] == "ready"
     rendered = post_callback(app, "catalog-status", [snapshot, "not_evaluated"])
     assert "test/model" in json.dumps(rendered)
-    assert "Not evaluated" in json.dumps(rendered)
+    assert "Unevaluated checkpoints" in json.dumps(rendered)
     styles = post_callback(app, "view", ["catalog"])
     assert styles["catalog-page"]["style"]["display"] == "block"
-    assert styles["models-page"]["style"]["display"] == "none"
+    assert styles["performance-page"]["style"]["display"] == "none"
 
 
 def test_partial_or_failed_database_publication_never_promotes(tmp_path, monkeypatch):

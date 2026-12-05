@@ -152,3 +152,7 @@ to the existing frozen experiment.
 
 References: [Hub pinned downloads](https://huggingface.co/docs/huggingface_hub/en/guides/download),
 [Slurm arrays](https://slurm.schedmd.com/job_array.html).
+
+## Scored expansion after returned reports
+
+All eight new original GPU smoke reports were returned and checked. The next main-protocol scored bundle admits seven; Nanbeige remains deferred because a documented compatible non-thinking mode was not established in its pinned card/template. This is an interface-policy decision, independent of answer correctness. See [SMALL_MODEL_EVALUATION.md](SMALL_MODEL_EVALUATION.md) for the exact seven-model cohort, original-sample reuse and bundled UVA commands. The exploration manifest and original reports remain unchanged.

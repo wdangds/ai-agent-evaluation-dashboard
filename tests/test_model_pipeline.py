@@ -8,10 +8,8 @@ from sqlalchemy import create_engine, func, select
 
 from src.app import create_app
 from src.dashboard.data import load_model_snapshot
-from src.dashboard.views import model_overview
 from src.evaluation.model_bundle import DEFAULT_PLAN, build_bundle, identity
 from src.evaluation.model_store import bundles, initialize, links, persist, read_snapshot, versions
-from tests.test_dashboard import encoded, post_callback
 
 
 @pytest.fixture
@@ -146,18 +144,14 @@ def test_weekly_replay_cannot_hide_collected_original_reports(database, tmp_path
     assert persist(database, transcription)["stored_totals"]["model_pilot_bundles"] == 3
 
 
-def test_model_view_and_real_dash_callback_show_evidence_not_accuracy(database, tmp_path):
+def test_smoke_evidence_remains_available_to_pipeline_but_is_removed_from_navigation(
+    database, tmp_path
+):
     persist(database, build_bundle(reports_dir=tmp_path))
     snapshot = load_model_snapshot(database)
-    rendered = encoded(model_overview(snapshot))
-    assert "2 selected" in rendered
-    assert "User transcription" in rendered
-    assert "Hermes" in rendered and "deferred" in rendered
-    assert "Scored evaluation" in rendered and "Evidence unavailable" in rendered
-    assert "3.24 GiB" in rendered and "4.75 GiB" in rendered
+    assert snapshot["state"] == "ready" and len(snapshot["models"]) == 3
     app = create_app(engine=database)
-    refreshed = post_callback(app, "poll", [0, 0])
-    assert refreshed["model-snapshot"]["data"]["state"] == "ready"
-    content = post_callback(app, "model-snapshot", [snapshot])
-    assert "GPU smoke passed" in json.dumps(content)
+    layout = app.server.test_client().get("/_dash-layout").get_data(as_text=True)
+    assert "GPU smoke evidence" not in layout and "model-snapshot" not in layout
+    assert "About & Contributions" in layout
     assert load_model_snapshot(create_engine("sqlite://"))["state"] == "unavailable"

@@ -11,10 +11,14 @@ import pytest
 
 from src.app import create_app
 from src.catalog.discovery import entry
-from src.dashboard.dataset_evidence import explorer_units
-from src.dashboard.dataset_group_analysis import analyze_collection
-from src.dashboard.dataset_groups import find_collection, publisher_collections, representatives
+from src.dashboard.collections import (
+    analyze_collection,
+    find_collection,
+    publisher_collections,
+    representatives,
+)
 from src.dashboard.datasets import catalog_data, dataset_profile, merge_snapshot
+from src.dashboard.profiles import explorer_units
 from src.dashboard.views import comparison_figure, profile_details
 from tests.test_dashboard import encoded, post_callback, unit
 
@@ -86,10 +90,10 @@ def test_owner_grouping_is_provider_specific_and_catalog_has_one_row_per_owner()
     group = next(g for g in groups if g["owner"] == "Team" and g["provider"] == "Hugging Face")
     assert len(group["members"]) == 2
     data, options, note = catalog_data(snapshot)
-    assert len(data) == 3
-    assert next(r for r in data if r["id"] == group["group_id"])["repositories"] == 2
+    assert len(data) == 4
+    assert sum(r["publisher"] == "Team" for r in data) == 3
     assert {r["entry_id"] for r in snapshot["dataset_records"]} <= {r["value"] for r in options}
-    assert "3 publisher collections" in note and "4 dataset versions" in note
+    assert "4 datasets" in note and "4 recorded versions" in note
     assert find_collection(snapshot, group["group_id"]) == group
 
 
@@ -233,11 +237,11 @@ def test_every_saved_collection_is_complete_and_renders_offline():
     original = deepcopy(snapshot)
     groups = publisher_collections(snapshot)
     data, options, _ = catalog_data(snapshot)
-    assert len(data) == len(groups) == 132
+    assert len(data) == 285 and len(groups) == 132
     assert sum(len(g["members"]) for g in groups) == len(snapshot["dataset_records"]) == 311
     assert len({r["value"] for r in options}) == len(options)
-    assert data[0]["id"] == "publisher:github:shishirpatil"
-    assert "1 reviewed" in data[0]["structure"]
+    assert "BFCL" in data[0]["name"] or "Function" in data[0]["name"]
+    assert data[0]["structure"] == "Structure validated"
     for group in groups:
         analysis = analyze_collection(snapshot, group)
         assert (

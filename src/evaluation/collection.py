@@ -299,7 +299,7 @@ def collect(config_path=CONFIG, results=None, archives=()):
             },
             "common_runtime": common_runtime,
             "models": summaries,
-            "interpretation": "Project-specific BFCL subset; three checkpoint comparison only. "
+            "interpretation": "Project-specific BFCL subset; descriptive checkpoint comparison only. "
             "Incomplete coverage withholds overall model accuracy. "
             "No general agent/family ranking or official leaderboard claim.",
         }

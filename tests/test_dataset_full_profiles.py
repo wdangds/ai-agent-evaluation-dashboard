@@ -246,19 +246,17 @@ def test_full_evidence_survives_later_sample_and_is_not_model_evaluation(monkeyp
         profile_details(merged, "discovery:" + row["entry_id"])
     )
     assert "Full supported-file manifest" in text and "1 / 1 manifest files" in text
-    from src.dashboard.dataset_evidence import explorer_units
-    from src.dashboard.dataset_profile_facts import profile_facts
+    from src.dashboard.profiles import explorer_units, profile_facts
 
     facts = profile_facts(merged, explorer_units(merged, row["entry_id"])[0])
     assert facts["rows"] == 1 and facts["scope"] == "Full supported-file manifest"
     assert "No full-file measurements" not in text
     assert merged["dataset_records"][0]["evaluation_status"] == "not_evaluated"
-    from src.dashboard.views import overview
+    from src.dashboard.datasets import catalog_data
 
-    overview_text = encoded(overview({**merged, "status": "completed_with_findings"}))
-    assert (
-        "Publisher collections" in overview_text and "Datasets with measurements" in overview_text
-    )
+    overview_text = str(catalog_data({**merged, "status": "completed_with_findings"}))
+    assert "1 datasets" in overview_text
+    assert catalog_data(merged)[0][0]["rows"] == 1
     assert "Reviewed bundle datasets" not in overview_text
 
 

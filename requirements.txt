@@ -1,18 +1,10 @@
-# Pin your versions. "pandas" installs whatever is current the day
-# someone builds this; "pandas==2.2.3" installs what you tested against.
-# Get exact versions from your environment with: pip freeze
-
-pandas==3.0.5
+# Web runtime only. Use requirements-pipeline.txt for ingestion/orchestration
+# and requirements-dev.txt for development and tests.
 requests==2.34.2
 python-dotenv==1.2.3
 sqlalchemy==2.0.54
 psycopg[binary]==3.3.5
-pandera==0.33.1
-pytest==9.1.1
 plotly==7.1.0
 dash==4.4.1
 gunicorn==26.2.0
-prefect==3.8.6
-huggingface-hub==1.31.0
-tokenizers==0.23.3
 

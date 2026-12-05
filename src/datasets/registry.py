@@ -2,8 +2,8 @@
 Build a verified benchmark registry.
 
 Usage:
-    python src/build_benchmark_registry.py export
-    python src/build_benchmark_registry.py apply
+    python -m src.datasets.registry export
+    python -m src.datasets.registry apply
 """
 
 import argparse

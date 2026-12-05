@@ -6,6 +6,8 @@ Those operations continue to use the complete, immutable reports and validators.
 
 import json
 from collections import Counter
+from dataclasses import dataclass, field
+from functools import cached_property
 
 from sqlalchemy import JSON, case, cast, func, inspect, select, type_coerce
 from sqlalchemy.dialects.postgresql import JSONB, JSONPATH
@@ -16,6 +18,37 @@ from src.catalog.store import entries, runs
 from src.datasets import preview_store
 from src.datasets.profile_store import profiles
 from src.evaluation.execution_bundle import digest
+
+
+@dataclass
+class DashboardRepository:
+    """Lazy, read-only website boundary; never invokes ingestion or orchestration."""
+
+    engine: object = field(default=None, repr=False)
+    local_compose: bool = False
+    hosted: bool = False
+
+    @cached_property
+    def connection_engine(self):
+        from src.dashboard.data import dashboard_engine
+
+        return (
+            self.engine
+            if self.engine is not None
+            else dashboard_engine(self.local_compose, self.hosted)
+        )
+
+    def snapshot(self):
+        from src.dashboard.data import load_catalog_snapshot, load_snapshot
+
+        return {
+            "snapshot": load_snapshot(self.connection_engine),
+            "catalog": load_catalog_snapshot(self.connection_engine),
+        }
+
+    def version(self):
+        return read_version(self.connection_engine)
+
 
 FILE_LIMIT = 50
 PREVIEW_FIELDS = (
@@ -36,7 +69,6 @@ PREVIEW_FIELDS = (
 def read_version(engine):
     """A few scalar IDs replace full hourly reads when no pipeline has published."""
     from src.datasets.profile_store import runs as profile_runs
-    from src.evaluation.model_store import bundles
     from src.evaluation.result_store import collections
 
     with engine.connect() as connection:
@@ -47,7 +79,6 @@ def read_version(engine):
                 (profile_runs, "run_id"),
                 (runs, "run_id"),
                 (preview_store.runs, "run_id"),
-                (bundles, "imported_at"),
                 (collections, "imported_at"),
             )
             if table.name in names

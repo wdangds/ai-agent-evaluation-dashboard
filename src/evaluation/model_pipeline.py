@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 from src.config import PROJECT_ROOT
-from src.datasets.hosted_database import hosted_engine, provider_for
+from src.datasets.hosted_database import provider_for
+from src.db import Database
 from src.evaluation.model_bundle import DEFAULT_PLAN, DEFAULT_REPORTS, build_bundle
 from src.evaluation.model_store import initialize, persist
 
@@ -13,14 +14,9 @@ from src.evaluation.model_store import initialize, persist
 def publish_bundle(report, target, init_db=False):
     engine = None
     try:
-        if target == "hosted":
-            engine = hosted_engine()
-        elif target == "local-compose":
-            from src.orchestration.dataset_flow import local_engine
-
-            engine = local_engine()
-        else:
+        if target not in {"hosted", "local-compose"}:
             raise ValueError("Choose hosted or local-compose for publication")
+        engine = Database(target).engine()
         supabase = target == "hosted" and provider_for(engine.url) == "supabase"
         if init_db:
             initialize(engine, supabase=supabase)

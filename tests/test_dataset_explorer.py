@@ -81,7 +81,6 @@ def test_unverified_profile_is_readable_and_unknowns_do_not_become_measured_valu
         "Text generation",
         "Not reported",
         "unverified",
-        "Unavailable measurements remain unknown",
         "0 model versions",
     ):
         assert phrase in text
@@ -93,11 +92,10 @@ def test_current_profile_shows_measured_counts_but_not_benchmark_approval():
     merged = merge_snapshot(*snapshots())
     row = merged["dataset_records"][0]
     text = encoded(dataset_profile(merged, row["entry_id"]))
-    from src.dashboard.dataset_evidence import explorer_units
-    from src.dashboard.dataset_profile_facts import profile_facts
+    from src.dashboard.profiles import explorer_units, profile_facts
 
     assert profile_facts(merged, explorer_units(merged, row["entry_id"])[0])["rows"] == 25
-    assert "do not establish evaluation approval" in text
+    assert "Purpose:" in text
     assert "1 model version has" in text
     assert row["revision"] in text
 
@@ -109,8 +107,8 @@ def test_catalog_failure_keeps_file_profiles_and_missing_score_evidence_explicit
     assert len(data) == 2 and len(options) == 5
     assert "unavailable" in note
     text = encoded(dataset_profile(merged, data[0]["id"]))
-    assert "Evaluated model versions" in text
-    assert "—" in text or "\\u2014" in text
+    assert "evidence is unavailable" in text.lower()
+    assert data[0]["completed"] is None
     assert "0 model versions" not in text
 
 

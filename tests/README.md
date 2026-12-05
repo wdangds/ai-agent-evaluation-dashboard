@@ -14,7 +14,7 @@ Run `python -m pytest -q` from the repository root after installing `requirement
 
 `test_hosted_database.py` checks provider routing, credential/SSL preservation, TLS defaults, rejection of API keys/local or misleading hosts, private configuration precedence and transaction-level read-only settings. `test_orchestration.py` checks publication ordering, replay, failure recovery, database error redaction, cache/parameter boundaries and stdin-only GitHub secret handling. Real online Prefect Cloud execution and Supabase publication/replay were also verified separately; these tests do not use real credentials or network access.
 
-Profile pipeline and saved-bundle tests cover replay/rollback, source gates, malformed inputs and cache integrity; see `docs/DATASET_PIPELINE.md`. Hosted automation and official model scoring still need integration checks. The original class-template member/fact CSVs are retained for reference but are not project test data.
+Profile pipeline and saved-bundle tests cover replay/rollback, source gates, malformed inputs and cache integrity; see `docs/DATASET_PIPELINE.md`. Hosted automation and official model scoring still need integration checks. Unused class-template CSVs have been removed.
 
 `test_model_pipeline.py` covers cohort pins, bad report rejection, evidence provenance, duplicate reports, transactional/idempotent replay, retained original reports and actual model dashboard callbacks. It does not require a GPU or score the synthetic smoke tasks.
 
@@ -26,8 +26,10 @@ Hermes extension tests also verify original execution compatibility, preservatio
 
 `test_result_collection.py` uses synthetic three-model journals in temporary directories/databases. It covers shared 600-case reconciliation, explicit missing coverage, runtime compatibility, bounded safe archive extraction, duplicate snapshot rejection, fixed scoring denominators, atomic/idempotent loading, finalized-output preservation, complete-over-partial selection, pointer ordering and secret redaction. No synthetic result is published to the hosted database.
 
-`test_model_exploration.py` checks the ten-model bound, family/size caps, revision and reasoning-mode requirements, explicit adapter deferral, reproducible no-weight archives, key-list tampering, eight-task defaults, optional scheduler dependencies, container-only Python paths, completed-report reuse and bounded infrastructure attempts. Actual new GPU compatibility remains to be checked on UVA.
+`test_model_exploration.py` checks the configured model bound (currently ten), family/size caps, revision and reasoning-mode requirements, explicit adapter deferral, reproducible no-weight archives, key-list tampering, eight-task defaults, optional scheduler dependencies, container-only Python paths, completed-report reuse and bounded infrastructure attempts. Actual new GPU compatibility remains to be checked on UVA.
 
 `test_catalog.py` covers bounded metadata discovery, version history and replay, partial refresh isolation, safe publication failures, exact model/dataset revision coverage, zero-accuracy completed runs, missing-evidence states, mirror separation and real dashboard callbacks. Synthetic scored fixtures remain local to temporary test databases.
 
 `test_performance.py` covers truthful analytical placeholders and populated future-result views: weighted task accuracy, zero scores, complete denominators, Wilson error bars, sample/protocol-separated tied ranks, missing heatmap cells, stale/invalid clicks, metadata details and real Dash selector/graph callbacks. Fixtures are synthetic and local; no example scores are published.
+
+`test_architecture.py` exercises a 12-model, six-source cohort through real sealing, synthetic inference journals, strict collection, idempotent SQL publication, coverage display, dynamic Slurm array sizing and full/pilot union. It also enforces the infrastructure/orchestration import boundary. No GPU, live API or hosted database is used.

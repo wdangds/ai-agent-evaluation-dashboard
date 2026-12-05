@@ -8,7 +8,7 @@ from prefect.settings import PREFECT_HOME, PREFECT_SERVER_ANALYTICS_ENABLED, tem
 
 from src.config import PROJECT_ROOT
 from src.evaluation.model_pipeline import run_pipeline
-from src.orchestration.dataset_flow import TASK_OPTIONS
+from src.orchestration import TASK_OPTIONS
 
 
 @task(

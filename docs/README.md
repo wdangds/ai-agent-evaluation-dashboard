@@ -1,5 +1,9 @@
 # Project documentation
 
+- [PROJECT_CLEANUP.md](PROJECT_CLEANUP.md): completed repository cleanup, web/pipeline dependency split, database maintenance and protected evaluation artifacts.
+
+- [SMALL_MODEL_EVALUATION.md](SMALL_MODEL_EVALUATION.md): seven-model scored expansion from verified GPU exploration, reuse of 600 existing outcomes, date-stable templates and bundled UVA submission.
+
 - [DASHBOARD_EGRESS.md](DASHBOARD_EGRESS.md): measured Supabase egress investigation, compact SQL reads, shared cache, outage recovery and verification.
 
 - [EVALUATION_PREPARATION.md](EVALUATION_PREPARATION.md): completed two-model protocol amendment, deterministic shared 200-example freeze, pinned upstream matcher, synthetic validation and CPU replay commands.
@@ -18,9 +22,21 @@
 - [ORCHESTRATION.md](ORCHESTRATION.md): verified Supabase publication, complete Prefect Cloud refresh, private configuration and weekly GitHub activation steps.
 - [database_schema.dbml](database_schema.dbml): seven legacy metadata tables plus additive profiling and model evidence tables, column meanings and relationships. Render with a DBML viewer such as dbdiagram; no public schema site has been deployed.
 
-The implementation schemas are in `src/db.py`, `src/datasets/profile_store.py` and `src/evaluation/model_store.py`. Migrations 001–004 add profile/model evidence tables and Supabase RLS. Scored evaluation jobs/results and automated HPC queue polling remain proposed extensions.
+Implementation schemas live in `src/db.py`, the dataset profile/preview stores,
+`src/catalog/store.py`, and the evaluation model/result stores. Migrations 001–010
+cover profiling, deployment evidence, scored results, discovery and content
+profiles with Supabase RLS. Evaluation submission and return collection are
+implemented; submitting and monitoring UVA jobs remains manual.
 
 Generated profile tables and data sheets now accompany the dataset bundle run. Keep metadata-only sources separate from computed content findings.
 
 - [Automatic full dataset-file profiling](DATASET_FULL_PROFILES.md): weekly full manifests, streaming statistics, revision reuse and explicit incomplete coverage.
 - [Catalog-wide dataset previews](DATASET_PREVIEWS.md): optional bounded CPU diagnostics and historical sample evidence.
+
+- [Five datasets × ten checkpoints](FIVE_DATASET_EVALUATION.md): one private upload, five resumable UVA job arrays and the existing score publication flow.
+
+- [Full eligible dataset evaluation](FULL_DATASET_EVALUATION.md): reuse the submitted pilot,
+  evaluate the remaining records in resumable chunks, and combine verified returns.
+
+- [Dashboard redesign and validation](DASHBOARD_REDESIGN.md): five-tab structure, task mappings,
+  common-panel score rules, changed files and verification results.

@@ -1,0 +1,135 @@
+{
+  "schema": "five-dataset-submission-preparation-v1",
+  "prepared_on": "2026-12-05",
+  "suite_sha256": "f686cc7fb0c95b6f7510d7e94486194574556ede0fee80382ebd0970e47fe599",
+  "archive_sha256": "bf09cd5c3d6953e7001d7b642b6b74ba0d7ac81f5df807aacd4096f821e7792f",
+  "archive_bytes": 35940258,
+  "model_count": 10,
+  "dataset_count": 5,
+  "planned_generations": 25000,
+  "datasets": [
+    {
+      "category_counts": {
+        "irrelevance": 102,
+        "multiple": 92,
+        "parallel": 91,
+        "simple_python": 215
+      },
+      "dataset": "bfcl",
+      "examples_per_model": 500,
+      "generations": 5000,
+      "max_input_tokens": {
+        "danube_18b": 936,
+        "granite33": 906,
+        "granite41": 857,
+        "hermes2": 925,
+        "minicpm5_1b": 875,
+        "phi35_mini": 922,
+        "qwen25_15b": 861,
+        "qwen3_06b": 865,
+        "smollm2": 908,
+        "smollm3": 895
+      },
+      "purpose": "evaluation"
+    },
+    {
+      "category_counts": {
+        "multiple": 207,
+        "simple_python": 293
+      },
+      "dataset": "glaive",
+      "examples_per_model": 500,
+      "generations": 5000,
+      "max_input_tokens": {
+        "danube_18b": 451,
+        "granite33": 433,
+        "granite41": 419,
+        "hermes2": 446,
+        "minicpm5_1b": 430,
+        "phi35_mini": 438,
+        "qwen25_15b": 421,
+        "qwen3_06b": 425,
+        "smollm2": 436,
+        "smollm3": 457
+      },
+      "purpose": "training_reference_diagnostic"
+    },
+    {
+      "category_counts": {
+        "multiple": 204,
+        "parallel": 214,
+        "simple_python": 82
+      },
+      "dataset": "toolace",
+      "examples_per_model": 500,
+      "generations": 5000,
+      "max_input_tokens": {
+        "danube_18b": 1703,
+        "granite33": 1664,
+        "granite41": 1554,
+        "hermes2": 1679,
+        "minicpm5_1b": 1582,
+        "phi35_mini": 1690,
+        "qwen25_15b": 1563,
+        "qwen3_06b": 1567,
+        "smollm2": 1659,
+        "smollm3": 1593
+      },
+      "purpose": "training_reference_diagnostic"
+    },
+    {
+      "category_counts": {
+        "multiple": 500
+      },
+      "dataset": "apigen",
+      "examples_per_model": 500,
+      "generations": 5000,
+      "max_input_tokens": {
+        "danube_18b": 4837,
+        "granite33": 4667,
+        "granite41": 4354,
+        "hermes2": 4736,
+        "minicpm5_1b": 4380,
+        "phi35_mini": 4824,
+        "qwen25_15b": 4481,
+        "qwen3_06b": 4485,
+        "smollm2": 4661,
+        "smollm3": 4392
+      },
+      "purpose": "training_reference_diagnostic"
+    },
+    {
+      "category_counts": {
+        "decision_cannot_answer": 171,
+        "decision_request_for_info": 159,
+        "decision_tool_call": 170
+      },
+      "dataset": "when2call",
+      "examples_per_model": 500,
+      "generations": 5000,
+      "max_input_tokens": {
+        "danube_18b": 5195,
+        "granite33": 4991,
+        "granite41": 4814,
+        "hermes2": 5175,
+        "minicpm5_1b": 4917,
+        "phi35_mini": 5182,
+        "qwen25_15b": 4862,
+        "qwen3_06b": 4866,
+        "smollm2": 5046,
+        "smollm3": 4852
+      },
+      "purpose": "evaluation"
+    }
+  ],
+  "checks": {
+    "source_adapters_and_variable_denominators": "5 focused tests passed",
+    "existing_collection_storage": "16 focused tests passed",
+    "shell_syntax": "passed",
+    "archive_integrity_and_five_wrappers": "passed",
+    "answer_keys_weights_credentials_in_upload": false
+  },
+  "gpu_jobs_submitted": 0,
+  "model_generations_performed_locally": 0,
+  "dataset_profiling_workflow_modified": false
+}

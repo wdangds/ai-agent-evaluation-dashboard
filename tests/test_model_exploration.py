@@ -37,7 +37,7 @@ def test_selection_rejects_duplicate_unpinned_and_uncontrolled_thinking():
             value["models"][3]["template_kwargs"] = {}
         with pytest.raises(ValueError):
             builder.select(value)
-    with pytest.raises(ValueError, match="1..10"):
+    with pytest.raises(ValueError, match="configured max_models"):
         builder.select(config, limit=11)
     selected, excluded = builder.select(config, limit=6, max_parameters=2_000_000_000)
     assert len(selected) == 5 and all(m["reported_parameters"] <= 2_000_000_000 for m in selected)

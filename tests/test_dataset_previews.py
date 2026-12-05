@@ -256,8 +256,7 @@ def test_dashboard_preview_does_not_inherit_between_revisions_or_mark_evaluated(
     text = encoded(dataset_profile(merged, dataset["entry_id"])) + encoded(
         profile_details(merged, "discovery:" + dataset["entry_id"])
     )
-    from src.dashboard.dataset_evidence import explorer_units
-    from src.dashboard.dataset_profile_facts import profile_facts
+    from src.dashboard.profiles import explorer_units, profile_facts
 
     facts = profile_facts(merged, explorer_units(merged, dataset["entry_id"])[0])
     assert facts["rows"] == 1 and facts["scope"] == "Nonrandom content sample"
@@ -266,7 +265,7 @@ def test_dashboard_preview_does_not_inherit_between_revisions_or_mark_evaluated(
 
 
 def test_failed_preview_publication_cannot_promote_pointer(tmp_path, monkeypatch):
-    from src.orchestration import preview_flow as workflow
+    from src.orchestration import profiles as workflow
 
     path = tmp_path / "report.json"
     path.write_text(json.dumps(report()))

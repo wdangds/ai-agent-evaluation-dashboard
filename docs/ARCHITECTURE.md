@@ -1,82 +1,171 @@
-# Target architecture
+# Implemented architecture
 
-This is the design for the revised project, not a claim that every component exists. See [ROADMAP.md](ROADMAP.md) for implementation status and acceptance criteria.
-
-## Data flow
+The platform maintains two related outputs: dataset profiling and model evaluation. Profiling describes a source; it does not approve a benchmark or score a model.
 
 ```mermaid
 flowchart TD
-    HF[Hugging Face Hub API] --> RAW[Immutable raw observations and manifests]
-    GH[Benchmark authors: GitHub REST API] --> RAW
-    DV[Dataset Viewer API and pinned dataset files] --> RAW
-    RAW --> ETL[Normalize, validate, resolve canonical identities]
-    ETL --> PG[(PostgreSQL: local Docker / hosted Neon or Supabase)]
-    PG --> REVIEW[Dataset and model eligibility review]
-    REVIEW --> PROFILE[Dataset content profiling and data sheets]
-    PROFILE --> PG
-    REVIEW --> QUEUE[Revision-aware evaluation queue]
-    QUEUE --> BRIDGE[Approved HPC submission / polling worker]
-    BRIDGE --> SLURM[UVA Slurm GPU jobs]
-    SLURM --> ART[Predictions, logs, manifests and optional checkpoints]
-    ART --> COLLECT[Validate completed artifacts and import results]
-    COLLECT --> PG
-    PG --> DASH[Dash app.py on Render]
-    PG --> REPORT[Statistical tables and dataset documentation]
-    WEEKLY[Weekly GitHub Actions trigger] --> FLOW[Prefect flow or pipeline CLI]
-    FLOW --> RAW
-    FLOW --> PROFILE
-    FLOW --> QUEUE
-    FLOW --> COLLECT
+    APIs[Hugging Face Hub and benchmark GitHub APIs] --> RAW[Timestamped raw metadata and pinned source files]
+    WEEKLY[Weekly GitHub Actions] --> PREFECT[CPU Prefect flows]
+    PREFECT --> APIs
+    RAW --> TRANSFORM[Normalization, validation, deduplication and profiling]
+    TRANSFORM --> DB[(PostgreSQL: Docker locally / Supabase hosted)]
+    RAW --> FREEZE[Reviewed, frozen shared inference inputs and local answer keys]
+    FREEZE --> UPLOAD[Manual upload and Slurm submission on UVA]
+    UPLOAD --> GPU[Pinned weights cached on HPC; resumable inference journals]
+    GPU --> RETURN[Manual private result archive return]
+    RETURN --> SCORE[Integrity checks and local deterministic scoring]
+    SCORE --> LOAD[CPU Prefect transactional result import]
+    LOAD --> DB
+    DB --> CACHE[Compact SQL projections and shared hourly display cache]
+    CACHE --> DASH[Dash / Gunicorn on Render]
 ```
 
-The current implementation covers Hub discovery, normalization, metadata loading, card enrichment, manual benchmark review, model downloading, and a pinned HF/GitHub dataset profiling bundle with transactional profile storage. The Dash explorer reads those stored profiles and source evidence from local PostgreSQL or Supabase; see [DASHBOARD.md](DASHBOARD.md). A complete Prefect Cloud flow refreshed source APIs, profiled the bundle and published Supabase successfully on December 4, 2026. The weekly/manual GitHub trigger is active on the default branch; its first hosted run passed and published a third bundle run to Supabase. Scored model evaluation, a general HPC bridge and Render web hosting remain planned. See [ORCHESTRATION.md](ORCHESTRATION.md).
+The weekly workflow refreshes model/dataset metadata, reviewed profiling and supported full-file profiling. It retains failures/deferrals and last successful evidence. It does not automatically submit GPU work. HPC model downloading occurs in manually submitted jobs at frozen revisions; browser requests do not download weights. There is no automatic training stage or unattended HPC bridge.
 
-## Keep the two research outputs distinct
+## Relational evidence
 
-**Dataset benchmarking** measures the data: coverage, splits, schema, missingness, duplicates, tool/turn complexity, documentation and reproducibility. It produces data sheets and a comparative statistical report. It does not require every discovered dataset to run against every model.
+Existing additive migrations preserve dataset profile runs, immutable profile versions and run/unit links; discovery runs and artifact versions; full-profile metadata and file outcomes; and evaluation samples, collections, model results and case assessments. Collection/model/case links retain exact revisions, frozen sample identity and scorer/runtime provenance. Original data and raw prediction journals remain outside the web serving process.
 
-**Model benchmarking** measures model behavior against a reviewed evaluation subset: valid calls, argument accuracy, tool selection, execution/task success, and runtime under a pinned protocol. Broadly discovered training data can inform the catalog without becoming held-out evaluation data.
+This redesign adds no tables or migrations. Display names, taxonomy and comparison panels are read models over existing facts. SQL projections exclude complete repeated collection reports and large manifest/file inventories. An hourly shared cache checks compact publication IDs before refreshing; browser polling and controls reuse delivered snapshots. Supabase read-only enforcement and last-good fallback remain intact.
 
-A weekly batch should refresh discovery and profiles, enqueue changed approved evaluation inputs, and collect completed results. Training is a separate, explicitly labeled experimental stage if required by the project; trained checkpoints must retain their training-data provenance and baseline comparison.
+## Application modules
 
-## Storage and keys
+- `src/app.py`: application factory, cache wiring, health endpoint and development entry point.
+- `src/dashboard/pages.py`: five page layouts.
+- `src/dashboard/callbacks.py`: snapshot delivery, navigation, model catalog and retained dataset interactions.
+- `src/dashboard/components.py`: shared neutral tables, charts, controls and summary strips.
+- `src/dashboard/capabilities.py`: reviewed task/scorer mappings and metric purposes.
+- `src/dashboard/analytics.py`: pure integrity checks, deduplication, common panels, scores and coverage.
+- `src/dashboard/performance.py`: comparative performance layout, figures and callbacks.
+- `src/dashboard/catalog.py`: model profile projection and catalog summaries.
+- `src/dashboard/datasets.py` and dataset helper modules: metadata, verified-first catalog, scoped profiling and collection analysis.
+- `src/dashboard/documentation.py`: implemented pipeline, methodology and attribution pages.
+- `src/dashboard/repository.py`, `src/catalog/coverage.py`: bounded SQL display queries.
+- `src/dashboard/cache.py`: shared display caching and real-evidence fallback.
 
-The implemented schema is in `src/db.py`, `src/datasets/profile_store.py`, migration 001 and `database_schema.dbml`. Seven legacy tables record dataset repository identities, observations, tags, current card enrichment, and canonical benchmarks. Four additional tables preserve migration history, profile runs, immutable profile versions and run/profile links. The dashboard queries the latest completed run and its linked versions with read-only PostgreSQL transactions.
+The root `app.py`, Dockerfile and Render Gunicorn targets retain their existing interface. See [DASHBOARD.md](DASHBOARD.md) for deployment and [PERFORMANCE.md](PERFORMANCE.md) for aggregation choices.
 
-Planned additions:
+## Service boundaries and code organization
 
-| Entity | Grain / key | Purpose |
-|---|---|---|
-| Pipeline run | Run UUID | Stage states, counts, errors and freshness |
-| Raw artifact / API request | Run + request/artifact identity | Request parameters, timestamps, hashes, source URL, durable location |
-| Dataset version | Canonical/source identity + repo SHA | Preserve historical inputs; distinguish mirrors and versions |
-| Dataset split | Dataset version + config + split | Exact counts, schema, train/eval purpose |
-| Dataset profile | Split + profiler version + sample specification | Reproducible measurements, coverage and method |
-| Review history | Source/version + review event | Evidence, reviewer, time and inclusion/exclusion reason |
-| Model version | HF model ID + SHA | Parameters, architecture, license, tool support and storage manifest |
-| Evaluation protocol | Version/hash | Adapter/evaluator revision, prompt, decoding, seeds and metric definitions |
-| Evaluation job/run | Model version + split version + protocol + replicate | Unique queued work, Slurm ID, state, attempt and completion |
-| Metric result | Completed run + metric + slice | Numerator/denominator, unit, uncertainty and hardware context |
-| Training run (if used) | Run UUID + training configuration | Base model, train/validation data, checkpoint, hyperparameters |
+The maintained packages are `models`, `catalog`, `datasets`, `evaluation`,
+`orchestration` and `dashboard`. [The code map](../src/README.md) is the short
+entry point; source modules retain their detailed API documentation.
 
-Keep full weights, datasets and prediction files on durable HPC/artifact storage, with database references and checksums. Do not place them in Render's image or attempt to fit them into a small hosted PostgreSQL tier. A shared queue needs atomic claims, leases, deduplication and explicit retry state.
+| Boundary | Owner | Contract |
+| --- | --- | --- |
+| Database connections | `Database` in `src/db.py` | Resolve secrets lazily; infrastructure never imports Prefect; enforce read-only website transactions |
+| Dataset formats and source access | `DatasetRegistry`, `DatasetAdapter`, `DatasetSources` | Explicit schema/scorer/purpose agreement and pinned source access; unknown formats fail before GPU preparation |
+| Model inventory | `ModelCohort` | Exact manifest paths, optional ordered selection, unique keys/revisions, safe tokenizer paths and checksums |
+| Preparation artifacts | `SuiteWorkspace` | One immutable output tree, shared tokenizer verification and deterministic upload archive |
+| Returned results | `ResultCollector` | Verify every binding and case, dispatch legacy versions, preserve incomplete coverage and validate actual denominators |
+| CPU profiling | `ProfilePipeline` | Freeze → scan → validate → publish/verify → promote; preview and full scans share this lifecycle |
+| Website data | `DashboardRepository`, `SnapshotCache` | Compact read models and last-good evidence; controls do not run pipelines |
 
-## Hosting decision
+Pure normalization, scoring, statistics and analytical transforms remain
+functions. Object ownership is used for resources, policies and workflow
+lifecycles, rather than wrapping every function in an empty class.
 
-Use **Neon** by default because the course already uses it and this application needs hosted PostgreSQL. **Supabase** is a valid alternative when its additional storage/auth features are useful. Both can be accessed through SQLAlchemy/psycopg with the provider's TLS and connection settings; neither requires rewriting the relational model.
+Dataset evidence, readable labels and profile facts were consolidated into
+`dashboard/profiles.py`; publisher grouping/analysis lives in `collections.py`
+and its presentation in `collection_views.py`. The two content-profiling flow
+modules became `orchestration/profiles.py`. Seven unused root compatibility
+scripts and the two unused class-demo CSVs were removed. Canonical package CLIs
+remain documented in the root README.
 
-At the December 3, 2026 review, Neon advertises a free plan with **1 GB storage and 100 CU-hours per project**. Budget around metadata and aggregates and recheck limits before provisioning. [Neon pricing](https://neon.com/pricing)
+## Adding models and datasets
 
-Supabase advertises a **500 MB free database**; free projects may pause after low activity over a week. A weekly batch alone should not be assumed to prevent pausing. [Supabase pricing](https://supabase.com/pricing), [pausing policy](https://supabase.com/docs/guides/platform/free-project-pausing)
+Discovery stays weekly and generic. Evaluation remains a reviewed manual freeze
+and UVA submission, followed by the same verified database publication path.
 
-Use Render for the Dash web service. Free web services sleep after 15 idle minutes and lose local filesystem changes on restart/redeploy; free Render PostgreSQL expires after 30 days. Keep durable data in the external database/artifact store, and treat cold-start delay as a demo constraint. [Render free-service documentation](https://render.com/docs/free)
+1. Add approved, revision-pinned model manifests to `model_manifests` in an
+   evaluation configuration. An optional `model_keys` list selects/reorders a
+   cohort. `model_collection` is an optional check against an already completed
+   cohort; remove that check when deliberately admitting new reviewed models.
+   New models do not have to be previously scored. Keep the parent protocol and
+   tokenizer/runtime requirements explicit.
+2. Add dataset specifications with unique keys, pinned repositories/revisions,
+   reviewed `purpose` and `metric`, an `adapter`, and a `source` access descriptor.
+   `reviewed_bundle` sources reference reviewed bundle units;
+   `cached_huggingface` sources declare local pinned content, card and metadata
+   paths. These inputs are fetched/cached during source review, not by a GPU job.
+3. Reuse a registered adapter for repositories with the same reviewed schema.
+   A genuinely new format needs a reviewed `DatasetAdapter.normalize()`
+   implementation registered with `DatasetRegistry`; the preparation functions
+   accept that registry explicitly. New scoring semantics also require a
+   versioned scorer and reviewed task mapping. Discovery tags do not establish
+   task validity. Chat templates and immutable pins remain necessary input
+   specifications, not manually duplicated dataset submission templates.
+4. Set `examples_per_dataset` for a pilot and `chunk_size` for the full extension.
+   Full reuse requires a matching pilot source, model cohort and generation
+   protocol. A changed cohort needs a new shared pilot; old outcomes are not
+   silently assigned to new checkpoints. Bounded chunks, archive limits and
+   Slurm concurrency safeguards intentionally remain in force. Preparation checks
+   the model count against the return-member budget: oversized pilots fail early
+   with an allowable sample size; full chunks shrink to fit larger cohorts.
 
-## Scheduling and integration boundaries
+Use a new output directory for each freeze; existing frozen trees are never
+overwritten:
 
-Proposed weekly cron: Monday 07:17 UTC (`17 7 * * 1`). GitHub Actions can invoke a pipeline entry point or a Prefect flow. Choose one scheduler, and keep orchestration state outside a temporary runner. Scheduled runs may be delayed; show last-success timestamps in the dashboard. [GitHub schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+```bash
+# In the pinned CPU preparation environment, after source/model review:
+.venv-evaluation/bin/python -m src.evaluation.suite_prepare \
+  --config config/evaluation_suite.json --output data/processed/evaluation/new-cohort/pilot
+.venv-evaluation/bin/python -m src.evaluation.full_suite_prepare \
+  --config config/evaluation_full_suite.json --output data/processed/evaluation/new-cohort/full
 
-UVA GPU computation runs through Slurm. An approved worker or SSH bridge submits jobs and later collects results; unattended access, network reachability, credentials and MFA policies must be confirmed. Hosted CI must not assume it can authenticate to the cluster. Batch submission and collection should be separate stages so the web service and a GitHub runner do not wait through HPC queues.
+# On UVA, inside the corresponding new uploaded bundle after setup:
+bash scripts/hpc/submit_suite.sh DATASET_KEY --test-only
+bash scripts/hpc/submit_suite.sh DATASET_KEY
+# Full extension: one bounded resumable wave at a time.
+bash scripts/hpc/submit_full_suite.sh DATASET_KEY --limit-tasks 100
 
-Raw extraction should preserve each observation. Revision-pinned enrichment can reuse cached inputs. Transformation must be deterministic; loads must be transactional and replay-safe. Publish completed validated results, retain the last good dashboard data on failure, and expose stale/failed state.
+# Locally, after downloading stopped jobs' archives and checksums:
+.venv/bin/python -m src.evaluation.service \
+  --prepared data/processed/evaluation/new-cohort/pilot --returns PATH_TO_RETURNS
+# Feed each resulting bundle into the existing publication CLI/Prefect flow.
+.venv/bin/python -m src.evaluation.result_pipeline \
+  --target hosted --bundle PATH_TO_VALIDATED_BUNDLE
+```
 
-For reproducible profiling, use immutable dataset revisions or retain the retrieved files and hashes. Dataset Viewer endpoints are useful for split/schema/statistics discovery, but their availability is not universal and a live API response alone does not pin historical content. [Dataset Viewer API](https://huggingface.co/docs/dataset-viewer/quick_start), [statistics support](https://huggingface.co/docs/dataset-viewer/statistics)
+For a new full preparation, set its configuration's `pilot_prepared` to the new
+pilot output first. For full collection, additionally pass `--pilot-prepared`
+and `--pilot-returns` to the service. The transport root directory names retain
+their old spellings for compatibility; they no longer impose dataset/model counts.
+
+Generic full-file profiling now uses
+`python -m src.orchestration.profiles full`; bounded previews use `profiles preview`.
+The weekly workflow calls the same full-profile service. Publication precedes
+latest-complete pointer promotion, so failures preserve the last successful run.
+
+For new pinned Hugging Face sources, coverage reads the source identity from the
+verified collection and checks its revision-pinned URL prefix. Python repository
+name rules are unnecessary. The BFCL GitHub identity remains explicitly reviewed
+to avoid equating a mirror with the authoritative release. Dataset capabilities
+come from reviewed configuration or imported, protocol-verified measurements.
+
+## Version compatibility and validation
+
+New suites use v3 manifests with explicit dataset/model inventories. New result
+designs use their frozen category counts, rather than assuming ten models, five
+datasets or 500 cases. Legacy v1/v2 designs retain their original validation.
+`ResultCollector` dispatches old suites to the unchanged original collectors.
+Do not move or edit scoring-bound files or active experiment artifacts simply to
+tidy their paths; their content identities are part of the evidence contract.
+
+The expansion regression exercises 12 models and six synthetic sources through
+actual sealing, mock inference journals, strict scoring, idempotent SQL storage,
+dynamic Slurm array planning, coverage display and full/pilot reconciliation.
+It uses no live APIs, hosted writes, checkpoint weights or GPUs. The existing real
+10-model/2,000-case display snapshot is also checked unchanged. These checks do not
+replace a real UVA runtime gate for newly admitted architectures or checkpoints.
+
+The completed review passed **274 tests**, Ruff lint/format, Gunicorn configuration,
+31 HPC shell syntax checks and a web-only import check without pipeline libraries.
+No new schema, dependencies, hosted writes or deployment were required.
+
+Dependency upgrades remain deliberate: Dash's built-in DataTable is deprecated
+for a future major release. Its shared table boundary is isolated in dashboard
+components, while pinned dependencies continue to pass the current checks. A
+future Dash upgrade should replace that component and verify its filtering and
+selection contract. Broader aggregation still needs CPU/RAM sized for the number
+of returned cases; configurable inventories do not imply unlimited resources.

@@ -50,11 +50,11 @@ PATTERNS = [
 
 def select(config, limit=10, max_parameters=None):
     bounds = config["size_bounds"]
-    if not 1 <= limit <= min(10, bounds["max_models"]):
-        raise ValueError("Exploration limit must be 1..10")
+    if not 1 <= limit <= bounds["max_models"]:
+        raise ValueError("Exploration limit exceeds configured max_models")
     maximum = bounds["max_parameters"] if max_parameters is None else max_parameters
-    if not bounds["min_parameters"] <= maximum <= 8_000_000_000:
-        raise ValueError("Size cap must remain within the accepted 0.5–8B policy")
+    if not bounds["min_parameters"] <= maximum <= bounds["max_parameters"]:
+        raise ValueError("Size cap must remain within the configured parameter policy")
     selected, excluded, families, seen, seen_keys = [], [], Counter(), set(), set()
     for model in config["models"]:
         pair = (model["model_id"], model["revision"])

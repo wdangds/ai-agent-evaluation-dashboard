@@ -8,6 +8,7 @@ from pathlib import Path
 
 from src.evaluation.adapter import messages_for
 from src.evaluation.execution_bundle import (
+    COHORT_SCHEMA,
     EXTENSION_SCHEMA,
     digest,
     execution_models,
@@ -50,12 +51,17 @@ def tokenizer_inputs(root, directory, model):
     prompts = read_rows(directory / f"prompts-{model['key']}.jsonl")
     token_hashes = []
     for item, prompt in zip(items, prompts, strict=True):
-        text = tokenizer.apply_chat_template(
-            messages_for(item),
-            tokenize=False,
-            add_generation_prompt=True,
-            **model["template_kwargs"],
-        )
+        if model.get("render_clock"):
+            from src.evaluation.template_rendering import render_chat
+
+            text = render_chat(tokenizer, messages_for(item), model)
+        else:
+            text = tokenizer.apply_chat_template(
+                messages_for(item),
+                tokenize=False,
+                add_generation_prompt=True,
+                **model["template_kwargs"],
+            )
         ids = tokenizer(text, add_special_tokens=False)["input_ids"]
         if text != prompt["rendered_prompt"] or len(ids) != prompt["input_tokens"]:
             raise ValueError("Runtime prompt rendering/tokenization differs from the frozen input")
@@ -72,11 +78,18 @@ def validate_runtime(root, execution, manifest, directory, image):
     tokenization = {}
     for model in execution_models(execution, manifest, root):
         _, _, tokenization[model["key"]] = tokenizer_inputs(root, directory, model)
+        if (
+            model.get("tokenization_sha256")
+            and tokenization[model["key"]] != model["tokenization_sha256"]
+        ):
+            raise ValueError("Full-sample tokenization differs from cohort preparation")
     container_hash = sha256(image)
-    if execution["schema"] == EXTENSION_SCHEMA:
+    if execution["schema"] in {EXTENSION_SCHEMA, COHORT_SCHEMA}:
         extension = read_json(Path(root) / execution["extension_directory"] / "manifest.json")
         if container_hash != extension["protocol"]["expected_container_sha256"]:
-            raise ValueError("Hermes must use the container already validated for the parent run")
+            raise ValueError(
+                "An extension must use the container already validated for the parent run"
+            )
     return {
         "execution_id": execution["execution_id"],
         "container_sha256": container_hash,
@@ -136,6 +149,11 @@ class Backend:
         }
         if not any(name.endswith(".safetensors") for name in files):
             raise ValueError("No safetensors weights at the pinned revision")
+        if (
+            model.get("expected_weight_files_sha256")
+            and files != model["expected_weight_files_sha256"]
+        ):
+            raise ValueError("Weight inventory differs from the verified GPU exploration")
         # The snapshot cache directory is pinned by the Hub commit; no custom code or pickle.
         self.network = (
             AutoModelForCausalLM.from_pretrained(
