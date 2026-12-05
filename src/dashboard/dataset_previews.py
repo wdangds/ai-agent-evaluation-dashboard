@@ -52,6 +52,7 @@ def preview_details(row):
         return None
     metrics = preview.get("metrics")
     files = preview.get("files", [])
+    displayed_files = files[:50]
     full_mode = preview.get("coverage") in {
         "full_manifest_attempt",
         "all_rows_all_supported_manifest_files",
@@ -177,10 +178,16 @@ def preview_details(row):
                         number(f.get("file_rows_from_footer")),
                         REASONS.get(f.get("reason"), f.get("reason") or f["status"]),
                     ]
-                    for f in files
+                    for f in displayed_files
                 ],
             )
             if files
+            else None,
+            html.P(
+                f"Showing the first {len(displayed_files)} of {len(files)} file outcomes. Statistics above include every completed manifest file; full file evidence is retained in the pipeline report.",
+                className="footnote",
+            )
+            if len(files) > len(displayed_files)
             else None,
             html.P(
                 "Full coverage refers to all rows in the recorded supported-file manifest. Alternate exports and configurations can repeat examples; counts are physical records, not independent benchmark cases. Unsupported files and excluded metadata are listed in the sealed report. Full scanning does not verify answers, establish task relevance, or mark a model/dataset evaluated."
