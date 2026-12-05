@@ -13,7 +13,7 @@ from pathlib import Path, PurePosixPath
 from huggingface_hub import HfApi, RepoFile, hf_hub_url
 
 from src.config import PROJECT_ROOT
-from src.datasets.full_io import download, scan_file
+from src.datasets.full_io import DownloadGate, download, scan_file
 from src.datasets.full_metrics import FullMetrics
 from src.datasets.preview_io import Budget, PreviewLimit, file_extension
 from src.datasets.previews import source_rows, tokenizer_for_preview
@@ -86,7 +86,9 @@ def select_manifest(tree, policy):
     return sorted(selected, key=lambda f: f["path"]), sorted(excluded), sorted(unsupported)
 
 
-def full_dataset(row, policy, budget, *, tokenizer=None, api=None, run_deadline=None):
+def full_dataset(
+    row, policy, budget, *, tokenizer=None, api=None, run_deadline=None, workspace=None, gate=None
+):
     result = {
         **{k: row[k] for k in ("entry_id", "repository", "revision")},
         "status": "deferred",
@@ -102,7 +104,7 @@ def full_dataset(row, policy, budget, *, tokenizer=None, api=None, run_deadline=
             "GitHub source retains reviewed selected-file profiling; repository-wide passive manifest is unavailable."
         )
         return result
-    if row.get("gated") not in (False, None):
+    if row.get("access") == "gated" or row.get("gated") not in (False, None):
         result["reason"] = "Gated source; anonymous full scan unavailable."
         return result
     deadline = min(
@@ -155,9 +157,16 @@ def full_dataset(row, policy, budget, *, tokenizer=None, api=None, run_deadline=
             raise PreviewLimit("file_size_limit")
         with tempfile.TemporaryDirectory(prefix="dataset-full-") as temporary:
             directory = Path(temporary)
-            metrics = FullMetrics(directory / "counts.sqlite", policy, tokenizer)
+            state_directory = Path(workspace) if workspace else directory
+            state_directory.mkdir(parents=True, exist_ok=True)
+            metrics = FullMetrics(state_directory / "counts.sqlite", policy, tokenizer)
+            result["files"] = metrics.resume(result["manifest_sha256"])
+            completed = {f["path"] for f in result["files"]}
+            result["resumed_file_count"] = len(completed)
             try:
                 for file in manifest:
+                    if file["path"] in completed:
+                        continue
                     evidence = {
                         **file,
                         "url": hf_hub_url(
@@ -175,10 +184,18 @@ def full_dataset(row, policy, budget, *, tokenizer=None, api=None, run_deadline=
                     path = directory / "content"
                     try:
                         evidence.update(
-                            download(evidence["url"], file["size_bytes"], path, budget, deadline)
+                            download(
+                                evidence["url"],
+                                file["size_bytes"],
+                                path,
+                                budget,
+                                deadline,
+                                gate=gate,
+                            )
                         )
                         evidence.update(scan_file(path, file["path"], metrics, policy, deadline))
                         evidence["status"] = "scanned"
+                        metrics.checkpoint(result["manifest_sha256"], result["files"])
                     except Exception as error:
                         evidence.update(
                             status="incomplete",
@@ -186,6 +203,7 @@ def full_dataset(row, policy, budget, *, tokenizer=None, api=None, run_deadline=
                             if isinstance(error, PreviewLimit)
                             else type(error).__name__,
                         )
+                        metrics.rollback(result["manifest_sha256"])
                         raise
                     finally:
                         path.unlink(missing_ok=True)
@@ -233,6 +251,7 @@ def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, cached=None, use_tokens=
     signature = digest({"code": code_hash(), "policy": policy, "tokenizer": token_evidence})
     checkpoints = Path(output) / "checkpoints" / signature
     checkpoints.mkdir(parents=True, exist_ok=True)
+    workspaces = checkpoints / "incomplete"
     cache = (
         {r["entry_id"]: r for r in (cached or {}).get("records", [])}
         if (
@@ -242,11 +261,13 @@ def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, cached=None, use_tokens=
         )
         else {}
     )
-    budget, results = Budget(policy["max_bytes_per_run"]), []
+    budget, results, gate = Budget(policy["max_bytes_per_run"]), [], DownloadGate()
     deadline = time.monotonic() + policy["max_seconds_per_run"]
     with ThreadPoolExecutor(max_workers=policy["workers"]) as pool:
         futures = {}
-        for row in rows:
+        for row in sorted(
+            rows, key=lambda r: (r.get("profile_status") != "profiled", r["entry_id"])
+        ):
             checkpoint = checkpoints / (row["entry_id"] + ".json")
             old = cache.get(row["entry_id"])
             if checkpoint.exists():
@@ -268,6 +289,8 @@ def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, cached=None, use_tokens=
                         budget,
                         tokenizer=tokenizer,
                         run_deadline=deadline,
+                        workspace=workspaces / row["entry_id"],
+                        gate=gate,
                     )
                 ] = row
         for future in as_completed(futures):
@@ -279,6 +302,9 @@ def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, cached=None, use_tokens=
                     checkpoints / (value["entry_id"] + ".json"),
                     {"signature": signature, "record": value, "sha256": digest(value)},
                 )
+                import shutil
+
+                shutil.rmtree(workspaces / value["entry_id"], ignore_errors=True)
             print(
                 f"{value['repository']}@{value['revision'][:8]}: {value['status']} ({value.get('metrics', {}).get('rows_scanned', 0):,} rows)",
                 flush=True,

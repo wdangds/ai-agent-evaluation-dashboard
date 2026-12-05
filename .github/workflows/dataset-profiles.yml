@@ -175,6 +175,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dataset-full-profiles-${{ github.run_id }}
-          path: data/processed/dataset_full_profiles/
+          path: |
+            data/processed/dataset_full_profiles/
+            !data/processed/dataset_full_profiles/checkpoints/incomplete/**
           if-no-files-found: warn
           retention-days: 30

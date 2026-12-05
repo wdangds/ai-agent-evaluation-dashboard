@@ -5,6 +5,8 @@ import gzip
 import hashlib
 import io
 import json
+import re
+import threading
 import time
 
 import ijson
@@ -13,12 +15,45 @@ import requests
 from src.datasets.preview_io import PreviewLimit, file_extension
 
 
-def download(url, size, path, budget, deadline, *, get=requests.get):
+class DownloadGate:
+    """One shared resolver clock, including server-requested cooldowns."""
+
+    def __init__(self, per_minute=180, clock=time.monotonic, sleep=time.sleep):
+        self.interval, self.clock, self.sleep = 60 / per_minute, clock, sleep
+        self.next = 0
+        self.lock = threading.Lock()
+
+    def defer(self, seconds):
+        with self.lock:
+            self.next = max(self.next, self.clock() + seconds)
+
+    def wait(self, deadline):
+        while True:
+            with self.lock:
+                now = self.clock()
+                if now >= deadline:
+                    raise PreviewLimit("dataset_time_limit")
+                delay = self.next - now
+                if delay <= 0:
+                    self.next = now + self.interval
+                    return
+            self.sleep(min(delay, 1, deadline - now))
+
+
+def download(url, size, path, budget, deadline, *, get=requests.get, gate=None):
+    gate = gate or DownloadGate()
     budget.claim(size)
+    for attempt in range(5):
+        gate.wait(deadline)
+        response = get(url, headers={"Accept-Encoding": "identity"}, stream=True, timeout=(10, 60))
+        if response.status_code not in {429, 502, 503, 504} or attempt == 4:
+            break
+        cooldown = re.search(r"(?:^|;)t=(\d+)", response.headers.get("RateLimit", ""))
+        seconds = int(cooldown[1]) + 1 if cooldown else min(60, 5 * 2**attempt)
+        response.close()
+        gate.defer(seconds)
     checksum, received = hashlib.sha256(), 0
-    with get(
-        url, headers={"Accept-Encoding": "identity"}, stream=True, timeout=(10, 60)
-    ) as response:
+    with response:
         response.raise_for_status()
         with path.open("wb") as output:
             for chunk in response.iter_content(1024 * 1024):
@@ -56,6 +91,7 @@ def json_values(stream, policy):
     """Consume the entire JSON grammar; stream root arrays or all standard split arrays."""
     builder = None
     target = None
+    item_bytes = 0
     found = False
     root = None
     root_bytes = 0
@@ -73,6 +109,9 @@ def json_values(stream, policy):
                 raise PreviewLimit("record_size_limit")
             root.event(event, value)
         if builder is not None:
+            item_bytes += len(str(value).encode()) if value is not None else 4
+            if item_bytes > policy["max_record_bytes"]:
+                raise PreviewLimit("record_size_limit")
             builder.event(event, value)
             if prefix == target and event in {"end_map", "end_array"}:
                 yield builder.value
@@ -82,6 +121,7 @@ def json_values(stream, policy):
             found = True
             if event in {"start_map", "start_array"}:
                 builder, target = ijson.ObjectBuilder(), prefix
+                item_bytes = 0
                 builder.event(event, value)
             elif event not in {"end_map", "end_array", "map_key"}:
                 yield value

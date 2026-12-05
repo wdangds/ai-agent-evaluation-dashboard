@@ -13,9 +13,9 @@ import pytest
 
 from src.catalog.discovery import entry
 from src.datasets import full_profiles, preview_store
-from src.datasets.full_io import scan_file
+from src.datasets.full_io import DownloadGate, download, scan_file
 from src.datasets.full_metrics import FullMetrics, quantiles
-from src.datasets.preview_io import Budget
+from src.datasets.preview_io import Budget, PreviewLimit
 from src.datasets.preview_metrics import profile_rows
 from src.evaluation.execution_bundle import digest, sha256
 
@@ -106,7 +106,7 @@ def fake_source(monkeypatch, tmp_path, contents):
         list_repo_tree=lambda *a, **k: iter(files),
     )
 
-    def download(url, size, path, budget, deadline):
+    def download(url, size, path, budget, deadline, **kwargs):
         budget.claim(size)
         name = next(name for name in contents if url.endswith(name))
         path.write_bytes(contents[name])
@@ -148,7 +148,7 @@ def test_late_parse_findings_are_full_coverage_but_truncation_is_not(monkeypatch
     row, api = fake_source(monkeypatch, tmp_path, {"train.json": b'[{"query":"a"},'})
     result = full_profiles.full_dataset(row, policy(), Budget(10000), api=api)
     assert result["status"] == "error" and not result["complete_scan"]
-    assert result["metrics"]["rows_scanned"] == 1
+    assert result["metrics"]["rows_scanned"] == 0  # unfinished-file transaction rolled back
     assert not result["files"][0]["entire_file_scanned"]
 
 
@@ -237,3 +237,87 @@ def test_full_evidence_survives_later_sample_and_is_not_model_evaluation(monkeyp
     assert "1 parsed rows" in text and "1 parsed sample rows" not in text
     assert "No full-file measurements" not in text
     assert merged["dataset_records"][0]["evaluation_status"] == "not_evaluated"
+
+
+def test_interrupted_manifest_resumes_at_next_file_with_exact_cross_file_duplicates(
+    monkeypatch, tmp_path
+):
+    row, api = fake_source(
+        monkeypatch,
+        tmp_path,
+        {"shard0.jsonl": b'{"query":"same"}\n', "shard1.jsonl": b'{"query":"same"}\n'},
+    )
+    original, calls = full_profiles.download, []
+
+    def sometimes_fails(url, *args, **kwargs):
+        calls.append(url)
+        if len(calls) == 2:
+            raise PreviewLimit("dataset_time_limit")
+        return original(url, *args, **kwargs)
+
+    monkeypatch.setattr(full_profiles, "download", sometimes_fails)
+    options = {"api": api, "workspace": tmp_path / "resume"}
+    first = full_profiles.full_dataset(row, policy(), Budget(10000), **options)
+    assert not first["complete_scan"] and first["metrics"]["rows_scanned"] == 1
+    second = full_profiles.full_dataset(row, policy(), Budget(10000), **options)
+    assert second["complete_scan"] and second["resumed_file_count"] == 1
+    assert second["metrics"]["rows_scanned"] == 2
+    assert second["metrics"]["duplicate_record_rows"] == 1
+    assert (
+        len(calls) == 3 and calls[0].endswith("shard0.jsonl") and calls[-1].endswith("shard1.jsonl")
+    )
+
+
+def test_shared_resolver_pacing_and_429_backoff_before_retry(tmp_path):
+    now, calls = [0.0], []
+    gate = DownloadGate(
+        per_minute=180,
+        clock=lambda: now[0],
+        sleep=lambda seconds: now.__setitem__(0, now[0] + seconds),
+    )
+
+    class Response:
+        def __init__(self, status):
+            self.status_code = status
+            self.headers = {"RateLimit": '"resolvers";r=0;t=2'}
+
+        def close(self):
+            pass
+
+        def raise_for_status(self):
+            assert self.status_code == 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def iter_content(self, *args):
+            yield b"abc"
+
+    def get(*args, **kwargs):
+        calls.append(now[0])
+        return Response(429 if len(calls) == 1 else 200)
+
+    result = download(
+        "https://huggingface.co/file",
+        3,
+        tmp_path / "file",
+        Budget(3),
+        time.monotonic() + 60,
+        get=get,
+        gate=gate,
+    )
+    assert result["downloaded_bytes"] == 3 and calls == [0, 3]
+    with pytest.raises(PreviewLimit, match="run_byte_budget"):
+        download(
+            "https://huggingface.co/file",
+            3,
+            tmp_path / "file",
+            Budget(1),
+            time.monotonic() + 60,
+            get=get,
+            gate=gate,
+        )
+    assert len(calls) == 2

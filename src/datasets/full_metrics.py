@@ -36,7 +36,10 @@ class FullMetrics:
     def __init__(self, path, policy, tokenizer=None):
         self.db = sqlite3.connect(path)
         self.db.execute(
-            "CREATE TABLE seen (kind TEXT, hash TEXT, PRIMARY KEY(kind, hash)) WITHOUT ROWID"
+            "CREATE TABLE IF NOT EXISTS seen (kind TEXT, hash TEXT, PRIMARY KEY(kind, hash)) WITHOUT ROWID"
+        )
+        self.db.execute(
+            "CREATE TABLE IF NOT EXISTS checkpoint (id INTEGER PRIMARY KEY, payload TEXT)"
         )
         self.policy, self.tokenizer = policy, tokenizer
         self.rows = self.objects = self.errors = self.duplicates = self.input_duplicates = 0
@@ -79,8 +82,57 @@ class FullMetrics:
                 self.tokens[len(self.tokenizer.encode(text, add_special_tokens=False).ids)] += 1
             else:
                 self.skipped += 1
-        if self.rows % 1000 == 0:
-            self.db.commit()
+
+    def state(self):
+        return {
+            "rows": self.rows,
+            "objects": self.objects,
+            "errors": self.errors,
+            "duplicates": self.duplicates,
+            "input_duplicates": self.input_duplicates,
+            "recognized": self.recognized,
+            "chars": self.chars,
+            "tokens": self.tokens,
+            "columns": dict(self.columns),
+            "skipped": self.skipped,
+        }
+
+    def load_state(self, state):
+        for key in ("rows", "objects", "errors", "duplicates", "input_duplicates", "skipped"):
+            setattr(self, key, state.get(key, 0))
+        self.recognized = Counter(state.get("recognized", {}))
+        self.chars = Counter({int(k): v for k, v in state.get("chars", {}).items()})
+        self.tokens = Counter({int(k): v for k, v in state.get("tokens", {}).items()})
+        self.columns.clear()
+        for name, column in state.get("columns", {}).items():
+            self.columns[name] = {**column, "types": Counter(column["types"])}
+
+    def resume(self, manifest_sha256):
+        stored = self.db.execute("SELECT payload FROM checkpoint WHERE id = 1").fetchone()
+        if stored:
+            payload = json.loads(stored[0])
+            if payload["manifest_sha256"] != manifest_sha256:
+                raise ValueError("Checkpoint manifest differs from pinned source")
+            self.load_state(payload["state"])
+            return payload["files"]
+        return []
+
+    def checkpoint(self, manifest_sha256, files):
+        # Hash inserts, aggregate state and completed-file evidence commit atomically.
+        self.db.execute(
+            "INSERT OR REPLACE INTO checkpoint VALUES (1, ?)",
+            (
+                json.dumps(
+                    {"manifest_sha256": manifest_sha256, "files": files, "state": self.state()}
+                ),
+            ),
+        )
+        self.db.commit()
+
+    def rollback(self, manifest_sha256):
+        self.db.rollback()
+        self.load_state({})
+        self.resume(manifest_sha256)
 
     def result(self):
         return {
