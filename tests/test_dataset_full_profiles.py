@@ -165,6 +165,14 @@ def test_sealed_checkpoint_reuse_and_storage_rejects_partial_coverage(monkeypatc
     path = full_profiles.run(snapshot, output=tmp_path / "runs", use_tokens=False)
     report = json.loads(path.read_text())
     preview_store.validate(report)
+    import csv
+
+    from src.datasets.preview_reporting import write_reports
+
+    write_reports(report, path.parent)
+    with (path.parent / "summary.csv").open() as stream:
+        exported = next(csv.DictReader(stream))
+    assert exported["rows_scanned"] == "1" and exported["parse_errors"] == "0"
     again = json.loads(
         full_profiles.run(snapshot, output=tmp_path / "runs", use_tokens=False).read_text()
     )

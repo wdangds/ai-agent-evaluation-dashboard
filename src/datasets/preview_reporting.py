@@ -13,6 +13,7 @@ def write_reports(report, directory):
         "rows_scanned",
         "sample_rows",
         "object_rows",
+        "parse_errors",
         "parse_errors_in_prefix",
         "duplicate_record_rows",
         "recognized_input_rows",
@@ -67,7 +68,9 @@ def write_reports(report, directory):
     lines.extend(
         [
             "",
-            "See summary.csv for machine-readable aggregates and report.json for source links, per-file outcomes, byte-range hashes, denominators, policy and tokenizer bindings. No row examples are exported.",
+            "See summary.csv for machine-readable aggregates and report.json for source links, per-file outcomes, whole-file hashes, manifest coverage, denominators, policy and tokenizer bindings. No row examples are exported."
+            if report["policy"].get("profiling_mode") == "full"
+            else "See summary.csv for machine-readable aggregates and report.json for source links, per-file outcomes, byte-range hashes, denominators, policy and tokenizer bindings. No row examples are exported.",
         ]
     )
     (directory / "report.md").write_text("\n".join(lines) + "\n")
