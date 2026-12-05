@@ -18,6 +18,7 @@ from src.dashboard.data import (
     load_snapshot,
 )
 from src.dashboard.dataset_evidence import explorer_units, profile_name
+from src.dashboard.dataset_groups import selection_ids
 from src.dashboard.datasets import catalog_data, catalog_layout, dataset_profile, merge_snapshot
 from src.dashboard.performance import layout as performance_layout
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
@@ -148,7 +149,7 @@ def layout():
                                 [
                                     dropdown(
                                         "dataset-filter",
-                                        "Dataset version",
+                                        "Dataset collection / version",
                                         [{"label": "Reviewed profiling bundle", "value": "all"}],
                                         "all",
                                     ),
@@ -402,6 +403,7 @@ def comparison_csv(units):
         "measurement_scope",
         "profile_kind",
         "duplicate_input_denominator",
+        "member_repository",
     ]
     writer = csv.DictWriter(output, fieldnames=columns)
     writer.writeheader()
@@ -418,6 +420,8 @@ def comparison_csv(units):
             .get("p95"),
             revision=unit["spec"].get("revision"),
             profile_id=unit["profile_id"],
+            member_repository=unit.get("member_repository")
+            or (unit.get("discovery_row") or {}).get("repository"),
             reference_kind=unit["spec"].get("reference_kind"),
             measurement_scope=unit.get("coverage"),
             profile_kind="generic_discovery" if "discovery_row" in unit else "reviewed_file",
@@ -564,7 +568,7 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
         keys = {unit["unit_key"] for unit in units}
         choice = selected if selected in keys else units[0]["unit_key"] if units else None
         files = len(units)
-        datasets = len({unit["canonical_id"] for unit in units})
+        datasets = len({unit.get("member_repository", unit["canonical_id"]) for unit in units})
         scope = "discovery" if any("discovery_row" in u for u in units) else "file"
         count = f"{files} {scope} {'profile' if files == 1 else 'profiles'} · {datasets} {'dataset' if datasets == 1 else 'datasets'} in this view"
         return (
@@ -584,7 +588,7 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
     )
     def select_dataset(cell, snapshot):
         selected = (cell or {}).get("row_id")
-        if selected not in {r["entry_id"] for r in (snapshot or {}).get("dataset_records", [])}:
+        if selected not in selection_ids(snapshot or {}):
             raise PreventUpdate
         return selected
 
@@ -598,8 +602,7 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
         snapshot = snapshot or {}
         return dataset_profile(snapshot, selected), {
             "display": "block"
-            if selected == "all"
-            or any(r["entry_id"] == selected for r in snapshot.get("dataset_records", []))
+            if selected == "all" or selected in selection_ids(snapshot)
             else "none"
         }
 

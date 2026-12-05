@@ -1,6 +1,7 @@
 """View-only adapters for the shared explorer; stored validation evidence stays intact."""
 
 from src.dashboard.data import filtered_units
+from src.dashboard.dataset_groups import find_collection, representatives
 
 FULL_COVERAGE = {"full_manifest_attempt", "all_rows_all_supported_manifest_files"}
 
@@ -53,6 +54,27 @@ def discovery_profile(row):
 
 def explorer_units(snapshot, dataset="all", purpose="all", status="all", sort="dataset"):
     """All view retains reviewed files; a discovered version gets its own scoped profile."""
+    group = find_collection(snapshot, dataset)
+    if group is not None:
+        units = []
+        for row in representatives(group):
+            for unit in explorer_units(snapshot, row["entry_id"], purpose, status):
+                units.append(
+                    {
+                        **unit,
+                        "member_repository": row["repository"],
+                        "member_revision": row["revision"],
+                    }
+                )
+        metric = {"rows": "rows_seen", "duplicates": "duplicate_initial_input_rows"}.get(sort)
+        return sorted(
+            units,
+            key=lambda u: (
+                -(u["metrics"].get(metric) or 0) if metric else 0,
+                profile_name(u).casefold(),
+                u["unit_key"],
+            ),
+        )
     reviewed = filtered_units(snapshot, dataset)
     if reviewed or dataset == "all":
         return filtered_units(snapshot, dataset, purpose, status, sort)
