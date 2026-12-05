@@ -8,6 +8,7 @@ from html import escape
 import plotly.graph_objects as go
 from dash import Input, Output, State, dcc, html
 
+from src.dashboard.names import ExperimentNames, names_for
 from src.dashboard.views import empty_state, section_header, source_link, table
 from src.evaluation.execution_bundle import digest
 from src.evaluation.score_results import wilson
@@ -25,10 +26,6 @@ CALL_CATEGORIES = ("simple_python", "multiple", "parallel")
 
 def artifact_id(kind, repository, revision):
     return digest({"kind": kind, "repository": repository, "revision": revision})
-
-
-def artifact_label(repository, revision):
-    return f"{repository} · {revision[:12]}"
 
 
 def measurement_rows(snapshot, task="overall", protocol="all"):
@@ -133,7 +130,7 @@ def base_figure(x_title, *, matrix=False):
         hovermode="closest",
         clickmode="event+select",
         xaxis_title=x_title,
-        yaxis_title="Model version" if matrix else "Task accuracy (%)",
+        yaxis_title="Model" if matrix else "Task accuracy (%)",
         meta={"visible_measurements": []},
     )
     if not matrix:
@@ -175,19 +172,17 @@ def options_for(snapshot, kind):
             r["revision"],
         )
     )
+    names = names_for(snapshot)
     return [
-        {"label": f"{r['repository']} · {r['revision'][:12]}", "value": r["entry_id"]}
+        {"label": names.artifact(kind, r["repository"], r["revision"]), "value": r["entry_id"]}
         for r in records
     ]
 
 
 def scatter_figure(snapshot, kind, selected, task="overall", protocol="all"):
     counterpart = "dataset" if kind == "model" else "model"
-    figure = base_figure(
-        f"{counterpart.capitalize()} version / frozen sample"
-        if kind == "model"
-        else "Model version"
-    )
+    names, experiments = names_for(snapshot), ExperimentNames(snapshot.get("coverage", []))
+    figure = base_figure(counterpart.capitalize())
     rows = [
         r for r in measurement_rows(snapshot, task, protocol) if r[f"{kind}_artifact"] == selected
     ]
@@ -205,8 +200,10 @@ def scatter_figure(snapshot, kind, selected, task="overall", protocol="all"):
         traces[row["sample_id"]].append(row)
     for index, group in enumerate(traces.values()):
         labels = [
-            escape(artifact_label(r[f"{counterpart}_id"], r[f"{counterpart}_revision"]))
-            + f"<br>sample {r['freeze_id'][:8]} · protocol {r['protocol_id'][:8]}"
+            escape(
+                names.artifact(counterpart, r[f"{counterpart}_id"], r[f"{counterpart}_revision"])
+                + experiments.suffix(r)
+            )
             for r in group
         ]
         figure.add_trace(
@@ -222,7 +219,7 @@ def scatter_figure(snapshot, kind, selected, task="overall", protocol="all"):
                 customdata=[[r["point_id"], task] for r in group],
                 text=[
                     escape(
-                        f"{r['model_id']} on {r['dataset_id']} — {r['passed']}/{r['total']}\nSample {r['freeze_id'][:12]} · protocol {r['protocol_id'][:12]}"
+                        f"{names.artifact('model', r['model_id'], r['model_revision'])} on {names.artifact('dataset', r['dataset_id'], r['dataset_revision'])}{experiments.suffix(r)} — {r['passed']}/{r['total']}"
                     )
                     for r in group
                 ],
@@ -262,7 +259,8 @@ def rank_rows(rows):
 
 
 def matrix_figure(snapshot, model_keys, dataset_keys, task="overall", protocol="all"):
-    figure = base_figure("Dataset version / frozen sample", matrix=True)
+    figure = base_figure("Dataset", matrix=True)
+    names, experiments = names_for(snapshot), ExperimentNames(snapshot.get("coverage", []))
     model_keys, dataset_keys = (model_keys or [])[:12], (dataset_keys or [])[:8]
     records = {r["entry_id"]: r for r in snapshot.get("records", [])}
     rows = [
@@ -276,7 +274,11 @@ def matrix_figure(snapshot, model_keys, dataset_keys, task="overall", protocol="
             (model_keys, figure.update_yaxes),
         ):
             labels = [
-                escape(artifact_label(records[k]["repository"], records[k]["revision"]))
+                escape(
+                    names.artifact(
+                        records[k]["kind"], records[k]["repository"], records[k]["revision"]
+                    )
+                )
                 for k in keys
                 if k in records
             ]
@@ -303,15 +305,17 @@ def matrix_figure(snapshot, model_keys, dataset_keys, task="overall", protocol="
     examples = {r["sample_id"]: r for r in rows}
     cells = {(r["model_artifact"], r["sample_id"]): r for r in rows}
     x = [
-        escape(artifact_label(examples[s]["dataset_id"], examples[s]["dataset_revision"]))
-        + f"<br>sample {examples[s]['freeze_id'][:8]} · protocol {examples[s]['protocol_id'][:8]}"
+        escape(
+            names.artifact("dataset", examples[s]["dataset_id"], examples[s]["dataset_revision"])
+            + experiments.suffix(examples[s])
+        )
         if s in examples
-        else escape(artifact_label(records[s]["repository"], records[s]["revision"]))
+        else escape(names.artifact("dataset", records[s]["repository"], records[s]["revision"]))
         + "<br>Awaiting scored sample"
         for s in samples
     ]
     y = [
-        escape(artifact_label(records[k]["repository"], records[k]["revision"]))
+        escape(names.artifact("model", records[k]["repository"], records[k]["revision"]))
         for k in visible_models
     ]
     z, custom, text = [], [], []
@@ -352,6 +356,7 @@ def matrix_figure(snapshot, model_keys, dataset_keys, task="overall", protocol="
 
 
 def ranking_table(snapshot, model_keys, dataset_keys, task, protocol):
+    names, experiments = names_for(snapshot), ExperimentNames(snapshot.get("coverage", []))
     rows = [
         r
         for r in measurement_rows(snapshot, task, protocol)
@@ -365,18 +370,19 @@ def ranking_table(snapshot, model_keys, dataset_keys, task, protocol):
         )
     return table(
         [
-            "Dataset / sample / protocol",
+            "Dataset / evaluation",
             "Rank",
-            "Model version",
+            "Model",
             "Task accuracy",
             "Passed / cases",
             "95% Wilson interval",
         ],
         [
             [
-                f"{artifact_label(r['dataset_id'], r['dataset_revision'])} / {r['freeze_id'][:8]} / {r['protocol_id'][:8]}",
+                names.artifact("dataset", r["dataset_id"], r["dataset_revision"])
+                + experiments.suffix(r),
                 f"{r['rank']} of {r['peers']}",
-                artifact_label(r["model_id"], r["model_revision"]),
+                names.artifact("model", r["model_id"], r["model_revision"]),
                 f"{r['score']:.1%}",
                 f"{r['passed']} / {r['total']}",
                 f"{r['interval'][0]:.1%}–{r['interval'][1]:.1%}",
@@ -592,8 +598,8 @@ def register_callbacks(app):
         )
         protocols = {r["protocol_id"]: r["scorer_id"] for r in measurement_rows(snapshot)}
         protocol_options = [{"label": "All protocols · separate experiments", "value": "all"}] + [
-            {"label": f"{scorer} · {key[:12]}", "value": key}
-            for key, scorer in sorted(protocols.items())
+            {"label": f"{scorer} · protocol {index + 1}", "value": key}
+            for index, (key, scorer) in enumerate(sorted(protocols.items()))
         ]
 
         def choose(options, current):

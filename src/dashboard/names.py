@@ -1,0 +1,70 @@
+"""Readable display names, independent of immutable artifact and experiment identities."""
+
+from collections import defaultdict
+
+
+class DisplayNames:
+    def __init__(self, records):
+        records = list(records)
+        versions, owners = defaultdict(set), defaultdict(set)
+        for row in records:
+            kind, repo = row["kind"], row["repository"]
+            versions[(kind, repo)].add(row["revision"])
+            owners[(kind, self.base(row))].add(repo)
+        self.labels = {}
+        for row in records:
+            kind, repo, revision = row["kind"], row["repository"], row["revision"]
+            name = self.base(row)
+            if len(owners[(kind, name)]) > 1:
+                name += " · " + repo
+            revisions = sorted(versions[(kind, repo)])
+            if len(revisions) > 1:
+                name += f" · snapshot {revisions.index(revision) + 1}"
+            self.labels[(kind, repo, revision)] = name
+
+    @staticmethod
+    def base(row):
+        return row.get("title_reported") or row["repository"].rsplit("/", 1)[-1]
+
+    def artifact(self, kind, repository, revision):
+        return self.labels.get((kind, repository, revision), repository.rsplit("/", 1)[-1])
+
+
+def names_for(snapshot):
+    records = {
+        (r["kind"], r["repository"], r["revision"]): r
+        for r in snapshot.get("records", []) + snapshot.get("dataset_records", [])
+    }
+    # Reviewed file snapshots use a coverage summary object, not scored edges.
+    edges = [
+        edge
+        for key in ("coverage", "dataset_coverage")
+        for edge in (snapshot.get(key) if isinstance(snapshot.get(key), list) else [])
+    ]
+    for edge in edges:
+        for kind in ("model", "dataset"):
+            repository, revision = edge[f"{kind}_id"], edge[f"{kind}_revision"]
+            records.setdefault(
+                (kind, repository, revision),
+                {"kind": kind, "repository": repository, "revision": revision},
+            )
+    return DisplayNames(records.values())
+
+
+class ExperimentNames:
+    def __init__(self, edges):
+        experiments = defaultdict(set)
+        for row in edges:
+            experiments[(row["dataset_id"], row["dataset_revision"])].add(
+                (row["freeze_id"], row["protocol_id"])
+            )
+        self.experiments = {key: sorted(values) for key, values in experiments.items()}
+
+    def suffix(self, row):
+        experiments = self.experiments.get((row["dataset_id"], row["dataset_revision"]), [])
+        key = (row["freeze_id"], row["protocol_id"])
+        return (
+            f" · evaluation {experiments.index(key) + 1}"
+            if len(experiments) > 1 and key in experiments
+            else ""
+        )
