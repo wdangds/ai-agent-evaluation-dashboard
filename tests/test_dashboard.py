@@ -142,6 +142,8 @@ def post_callback(app, output_id, values, states=()):
         if any(part["id"] == output_id for part in config["inputs"])
     )
     outputs = config["output"]
+    if not states:
+        states = [None] * len(config["state"])
     outputs = [o.to_dict() for o in outputs] if isinstance(outputs, list) else outputs.to_dict()
     response = app.server.test_client().post(
         "/_dash-update-component",

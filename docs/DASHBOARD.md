@@ -54,11 +54,11 @@ The profile shows measured rows and selected files only when source identity **a
 
 ## Refresh and failure behavior
 
-The browser re-queries PostgreSQL every 60 seconds and when **Refresh data** is selected. This does not download, profile, train or evaluate anything. The weekly pipeline must write new completed runs to the same database before they can appear.
+Browsers check the shared server snapshot every 15 minutes. **Refresh data** checks the same cache and does not bypass it. Once per hour per web worker, small publication-ID queries check for changes; only changed IDs trigger compact display reads. Unchanged browser stores are not retransmitted. The weekly pipeline must publish new completed runs before they appear. This does not download, profile, train or evaluate anything. See [DASHBOARD_EGRESS.md](DASHBOARD_EGRESS.md) for the measured transfer problem and fix.
 
 Queries choose the newest `completed` or `completed_with_findings` run by the pipeline's UTC run ID and join only its profile links. A newer failed attempt remains visible in recent history; it does not replace the complete bundle. Missing links fail visibly instead of silently displaying partial measurements. The freshness label measures the profile run's age; source metadata fetch dates and offline replay are shown separately.
 
-Database imports are lazy, and PostgreSQL connections set read-only transactions, an eight-second connection timeout and an eight-second statement timeout. Queries perform no DDL or ingestion. Driver errors, credentials and private artifact paths are not exposed in browser payloads. An empty initialized database and an unavailable/uninitialized database have distinct messages. A failed refresh shows the connection state; it does not silently substitute local sample data.
+Database imports are lazy, and PostgreSQL connections set read-only transactions, an eight-second connection timeout and an eight-second statement timeout. Queries perform no DDL or ingestion. Driver errors, credentials and private artifact paths are not exposed in browser payloads. An empty initialized database and an unavailable/uninitialized database have distinct messages. A failed refresh retains the last successful real evidence and labels its retrieval time and unavailable live update. A reviewed, real public display snapshot ships as a startup fallback when the hosted database cannot be read. Synthetic fixtures never substitute for published evidence.
 
 ## Render deployment
 

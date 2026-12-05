@@ -53,6 +53,7 @@ def preview_details(row):
     metrics = preview.get("metrics")
     files = preview.get("files", [])
     displayed_files = files[:50]
+    file_count = preview.get("file_outcome_count", len(files))
     full_mode = preview.get("coverage") in {
         "full_manifest_attempt",
         "all_rows_all_supported_manifest_files",
@@ -69,9 +70,9 @@ def preview_details(row):
             html.P(PREVIEW_LABELS.get(preview["status"], preview["status"])),
             html.P(REASONS.get(preview.get("reason"), preview.get("reason"))),
             html.P(
-                f"{sum(f.get('entire_file_scanned') is True for f in files)} / {preview.get('manifest_file_count', 0)} manifest files scanned to the end. "
-                f"{len(preview.get('excluded_files', []))} metadata/result files excluded; "
-                f"{len(preview.get('unsupported_files', []))} unsupported files remain outside this scope. "
+                f"{preview.get('scanned_file_count', sum(f.get('entire_file_scanned') is True for f in files))} / {preview.get('manifest_file_count', 0)} manifest files scanned to the end. "
+                f"{preview.get('excluded_file_count', len(preview.get('excluded_files', [])))} metadata/result files excluded; "
+                f"{preview.get('unsupported_file_count', len(preview.get('unsupported_files', [])))} unsupported files remain outside this scope. "
                 + (
                     "All rows in the supported-file manifest were processed."
                     if complete
@@ -81,7 +82,8 @@ def preview_details(row):
             if full_mode
             else None,
             html.P(
-                "Profile evidence updated: " + date_text(row.get("preview_observed_at")),
+                "Profile evidence updated: "
+                + date_text(preview.get("evidence_observed_at", row.get("preview_observed_at"))),
                 className="muted",
             ),
             html.P(
@@ -161,7 +163,7 @@ def preview_details(row):
             else html.P(
                 "Row-level missingness, repetition and text-length statistics are unavailable for this preview. Available file metadata is shown below."
             ),
-            html.P("Columns read from file metadata: " + ", ".join(metadata_columns))
+            html.P("Columns read from displayed file metadata: " + ", ".join(metadata_columns))
             if metadata_columns
             else None,
             table(
@@ -184,10 +186,10 @@ def preview_details(row):
             if files
             else None,
             html.P(
-                f"Showing the first {len(displayed_files)} of {len(files)} file outcomes. Statistics above include every completed manifest file; full file evidence is retained in the pipeline report.",
+                f"Showing the first {len(displayed_files)} of {file_count} file outcomes. Statistics above include every completed manifest file; full file evidence is retained in the pipeline report.",
                 className="footnote",
             )
-            if len(files) > len(displayed_files)
+            if file_count > len(displayed_files)
             else None,
             html.P(
                 "Full coverage refers to all rows in the recorded supported-file manifest. Alternate exports and configurations can repeat examples; counts are physical records, not independent benchmark cases. Unsupported files and excluded metadata are listed in the sealed report. Full scanning does not verify answers, establish task relevance, or mark a model/dataset evaluated."

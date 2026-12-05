@@ -6,12 +6,14 @@ import io
 import os
 from pathlib import Path
 
-from dash import Dash, Input, Output, State, dcc, html
+from dash import Dash, Input, Output, State, dcc, html, no_update
 from dash.exceptions import PreventUpdate
 
+from src.dashboard.cache import SnapshotCache
 from src.dashboard.catalog import catalog_overview
 from src.dashboard.data import (
     NAMES,
+    dashboard_engine,
     filtered_units,
     load_catalog_snapshot,
     load_model_snapshot,
@@ -20,6 +22,7 @@ from src.dashboard.data import (
 from src.dashboard.datasets import catalog_data, catalog_layout, dataset_profile, merge_snapshot
 from src.dashboard.performance import layout as performance_layout
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
+from src.dashboard.repository import read_version
 from src.dashboard.views import (
     comparison_figure,
     comparison_table,
@@ -47,8 +50,9 @@ def layout():
             dcc.Store(id="snapshot"),
             dcc.Store(id="model-snapshot"),
             dcc.Store(id="catalog-snapshot"),
+            dcc.Store(id="delivery-version"),
             dcc.Store(id="dataset-profile-focus"),
-            dcc.Interval(id="poll", interval=60_000, n_intervals=0),
+            dcc.Interval(id="poll", interval=900_000, n_intervals=0),
             dcc.Download(id="csv-download"),
             html.Header(
                 html.Div(
@@ -91,6 +95,7 @@ def layout():
                         ],
                         className="hero",
                     ),
+                    html.P(id="data-status", className="muted", role="status"),
                     dcc.Loading(html.Div(id="overview"), type="circle", delay_show=350),
                     dcc.Tabs(
                         id="view",
@@ -399,6 +404,36 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
     app.title = "Agent Atlas · Dataset Explorer"
     app.layout = layout
     register_performance_callbacks(app)
+
+    def read_data():
+        snapshot = load_snapshot(engine, local_compose=local_compose, hosted=hosted)
+        catalog = load_catalog_snapshot(engine, local_compose=local_compose, hosted=hosted)
+        return {
+            "snapshot": snapshot,
+            "models": load_model_snapshot(
+                engine,
+                local_compose=local_compose,
+                hosted=hosted,
+                evidence=catalog.get("coverage")
+                if catalog.get("evaluation_evidence_state") == "ready"
+                else None,
+            ),
+            "catalog": catalog,
+        }
+
+    cache = SnapshotCache(
+        read_data,
+        version_loader=lambda: read_version(
+            engine if engine is not None else dashboard_engine(local_compose, hosted)
+        ),
+        ttl=int(os.getenv("DASHBOARD_CACHE_SECONDS", "3600")),
+        path=os.getenv("DASHBOARD_CACHE_PATH", ".cache/dashboard/snapshot.json")
+        if hosted and engine is None
+        else None,
+        seed=Path(__file__).parents[1] / "data/sample/dashboard_snapshot.json.gz"
+        if hosted and engine is None
+        else None,
+    )
     app.clientside_callback(
         """function(content, selected, previous) {
             if (selected && selected !== 'all' && selected !== previous) {
@@ -420,16 +455,23 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
         Output("snapshot", "data"),
         Output("model-snapshot", "data"),
         Output("catalog-snapshot", "data"),
+        Output("data-status", "children"),
+        Output("delivery-version", "data"),
         Input("poll", "n_intervals"),
         Input("refresh", "n_clicks"),
+        State("delivery-version", "data"),
     )
-    def refresh(_poll, _clicks):
-        snapshot = load_snapshot(engine, local_compose=local_compose, hosted=hosted)
-        catalog = load_catalog_snapshot(engine, local_compose=local_compose, hosted=hosted)
+    def refresh(_poll, _clicks, seen_version):
+        values, status = cache.get()
+        if seen_version == status["revision"]:
+            return no_update, no_update, no_update, status["message"], no_update
+        snapshot, catalog = values["snapshot"], values["catalog"]
         return (
             merge_snapshot(snapshot, catalog),
-            load_model_snapshot(engine, local_compose=local_compose, hosted=hosted),
+            values["models"],
             catalog,
+            status["message"],
+            status["revision"],
         )
 
     @app.callback(
@@ -567,7 +609,7 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
 
     @app.server.get("/healthz")
     def health():
-        return {"status": "ok"}
+        return {"status": "ok", "display_cache": "v1", "commit": os.getenv("RENDER_GIT_COMMIT")}
 
     return app
 
