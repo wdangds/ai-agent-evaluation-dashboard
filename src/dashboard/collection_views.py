@@ -2,9 +2,9 @@
 
 from dash import html
 
-from src.catalog.dataset_metadata import CAPABILITY_DEFINITIONS
+from src.catalog.dataset_metadata import dataset_taxonomy
 from src.catalog.reviews import DECISIONS
-from src.dashboard.capabilities import dataset_task_mapping
+from src.dashboard.capabilities import dataset_category_mapping
 from src.dashboard.catalog import STATUS
 from src.dashboard.collections import analyze_collection, evidence_rank
 from src.dashboard.components import stat_strip
@@ -35,10 +35,10 @@ def collection_profile(snapshot, group):
         decision = (row.get("documentation_review") or {}).get("decision")
         label = DECISIONS.get(decision, "Awaiting review")
         review_counts[label] = review_counts.get(label, 0) + 1
-        mapping = dataset_task_mapping(row)
+        mapping = dataset_category_mapping(row)
         state = mapping["status"].replace("_", " ")
         mapping_counts[state] = mapping_counts.get(state, 0) + 1
-        for key in mapping["capabilities"]:
+        for key in mapping["categories"]:
             capability_counts[key] = capability_counts.get(key, 0) + 1
     members = sorted(
         group["members"],
@@ -85,7 +85,7 @@ def collection_profile(snapshot, group):
                     [
                         "Capabilities across members",
                         "; ".join(
-                            f"{CAPABILITY_DEFINITIONS[key]['label']}: {count}"
+                            f"{dataset_taxonomy().categories[key]['label']}: {count}"
                             for key, count in capability_counts.items()
                         )
                         or "None established",
