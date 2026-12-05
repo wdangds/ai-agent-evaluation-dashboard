@@ -65,6 +65,25 @@ card remains explicitly deferred. New discoveries and revisions await review;
 weekly ingestion never promotes them automatically. Review joins do not alter
 stored statistics, adapters, frozen HPC jobs, gold references or scored coverage.
 
+Every recorded version also has an explicit capability disposition in its review:
+167 are mapped from documentation or recorded-task evidence, 58 are not applicable,
+and 86 await sufficient task documentation. These fill the existing Capabilities
+column, profile information and publisher aggregate fields. No new tab or section
+is added. Each mapping includes its rationale and distinguishes documented tasks,
+recorded experiments, synthetic fixtures and publisher-only descriptions. New
+revisions and mirrors never inherit these mappings. Keyword matches, storage
+formats and parent names do not establish specific task modes.
+
+The shared content vocabulary in `src/catalog/dataset_metadata.py` covers the five
+existing scored capabilities plus general function calling, routing, multi-turn
+tool use, clarification, agent workflows, coding, retrieval, security, structured
+output and planning. Routing alone does not imply argument correctness; sequential
+calls do not imply parallel calls. A subset receives only its documented modes.
+The profile's measured-capability field uses exact repository/revision scored
+evidence, independent of these descriptive labels. Performance rankings retain
+their existing five scorer-bound capabilities and require imported scored results;
+descriptive mappings cannot add scores or mark any dataset/model evaluated.
+
 ## Status rules
 
 | Dashboard field | Rule |

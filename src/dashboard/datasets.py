@@ -7,7 +7,12 @@ from dash import html
 from src.catalog.discovery import curated_entries
 from src.catalog.reviews import DECISIONS, dataset_reviews
 from src.catalog.reviews import PURPOSES as REVIEW_PURPOSES
-from src.dashboard.capabilities import CAPABILITIES, dataset_capabilities
+from src.dashboard.capabilities import (
+    CAPABILITIES,
+    dataset_capabilities,
+    dataset_capability_text,
+    dataset_task_mapping,
+)
 from src.dashboard.catalog import STATUS
 from src.dashboard.collection_views import collection_profile
 from src.dashboard.collections import find_collection, publisher_collections, representatives
@@ -219,13 +224,7 @@ def catalog_data(snapshot):
                     and row["source_url"].startswith("https://")
                     else "N/A",
                     "structure": row["structure_status"],
-                    "capabilities": ", ".join(
-                        CAPABILITIES[c]["label"]
-                        for c in dataset_capabilities(
-                            row["repository"], measurements=row.get("coverage", [])
-                        )
-                    )
-                    or "Not mapped",
+                    "capabilities": dataset_capability_text(row),
                     "rows": sum(observed)
                     if observed and all(n is not None for n in observed)
                     else None,
@@ -324,18 +323,7 @@ def dataset_profile(snapshot, selected):
                     REVIEW_PURPOSES.get(review.get("decision"), "Unreviewed"),
                 )
             ),
-            html.P(
-                "Capabilities: "
-                + (
-                    ", ".join(
-                        CAPABILITIES[c]["label"]
-                        for c in dataset_capabilities(
-                            row["repository"], measurements=row.get("coverage", [])
-                        )
-                    )
-                    or "Not mapped"
-                )
-            ),
+            html.P("Capabilities: " + dataset_capability_text(row)),
             html.Div(
                 [
                     html.Div(
@@ -375,6 +363,19 @@ def dataset_profile(snapshot, selected):
                                         date_text(row.get("source_modified_at")),
                                     ],
                                     *review_fields(review),
+                                    ["Capability mapping", dataset_task_mapping(row)["rationale"]],
+                                    [
+                                        "Measured capabilities",
+                                        ", ".join(
+                                            CAPABILITIES[key]["label"]
+                                            for key in dataset_capabilities(
+                                                row["repository"],
+                                                measurements=coverage,
+                                                revision=row["revision"],
+                                            )
+                                        )
+                                        or "No exact-version protocol-verified scored capability evidence is available.",
+                                    ],
                                 ],
                             ),
                         ]

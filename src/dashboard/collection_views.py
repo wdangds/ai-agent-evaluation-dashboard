@@ -2,7 +2,9 @@
 
 from dash import html
 
+from src.catalog.dataset_metadata import CAPABILITY_DEFINITIONS
 from src.catalog.reviews import DECISIONS
+from src.dashboard.capabilities import dataset_task_mapping
 from src.dashboard.catalog import STATUS
 from src.dashboard.collections import analyze_collection, evidence_rank
 from src.dashboard.components import stat_strip
@@ -28,10 +30,16 @@ def collection_profile(snapshot, group):
     experiments = ExperimentNames(snapshot.get("dataset_coverage", []))
     selected = {r["entry_id"] for r in analysis["representatives"]}
     review_counts = {}
+    mapping_counts, capability_counts = {}, {}
     for row in analysis["representatives"]:
         decision = (row.get("documentation_review") or {}).get("decision")
         label = DECISIONS.get(decision, "Awaiting review")
         review_counts[label] = review_counts.get(label, 0) + 1
+        mapping = dataset_task_mapping(row)
+        state = mapping["status"].replace("_", " ")
+        mapping_counts[state] = mapping_counts.get(state, 0) + 1
+        for key in mapping["capabilities"]:
+            capability_counts[key] = capability_counts.get(key, 0) + 1
     members = sorted(
         group["members"],
         key=lambda r: (evidence_rank(r), r["repository"].casefold(), r["revision"]),
@@ -73,6 +81,21 @@ def collection_profile(snapshot, group):
                         "; ".join(
                             f"{label}: {count}" for label, count in sorted(review_counts.items())
                         ),
+                    ],
+                    [
+                        "Capabilities across members",
+                        "; ".join(
+                            f"{CAPABILITY_DEFINITIONS[key]['label']}: {count}"
+                            for key, count in capability_counts.items()
+                        )
+                        or "None established",
+                    ],
+                    [
+                        "Capability mapping",
+                        "; ".join(
+                            f"{state}: {count}" for state, count in sorted(mapping_counts.items())
+                        )
+                        + ". Counts describe member task topics, not measured model capabilities.",
                     ],
                 ],
             ),

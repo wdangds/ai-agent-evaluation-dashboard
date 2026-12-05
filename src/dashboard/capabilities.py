@@ -3,30 +3,10 @@
 import json
 from functools import lru_cache
 
+from src.catalog.dataset_metadata import CAPABILITY_DEFINITIONS, SCORED_CAPABILITIES
 from src.config import PROJECT_ROOT
 
-CAPABILITIES = {
-    "single_call": {
-        "label": "Single Function Calling",
-        "description": "One tool: correct function and arguments.",
-    },
-    "tool_selection": {
-        "label": "Tool Selection & Calling",
-        "description": "Choose among tools and supply correct arguments.",
-    },
-    "parallel_call": {
-        "label": "Parallel Function Calling",
-        "description": "Correct independent calls in one response.",
-    },
-    "abstention": {
-        "label": "Tool Abstention",
-        "description": "Return no calls when no available tool applies.",
-    },
-    "response_choice": {
-        "label": "Response Selection",
-        "description": "Choose the correct next response in a multiple-choice item.",
-    },
-}
+CAPABILITIES = {key: CAPABILITY_DEFINITIONS[key] for key in SCORED_CAPABILITIES}
 BFCL = "bfcl-python-ast-strict-json-abstention-v1"
 REFERENCE = "training-reference-call-multiset-v1"
 DECISION = "when2call-mcq-generated-json-v1"
@@ -67,13 +47,48 @@ def reviewed_datasets():
     }
 
 
-def dataset_capabilities(repository, categories=(), measurements=()):
-    """Only reviewed adapter scopes or exact measured task IDs; never guess from Hub tags."""
+def dataset_capabilities(repository, categories=(), measurements=(), *, revision=None):
+    """Scorer-bound capabilities; a revision-specific request needs matching scored evidence."""
     ids = set()
-    if repository in reviewed_datasets():
+    if revision is None and repository in reviewed_datasets():
         scorer, supported = reviewed_datasets()[repository]
         ids.update(capability(scorer, c) for c in categories or supported)
     for edge in measurements:
+        if edge.get("dataset_id") != repository:
+            continue
+        if revision is not None and (edge.get("dataset_id"), edge.get("dataset_revision")) != (
+            repository,
+            revision,
+        ):
+            continue
         if edge.get("complete") and edge.get("protocol_verified"):
             ids.update(capability(edge.get("scorer_id"), c) for c in edge.get("categories", []))
     return [key for key in CAPABILITIES if key in ids]
+
+
+def dataset_task_mapping(row):
+    """Read only this version's attached documentation; never infer from a name or tags."""
+    review = row.get("documentation_review") or {}
+    if (review.get("repository"), review.get("revision")) != (row["repository"], row["revision"]):
+        review = {}
+    return review.get("capability_mapping") or {
+        "status": "pending",
+        "capabilities": [],
+        "scope": "unknown",
+        "rationale": "This exact version needs source documentation before capabilities can be mapped.",
+    }
+
+
+def dataset_capability_text(row):
+    mapping = dataset_task_mapping(row)
+    if mapping["status"] != "mapped":
+        return "Not applicable" if mapping["status"] == "not_applicable" else "Mapping pending"
+    scope = {
+        "recorded_tasks": "recorded tasks",
+        "synthetic_fixtures": "synthetic fixtures",
+        "publisher_metadata": "publisher description",
+    }.get(mapping["scope"], "documented tasks")
+    return (
+        ", ".join(CAPABILITY_DEFINITIONS[key]["label"] for key in mapping["capabilities"])
+        + f" ({scope})"
+    )
