@@ -2,6 +2,78 @@
 
 import re
 
+# Shared task vocabulary. Catalog mappings describe content; only the five
+# scorer-bound keys below can appear in the existing performance comparisons.
+CAPABILITY_DEFINITIONS = {
+    "single_call": {
+        "label": "Single Function Calling",
+        "description": "One tool: correct function and arguments.",
+    },
+    "tool_selection": {
+        "label": "Tool Selection & Calling",
+        "description": "Choose among tools and supply correct arguments.",
+    },
+    "parallel_call": {
+        "label": "Parallel Function Calling",
+        "description": "Correct independent calls in one response.",
+    },
+    "abstention": {
+        "label": "Tool Abstention",
+        "description": "Return no calls when no available tool applies.",
+    },
+    "response_choice": {
+        "label": "Response Selection",
+        "description": "Choose the correct next response in a multiple-choice item.",
+    },
+    "function_calling": {
+        "label": "Function Calling (General)",
+        "description": "Tool-call content is documented, but specific call modes are not established.",
+    },
+    "tool_routing": {
+        "label": "Tool Routing",
+        "description": "Choose a tool or route; correct arguments and execution are separate tasks.",
+    },
+    "multi_turn": {
+        "label": "Multi-turn Tool Use",
+        "description": "Use tools across successive conversation or observation steps.",
+    },
+    "clarification": {
+        "label": "Clarification Before Calling",
+        "description": "Ask for missing or ambiguous information before invoking a tool.",
+    },
+    "agent_workflow": {
+        "label": "Agent Workflows",
+        "description": "Multi-step agent actions and task trajectories; success needs its own verifier.",
+    },
+    "coding_agent": {
+        "label": "Coding Agent Tasks",
+        "description": "Code-writing, editing, debugging or software-engineering task records.",
+    },
+    "information_retrieval": {
+        "label": "Information Retrieval",
+        "description": "Find or recover information using tools, browsing or agent memory.",
+    },
+    "agent_security": {
+        "label": "Agent Safety & Security",
+        "description": "Agent-security judgments, attack resistance or safety-control tasks.",
+    },
+    "structured_output": {
+        "label": "Structured Output",
+        "description": "An explicit target for completing or conforming to an output structure.",
+    },
+    "agent_planning": {
+        "label": "Agent Planning & Orchestration",
+        "description": "Design or select plans and coordination patterns for agent systems.",
+    },
+}
+SCORED_CAPABILITIES = (
+    "single_call",
+    "tool_selection",
+    "parallel_call",
+    "abstention",
+    "response_choice",
+)
+
 
 def plain_text(value, limit=1800):
     if not isinstance(value, str):

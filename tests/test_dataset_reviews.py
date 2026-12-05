@@ -65,3 +65,84 @@ def test_review_metadata_cannot_write_identity_measurements_or_scores(field):
     row["metadata_fill"][field] = "untrusted"
     with pytest.raises(ValueError, match="cannot override"):
         DatasetReviews({"schema": "dataset-documentation-reviews-v1", "records": [row]})
+
+
+def test_every_version_has_a_capability_disposition_with_clear_ui_and_no_score_promotion():
+    from src.catalog.dataset_metadata import CAPABILITY_DEFINITIONS, SCORED_CAPABILITIES
+    from src.dashboard.analytics import build_analysis
+    from src.dashboard.capabilities import CAPABILITIES, dataset_capability_text
+
+    snapshot, catalog = shipped_snapshot()
+    original_analysis = build_analysis(catalog)
+    merged = merge_snapshot(snapshot, catalog)
+    for row in merged["dataset_records"]:
+        mapping = row["documentation_review"]["capability_mapping"]
+        assert mapping["status"] in {"mapped", "pending", "not_applicable"}
+        assert set(mapping["capabilities"]) <= set(CAPABILITY_DEFINITIONS)
+        text = dataset_capability_text(row)
+        if mapping["status"] == "mapped":
+            assert mapping["capabilities"] and row["documentation_review"]["evidence"]
+            assert all(
+                CAPABILITY_DEFINITIONS[key]["label"] in text for key in mapping["capabilities"]
+            )
+        else:
+            assert not mapping["capabilities"]
+            assert text in {"Mapping pending", "Not applicable"}
+    assert set(CAPABILITIES) == set(SCORED_CAPABILITIES)
+    assert "agent_security" not in CAPABILITIES
+    assert build_analysis(catalog) == original_analysis
+
+
+def test_routing_parallel_sequential_and_subset_modes_are_not_conflated():
+    def mapping(repository):
+        return next(r for r in dataset_reviews().records.values() if r["repository"] == repository)[
+            "capability_mapping"
+        ]["capabilities"]
+
+    assert mapping("pyuvraj/bfcl-v4-jev-routing") == ["tool_routing"]
+    assert mapping("OpenMLRL/BFCL-V4-Parallel-Native") == ["parallel_call"]
+    assert "parallel_call" not in mapping("stindardlogic/openai-function-calling-5k")
+    assert "parallel_call" not in mapping("harshbhx/ratchet-toolcall-exam-bfcl")
+    assert "multi_turn" not in mapping("jgalego/bfcl-pt-pt")
+    assert mapping("nyleeaa0503/ToolACE-fc-window-01") == ["function_calling"]
+
+
+def test_mapping_requires_exact_revision_and_measurements_require_exact_source():
+    from src.dashboard.capabilities import BFCL, dataset_capabilities, dataset_task_mapping
+
+    review = next(r for r in dataset_reviews().records.values() if r["decision"] == "candidate")
+    row = {"repository": review["repository"], "revision": "f" * 40, "documentation_review": review}
+    assert dataset_task_mapping(row)["status"] == "pending"
+    edge = {
+        "dataset_id": review["repository"],
+        "dataset_revision": review["revision"],
+        "complete": True,
+        "protocol_verified": True,
+        "scorer_id": BFCL,
+        "categories": ["simple_python"],
+    }
+    assert (
+        dataset_capabilities(row["repository"], measurements=[edge], revision=row["revision"]) == []
+    )
+    assert dataset_capabilities(
+        row["repository"], measurements=[edge], revision=review["revision"]
+    ) == ["single_call"]
+    assert (
+        dataset_capabilities("other/mirror", measurements=[edge], revision=review["revision"]) == []
+    )
+
+
+@pytest.mark.parametrize(
+    "capabilities", [[], ["imagined_capability"], ["single_call", "single_call"]]
+)
+def test_mapped_capabilities_need_known_nonempty_distinct_ids(capabilities):
+    row = deepcopy(
+        next(
+            r
+            for r in dataset_reviews().records.values()
+            if r["capability_mapping"]["status"] == "mapped"
+        )
+    )
+    row["capability_mapping"]["capabilities"] = capabilities
+    with pytest.raises(ValueError, match="Invalid dataset capability mapping"):
+        DatasetReviews({"schema": "dataset-documentation-reviews-v1", "records": [row]})

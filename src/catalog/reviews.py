@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
 
+from src.catalog.dataset_metadata import CAPABILITY_DEFINITIONS
 from src.config import PROJECT_ROOT
 from src.evaluation.execution_bundle import digest
 
@@ -86,6 +87,32 @@ class DatasetReviews:
                 "domain_data",
             }:
                 raise ValueError("Unsupported documentation purpose")
+            mapping = row.get("capability_mapping")
+            if mapping is not None:
+                status, ids = mapping.get("status"), mapping.get("capabilities")
+                if (
+                    status not in {"mapped", "pending", "not_applicable"}
+                    or not isinstance(ids, list)
+                    or any(
+                        not isinstance(key, str) or key not in CAPABILITY_DEFINITIONS for key in ids
+                    )
+                    or len(ids) != len(set(ids))
+                    or bool(ids) != (status == "mapped")
+                    or not isinstance(mapping.get("rationale"), str)
+                    or not mapping["rationale"].strip()
+                    or mapping.get("scope")
+                    not in {
+                        "documented_tasks",
+                        "recorded_tasks",
+                        "synthetic_fixtures",
+                        "publisher_metadata",
+                        "unknown",
+                        "not_applicable",
+                    }
+                ):
+                    raise ValueError("Invalid dataset capability mapping")
+                if status == "mapped" and not row["evidence"]:
+                    raise ValueError("Capability mappings require source evidence")
             self.records[key] = row
 
     def get(self, repository, revision):
