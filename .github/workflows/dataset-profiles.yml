@@ -107,6 +107,7 @@ jobs:
           PREFECT_API_KEY: ${{ secrets.PREFECT_API_KEY }}
           PREFECT_SERVER_ANALYTICS_ENABLED: 'false'
           HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+          GITHUB_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
@@ -124,6 +125,7 @@ jobs:
           retention-days: 30
 
   dataset-previews:
+    if: ${{ !cancelled() }}
     needs: [discovery-catalog, profile-bundle]
     runs-on: ubuntu-latest
     timeout-minutes: 50
