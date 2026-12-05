@@ -89,7 +89,7 @@ def test_owner_grouping_is_provider_specific_and_catalog_has_one_row_per_owner()
     assert len(data) == 3
     assert next(r for r in data if r["id"] == group["group_id"])["repositories"] == 2
     assert {r["entry_id"] for r in snapshot["dataset_records"]} <= {r["value"] for r in options}
-    assert "3 publisher entries" in note and "4 dataset versions" in note
+    assert "3 publisher collections" in note and "4 dataset versions" in note
     assert find_collection(snapshot, group["group_id"]) == group
 
 
@@ -160,7 +160,8 @@ def test_reviewed_file_units_win_over_generic_scan_without_double_counting():
     assert [u["unit_key"] for u in analysis["units"]].count("file-a") == 1
     measured = [s for s in analysis["scopes"] if s["rows"] is not None]
     assert measured[0]["rows"] == 12 and measured[0]["kind"] == "Reviewed files"
-    assert len(explorer_units(snapshot, "all")) == 1
+    assert len(explorer_units(snapshot, "all")) == 2
+    assert sum(u["metrics"].get("rows_seen") or 0 for u in explorer_units(snapshot, "all")) == 12
 
 
 def test_exact_version_scores_count_unique_models_without_marking_siblings_evaluated():
@@ -242,7 +243,7 @@ def test_every_saved_collection_is_complete_and_renders_offline():
         assert (
             len({r["repository"] for r in analysis["representatives"]}) == analysis["repositories"]
         )
-        if len(group["members"]) > 1:
+        if group["members"]:
             text = encoded(dataset_profile(snapshot, group["group_id"]))
             assert "Aggregate analysis" in text and "Evaluation coverage" in text
             for unit in analysis["units"]:

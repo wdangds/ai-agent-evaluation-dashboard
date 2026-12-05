@@ -6,8 +6,15 @@ from urllib.parse import urlparse
 import plotly.graph_objects as go
 from dash import html
 
-from src.dashboard.data import NAMES, PURPOSES, summary
-from src.dashboard.dataset_evidence import duplicate_denominator, find_profile, profile_name
+from src.dashboard.data import NAMES, PURPOSES
+from src.dashboard.dataset_evidence import (
+    duplicate_denominator,
+    find_profile,
+    profile_name,
+)
+from src.dashboard.dataset_groups import publisher_collections, representatives
+from src.dashboard.dataset_previews import REASONS, TYPE_LABELS
+from src.dashboard.dataset_profile_facts import DISTRIBUTIONS, profile_facts
 
 LABELS = {
     "validated": "Structure validated",
@@ -25,7 +32,8 @@ LABELS = {
     "deferred": "Profiling deferred",
     "existing_full_profile": "Previously profiled",
 }
-COLORS = {"bfcl": "#256cbb", "toolace": "#087d68", "glaive": "#8a59b5"}
+COMPARISON_LIMIT = 50
+CHART_LIMIT = 20
 
 
 def label(value):
@@ -34,6 +42,10 @@ def label(value):
 
 def number(value, decimals=0):
     return "—" if value is None else f"{value:,.{decimals}f}"
+
+
+def count_text(value, noun):
+    return f"{number(value)} {noun}{'' if value == 1 else 's'}"
 
 
 def badge(value):
@@ -93,47 +105,36 @@ def empty_state(title, text):
 
 
 def overview(snapshot):
-    state = snapshot.get("state")
-    if state != "ready":
-        title = "No completed bundle yet" if state == "empty" else "Database connection needed"
-        message = (
-            snapshot.get("message")
-            or "Load a completed profiling bundle into PostgreSQL, then select Refresh data."
+    groups = publisher_collections(snapshot)
+    if not groups:
+        return empty_state(
+            "Dataset catalog unavailable",
+            "No dataset profiles are available. Refresh after a completed pipeline publication.",
         )
-        return empty_state(title, message)
-    counts = summary(snapshot)
-    coverage = snapshot.get("coverage") or {}
-    full_profiles = [
-        row["content_preview"]
-        for row in snapshot.get("dataset_records", [])
-        if (row.get("content_preview") or {}).get("complete_scan")
-    ]
-    catalog_rows = sum(profile["metrics"]["rows_scanned"] for profile in full_profiles)
-    cards = [
+    selected = [r for group in groups for r in representatives(group)]
+    measured = sum(
+        bool(row.get("selected_file_count") or (row.get("content_preview") or {}).get("metrics"))
+        for row in selected
+    )
+    cards = (
+        (len(groups), "Publisher collections", "One shared layout for every publisher"),
+        (len(selected), "Member datasets", "One evidence-preferred revision per repository"),
         (
-            counts["datasets"],
-            "Reviewed bundle datasets",
-            f"{coverage.get('canonical_catalog_entries', '—')} in profiling bundle",
+            len(snapshot.get("dataset_records", [])),
+            "Recorded versions",
+            "Exact source identities retained",
         ),
-        (
-            counts["files"],
-            "Selected files",
-            f"{coverage.get('planned_units', '—')} planned in this bundle",
-        ),
-        (counts["rows"], "Rows scanned", "Full scans of selected files"),
-        (counts["review"], "Files needing review", "Findings retained in the report"),
-    ]
+        (measured, "Datasets with measurements", "Full, partial and sample scope shown separately"),
+    )
     return html.Div(
         [
             html.Div(
                 [
-                    html.Div(
-                        [
-                            badge(snapshot["status"]),
-                            html.Span(date_text(snapshot.get("completed_at"))),
-                        ]
+                    html.Span("Catalog evidence"),
+                    html.Span(date_text(snapshot.get("catalog_observed_at"))),
+                    html.Span(
+                        freshness(snapshot.get("catalog_observed_at")), className="freshness"
                     ),
-                    html.Span(freshness(snapshot.get("completed_at")), className="freshness"),
                 ],
                 className="run-strip",
             ),
@@ -148,9 +149,7 @@ def overview(snapshot):
                 className="stat-grid",
             ),
             html.P(
-                f"Catalog-wide full profiling: {number(len(full_profiles))} dataset versions · "
-                f"{number(catalog_rows)} physical rows across complete supported-file manifests. "
-                "See Dataset explorer for each profile and incomplete-source status. These counts are separate from the reviewed bundle above; alternate exports and versions may repeat examples.",
+                "Every publisher uses the same collection, comparison and profile sections. Analysis includes one recorded revision per repository; full scans, partial scans and nonrandom samples retain their own scopes. Row counts do not measure quality or independent examples.",
                 className="muted",
             ),
         ]
@@ -163,7 +162,7 @@ def comparison_table(units):
             "No matching profiles", "Change the dataset, purpose, or check-status filters."
         )
     rows = []
-    for unit in units:
+    for unit in units[:COMPARISON_LIMIT]:
         metrics = unit["metrics"]
         tokens = metrics.get("distributions", {}).get("initial_input_tokens", {})
         coverage = metrics.get("reference_coverage")
@@ -188,7 +187,7 @@ def comparison_table(units):
                 number(tokens.get("p95"), 1),
             ]
         )
-    return table(
+    result = table(
         [
             "Dataset / measurement scope",
             "Purpose",
@@ -203,32 +202,43 @@ def comparison_table(units):
         rows,
         class_name="comparison-table",
     )
+    return html.Div(
+        [
+            result,
+            html.P(
+                f"Showing {min(len(units), COMPARISON_LIMIT)} of {len(units)} profiles. CSV and the profile selector include every matching profile.",
+                className="footnote",
+            ),
+        ]
+    )
+
+
+def comparison_value(unit, metric):
+    metrics = unit["metrics"]
+    if metric == "tokens":
+        return metrics.get("distributions", {}).get("initial_input_tokens", {}).get("p95")
+    if metric == "duplicates":
+        numerator, denominator = (
+            metrics.get("duplicate_initial_input_rows"),
+            duplicate_denominator(unit),
+        )
+        return numerator / denominator * 100 if numerator is not None and denominator else None
+    return metrics.get("rows_seen")
 
 
 def comparison_figure(units, metric):
+    eligible = [(unit, comparison_value(unit, metric)) for unit in units]
+    measured = [(unit, value) for unit, value in eligible if value is not None]
     figure = go.Figure()
     if not units:
         figure.add_annotation(text="No matching measurements", showarrow=False)
     else:
-        for unit in reversed(units):
-            metrics = unit["metrics"]
-            key = unit["canonical_id"]
-            name = f"{profile_name(unit)} · {unit['spec'].get('category', unit['unit_key']).replace('_', ' ')}"
-            axis_name = name
-            if "discovery_row" in unit:
-                short = profile_name(unit)
-                short = short[:37] + "…" if len(short) > 40 else short
-                axis_name = short + "<br>" + unit["coverage"]
-            if metric == "tokens":
-                value = metrics.get("distributions", {}).get("initial_input_tokens", {}).get("p95")
-            elif metric == "duplicates":
-                duplicates, rows = (
-                    metrics.get("duplicate_initial_input_rows"),
-                    duplicate_denominator(unit),
-                )
-                value = duplicates / rows * 100 if duplicates is not None and rows else None
-            else:
-                value = metrics.get("rows_seen")
+        for unit, value in reversed(measured[:CHART_LIMIT]):
+            short = profile_name(unit)
+            short = short[:37] + "…" if len(short) > 40 else short
+            scope = unit["spec"].get("category", unit["unit_key"]).replace("_", " ")
+            name = f"{profile_name(unit)} · {scope}"
+            axis_name = short + "<br>" + scope
             if value is not None:
                 figure.add_trace(
                     go.Bar(
@@ -236,7 +246,7 @@ def comparison_figure(units, metric):
                         y=[axis_name],
                         customdata=[name],
                         orientation="h",
-                        marker_color=COLORS.get(key, "#256cbb"),
+                        marker_color="#256cbb",
                         showlegend=False,
                         text=[number(value, 1 if metric != "rows" else 0)],
                         textposition="auto",
@@ -252,7 +262,7 @@ def comparison_figure(units, metric):
     }
     figure.update_layout(
         template="plotly_white",
-        height=max(265, len(units) * 38 + 65),
+        height=max(265, min(len(measured), CHART_LIMIT) * 38 + 65),
         margin=dict(l=0, r=25, t=12, b=42),
         font=dict(family="Arial, sans-serif", size=14, color="#35465b"),
         paper_bgcolor="rgba(0,0,0,0)",
@@ -270,78 +280,25 @@ def profile_details(snapshot, unit_key):
     unit = find_profile(snapshot, unit_key)
     if unit is None:
         return empty_state(
-            "Select a profile", "Choose a file to inspect its measurements and provenance."
+            "Select a profile", "Choose a profile to inspect its measurements and provenance."
         )
-    spec, metrics = unit["spec"], unit["metrics"]
-    discovery = unit.get("discovery_row")
-    source = next(
-        (s for s in snapshot.get("sources", []) if s["source_key"] == spec.get("source_key")), {}
-    )
-    reference = {
-        "training_assistant_response": "Assistant-response presence in training conversations; answers are not semantically verified.",
-        "upstream_gold_alternatives": "Source IDs joined to pinned upstream gold alternatives; correctness requires the official scorer.",
-        "category_no_call_rule": "Explicit irrelevance-category rule: no tool call is expected. No separate gold file is assumed.",
-    }.get(spec.get("reference_kind"), "Unknown reference type")
-    dist_rows = [
+    facts = profile_facts(snapshot, unit)
+    distributions = facts["distributions"]
+    keys = list(DISTRIBUTIONS) + sorted(set(distributions) - set(DISTRIBUTIONS))
+    findings = [
+        ["Rows scanned", number(facts["rows"])],
+        ["Object rows", number(facts["object_rows"])],
+        ["Structurally valid rows", number(facts["valid_rows"])],
+        ["Invalid rows", number(facts["invalid_rows"])],
+        ["Parse errors", number(facts["parse_errors"])],
+        ["Non-object values", number(facts["non_object_rows"])],
         [
-            key.replace("_", " ").capitalize(),
-            number(dist.get("n")),
-            *[number(dist.get(q), 1) for q in ("p50", "p90", "p95", "max")],
-        ]
-        for key, dist in metrics.get("distributions", {}).items()
+            "Repeated initial inputs / eligible inputs",
+            f"{number(facts['duplicate_inputs'])} / {number(facts['eligible_inputs'])}",
+        ],
+        ["Repeated records", number(facts["duplicate_records"])],
     ]
-    finding_rows = [
-        [key.replace("_", " ").capitalize(), number(value)]
-        for key, value in metrics.get("issues", {}).items()
-    ]
-    metadata = [
-        ("Purpose", PURPOSES.get(unit.get("purpose"), "Unknown")),
-        ("Selected split", spec.get("split", "Unknown").replace("_", " ")),
-        ("License", spec.get("license") or "Unknown"),
-        (
-            "Languages (publisher labels)",
-            ", ".join(spec.get("languages_reported") or []) or "Unknown",
-        ),
-        ("Content coverage", label(unit.get("coverage"))),
-        ("Revision", html.Code(spec.get("revision", "Unknown"))),
-        ("Input SHA-256", html.Code(unit.get("input_sha256") or "Unknown")),
-        ("Gold SHA-256", html.Code(unit.get("gold_sha256") or "No separate gold file")),
-        ("Profile identity", html.Code(unit["profile_id"])),
-    ]
-    if discovery is not None:
-        preview = discovery.get("content_preview") or {}
-        observed = preview.get("metrics") or {}
-        full = preview.get("coverage") in {
-            "full_manifest_attempt",
-            "all_rows_all_supported_manifest_files",
-        }
-        error_key = "parse_errors" if full else "parse_errors_in_prefix"
-        finding_rows = [
-            [name, number(observed.get(key))]
-            for name, key in (
-                ("Parse errors", error_key),
-                ("Non-object values", "non_object_rows"),
-            )
-            if key in observed
-        ]
-        reference = "Reference presence and answer correctness have not been validated for this revision. Response columns alone do not establish gold answers."
-        metadata = [
-            ("Measurement scope", unit["coverage"]),
-            ("Parsed rows", number(metrics.get("rows_seen"))),
-            ("Object rows", number(observed.get("object_rows"))),
-            ("Recognized initial inputs", number(observed.get("recognized_input_rows"))),
-            ("Repeated initial inputs", number(metrics.get("duplicate_initial_input_rows"))),
-            ("Repeated records", number(metrics.get("duplicate_record_rows"))),
-            ("Revision", html.Code(spec["revision"])),
-            (
-                "Profile evidence updated",
-                date_text(
-                    preview.get("evidence_observed_at", discovery.get("preview_observed_at"))
-                ),
-            ),
-            ("Profile identity", html.Code(unit.get("profile_id") or "Not available")),
-            ("Manifest SHA-256", html.Code(preview.get("manifest_sha256") or "Not available")),
-        ]
+    findings.extend([label(key), number(value)] for key, value in (facts["issues"] or {}).items())
     return html.Div(
         [
             html.Div(
@@ -350,7 +307,8 @@ def profile_details(snapshot, unit_key):
                         [
                             html.H3(profile_name(unit)),
                             html.P(
-                                spec.get("category", unit_key).replace("_", " "), className="muted"
+                                unit["spec"].get("category", unit_key).replace("_", " "),
+                                className="muted",
                             ),
                         ]
                     ),
@@ -363,67 +321,57 @@ def profile_details(snapshot, unit_key):
                     html.Div(
                         [
                             html.H4("Provenance"),
-                            html.Dl(
+                            table(
+                                ["Field", "Recorded evidence"],
                                 [
-                                    html.Div([html.Dt(key), html.Dd(value)])
-                                    for key, value in metadata
+                                    ["Profiling method", facts["method"]],
+                                    ["Measurement scope", label(facts["scope"])],
+                                    ["Purpose", PURPOSES.get(facts["purpose"], "Unreviewed")],
+                                    ["Profile evidence updated", date_text(facts["observed_at"])],
+                                    *[
+                                        [label(key), html.Code(facts[key] or "Not reported")]
+                                        for key in (
+                                            "revision",
+                                            "profile_id",
+                                            "run_id",
+                                            "input_sha256",
+                                            "gold_sha256",
+                                            "manifest_sha256",
+                                        )
+                                    ],
                                 ],
-                                className="metadata",
                             ),
-                            html.Div(
-                                [
-                                    source_link(
-                                        spec.get("url"),
-                                        "Pinned dataset revision"
-                                        if discovery is not None
-                                        else "Pinned source file",
-                                    ),
-                                    source_link(source.get("metadata_url"), "Source metadata")
-                                    if discovery is None
-                                    else None,
-                                    source_link(
-                                        (source.get("license_review") or {}).get("url"),
-                                        "License evidence",
-                                    )
-                                    if discovery is None
-                                    else None,
-                                ],
-                                className="source-links",
-                            ),
+                            source_link(facts["source_url"], "Pinned source"),
                         ]
                     ),
                     html.Div(
                         [
                             html.H4("Validation findings"),
-                            table(["Finding", "Count"], finding_rows)
-                            if finding_rows
-                            else html.P(
-                                "Row-level checks are unavailable for this revision."
-                                if discovery is not None
-                                else "No structural or schema issues reported for this file.",
-                                className="muted" if discovery is not None else "positive-note",
-                            ),
+                            table(["Measurement / finding", "Count"], findings),
                             html.P(
-                                "Generic parsing checks do not validate a task-specific schema. Duplicate records use object rows; repeated inputs use recognized inputs. Counts are additional occurrences after the first match."
-                                if discovery is not None
-                                else "Issue counts may overlap within a row. Duplicate counts are additional occurrences after the first match.",
+                                "Each method checks its recorded scope. A dash means not measured; a zero is an observed count. Duplicate counts are additional occurrences within this profile. Parsing success alone does not validate a task-specific schema.",
                                 className="footnote",
                             ),
                             html.H4("Reference coverage"),
-                            html.P(reference),
-                            html.P(
-                                "Reference coverage: not measured."
-                                if discovery is not None
-                                else f"{number(metrics.get('reference_present_rows'))} with references / {number(metrics.get('valid_rows'))} structurally valid rows.",
-                                className="muted",
+                            table(
+                                ["Reference evidence", "Value"],
+                                [
+                                    ["Check type", facts["reference_kind"]],
+                                    [
+                                        "Rows with references / checked rows",
+                                        f"{number(facts['reference_present_rows'])} / {number(facts['reference_checked_rows'])}",
+                                    ],
+                                    [
+                                        "Coverage",
+                                        f"{facts['reference_coverage']:.1%}"
+                                        if facts["reference_coverage"] is not None
+                                        else "Not measured",
+                                    ],
+                                ],
                             ),
-                            html.Div(
-                                "Dataset suitability, task mapping, adapter and scorer require review before a scored evaluation."
-                                if discovery is not None
-                                else "Training collection: do not interpret its response coverage as held-out evaluation accuracy."
-                                if unit.get("purpose") == "training"
-                                else "Evaluation candidate: source, adapter, scorer, and pilot approval are still required.",
-                                className="callout",
+                            html.P(
+                                "Reference presence or rule coverage does not verify answer correctness. Suitability for a scored evaluation requires a reviewed task mapping, adapter and scorer.",
+                                className="footnote",
                             ),
                         ]
                     ),
@@ -431,32 +379,74 @@ def profile_details(snapshot, unit_key):
                 className="detail-grid",
             ),
             html.H4("Measured distributions"),
-            table(["Measurement", "Observations (n)", "Median", "p90", "p95", "Maximum"], dist_rows)
-            if dist_rows
-            else html.P(
-                "Text lengths, tool counts and conversation distributions have not been measured for this revision."
+            table(
+                ["Measurement", "Observations (n)", "Median", "p90", "p95", "Maximum"],
+                [
+                    [
+                        label(key),
+                        number(distributions.get(key, {}).get("n")),
+                        *[
+                            number(distributions.get(key, {}).get(q), 1)
+                            for q in ("p50", "p90", "p95", "max")
+                        ],
+                    ]
+                    for key in keys
+                ],
             ),
             html.P(
-                "Each row has its own denominator. Token lengths use serialized initial inputs and tool definitions, without chat-template or special tokens. They do not establish model context fit.",
+                "Unavailable measurements remain blank. Each distribution has its own observation count. Token lengths omit model chat templates and do not establish model context fit. Percentiles are not pooled across profiles.",
                 className="footnote",
             ),
-            html.P(
-                "Tool counts, message counts and required-argument distributions need a dataset-specific adapter; they are not inferred from column names.",
-                className="footnote",
+            html.H4("Observed columns & missing values"),
+            table(
+                ["Column", "Observed types", "Missing / object rows"],
+                [
+                    [
+                        c["name"],
+                        ", ".join(
+                            f"{TYPE_LABELS.get(kind, kind)}: {number(count)}"
+                            for kind, count in c["types"].items()
+                        ),
+                        f"{number(c['missing_rows'])} / {number(c['observed_rows'])}",
+                    ]
+                    for c in facts["columns"]
+                ],
             )
-            if discovery is not None
+            if facts["columns"]
+            else html.P("Column-level missingness was not measured by this profile."),
+            html.H4("Source files & scan coverage"),
+            html.P(label(facts["scope"])),
+            html.P(
+                f"{number(facts['scanned_files'])} / {number(facts['manifest_files'])} manifest files scanned to the end. {number(facts['file_count'])} recorded file outcomes; {len(facts['files'])} shown. {number(facts['excluded_files'])} excluded files; {number(facts['unsupported_files'])} unsupported files."
+            ),
+            html.P(REASONS.get(facts["reason"], facts["reason"])) if facts["reason"] else None,
+            html.P(
+                "Earlier evidence retained. Latest attempt: "
+                + label(facts["latest_attempt"]["status"])
+                + ". "
+                + str(facts["latest_attempt"].get("reason") or "")
+            )
+            if facts["latest_attempt"]
             else None,
-            discovery_files(discovery) if discovery is not None else None,
+            table(
+                ["Source file", "Rows observed", "Rows in file footer", "Outcome / limit"],
+                [
+                    [
+                        source_link(f.get("url"), f.get("path") or "Source file"),
+                        number(f.get("rows_scanned", f.get("sampled_rows"))),
+                        number(f.get("file_rows_from_footer")),
+                        REASONS.get(f.get("reason"), f.get("reason")) or label(f.get("status")),
+                    ]
+                    for f in facts["files"]
+                ],
+            )
+            if facts["files"]
+            else html.P("No source-file outcomes are available for this profile."),
+            html.P(
+                "Counts apply only to the recorded scope. Full coverage means all rows in the supported-file manifest or selected file, as labeled above. Samples are nonrandom prefixes; partial scans are incomplete. Physical rows can repeat across exports. Missing values mean absent, null or empty-string fields. The file list is limited to 50 outcomes; aggregate statistics retain their complete recorded scope.",
+                className="footnote",
+            ),
         ]
-    )
-
-
-def discovery_files(row):
-    # Lazy import: the source-file component uses the shared table/number helpers above.
-    from src.dashboard.dataset_previews import preview_details
-
-    return preview_details(row, compact=True) or html.P(
-        "No content profiling has been published for this exact revision. Weekly discovery and profiling will update this profile when evidence becomes available."
     )
 
 

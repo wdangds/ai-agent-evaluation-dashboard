@@ -55,7 +55,7 @@ def test_generic_metrics_do_not_become_schema_or_gold_validation_and_use_recogni
     assert "valid_rows" not in unit["metrics"] and "reference_coverage" not in unit["metrics"]
     assert comparison_figure([unit], "duplicates").data[0].x[0] == 50
     text = encoded(profile_details(snapshot, unit["unit_key"]))
-    assert "Reference coverage: not measured" in text and "task-specific schema" in text
+    assert "Not measured" in text and "task-specific schema" in text
     row = list(csv.DictReader(io.StringIO(comparison_csv([unit]))))[0]
     assert row["invalid_rows"] == row["reference_coverage"] == ""
     assert row["profile_kind"] == "generic_discovery"
@@ -63,7 +63,7 @@ def test_generic_metrics_do_not_become_schema_or_gold_validation_and_use_recogni
     assert row["measurement_scope"] == "Full supported-file manifest"
     assert summary(snapshot) == summary(original)
     assert snapshot == original
-    assert len(explorer_units(snapshot)) == len(snapshot["units"])
+    assert any(u["catalog_entry_id"] == selected for u in explorer_units(snapshot))
 
 
 @pytest.mark.parametrize(
@@ -111,9 +111,7 @@ def test_metadata_only_and_new_revision_have_pending_profiles_not_inherited_meas
     assert unit["metrics"]["rows_seen"] is None
     assert unit["profile_id"] is None
     assert unit["coverage"] == "Metadata only · measurements pending"
-    assert "Row-level checks are unavailable" in encoded(
-        profile_details(snapshot, unit["unit_key"])
-    )
+    assert "a zero is an observed count" in encoded(profile_details(snapshot, unit["unit_key"]))
     assert not comparison_figure([unit], "duplicates").data
 
 

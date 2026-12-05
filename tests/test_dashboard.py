@@ -127,7 +127,7 @@ def test_filters_unknown_tokens_and_reference_semantics(database):
     assert filtered_units(snapshot, sort="rows")[0]["unit_key"] == "b"
     figure = comparison_figure(units, "tokens")
     assert not figure.data and "did not measure" in figure.layout.annotations[0].text
-    assert "not semantically verified" in encoded(profile_details(snapshot, "b"))
+    assert "does not verify answer correctness" in encoded(profile_details(snapshot, "b"))
     assert "Metadata only" in encoded(source_inventory(snapshot))
     assert "Gated content not downloaded" in encoded(source_inventory(snapshot))
     rows = list(csv.DictReader(io.StringIO(comparison_csv(units))))
@@ -171,17 +171,18 @@ def test_dash_endpoints_refresh_filter_details_and_csv(database):
         assert client.get(path).status_code == 200
     snapshot = post_callback(app, "poll", [0, 0])["snapshot"]["data"]
     rendered = post_callback(app, "snapshot", [snapshot])
-    assert len(rendered["dataset-filter"]["options"]) == 3
+    assert len(rendered["dataset-filter"]["options"]) == 5
     # Target the comparison callback via its unique dataset-filter input.
     comparison = post_callback(
         app, "dataset-filter", [snapshot, "toolace", "all", "all", "rows", "tokens"], ["a"]
     )
     assert comparison["profile-choice"]["value"] == "b"
     assert comparison["comparison-chart"]["style"]["height"] > 0
-    assert "1 file" in comparison["matching-count"]["children"]
+    assert "1 profile" in comparison["matching-count"]["children"]
     # The profile callback has a unique profile-choice input.
     detail = post_callback(app, "profile-choice", [snapshot, "b"])
-    assert "Training collection" in json.dumps(detail)
+    assert "Assistant-response presence" in json.dumps(detail)
+    assert "Training collection" not in json.dumps(detail)
     download = post_callback(app, "download", [1], [snapshot, "toolace", "all", "all", "rows"])
     content = download["csv-download"]["data"]["content"]
     rows = list(csv.DictReader(io.StringIO(content)))

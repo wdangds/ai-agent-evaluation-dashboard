@@ -24,6 +24,7 @@ from src.dashboard.performance import layout as performance_layout
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
 from src.dashboard.repository import read_version
 from src.dashboard.views import (
+    CHART_LIMIT,
     comparison_figure,
     comparison_table,
     methodology,
@@ -150,7 +151,7 @@ def layout():
                                     dropdown(
                                         "dataset-filter",
                                         "Dataset collection / version",
-                                        [{"label": "Reviewed profiling bundle", "value": "all"}],
+                                        [{"label": "All publisher collections", "value": "all"}],
                                         "all",
                                     ),
                                     dropdown(
@@ -569,12 +570,12 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
         choice = selected if selected in keys else units[0]["unit_key"] if units else None
         files = len(units)
         datasets = len({unit.get("member_repository", unit["canonical_id"]) for unit in units})
-        scope = "discovery" if any("discovery_row" in u for u in units) else "file"
-        count = f"{files} {scope} {'profile' if files == 1 else 'profiles'} · {datasets} {'dataset' if datasets == 1 else 'datasets'} in this view"
+        count = f"{files} {'profile' if files == 1 else 'profiles'} · {datasets} {'dataset' if datasets == 1 else 'datasets'} in this view. Chart: up to {CHART_LIMIT} profiles with this measurement, in the selected order."
+        figure = comparison_figure(units, metric)
         return (
             comparison_table(units),
-            comparison_figure(units, metric),
-            {"height": max(265, len(units) * 38 + 65)},
+            figure,
+            {"height": figure.layout.height},
             options,
             choice,
             count,
