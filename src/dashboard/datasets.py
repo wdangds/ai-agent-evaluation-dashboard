@@ -7,6 +7,9 @@ from dash import dash_table, html
 from src.catalog.discovery import curated_entries
 from src.dashboard.catalog import STATUS
 from src.dashboard.data import NAMES
+from src.dashboard.dataset_group_analysis import analyze_collection
+from src.dashboard.dataset_group_views import collection_checks, collection_profile
+from src.dashboard.dataset_groups import find_collection, publisher_collections
 from src.dashboard.dataset_previews import PREVIEW_LABELS, preview_details
 from src.dashboard.views import date_text, empty_state, number, source_link, table
 from src.evaluation.execution_bundle import digest
@@ -154,7 +157,7 @@ def catalog_layout():
         [
             html.H3("Dataset catalog & coverage"),
             html.P(
-                "Verified file structures appear first, followed by profiled datasets with findings and metadata-only discoveries. Click any row to open its profile. Use column filters to search.",
+                "Datasets sharing a publisher are grouped into one collection. Collections with reviewed members appear first. Click a row for member comparisons and aggregate analysis; exact versions remain available in the selector.",
                 className="muted",
             ),
             html.P(id="dataset-catalog-count", className="muted"),
@@ -164,9 +167,10 @@ def catalog_layout():
                 columns=[
                     {"name": name, "id": key}
                     for name, key in [
-                        ("Dataset", "name"),
-                        ("Repository", "repository"),
-                        ("Revision", "revision"),
+                        ("Dataset / collection", "name"),
+                        ("Publisher / repository", "repository"),
+                        ("Repositories", "repositories"),
+                        ("Revision / versions", "revision"),
                         ("Our data checks", "structure"),
                         ("Scored evaluation", "evaluation"),
                         ("Completed models", "completed"),
@@ -195,7 +199,7 @@ def catalog_layout():
                 tooltip_duration=None,
             ),
             html.P(
-                "A structure check is separate from evaluation approval. A completed model means a complete scored run was imported for this exact dataset revision.",
+                "A shared publisher is a browsing group, not evidence of equivalent tasks or independent samples. Scored coverage remains attached to exact member revisions.",
                 className="footnote",
             ),
         ],
@@ -205,11 +209,12 @@ def catalog_layout():
 
 def catalog_data(snapshot):
     rows = snapshot.get("dataset_records", [])
-    data = [
-        {
+    versions = {
+        r["entry_id"]: {
             "id": r["entry_id"],
             "name": title(r),
             "repository": r["repository"],
+            "repositories": 1,
             "revision": r["revision"],
             "structure": r["structure_status"],
             "evaluation": STATUS.get(r.get("evaluation_status"), "Evidence unavailable"),
@@ -221,15 +226,48 @@ def catalog_data(snapshot):
             ),
         }
         for r in rows
-    ]
-    options = [{"label": "Reviewed profiling bundle · file comparison", "value": "all"}] + [
-        {
-            "label": f"{title(r)} · {r['revision'][:12]} · {r['structure_status']}",
-            "value": r["entry_id"],
-        }
-        for r in rows
-    ]
-    note = f"{len(rows)} dataset versions · {sum(bool(r['selected_file_count']) for r in rows)} with measured files in the current bundle."
+    }
+    data = []
+    options = [{"label": "Reviewed profiling bundle · file comparison", "value": "all"}]
+    groups = publisher_collections(snapshot)
+    for group in groups:
+        members = group["members"]
+        if len(members) > 1:
+            analysis = analyze_collection(snapshot, group)
+            data.append(
+                {
+                    "id": group["group_id"],
+                    "name": group["owner"] + " · collection",
+                    "repository": group["provider"] + ": " + group["owner"],
+                    "repositories": analysis["repositories"],
+                    "revision": f"{len(members)} versions",
+                    "structure": collection_checks(analysis),
+                    "evaluation": f"{analysis['evaluated_repositories']} / {analysis['repositories']} datasets evaluated"
+                    if analysis["evaluated_repositories"] is not None
+                    else "Evidence unavailable",
+                    "completed": analysis["complete_model_versions"]
+                    if analysis["complete_model_versions"] is not None
+                    else "Unknown",
+                    "license": "See member declarations",
+                }
+            )
+            options.append(
+                {
+                    "label": f"{group['owner']} · collection · {analysis['repositories']} datasets / {len(members)} versions",
+                    "value": group["group_id"],
+                }
+            )
+        else:
+            data.append(versions[members[0]["entry_id"]])
+        options.extend(
+            {
+                "label": ("↳ " if len(members) > 1 else "")
+                + f"{title(r)} · {r['revision'][:12]} · {r['structure_status']}",
+                "value": r["entry_id"],
+            }
+            for r in members
+        )
+    note = f"{len(groups)} publisher entries · {sum(len(g['members']) > 1 for g in groups)} collections · {len(rows)} dataset versions · {sum(bool(r['selected_file_count']) for r in rows)} with reviewed files in the current bundle."
     sampled = sum((r.get("content_preview") or {}).get("status") == "sample_profiled" for r in rows)
     schema_only = sum(
         (r.get("content_preview") or {}).get("status") == "schema_preview" for r in rows
@@ -258,6 +296,9 @@ def text_values(value, mapping=None):
 
 
 def dataset_profile(snapshot, selected):
+    group = find_collection(snapshot, selected)
+    if group is not None:
+        return collection_profile(snapshot, group)
     row = next((r for r in snapshot.get("dataset_records", []) if r["entry_id"] == selected), None)
     if row is None:
         return empty_state(
