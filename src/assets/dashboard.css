@@ -150,3 +150,12 @@ footer span:last-child { margin-left: auto; }
   footer span:last-child { margin-left: 0; }
   footer span { flex-basis: 100%; }
 }
+
+/* Readable dataset profiles alongside exact-version measured evidence. */
+.dataset-profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
+.dataset-description { max-width: 90ch; line-height: 1.75; overflow-wrap: anywhere; }
+.dataset-revision { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .dataset-profile-grid { grid-template-columns: 1fr; } }
+
+#dataset-profile { scroll-margin-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

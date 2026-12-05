@@ -24,6 +24,29 @@ is complete. The model exploration/evaluation Slurm jobs download selected pinne
 weights into UVA scratch storage when manually submitted. This keeps large model
 storage and GPU execution on UVA. Frozen revisions never advance automatically.
 
+## Readable dataset metadata
+
+Dataset API listings request descriptions, card metadata and source timestamps in
+addition to identity/access/popularity. The normalizer retains bounded plain-text
+descriptions, human title, language/task/size declarations, split names with
+publisher-reported counts, and top-level column names. It does not execute card
+code, download dataset rows, infer quality, or sum potentially overlapping
+configuration counts. Blank fields stay unknown. Search results can be unrelated;
+a profile is not an eligibility approval.
+
+Curated HF source pins receive explicit `dataset_info(..., revision=PIN)` metadata
+requests. Current heads are checked separately, so a new README cannot silently
+describe an older pinned revision. A failed required metadata request leaves the
+refresh partial under the existing promotion rules. Previously retained historical
+versions may have fewer metadata fields until observed again; their profile still
+shows available evidence and missing fields explicitly. The selected GitHub BFCL
+source uses the reviewed source configuration and measured file categories.
+
+The UI binds file evidence by repository identity and revision, including a
+source-key mapping for the reviewed GitHub BFCL source. It keeps the HF mirror
+separate. Dataset profiles distinguish publisher declarations, selected-file
+structural checks, and scored evaluation coverage. See [DASHBOARD.md](DASHBOARD.md).
+
 ## Status rules
 
 | Dashboard field | Rule |
@@ -57,7 +80,7 @@ scored importer. Unmapped scored sources retain a separate frozen-sample identit
 
 `src/catalog/discovery.py` -> immutable JSON report ->
 `src/catalog/store.py` -> three additive PostgreSQL tables ->
-`src/catalog/coverage.py` -> Dash **Discovery & coverage**.
+`src/catalog/coverage.py` -> Dash **Model discovery** and **Dataset explorer**.
 `src/orchestration/catalog_flow.py` wraps discovery, publication retries and
 promotion as separate Prefect tasks. It reuses existing encrypted Supabase and
 Prefect secrets. GitHub supplies the only weekly clock.
@@ -90,9 +113,11 @@ rather than unbounded response/credential messages.
 The weekly workflow expects the catalog schema to have been initialized once.
 Reports are saved under `data/processed/discovery_catalog/RUN_ID/report.json` and
 uploaded as GitHub artifacts for 30 days. Database history persists independently.
-The dashboard refreshes every 60 seconds and provides model/dataset and evaluation
-filters, native table column filters, sorting, pagination and CSV export. It
-retains the detailed selected-file profiling and historical smoke evidence tabs.
+The dashboard refreshes every 60 seconds. Model discovery provides model evaluation
+filters; Dataset explorer combines dataset discovery and coverage with verified-first
+ordering and clickable profiles for every version. Both catalogs provide native
+column filters, sorting, pagination and CSV export. Detailed selected-file
+measurements and historical smoke evidence remain available.
 
 After a manual UVA evaluation, export and download reports, then run the validated
 [scored result collection pipeline](RESULT_COLLECTION.md). Its existing Prefect
@@ -102,5 +127,6 @@ three-model BFCL pilot; new model/dataset cohorts require explicit execution and
 scoring support before their results can be published.
 
 Sources: [HF API listings and revision metadata](https://huggingface.co/docs/huggingface_hub/en/package_reference/hf_api),
+[HF dataset card metadata](https://huggingface.co/docs/hub/datasets-cards),
 [Prefect flows and tasks](https://www.prefect.io/docs/v3/how-to-guides/workflows/write-and-run),
 [GitHub scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).

@@ -17,6 +17,7 @@ from src.dashboard.data import (
     load_model_snapshot,
     load_snapshot,
 )
+from src.dashboard.datasets import catalog_data, catalog_layout, dataset_profile, merge_snapshot
 from src.dashboard.performance import layout as performance_layout
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
 from src.dashboard.views import (
@@ -46,6 +47,7 @@ def layout():
             dcc.Store(id="snapshot"),
             dcc.Store(id="model-snapshot"),
             dcc.Store(id="catalog-snapshot"),
+            dcc.Store(id="dataset-profile-focus"),
             dcc.Interval(id="poll", interval=60_000, n_intervals=0),
             dcc.Download(id="csv-download"),
             html.Header(
@@ -103,7 +105,7 @@ def layout():
                                 selected_className="nav-tab-active",
                             ),
                             dcc.Tab(
-                                label="Discovery & coverage",
+                                label="Model discovery",
                                 value="catalog",
                                 className="nav-tab",
                                 selected_className="nav-tab-active",
@@ -137,17 +139,18 @@ def layout():
                     html.Section(
                         [
                             section_intro(),
+                            catalog_layout(),
                             html.Div(
                                 [
                                     dropdown(
                                         "dataset-filter",
-                                        "Dataset",
+                                        "Dataset version",
                                         [{"label": "All datasets", "value": "all"}],
                                         "all",
                                     ),
                                     dropdown(
                                         "purpose-filter",
-                                        "Intended use",
+                                        "File purpose",
                                         [
                                             {"label": "All purposes", "value": "all"},
                                             {
@@ -160,7 +163,7 @@ def layout():
                                     ),
                                     dropdown(
                                         "status-filter",
-                                        "Validation",
+                                        "File validation",
                                         [
                                             {"label": "All statuses", "value": "all"},
                                             {"label": "Structure validated", "value": "validated"},
@@ -181,93 +184,108 @@ def layout():
                                 ],
                                 className="filter-grid",
                             ),
-                            html.Article(
+                            html.Div(id="dataset-profile"),
+                            html.Div(
                                 [
-                                    html.Div(
-                                        [
-                                            html.H3("Selected file comparison"),
-                                            html.Button(
-                                                "Download CSV",
-                                                id="download",
-                                                n_clicks=0,
-                                                className="button",
-                                            ),
-                                        ],
-                                        className="panel-heading",
-                                    ),
-                                    html.P(id="matching-count", className="muted"),
-                                    html.Div(id="comparison"),
-                                    html.P(
-                                        "¹ References / structurally valid rows. Training response presence differs from verified gold. ² Diagnostic token lengths; not rendered model-context lengths. Repeated inputs and repeated records use different definitions.",
-                                        className="footnote",
-                                    ),
-                                ],
-                                className="panel",
-                            ),
-                            html.Article(
-                                [
-                                    html.Div(
+                                    html.Article(
                                         [
                                             html.Div(
                                                 [
-                                                    html.P(
-                                                        "Compare selected files",
-                                                        className="eyebrow",
+                                                    html.H3("Selected file comparison"),
+                                                    html.Button(
+                                                        "Download CSV",
+                                                        id="download",
+                                                        n_clicks=0,
+                                                        className="button",
                                                     ),
-                                                    html.H3("Size, length & repetition"),
-                                                ]
-                                            ),
-                                            dropdown(
-                                                "chart-metric",
-                                                "Measurement",
-                                                [
-                                                    {"label": "Rows scanned", "value": "rows"},
-                                                    {
-                                                        "label": "Initial-input tokens · p95",
-                                                        "value": "tokens",
-                                                    },
-                                                    {
-                                                        "label": "Repeated input rate",
-                                                        "value": "duplicates",
-                                                    },
                                                 ],
-                                                "rows",
+                                                className="panel-heading",
+                                            ),
+                                            html.P(id="matching-count", className="muted"),
+                                            html.Div(id="comparison"),
+                                            html.P(
+                                                "¹ References / structurally valid rows. Training response presence differs from verified gold. ² Diagnostic token lengths; not rendered model-context lengths. Repeated inputs and repeated records use different definitions.",
+                                                className="footnote",
                                             ),
                                         ],
-                                        className="panel-heading",
+                                        className="panel",
                                     ),
-                                    dcc.Graph(
-                                        id="comparison-chart",
-                                        config={"displayModeBar": False, "responsive": True},
-                                        style={"height": 350},
-                                    ),
-                                    html.P(
-                                        "File-level aggregates only. Quantiles are not pooled across files, and row counts do not measure dataset quality.",
-                                        className="footnote",
-                                    ),
-                                ],
-                                className="panel",
-                            ),
-                            html.Article(
-                                [
-                                    html.Div(
+                                    html.Article(
                                         [
                                             html.Div(
                                                 [
-                                                    html.P(
-                                                        "Inspect the evidence", className="eyebrow"
+                                                    html.Div(
+                                                        [
+                                                            html.P(
+                                                                "Compare selected files",
+                                                                className="eyebrow",
+                                                            ),
+                                                            html.H3("Size, length & repetition"),
+                                                        ]
                                                     ),
-                                                    html.H3("Profile details"),
-                                                ]
+                                                    dropdown(
+                                                        "chart-metric",
+                                                        "Measurement",
+                                                        [
+                                                            {
+                                                                "label": "Rows scanned",
+                                                                "value": "rows",
+                                                            },
+                                                            {
+                                                                "label": "Initial-input tokens · p95",
+                                                                "value": "tokens",
+                                                            },
+                                                            {
+                                                                "label": "Repeated input rate",
+                                                                "value": "duplicates",
+                                                            },
+                                                        ],
+                                                        "rows",
+                                                    ),
+                                                ],
+                                                className="panel-heading",
                                             ),
-                                            dropdown("profile-choice", "Selected file", [], None),
+                                            dcc.Graph(
+                                                id="comparison-chart",
+                                                config={
+                                                    "displayModeBar": False,
+                                                    "responsive": True,
+                                                },
+                                                style={"height": 350},
+                                            ),
+                                            html.P(
+                                                "File-level aggregates only. Quantiles are not pooled across files, and row counts do not measure dataset quality.",
+                                                className="footnote",
+                                            ),
                                         ],
-                                        className="panel-heading",
+                                        className="panel",
                                     ),
-                                    html.Div(id="profile-details"),
+                                    html.Article(
+                                        [
+                                            html.Div(
+                                                [
+                                                    html.Div(
+                                                        [
+                                                            html.P(
+                                                                "Inspect the evidence",
+                                                                className="eyebrow",
+                                                            ),
+                                                            html.H3("Profile details"),
+                                                        ]
+                                                    ),
+                                                    dropdown(
+                                                        "profile-choice", "Selected file", [], None
+                                                    ),
+                                                ],
+                                                className="panel-heading",
+                                            ),
+                                            html.Div(id="profile-details"),
+                                        ],
+                                        className="panel",
+                                        id="profile-section",
+                                    ),
                                 ],
-                                className="panel",
-                                id="profile-section",
+                                id="file-evidence",
                             ),
                         ],
                         id="datasets-page",
@@ -282,15 +300,6 @@ def layout():
                         [
                             html.Div(
                                 [
-                                    dropdown(
-                                        "catalog-kind",
-                                        "Catalog",
-                                        [
-                                            {"label": "Models", "value": "model"},
-                                            {"label": "Datasets", "value": "dataset"},
-                                        ],
-                                        "model",
-                                    ),
                                     dropdown(
                                         "catalog-status",
                                         "Scored evaluation",
@@ -334,11 +343,11 @@ def section_intro():
             html.Div(
                 [
                     html.P("Dataset intelligence", className="eyebrow"),
-                    html.H2("Explore the profiling bundle"),
+                    html.H2("Explore datasets & their evidence"),
                 ]
             ),
             html.P(
-                "Structural validation describes the data. Evaluation readiness requires a separate review.",
+                "Browse discovered datasets, open a readable profile, and inspect the checks and model results available for each version.",
                 className="muted",
             ),
         ],
@@ -390,6 +399,22 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
     app.title = "Agent Atlas · Dataset Explorer"
     app.layout = layout
     register_performance_callbacks(app)
+    app.clientside_callback(
+        """function(content, selected, previous) {
+            if (selected && selected !== 'all' && selected !== previous) {
+                requestAnimationFrame(function() {
+                    const card = document.getElementById('dataset-profile');
+                    if (card) card.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'});
+                });
+            }
+            return selected || null;
+        }""",
+        Output("dataset-profile-focus", "data"),
+        Input("dataset-profile", "children"),
+        State("dataset-filter", "value"),
+        State("dataset-profile-focus", "data"),
+        prevent_initial_call=True,
+    )
 
     @app.callback(
         Output("snapshot", "data"),
@@ -399,20 +424,21 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
         Input("refresh", "n_clicks"),
     )
     def refresh(_poll, _clicks):
+        snapshot = load_snapshot(engine, local_compose=local_compose, hosted=hosted)
+        catalog = load_catalog_snapshot(engine, local_compose=local_compose, hosted=hosted)
         return (
-            load_snapshot(engine, local_compose=local_compose, hosted=hosted),
+            merge_snapshot(snapshot, catalog),
             load_model_snapshot(engine, local_compose=local_compose, hosted=hosted),
-            load_catalog_snapshot(engine, local_compose=local_compose, hosted=hosted),
+            catalog,
         )
 
     @app.callback(
         Output("catalog-content", "children"),
         Input("catalog-snapshot", "data"),
-        Input("catalog-kind", "value"),
         Input("catalog-status", "value"),
     )
-    def render_catalog(snapshot, kind, status):
-        return catalog_overview(snapshot or {}, kind, status)
+    def render_catalog(snapshot, status):
+        return catalog_overview(snapshot or {}, "model", status)
 
     @app.callback(Output("models-page", "children"), Input("model-snapshot", "data"))
     def render_models(snapshot):
@@ -423,15 +449,21 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
         Output("dataset-filter", "options"),
         Output("pipeline-page", "children"),
         Output("methodology-page", "children"),
+        Output("dataset-catalog-table", "data"),
+        Output("dataset-catalog-count", "children"),
         Input("snapshot", "data"),
     )
     def render_snapshot(snapshot):
         snapshot = snapshot or {}
-        ids = sorted({unit["canonical_id"] for unit in snapshot.get("units", [])})
-        options = [{"label": "All datasets", "value": "all"}] + [
-            {"label": NAMES.get(key, key), "value": key} for key in ids
-        ]
-        return overview(snapshot), options, pipeline_details(snapshot), methodology(snapshot)
+        data, options, note = catalog_data(snapshot)
+        return (
+            overview(snapshot),
+            options,
+            pipeline_details(snapshot),
+            methodology(snapshot),
+            data,
+            note,
+        )
 
     @app.callback(
         Output("comparison", "children"),
@@ -470,6 +502,31 @@ def create_app(*, engine=None, local_compose=False, hosted=False):
             choice,
             count,
         )
+
+    @app.callback(
+        Output("dataset-filter", "value"),
+        Input("dataset-catalog-table", "active_cell"),
+        State("snapshot", "data"),
+        prevent_initial_call=True,
+    )
+    def select_dataset(cell, snapshot):
+        selected = (cell or {}).get("row_id")
+        if selected not in {r["entry_id"] for r in (snapshot or {}).get("dataset_records", [])}:
+            raise PreventUpdate
+        return selected
+
+    @app.callback(
+        Output("dataset-profile", "children"),
+        Output("file-evidence", "style"),
+        Input("dataset-filter", "value"),
+        Input("snapshot", "data"),
+    )
+    def render_dataset_profile(selected, snapshot):
+        snapshot = snapshot or {}
+        units = filtered_units(snapshot, selected)
+        return dataset_profile(snapshot, selected), {
+            "display": "block" if selected == "all" or units else "none"
+        }
 
     @app.callback(
         Output("profile-details", "children"),
