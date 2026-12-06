@@ -2,6 +2,7 @@
 
 from src.dashboard.collections import find_collection, publisher_collections, representatives
 from src.dashboard.data import filtered_units
+from src.datasets.measurements import measurement_availability, scan_diagnosis
 
 FULL_COVERAGE = {"full_manifest_attempt", "all_rows_all_supported_manifest_files"}
 
@@ -266,5 +267,7 @@ def profile_facts(snapshot, unit):
         "unsupported_files": preview.get("unsupported_file_count") if generic else None,
         "reason": preview.get("reason") if generic else None,
         "latest_attempt": preview.get("latest_attempt"),
+        "measurement_availability": measurement_availability(unit),
+        "scan_diagnosis": scan_diagnosis(preview.get("latest_attempt") or preview),
         "full_mode": full,
     }

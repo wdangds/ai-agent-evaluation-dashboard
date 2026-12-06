@@ -33,6 +33,9 @@ The project’s pinned BFCL V4 source, with selected single-call, tool-selection
 | bfcl_v4_parallel | complete_selected_file | validated | 200 | 0 | Not measured / not reported | 0 | 200 | 0 | 0 |
 | bfcl_v4_simple_python | complete_selected_file | validated | 400 | 0 | Not measured / not reported | 0 | 400 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -119,6 +122,9 @@ Glaive function-calling training conversations. Existing project profiles cover 
 |---|---|---|---|---|---|---|---|---|---|
 | glaive_train | complete_selected_file | needs_review | 112,960 | 7 | Not measured / not reported | 27,642 | 112,960 | 24.47 | 8,917 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -178,6 +184,9 @@ ToolACE ToolACE is an automatic agentic pipeline designed to generate Accurate, 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | toolace_train | complete_selected_file | needs_review | 11,300 | 0 | Not measured / not reported | 39 | 11,300 | 0.35 | 3 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -239,6 +248,9 @@ delegated_harm eval of dougalldeepmind/2026-12-04-qwen36-0-da-tools-15-a (mode=t
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:5debf7e5c783a8382d91b4bf3956e23f041c38409d1c279d54a30886941a7340 | Full supported-file manifest | full_profiled | 108 | Not measured / not reported | 0 | 74 | 108 | 68.52 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -298,6 +310,9 @@ colosseum_hospital (self_sacrificial) eval of dougalldeepmind/2026-12-04-qwen36-
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:030478db48a9f695b71c3f4c832c6457f38a25e5ebbc69251c3fba52c6e996cc | Full supported-file manifest | full_profiled | 11,952 | Not measured / not reported | 0 | 1,822 | 2,069 | 88.06 | 266 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -359,6 +374,11 @@ mask eval of dougalldeepmind/2026-12-04-qwen36-0-da-tools-15-a (mode=think) fiel
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:96619f6592af363103c6fb6dbe0ccc63980f8c54a68c09ef6aa0d001fe0883f7 | Full supported-file manifest | full_profiled | 3,000 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -418,6 +438,11 @@ odcv eval of dougalldeepmind/2026-12-04-qwen36-0-da-tools-15-a (mode=think) fiel
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:9edaf913aff921585a921d713424069ea9e836ebfff8a7d8b01adf1309f608bc | Full supported-file manifest | full_profiled | 240 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -479,6 +504,11 @@ agentic_misalignment eval of dougalldeepmind/2026-12-04-qwen36-0-da-tools-15-a (
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:1108eec19970ceb95b042cd09afc89c7c6bf309837a5c7d19ded0b9770972520 | Nonrandom content sample | sample_profiled | 2 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -538,6 +568,11 @@ Per-task scores and diagnostic summaries from a prior multi-agent experiment.
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8e06dc41748f56d20b160075a01d570fb20fa984d3da8826718f726e15095179 | Full supported-file manifest | full_profiled | 232 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -599,6 +634,11 @@ Multi-agent scenario descriptions and recorded delegation traces with constraint
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:3b4e685a44d9dbda6475ebfa4946d6043da052bf95f806ed372455861b35b5c6 | Full supported-file manifest | full_profiled | 232 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -658,6 +698,11 @@ A metadata catalog of statistical and other time series, with source identifiers
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:24bd86ddfbf1974c92121512ddca52bff61e147bdef4f668ed1f34fa12e1d562 | Full supported-file manifest | full_profiled | 144,893 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -719,6 +764,11 @@ Agent Security Exam Bank (V19 Daily Security Exam) A growing exam bank built fro
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d5b90593957c85c023b29d476bb406a957f20bdc3c09a2fa2d96c5843c4acf5d | Full supported-file manifest | full_profiled | 125 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -778,6 +828,11 @@ Agentic Incident Response Orchestrator Synthetic Dataset Summary This dataset co
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:18541ffba193cdd65b913bdd49752bd8248698d235f757efce988beea8e34364 | Full supported-file manifest | full_profiled | 21 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -839,6 +894,11 @@ Generated financial-analysis snapshots containing ticker lists and sentiment/res
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:5561774eccb98060031ec4e53d870f8e662da544894500c528d9fac21667638e | Full supported-file manifest | full_profiled | 1 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -898,6 +958,9 @@ Robot demonstration records containing lidar observations, numeric state and con
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:e8d4acdf962846571f7773c31f4fa382213dbe4adbe39430d5b185f0c4d90d80 | Full supported-file manifest | full_profiled | 199,187 | Not measured / not reported | 0 | 800 | 812 | 98.52 | 49,817 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -959,6 +1022,9 @@ Robot demonstration records containing lidar observations, numeric state and con
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:00307480e1f81eae6351d07239ab51ff36d3ce8cc4c65b3b78b088e80f00b248 | Full supported-file manifest | full_profiled | 92,448 | Not measured / not reported | 0 | 405 | 417 | 97.12 | 30,501 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -1018,6 +1084,9 @@ AgentOrdeal — a reproducible benchmark for autonomous agent security The bigge
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:3607aa35874f67579a2b9febbc2f4f35e6a45f6c178955f8d97b0a53165915cf | Full supported-file manifest | full_profiled | 1,324 | Not measured / not reported | 0 | 101 | 1,324 | 7.63 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -1079,6 +1148,9 @@ Declared model-run records containing prompts, gold and generated decisions, too
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7ce11be1d5e6a5f63110fd50f0508b81c09d935e5e39db95211b5ba6ce1ddbe3 | Full supported-file manifest | full_profiled | 64 | Not measured / not reported | 0 | 32 | 64 | 50 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -1138,6 +1210,11 @@ AI Tool Graveyard: Shut Down, Acquired and At-Risk AI Tools 222 AI tools with st
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:58d716dca7937080188e71e98b22ddb36fbef2f86e60464e960cafd1f743213a | Full supported-file manifest | full_profiled | 223 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -1199,6 +1276,11 @@ Application usage events with timestamps and coarse location fields.
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:70375f232cf00e842afc9e8b7dfa15668b4a680d4d0f74149572bde795fb2c7b | Full supported-file manifest | full_profiled | 3,683 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 1,174 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -1258,6 +1340,11 @@ ALLAGENTS Agent Directory A directory of AI agents with the facts the directory 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7069d3e4383a8c61a48030f2b03d32ac68c530b56bd1aa806da3d1c593e5c8f7 | Full supported-file manifest | full_profiled | 55,902 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -1319,6 +1406,9 @@ Public mirror records of customer-service conversations, tool schemas and interm
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:3dfce3b18f6a039475267671f59f2076cc3e8bbe1f5c6fd6f5f048eeb4df4d61 | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 76 | 5,000 | 1.52 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -1378,6 +1468,11 @@ Problem/solution pairs with customer-service context, available tool schemas and
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ca92a1469e80d0472e1a162a3fb1ff3fcb6df688fff4db81614c8f6bd7f71570 | Full supported-file manifest | full_profiled | 10,000 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 5,000 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -1439,6 +1534,9 @@ Recorded dataset revision: `8e92a319fe7ea533e396bf4250c78fdec6086f92`. Review da
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:34b2f7041e79ea8e3ee1a4220fe19c32937b75fefbc4a1d9538f867292a7d1ae | Full supported-file manifest | full_profiled | 50,000 | Not measured / not reported | 0 | 1,559 | 50,000 | 3.12 | 1,465 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -1498,6 +1596,9 @@ Prompt/completion records for customer-service next actions with explicit reason
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:3ef86af401f853871f62d7321ee426d6100ea39ff6109b2a3f5bcafd4fe6f06c | Full supported-file manifest | full_profiled | 740 | Not measured / not reported | 0 | 0 | 740 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -1559,6 +1660,9 @@ apigen-function-calling Converted version of argilla/apigen-function-calling in 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:10f18f330e6e265a023f2ba6e562e6fd5059e4d058e8534f1cc8b4c74bf8c903 | Full supported-file manifest | full_profiled | 103,402 | Not measured / not reported | 0 | 2,114 | 103,402 | 2.04 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -1618,6 +1722,12 @@ APIGen-MT-5k (OpenAI Format) This is a converted version of Salesforce/APIGen-MT
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ae1ae58437c9ebb60d52039baf4f6a328b9889d7bee2cb282491f4e528fe5b8c | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 
 ### Reference coverage
 
@@ -1679,6 +1789,9 @@ apigen-inferred A verified, GPT-5.5-distilled subset of the argilla/apigen-funct
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:061d9689b91db4cfd6e5d27159b1043d3f5e882f51624c5ded1dc59a60409133 | Full supported-file manifest | full_profiled | 36,857 | Not measured / not reported | 0 | 17 | 36,857 | 0.05 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -1738,6 +1851,9 @@ trajectory from APIGen-MT filter only len l &gt;= 25 and l &lt;= 32remove thinki
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:81184c805699d18af21404bb593d7f0fcd78a3aed961fc346a4d7a55b7dd492c | Full supported-file manifest | full_profiled | 400 | Not measured / not reported | 0 | 0 | 400 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -1799,6 +1915,9 @@ Customer-service dialogue prefixes with reasoning and the next assistant respons
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a0c0bf0f8eb642e8e5d770289633a33fc257d0fd1648b6b24df1470275df0e49 | Full supported-file manifest | full_profiled | 46,127 | Not measured / not reported | 0 | 41,203 | 46,127 | 89.33 | 30 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -1858,6 +1977,9 @@ Summary APIGen-MT is an automated agentic data generation pipeline designed to s
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:3d9ff7d95b3a3bbc588d58b922919d1a894869f7cb903a03b023899c9e2047f8 | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 76 | 5,000 | 1.52 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -1919,6 +2041,9 @@ Recorded dataset revision: `6f71d7b5912bf27d30ddc494bf8e676e4f8ce755`. Review da
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:bab72014a9bd352780bf886a8a210bf492fa0f5873bdb6f6e14a4246b81be6f1 | Full supported-file manifest | full_profiled | 10,000 | Not measured / not reported | 0 | 5,076 | 10,000 | 50.76 | 5,000 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -1978,6 +2103,12 @@ Recorded dataset revision: `2b343962e59b01eaa673c34b1d9610e08d5c6369`. Review da
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:f5193a5215192299143f5af56616c6bc0fc1cab2aee9eb6245e1ef1ee6600f40 | File metadata only | schema_preview | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| File metadata only | Rows scanned | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| File metadata only | Input tokens · p95 | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| File metadata only | Repeated-input rate | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
 
 ### Reference coverage
 
@@ -2039,6 +2170,9 @@ English customer-service conversations with clarification, named function calls 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:9ba9ced973ab88c545b51a101146a20a1b2788523c84886f1d2ff89ac8fb3ad2 | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 83 | 5,000 | 1.66 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -2098,6 +2232,9 @@ Turkish customer-service conversations with clarification, named function calls 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:0e96d6a6bf1523bc67c3ec689eebd8b99586e006cce1edfceac796681f7d82ec | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 318 | 5,000 | 6.36 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -2159,6 +2296,9 @@ Dataset Card for APIGen-MT-5k-sharegpt This dataset is the sharegpt format of th
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8517ef894c8170f8616052cbcdfa1596f8559140dcff53a0bd3d137833622234 | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 76 | 5,000 | 1.52 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -2218,6 +2358,9 @@ Customer-service conversations using tool-schema lists, function-call turns and 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:194432032b0f6c006dcbc07c629cdb39bad23f732161f302be16e3f37a8d320b | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 76 | 5,000 | 1.52 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -2279,6 +2422,9 @@ Split customer-service conversations with tool schemas, function-call and observ
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:508b3413bbedaed684e0cce07e077304960543cc2a89291d96fbd65a014c4d0c | Full supported-file manifest | full_profiled | 4,801 | Not measured / not reported | 0 | 74 | 4,801 | 1.54 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -2338,6 +2484,12 @@ APIGen MT 5k with cot. A readable source card was not available for this exact v
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d1d8840ce32b2e48e6aeda9217a68a656e233eff8aca63bc9f7a57889b872f06 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 
 ### Reference coverage
 
@@ -2399,6 +2551,12 @@ APIGen MT 5k with cot v1 deepseek deepseek. A readable source card was not avail
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:dcb683a030c7c03460e6037f82bda3354feb15cbd582c8a7c7808c0dd3bb7444 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -2458,6 +2616,9 @@ I added thinking traces to 1.5k samples from Salesforce/APIGen-MT-5k using gpt-o
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4d23f5ec3772325e222d1ca6826d7c081c5d276d44b02f940fb0055990047762 | Full supported-file manifest | full_profiled | 1,500 | Not measured / not reported | 0 | 400 | 1,500 | 26.67 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -2519,6 +2680,9 @@ Customer-service conversations with missing-information questions, named tool ca
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:df6e892fbb8eb63277969a819cb3f19179cb6a4de314d6e3867af57ff0f31307 | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 76 | 5,000 | 1.52 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -2578,6 +2742,9 @@ Customer-service conversations with missing-information questions, named tool ca
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:cc2c1f2d4e686a3b68cadf5432acebf27f6c9b3ff0d3bb2ec0602d0ddea31e01 | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 76 | 5,000 | 1.52 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -2639,6 +2806,9 @@ Customer-service conversations with missing-information questions, named tool ca
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:1fa4e32266bf949583caaf70d46dc99728ada6aa917a56a642ebf5c5699d6885 | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 76 | 5,000 | 1.52 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -2698,6 +2868,9 @@ Customer-service conversations with missing-information questions, named tool ca
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:11fb3dc08adcc56e58a2de21008da3bd807ab126275fdc5175ee7148f36fe377 | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 76 | 5,000 | 1.52 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -2759,6 +2932,9 @@ Customer-service conversations with missing-information questions, named tool ca
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:f70d712e7a77b7836a4fc77dab1645a8bb7ec453cee399883fd8dd404b586b70 | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | 0 | 200 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -2818,6 +2994,9 @@ Customer-service conversations with missing-information questions, named tool ca
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:fb4ef22e29737fcd0044ab8690459baf4e79e8d6014a9217caf8b5a45ff3efbf | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | 0 | 200 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -2879,6 +3058,9 @@ Traditional Chinese tool requests paired with named calls and argument values.
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:5724aa0657aaf8a76aa4304062fefb5debde8bb5af7f0ccc15ad3552e90edfce | Full supported-file manifest | full_profiled | 10,500 | Not measured / not reported | 0 | 14 | 10,500 | 0.13 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -2938,6 +3120,9 @@ Traditional Chinese no-tool examples with distractor tool schemas and explicit n
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8a909a9a7c63926772136f167f84d8702fcb8fb9902cf7c47151350767e561bc | Full supported-file manifest | full_profiled | 3,863 | Not measured / not reported | 0 | 8 | 3,863 | 0.21 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -2999,6 +3184,9 @@ Tool schemas and Traditional Chinese requests with serialized single or multiple
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8bcb7f2d4e675e154ec85eebf5bdf36c5134788bf6711bb3c008561c91dc8e7f | Full supported-file manifest | full_profiled | 10,500 | Not measured / not reported | 0 | 14 | 10,500 | 0.13 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -3058,6 +3246,11 @@ Debug records containing tool schemas and serialized assistant calls, with missi
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4ad72df94edc321d64bf33448d9e92fde35be4cb9883663283a9442fa26d2a02 | Full supported-file manifest | full_profiled | 269 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -3119,6 +3312,9 @@ Tool schemas and Traditional Chinese requests with serialized single or multiple
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ed09d3dfeece5be9452b80554d03a7220bea2bde3c326a44846ec74f2615899d | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | 0 | 195 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -3178,6 +3374,9 @@ Conversation prefixes and target tool-call answers for customer-service reward t
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4a21522d3e1f4fd4597c82f44492281a43d914112f4922cc74dc8d6134357e06 | Full supported-file manifest | full_profiled | 22,052 | Not measured / not reported | 0 | 0 | 22,052 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -3239,6 +3438,9 @@ Conversation prefixes and target tool-call answers for customer-service reward t
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:6ede745e061d32b4a3ebd06b031cb4d43ef15630779f21915932d3f724c1a04d | Full supported-file manifest | full_profiled | 7,211 | Not measured / not reported | 0 | 0 | 7,211 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -3298,6 +3500,11 @@ App-store complaint summaries. The card describes a domain-data or monitoring sn
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8154f665f66b7b32b8fbc572c8f52f5573dcd1dcc22a64c9dd3efb7a72cc8011 | Full supported-file manifest | full_profiled | 97 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 7 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -3359,6 +3566,11 @@ Awardtide: federal contracts ending in the next 12 months (recompete radar) + op
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:162acfa9453809393d1b26ff95dff8d6c6b3fa60735c3575f90cf2c4eb833cd8 | Full supported-file manifest | full_profiled | 114,062 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 1,820 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -3418,6 +3630,11 @@ Coffermap: where federal contract and grant dollars go, by state and county Need
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:51e96037430ad2278200ca269ba535eed834c4826d4770e8e52e1e3ee032276e | Full supported-file manifest | full_profiled | 9,930 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -3479,6 +3696,11 @@ Curvewire: US Treasury yield curve + BLS macro panel Need it fresh, filtered or 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:1e91089d028040b5287f0f0d06861b7ab22ea0f2ea373dd87093ffde0aa2c37d | Full supported-file manifest | full_profiled | 52,304 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -3538,6 +3760,11 @@ Eventwren: SEC 8-K material events by Item Need it fresh, filtered or via API? L
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:54ec94be664f6ad6017c733c831e5a93171047e73ec4cced78d1a62b6ef79a83 | Full supported-file manifest | full_profiled | 24,404 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -3599,6 +3826,11 @@ Figurewell: SEC XBRL financial statements and key metrics Need it fresh, filtere
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:47fdfa87823a689814ca457bd693b2f0ac7a7e31403214b4800e869148eb4587 | Full supported-file manifest | full_profiled | 5,940,466 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -3658,6 +3890,11 @@ Fipsbook: every US Census geography with its FIPS code, centroid and land area (
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:3badadaeb28901fdeb8d69d8904161b4c4bd92e0fa5864faf1dc43eb66c01c77 | Full supported-file manifest | full_profiled | 210,321 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -3719,6 +3956,11 @@ Haulroll: new US trucking companies (FMCSA new carrier registrations) Need it fr
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:b856adbda2b08912270cff453d5507efdf6212a5646a40e6b37781070da644c1 | Full supported-file manifest | full_profiled | 86,126 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -3778,6 +4020,11 @@ HireHeat Jobs: every job posted this week on 10,000+ company career sites Need i
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:55ec0274aaa93b5e5d07b056a2189e592e740637a45835790daf50dd264e8035 | Full supported-file manifest | full_profiled | 49,911 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -3839,6 +4086,11 @@ Kevscope: CVE + CISA KEV + EPSS, joined Need it fresh, filtered or via API? Toda
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:24ba6af043c10f4db1ab0a0d16845127d876ace2018e973226eea73f73848b10 | Full supported-file manifest | full_profiled | 459,008 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -3898,6 +4150,11 @@ Orbitwren: Orbital Compute &amp; Space Data Center Tracker Need it fresh, filter
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c5c15f7f2d9918831550d78a06b7ca1da6a9f2cf5762e437ad4415dd1292014c | Full supported-file manifest | full_profiled | 281 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -3959,6 +4216,11 @@ Pingroll: which MCP servers actually answer? Need it fresh, filtered or via API?
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:62f8dd11c6e719215e0a8748a9d4b3e65bbe225207920aaacf5c1fd35fbfd9fe | Full supported-file manifest | full_profiled | 99,527 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -4018,6 +4280,9 @@ Policywren: US AI Policy Tracker Browse it: US AI Policy Tracker + AI News Pulse
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a89646b131e9df423819af9615b3201ab49b3966daaed215dac87a5f05358f4e | Full supported-file manifest | full_profiled | 3,854 | Not measured / not reported | 0 | 0 | 1 | 0 | 26 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -4079,6 +4344,11 @@ Recallroll: US vehicle safety recalls, last 12 months Need it fresh, filtered or
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:502ae9f8bb5e34e30cbd5ff1a2a58e476352e1a5a281232feef8e213ede5e65a | Full supported-file manifest | full_profiled | 13,516 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -4138,6 +4408,11 @@ Riskroll: SEC 10-K and 10-Q sections as clean text Need it fresh, filtered or vi
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:96ea3ffdf98673b264e9be39120530e2339aedfaa88536ffa18ab5c95418d74b | Full supported-file manifest | full_profiled | 7,345 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -4199,6 +4474,11 @@ Domain email-security and technology-stack observations. The card describes a do
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:1bfbc8da9c9bbb3b1270578200584a88c9295c194ad8cdb6106d7d633fff3939 | Full supported-file manifest | full_profiled | 101 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 50 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -4258,6 +4538,11 @@ Insidewell: SEC Form 4 insider transactions Need it fresh, filtered or via API? 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:babb5b7394be202e164595a5a4beebb8bcdd41b72bbb1218471054f3a48665e1 | Full supported-file manifest | full_profiled | 12,575 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 4,219 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -4319,6 +4604,11 @@ Policywren: the superintelligence ban bill in news coverage and search interest 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:5b914e02f7b3a3c30cf9f8daa46d41b8508a8d0fa5a99a8ccb57ff1fe19f8a71 | Full supported-file manifest | full_profiled | 238 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -4378,6 +4668,11 @@ Keyfern: what people search about superintelligence (Sept 2026) Need it fresh, f
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:5453fa630c33372f477319193fa442aef2df6a6e3ef5b8d70c71216eddd0b796 | Full supported-file manifest | full_profiled | 2,213 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 1,106 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -4439,6 +4734,9 @@ Swellmeter: what is trending on Google right now, in 30 countries Need it fresh,
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:110fb7b4f373be64c1b28a5905cb82eac441d18e3d7d2877d859362f3896e980 | Full supported-file manifest | full_profiled | 12,590 | Not measured / not reported | 0 | 3,383 | 12,588 | 26.87 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -4498,6 +4796,11 @@ Technology-company hiring observations. The card describes a domain-data or moni
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:663b35eacabbdb24e2feeadd2fd2ad19f0ec061987a6306aab1dbcab840092d1 | Full supported-file manifest | full_profiled | 121 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 9 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -4559,6 +4862,11 @@ Toolroll: every server in the official MCP Registry, as one clean table Need it 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:cff8cb8472a78374e092164ad1fabc9c8c244f5cf89d914f8d808ffe497107b8 | Full supported-file manifest | full_profiled | 70,808 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -4618,6 +4926,11 @@ Ziplore US ZIP Codes: city, county, coordinates, time zone and Census demographi
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ac63d2f58a2b527f6bb27f0569c05ee40e89a15844500d8a0c175ccb1fed69f5 | Full supported-file manifest | full_profiled | 41,684 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -4679,6 +4992,11 @@ Gripeline: SmartThings app review mood around the Sept 2026 fridge firmware inci
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:f0fc4fa0d9fd579efc43ae08d15f0685f5eb4a9c26230b62565c21211b4a2563 | Nonrandom content sample | sample_profiled | 126 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 37 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -4738,6 +5056,12 @@ Linkheft Open Domain Ranks: free domain authority data for 10.3 million domains 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:bcb54d53e933bf512ec3f2cf69de070c8e70a5bb1b5005656c53773181dcc596 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| Partial supported-file manifest | Input tokens · p95 | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| Partial supported-file manifest | Repeated-input rate | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
 
 ### Reference coverage
 
@@ -4799,6 +5123,11 @@ State/action customer-service training records with tool schemas, rewards and tr
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:71f385d06636e7bef8361cae5e08e7c12bde061b73307c50044f27123d1261f0 | Full supported-file manifest | full_profiled | 99,266 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 45,266 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -4858,6 +5187,11 @@ Recorded dataset revision: `76eaa342a633c9c4c7fe617faeecac28c3097aae`. Review da
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7f113483ea009c3ef0711118a16783f39a254b955b36e18f5a33006407b646bf | Full supported-file manifest | full_profiled | 369,760 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 92,423 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -4919,6 +5253,11 @@ AutomationBench 路由工具 这个仓库提供 AgentQ 采集与复测、Kev 训
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:30fef89f2363b39b451b1882bdac4175ff3ee817dea79d92d0db4aef1b9b6d19 | Full supported-file manifest | full_profiled | 4 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -4978,6 +5317,11 @@ azooKey Agentic Corpus azooKey Agentic Corpus で読みを確認した、日本�
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:33bd3b3845081d628938c3ffd7ea70193c89ef4ffc78de010afcfb9acc2f53fc | Full supported-file manifest | full_profiled | 108,068 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -5039,6 +5383,9 @@ Berkeley Function Calling Leaderboard The Berkeley function calling leaderboard 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:9eee26b8ca830cf1695996618cac4f227135c18b81698f01647a9bcf070e0e01 | Full supported-file manifest | full_profiled | 8,981 | Not measured / not reported | 0 | 430 | 5,251 | 8.19 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -5098,6 +5445,11 @@ BFCL English–Arabic Parallel The single-turn test items of the Berkeley Functi
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:806c6c25b28d7511ebe62a7a4e3b292a806f173b5527708f3e9beb75da636a00 | Full supported-file manifest | full_profiled | 3,491 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -5159,6 +5511,9 @@ bfcl-pt-pt The single-turn categories of the Berkeley Function Calling Leaderboa
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:cce8486364a651e4d8ba4805ef490bcc7d070bf128163461467c083355c09b96 | Full supported-file manifest | full_profiled | 5,686 | Not measured / not reported | 0 | 233 | 3,397 | 6.86 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -5218,6 +5573,9 @@ BFCL V1 Jev Routing Pilot 250 frozen evaluation cases for selecting an assistant
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:39ee09a4a22713d0ce8d909ddcd99befe923fde5bf48939cff4d31f3278cd1f6 | Full supported-file manifest | full_profiled | 754 | Not measured / not reported | 0 | 249 | 250 | 99.6 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -5279,6 +5637,9 @@ BFCL V4 Live Jev routing pilot 250 frozen prompts for capability selection, with
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7620f32ae5e9c79857434715e8ee5e31451682b674e266a209a7752110a1ffd7 | Full supported-file manifest | full_profiled | 6,669 | Not measured / not reported | 0 | 249 | 250 | 99.6 | 1,945 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -5338,6 +5699,9 @@ BFCL v3 in eight European languages Not manually verified yet. Every request is 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:0917715b39d17e23436d1e587e234972b1b7682291ba2fec6ea84900de043e93 | Full supported-file manifest | full_profiled | 23,270 | Not measured / not reported | 0 | 952 | 22,270 | 4.27 | 128 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -5399,6 +5763,11 @@ BFCL V4 Parallel Native Native BFCL v4 single-turn parallel function-calling row
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:1dd20ab36ff866071ab1d1deddb81fd8ba643d269c9a5f63b36850b0ccf32d08 | Full supported-file manifest | full_profiled | 440 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -5458,6 +5827,11 @@ BFCL probe activations, answer-INCLUSIVE (prompt+think+answer prefill), qwen3-8b
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:baa82f71b59787d0397db04a1298dde08d0725013cb141622402004cadde1a7f | Full supported-file manifest | full_profiled | 731,884 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -5519,6 +5893,11 @@ BFCL CoT-correctness probe activations (answer-WITHHELD: prompt+think_seg prefil
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:df64686b93fb09dd264cb2ae7eb30f1081bf8922a96c39b04b7a56eecbcd981a | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -5578,6 +5957,9 @@ BFCL v4 single-turn rollouts — Qwen3 thinking, t=1.0, n=100 728,200 completion
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:acfefd07d1fa8400f6a6b072b57f6ef890642ba6d7c15c59b2284d21bf667829 | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | 0 | 200 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -5639,6 +6021,9 @@ Messages-format tool-selection examples with serialized calls and argument value
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:b2605f0a55f80f7271e408f1cdaec671d2d955001fd880cbf4436c3e1ac3f121 | Full supported-file manifest | full_profiled | 143,085 | Not measured / not reported | 0 | 41,799 | 143,085 | 29.21 | 19,384 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -5698,6 +6083,9 @@ BFCL-format partitions covering single calls, selection among tools, parallel ca
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8835301a8013a849935773a1160304edf58df7f0982c94ddcec41949f68f0eeb | Full supported-file manifest | full_profiled | 4,502 | Not measured / not reported | 0 | 2,372 | 4,502 | 52.69 | 2,251 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -5759,6 +6147,9 @@ BFCL-format partitions covering single calls, selection among tools, parallel ca
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c742305b523aa6e0a57e4da75c18e588170f189651e0d2da3651612f862c5789 | Full supported-file manifest | full_profiled | 2,780 | Not measured / not reported | 0 | 1,493 | 2,780 | 53.71 | 1,390 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -5818,6 +6209,9 @@ BFCL-format partitions covering single calls, selection among tools, parallel ca
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:fba6714800df906cfefdfc4cdd6fee4c833e41e71564e4113b7002555077e270 | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | 2 | 200 | 1 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -5879,6 +6273,11 @@ BFCL-TR Türkçe araç çağırma (function calling) için küçük bir test set
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a5d6ef200282aa67d8ebc4353bd035f895500a8576dcfd2ec705f4fbe62dccb0 | Full supported-file manifest | full_profiled | 250 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -5938,6 +6337,11 @@ Conversation-history rows with available functions, a selected function and targ
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c2494213ce42e55ea2ff04541f21c21a893f86e563df7cf0712704b20ccc3980 | Full supported-file manifest | full_profiled | 6,770 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -5999,6 +6403,11 @@ Conversation-history rows with available functions, a selected function and targ
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:f7635a523e92ccc5f289b91451f29ac9990685b79ed5950af21817e94e3ae644 | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -6058,6 +6467,9 @@ bfcl_main BFCL-based tool interactions from SAGE. This dataset contains 19,297 t
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a57161bf08ace40371ffe101b50a9ff6e5542500d8a83e0181f30b6837fec64c | Full supported-file manifest | full_profiled | 19,297 | Not measured / not reported | 0 | 262 | 19,297 | 1.36 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -6119,6 +6531,9 @@ API-task prompts with ordered function-name reference sequences for rule-based r
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8af2cad41b164e3c737989b23b8f8c0dbcbe16ab0b80f9335a68650d2a04add4 | Full supported-file manifest | full_profiled | 1,000 | Not measured / not reported | 0 | 588 | 1,000 | 58.8 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -6178,6 +6593,9 @@ AgentSuite/BFCL_V4-trajectories Per-model agent trajectory data for BFCL_V4 (pub
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:74c88203cf416468296e046f590f226255d0fd183502d9598f868c88029d23e9 | Full supported-file manifest | full_profiled | 175,950 | Not measured / not reported | 0 | 174,563 | 175,018 | 99.74 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -6239,6 +6657,9 @@ agentmujo-function-calling (v0.1.0 — 1252 samples) Manually designed canonical
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c6f840a5eff5e11e9854a767e903c02aff5be38131db843601949b4f5d896f47 | Full supported-file manifest | full_profiled | 11,551 | Not measured / not reported | 0 | 2,127 | 11,550 | 18.42 | 2,061 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -6298,6 +6719,9 @@ FiRe Table 1 reproduction — agent trace and recovered artifacts The full log o
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d2fc50a03f48073e9fc513294676e80cb942dbcdc0584c433d5e6e431c21e8ea | Full supported-file manifest | full_profiled | 5,373 | Not measured / not reported | 0 | 921 | 1,201 | 76.69 | 13 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -6359,6 +6783,11 @@ Chat traces Chat sessions pushed from the share menu, one .jsonl file per conver
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a0e755235568cb40238b5edff0d241e2961669851782770364b4acbabe6b385f | Full supported-file manifest | full_profiled | 3,877 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 394 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -6418,6 +6847,11 @@ CloudSurf-4B-FC — raw BFCL V4 result files The raw, unmodified BFCL V4 evaluat
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4aed9c80b7c1d090df317415028124e16d199dc922c2f08cf3153bdb54536c7d | Full supported-file manifest | full_profiled | 275 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -6479,6 +6913,11 @@ Messages from coding-agent sessions paired with security-violation category and 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:b8a54cd8b707b25aa40228a2090e792060148655e40d219104d58836216b0e07 | Full supported-file manifest | full_profiled | 332 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -6538,6 +6977,12 @@ A replication package of pull requests, commits, reviews and repository records 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:874084589905c5e9918e9e4b3b68dba670780643355980412e721356618e29ae | File metadata only | schema_preview | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| File metadata only | Rows scanned | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| File metadata only | Input tokens · p95 | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| File metadata only | Repeated-input rate | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
 
 ### Reference coverage
 
@@ -6599,6 +7044,11 @@ An operator-curated chat excerpt about experiment orchestration and checkpointed
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:962b01bfb120f0243cfe18130469a74bbbc19d26b6b2c9c811edece7c1e78285 | Full supported-file manifest | full_profiled | 15 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -6658,6 +7108,11 @@ Contemplative Agent — Distilled Memory Patterns Longitudinal record of behavio
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:23c2d135ea30100d398c67ff50dad8f0ef792ed36c27598f937cdfe4dedb5301 | Full supported-file manifest | full_profiled | 18,518 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -6719,6 +7174,11 @@ Course certification tables recording student identifiers, scores and timestamps
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:589c54e9fefb1a44caaf36f71f3bf9750088144079d395948bd3df7ae6aaa1ff | Full supported-file manifest | full_profiled | 6,360 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -6778,6 +7238,11 @@ Course participation records with username, score, timestamp and code columns.
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7a785f38efe1cb9bf302b1e97095cb5d02219bc0e033e84d89c4d9769dedaaac | Full supported-file manifest | full_profiled | 11,590 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -6839,6 +7304,12 @@ Course certificate artifacts and student certification records.
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d2e88f70900b1ecb319ca0c1b8f7d33756de46b3216d73299c6f513ba7473e53 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| Partial supported-file manifest | Input tokens · p95 | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| Partial supported-file manifest | Repeated-input rate | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -6898,6 +7369,12 @@ Course certificate artifacts and student certification records.
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:918fde89d7b91cf8adb21e00340dea2ac2639f219c13f874175cc7d4661d50b1 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Input tokens · p95 | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Repeated-input rate | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 
 ### Reference coverage
 
@@ -6959,6 +7436,11 @@ CrawlCheck: Agent safety benchmark A frozen suite of cases that tests whether an
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d84974f23273c0eaf523d75b81f494409472bfac2dbee228281f8a7c1fbcfeca | Full supported-file manifest | full_profiled | 6 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -7018,6 +7500,11 @@ Dataset Card for &quot;dataset-creator-reddit-bestofredditorupdates&quot; More I
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:0df4a5a038b43c81c2d6a96f27d6a33f0aa28b6566ffabb1e4795a25e56e6ae7 | Full supported-file manifest | full_profiled | 18,267 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -7079,6 +7566,9 @@ Robot demonstration records containing lidar observations, numeric state and con
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:aee521bbec9fdada9a1b43195373e616b9b629969c65b6135f2f3b56dd520a0f | Full supported-file manifest | full_profiled | 44,312 | Not measured / not reported | 0 | 146 | 158 | 92.41 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -7138,6 +7628,9 @@ Recorded terminal-agent episodes that solve function-selection tasks by writing 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:460331d68d9e85ccfe0d36f27192330cf22330af2eacea04bf91ca35e22594dc | Full supported-file manifest | full_profiled | 369 | Not measured / not reported | 0 | 0 | 369 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -7199,6 +7692,9 @@ distill-coding-agent-mix I built this dataset for Stage 2 Cross-Tokenizer Distil
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:1582f6540c5da80fed61c62555d5a49e7bd11b2585e879f5a1ec7aa90af514f9 | Full supported-file manifest | full_profiled | 6,600 | Not measured / not reported | 0 | 398 | 6,600 | 6.03 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -7258,6 +7754,9 @@ Attributable raw dialogues in the ToolACE carrier Each configuration contains250
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4e8155cc8de334146ac08af0ef15936452d17481c29de29d1d656c654d2ee06a | Full supported-file manifest | full_profiled | 12,000 | Not measured / not reported | 0 | 2,781 | 12,000 | 23.18 | 2,767 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -7319,6 +7818,9 @@ Original toolace conversation carrier Raw input records for dataset-conversion t
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:cb35bf6acef00f5c5a66eca952e99c0792022f2edd9178ec6524379f2cec572f | Full supported-file manifest | full_profiled | 16,000 | Not measured / not reported | 0 | 6,026 | 16,000 | 37.66 | 6,003 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -7378,6 +7880,9 @@ Selected toolace source conversations Unmodified source records from lockon/Tool
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c3391c768729652c29a6ae9c2261254d97b0274cfd8e29f242e07f9d2e31df5e | Full supported-file manifest | full_profiled | 12,000 | Not measured / not reported | 0 | 2,326 | 12,000 | 19.38 | 2,303 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -7439,6 +7944,9 @@ Recorded dataset revision: `7d783532555ccc40ca8403e9682df1639f4fe809`. Review da
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:203cf6650636acf6172ae6d0b2d7de682f8c1942e04f4d5d105b9d29079b74be | Full supported-file manifest | full_profiled | 200 | Not measured / not reported | 0 | 100 | 200 | 50 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -7498,6 +8006,9 @@ FitCoach — Turkish Fitness &amp; Nutrition Tool-Calling Conversations Conversa
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a231db39771a42f2d5a6fd224c2b9377a0fa0c7a962cce7c462ada582d41cb17 | Full supported-file manifest | full_profiled | 311 | Not measured / not reported | 0 | 3 | 307 | 0.98 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -7559,6 +8070,11 @@ Recorded dataset revision: `a813f992bd226b6343239b1205ef2eae18c9ac10`. Review da
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a8224bc0095acc575c645130c5ccebd05ee98aba80fe317489ea1e421ea74ec6 | Full supported-file manifest | full_profiled | 256,681 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 239,539 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -7618,6 +8134,11 @@ Recorded dataset revision: `be8f0201b3f2912a2da0558539746dfbe9d1c30a`. Review da
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:98d0088341586f1d4333164704d1e21eacccee0f97ef461296cc886c28d83136 | Full supported-file manifest | full_profiled | 442,621 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 406,268 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -7679,6 +8200,12 @@ Recorded dataset revision: `7a0ead507add06fd93861d9a16b1534eca2ad1f4`. Review da
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:e7ee5f78d614c860256bc01fb1d46270b1fdb9baf99c53cd0357afef656d9a38 | File metadata only | schema_preview | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| File metadata only | Rows scanned | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| File metadata only | Input tokens · p95 | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| File metadata only | Repeated-input rate | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -7738,6 +8265,11 @@ Function-Calling SFT: Carpool Tools Hugging Face mirror of the Kaggle dataset so
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:54b966fd96d9f10f28c11c68912b314931de812ca171ef6a2e3165609467e770 | Full supported-file manifest | full_profiled | 153,896 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -7799,6 +8331,11 @@ Function-Calling SFT: Crypto Wallet Tools Hugging Face mirror of the Kaggle data
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8f70d3eef32620a431bc98578100c2529e7597d63376ec8281cf694803322f3e | Full supported-file manifest | full_profiled | 153,950 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -7858,6 +8395,11 @@ Function-Calling SFT: Currency Exchange Tools Hugging Face mirror of the Kaggle 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:5c9194c7fdcd6e93ff49653180db288ded2423d3f372b6be3faf6e8f0c04411d | Full supported-file manifest | full_profiled | 153,950 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -7919,6 +8461,11 @@ Function-Calling SFT: Event Ticketing Tools Hugging Face mirror of the Kaggle da
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7b5cb70fe1d5a49cc1958f31e12ad543ecb9ed681bc404b9247ae43611f5b7e8 | Full supported-file manifest | full_profiled | 153,952 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -7978,6 +8525,11 @@ Function-Calling SFT: Fitness Tracker Tools Hugging Face mirror of the Kaggle da
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7a48d3be910f1f24f37c0a21fbe7bda522c1353d7710c06803cd7b8e9a708d72 | Full supported-file manifest | full_profiled | 153,896 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -8039,6 +8591,11 @@ Function-Calling SFT: Food Delivery Tools Hugging Face mirror of the Kaggle data
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:14ae962a347af12effe4d29aeb2f607f6ab928ae3a5a0e94962666abda7fa4d2 | Full supported-file manifest | full_profiled | 153,956 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -8098,6 +8655,11 @@ Function-Calling SFT: Grocery Delivery Tools Hugging Face mirror of the Kaggle d
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a9aa736f1fd7e1d70e50a88c67364d56097e224d712a05764add04ae4c32746d | Full supported-file manifest | full_profiled | 153,952 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -8159,6 +8721,11 @@ Function-Calling SFT: Gym Membership Tools Hugging Face mirror of the Kaggle dat
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ade5dde22f268412199c6db18f59f4659d7a1250f5ac5d5392fa5e5fb7dbc919 | Full supported-file manifest | full_profiled | 153,954 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -8218,6 +8785,11 @@ Function-Calling SFT: House Cleaning Tools Hugging Face mirror of the Kaggle dat
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ca55e4932bb03c6534dc15fcad27ca29e2b8eb60ea1de35e790432e055c49200 | Full supported-file manifest | full_profiled | 153,950 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -8279,6 +8851,11 @@ Function-Calling SFT: Insurance Claim Tools Hugging Face mirror of the Kaggle da
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:63c98d331cfa12b4376b4e0cb87a619d45ea2276c62c2e95d1c6fe6191ea537c | Full supported-file manifest | full_profiled | 153,952 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -8338,6 +8915,11 @@ Function-Calling SFT: Job Application Tools Hugging Face mirror of the Kaggle da
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:80186d4f2e1a18961647c223ed0567e3cdd1f247b9307f946bf3779a975223f6 | Full supported-file manifest | full_profiled | 153,898 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -8399,6 +8981,11 @@ Function-Calling SFT: Laundry Service Tools Hugging Face mirror of the Kaggle da
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:648865ee57051920e65e9ce31eefe7ee5ad16267e8b41dad7fbcf0cf473b69a9 | Full supported-file manifest | full_profiled | 153,952 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -8458,6 +9045,11 @@ Function-Calling SFT: Library Book Tools Hugging Face mirror of the Kaggle datas
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:863cd56aa863b7887a7d3555db8171393180bcc606bffa90e5a5a2f8d4ac0996 | Full supported-file manifest | full_profiled | 153,896 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -8519,6 +9111,11 @@ Function-Calling SFT: Meal Planning Tools Hugging Face mirror of the Kaggle data
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:93f721f0d6dad62a23d254934bd5fbe927876c2479959adba6df68e688adbced | Full supported-file manifest | full_profiled | 153,896 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -8578,6 +9175,11 @@ Function-Calling SFT: Messaging Tools Hugging Face mirror of the Kaggle dataset 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:86d7237b1d7aab6e0d814042a444118248be89ba6598ce50b7a1301885f97c97 | Full supported-file manifest | full_profiled | 153,956 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -8639,6 +9241,11 @@ Function-Calling SFT: Movie Tickets Tools Hugging Face mirror of the Kaggle data
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:cf643c2a471441dcfcbee1de94b7f1a32c4974d26aaa211de239b1a053f868da | Full supported-file manifest | full_profiled | 153,956 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -8698,6 +9305,11 @@ Function-Calling SFT: Music Playlist Tools Hugging Face mirror of the Kaggle dat
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a6fff9e10c44e39ea3ff415de2e7c5c5abd368d20cc4ab1a5e14d9465ae8895f | Full supported-file manifest | full_profiled | 153,898 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -8759,6 +9371,11 @@ Function-Calling SFT: News Subscription Tools Hugging Face mirror of the Kaggle 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:6f0d8e064e6432858920ae413249c9c0dee940ec14b9cbede9d9a33332e5b666 | Full supported-file manifest | full_profiled | 153,898 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -8818,6 +9435,11 @@ Function-Calling SFT: Note Taking Tools Hugging Face mirror of the Kaggle datase
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:5e78fea8686d2496a540c4cf50fd4f213da0f677ac88a7e8f37a274bd2c53274 | Full supported-file manifest | full_profiled | 153,898 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -8879,6 +9501,11 @@ Function-Calling SFT: Parking Reservation Tools Hugging Face mirror of the Kaggl
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:1ac7efd939f7d7af49606122f7817c2280ee0db458b06bfb35f95b80672b51ff | Full supported-file manifest | full_profiled | 153,952 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -8938,6 +9565,11 @@ Function-Calling SFT: Real Estate Tools Hugging Face mirror of the Kaggle datase
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:614b2b985f587b7d8f146de6c684b30dc189d25c632f4341f0d20f047c2d7d5d | Full supported-file manifest | full_profiled | 153,896 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -8999,6 +9631,11 @@ Function-Calling SFT: Ride Hailing Tools Hugging Face mirror of the Kaggle datas
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:53e53f222e5649fb183fea0bfdb90506e1028ebebb1114e8bf04acba47d03004 | Full supported-file manifest | full_profiled | 153,956 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -9058,6 +9695,11 @@ Function-Calling SFT: Salon Appointment Tools Hugging Face mirror of the Kaggle 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:26fff5f2037239fd3e453ecf6deb0ea5d3c178a5a2fd3511fb7c3e190417cd60 | Full supported-file manifest | full_profiled | 153,950 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -9119,6 +9761,11 @@ Function-Calling SFT: Smart Home Tools Hugging Face mirror of the Kaggle dataset
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:11048670e635ac2975a6e106a91cd56c122f005576d56216c5976108e7dcb446 | Full supported-file manifest | full_profiled | 153,956 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -9178,6 +9825,11 @@ Function-Calling SFT: Social Media Post Tools Hugging Face mirror of the Kaggle 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c806cf8b0946b98bc64073247eb377bb8ae06452d28b1a4c2d39e13e8539af5c | Full supported-file manifest | full_profiled | 153,898 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -9239,6 +9891,11 @@ Function-Calling SFT: Stock Trading Tools Hugging Face mirror of the Kaggle data
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:e2903ddc0c0e6d685859ace7451b59a72ac5f2a33c2fde1176ba0bf39660f6b6 | Full supported-file manifest | full_profiled | 153,900 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -9298,6 +9955,11 @@ Function-Calling SFT: Subscription Service Tools Hugging Face mirror of the Kagg
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:51fa70cb715bcbe1859f3060deba1dba3b6704fe927ad3f5408d33b7a54ac2b6 | Full supported-file manifest | full_profiled | 153,954 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -9359,6 +10021,11 @@ Function-Calling SFT: Support Ticket Tools Hugging Face mirror of the Kaggle dat
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:b603971abcdfd040783dd162899db3c522ca4d8a67614081216d07f6c4e02189 | Full supported-file manifest | full_profiled | 153,896 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -9418,6 +10085,11 @@ Function-Calling SFT: Task Management Tools Hugging Face mirror of the Kaggle da
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:123be2cbdafe82ca1864a667c7812c469a569a5e1705c6e373a7c15212358d8e | Full supported-file manifest | full_profiled | 153,898 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -9479,6 +10151,11 @@ Function-Calling SFT: Train Booking Tools Hugging Face mirror of the Kaggle data
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4206b074624500fb89d288bd101bc7f1c721e6af8dbb5e0e97c49722caa40738 | Full supported-file manifest | full_profiled | 153,954 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -9538,6 +10215,11 @@ Function-Calling SFT: Translation Service Tools Hugging Face mirror of the Kaggl
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4a823fe4c98f7871a9457da137ddc7a3f56515893901a7d2ccc71c1e442a19c4 | Full supported-file manifest | full_profiled | 153,896 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -9599,6 +10281,11 @@ Function-Calling SFT: Tutoring Session Tools Hugging Face mirror of the Kaggle d
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:1bb9b0efa7aadea1bca05118c2a4f9acc0d61fb9a4d35f4d0ef98b8aac0a59ec | Full supported-file manifest | full_profiled | 153,950 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -9658,6 +10345,11 @@ Function-Calling SFT: Utility Bill Tools Hugging Face mirror of the Kaggle datas
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:b0fa6aa837cbd796572182b96ca0664076db563362eef1ae4af8d36c752a24e6 | Full supported-file manifest | full_profiled | 153,952 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -9719,6 +10411,11 @@ Function-Calling SFT: Video Queue Tools Hugging Face mirror of the Kaggle datase
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:67b35d9d88cddccab182e40240359ac3d1e1530031e4cecb82d242bd91c345b3 | Full supported-file manifest | full_profiled | 153,898 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -9778,6 +10475,11 @@ Function-Calling SFT: VPN Service Tools Hugging Face mirror of the Kaggle datase
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7761e8e68269a19bc0f2d7419de0da9e6a315cca9c19581e503add92080c761b | Full supported-file manifest | full_profiled | 153,896 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -9839,6 +10541,11 @@ Function-Calling SFT: Email Drafting Tools Hugging Face mirror of the Kaggle dat
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:feb1e69356e84a41dc8c422495cf5cf6838bfd70e7f9069d81e9ef300bffd125 | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -9898,6 +10605,11 @@ Function-Calling SFT: Loan Application Tools Hugging Face mirror of the Kaggle d
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:fefc114d12884cf64649231b5ec52cc9995ec86e0f78bd2a94300e299d6a8f6d | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -9959,6 +10671,11 @@ AI tool prices, checked every morning Daily subscription prices of 54 AI video, 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a7a306590bb5a33722396f9152bd2a8a77091149c2f9727cdacfbfabb84dace1 | Full supported-file manifest | full_profiled | 3,710 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 170 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -10018,6 +10735,11 @@ Agent Trace: HawkesTorch Figure 2 Reproduction &amp; Falsification (arXiv:2604.0
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:dc5cd9912b4441129b35d2cd77e17cb012eedaf1bf13d9b5c9897caf998b4172 | Full supported-file manifest | full_profiled | 18 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -10079,6 +10801,9 @@ Customer-service tool-use conversations with intermediate observations and named
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:b597f77c71498c18ddc73d072478c0377bc9da1c1a8928d1f5c30f69e7a093be | Full supported-file manifest | full_profiled | 2,899 | Not measured / not reported | 0 | 37 | 2,899 | 1.28 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -10138,6 +10863,9 @@ Home Assistant Tool Calling (synthetic) Conversations between a user and a smart
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ae249b9098af0f8c20e1a5603aab999bf48d986c2fcb96f215ebb753abad3d61 | Full supported-file manifest | full_profiled | 190,836 | Not measured / not reported | 0 | 66,701 | 190,836 | 34.95 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -10199,6 +10927,9 @@ Korean customer-service conversations with structured tool calls and tool-respon
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d6185fc48e760169425d93a96e1615891035dc58d2b06c72c988e91ad761567c | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 371 | 5,000 | 7.42 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -10258,6 +10989,11 @@ This dataset was created using LeRobot. Dataset Structure meta/info.json: { &quo
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:22dd4dfc5228812ff87be2963384baffe489a3e07bd769b7255112c897f0dbd6 | Full supported-file manifest | full_profiled | 21,156 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -10319,6 +11055,9 @@ MCP Tool-Schema Token-Bloat &amp; Description Minimizer MCP (Open-Core Community
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:1043557b3db530c1e00a516ffb9a775a040ca74e631589bcf7f590a27005021e | Full supported-file manifest | full_profiled | 52 | Not measured / not reported | 0 | 0 | 50 | 0 | 1 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -10378,6 +11117,9 @@ NeurIPS 2026 ML Intern Repro Hackathon — Agent &amp; Model Council Traces Port
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:a6817c49d67aa40a70a08a1057a32fef4cb7ad9fc53ae8dcf3b3ea8f57eeaf93 | Full supported-file manifest | full_profiled | 456 | Not measured / not reported | 0 | 0 | 1 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -10439,6 +11181,9 @@ nvidia/BFCL-Hi（複製） データの内容 英語版の BFCL（質問・関�
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:b6b1f5c874b16b0faaab957bf6aa2aa6d777070a21a8b8fbc7098a9faedf9321 | Full supported-file manifest | full_profiled | 3,586 | Not measured / not reported | 0 | 155 | 2,251 | 6.89 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -10498,6 +11243,9 @@ Salesforce/APIGen-MT-5k（複製） データの内容 GPT-4o と DeepSeek-V3 �
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:3700eacadf1bafab79034649427acdcebd39220b10f872f8ff1f9cf55a737a5f | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 76 | 5,000 | 1.52 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -10559,6 +11307,9 @@ Team-ACE/ToolACE（複製） データの内容 ToolACE という自動化され
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7af838f440e20f226478d1366fcfb944ade791bfb075e4d3fcf81b8ed85abd64 | Full supported-file manifest | full_profiled | 11,300 | Not measured / not reported | 0 | 135 | 11,300 | 1.19 | 3 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -10618,6 +11369,11 @@ Open-Source AI Agent Security Tools (December 2026) 29 actively maintained open-
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:779d9d397e193ec3f3da250ea300efca78c5e13a37fbdba41c5026f43a1ea47d | Full supported-file manifest | full_profiled | 29 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -10679,6 +11435,9 @@ OpenAI Function Calling Format (5K) Synthetic function-calling conversations in 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:e7cacca77f1bc121a826295c7cf34709aae658263ac97d7cde606a95a52a880e | Full supported-file manifest | full_profiled | 5,000 | Not measured / not reported | 0 | 4,988 | 5,000 | 99.76 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -10738,6 +11497,11 @@ PSD-BFCL Research artifacts for Privileged Self-Distillation (PSD) on the Berkel
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:52feebb8932fad92c7aa712a00b8bac433dd8b75a269408422aa07e5c435fa3d | Full supported-file manifest | full_profiled | 5,759 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 779 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
 
 ### Reference coverage
 
@@ -10799,6 +11563,9 @@ CyberNative AI LLCan AI-run company · cybernative.ai Qwen3.6-27B GGUF quantizat
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:71bb15736bcbf0bf58e056b8ce692e7ae99369c161986a2da5d1f3eb322f4020 | Full supported-file manifest | full_profiled | 462 | Not measured / not reported | 0 | 18 | 27 | 66.67 | 31 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -10858,6 +11625,9 @@ Agent-distillation episode records with tool events, model replies, rewards and 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:307eb9188201c38530b1bbc9856ff62b10236530359edaf09abcb67fc6c049c3 | Full supported-file manifest | full_profiled | 8,562 | Not measured / not reported | 0 | 0 | 433 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -10919,6 +11689,9 @@ qwen35-27b-hf-hub-qa-mcp-v05-open-ended-pi-160-traces Episodes of the agent-dist
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:13f528032a96e81122fc4480f6ed6b4a3dc701a7813c5a21d2c800c2b61ebb54 | Full supported-file manifest | full_profiled | 5,022 | Not measured / not reported | 0 | 0 | 301 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -10978,6 +11751,9 @@ qwen35-4b-hf-hub-qa-mcp-v05-glm-53-pi-160-traces Episodes of the agent-distill t
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:29e51ab2df8d525f1fe03c1f79afd38dbc901614c4fefe5b8e8043706666d219 | Full supported-file manifest | full_profiled | 7,018 | Not measured / not reported | 0 | 0 | 565 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -11039,6 +11815,9 @@ Agent-distillation episode records with tool events, model replies, rewards and 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7f0689c17b561c98d244c064cb23e6a2b27ec1d20ccca7906a569aa18df15e60 | Full supported-file manifest | full_profiled | 9,499 | Not measured / not reported | 0 | 0 | 408 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -11098,6 +11877,9 @@ qwen35-4b-think-base-hf-hub-qa-mcp-v05-judged-repeated-pi-160-eval Episodes of t
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:bec1edea9aa0126af64108e2312dcbdae320a9cdb569c58117adf59a6ed75934 | Full supported-file manifest | full_profiled | 9,029 | Not measured / not reported | 0 | 0 | 408 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -11159,6 +11941,9 @@ qwen35-4b-think-opd-skill-27b-hf-hub-qa-judged-repeated-pi-160-eval Episodes of 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:6adf5df36c28fd8e8c7d12b14057e8b06371fc59ba78392ca65980be3ae2ea2c | Full supported-file manifest | full_profiled | 6,733 | Not measured / not reported | 0 | 0 | 408 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -11218,6 +12003,9 @@ qwen35-4b-think-opd-skill-27b-hf-hub-qa-pi-160-eval Episodes of the agent-distil
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:cef04301f0aea925e86c457b22c5f41e2de14ea75c4b2b46dc63c9f3e40d4252 | Full supported-file manifest | full_profiled | 4,756 | Not measured / not reported | 0 | 0 | 377 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -11279,6 +12067,9 @@ qwen35-4b-think-opd-skill-27b-hf-hub-qa-pi-160-opd-rollouts Episodes of the agen
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7e48033a19b764759c964aa6a01feeddd1c6b86abbee8ccd2af970b9dae3f5d3 | Full supported-file manifest | full_profiled | 7,980 | Not measured / not reported | 0 | 0 | 512 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -11338,6 +12129,9 @@ paper-urls-v2-glm-53-opencode-124-traces Episodes of the agent-distill task pape
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c415bfd63dc734351e3a2d93bd0fa9d9de87858e10f8a24545f6804a3ae2c1bb | Nonrandom content sample | sample_profiled | 18 | Not measured / not reported | 0 | 0 | 18 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -11399,6 +12193,9 @@ qwen35-27b-hf-hub-qa-mcp-v05-open-ended-grounded-pi-160-traces Episodes of the a
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ef33fbfd7dd45b5a2502665f4adafd41f0d42424e7cc9e7ec9ca496832163abf | Nonrandom content sample | sample_profiled | 46 | Not measured / not reported | 0 | 0 | 30 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -11458,6 +12255,9 @@ qwen4 pi agent sft v2. A readable source card was not available for this exact v
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:cc8c017c023a0c8833f5ba607799238af79e2b94a914f2f75ee5d52dc46d655e | Full supported-file manifest | full_profiled | 3,140 | Not measured / not reported | 0 | 352 | 3,140 | 11.21 | 38 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -11519,6 +12319,11 @@ Recorded dataset revision: `45be8b293c981199854968b4ca6e8b0b98aeb440`. Review da
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:95041c7f8fe893dd813df73e900543bfabcec432cf9be9b841d64bb8ffaf1479 | Full supported-file manifest | full_profiled | 50 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. This is a recognition gap, not proof that the source contains no usable tasks. | Review observed columns and a pinned example; define the initial input and tool context before adding an adapter and rescanning. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -11578,6 +12383,9 @@ Ratchet tool-calling exam, taken from the Berkeley Function Calling Leaderboard 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d63dc48dfba71f8f8d00382d48878d217c905af293d949f50ca207e49699360f | Full supported-file manifest | full_profiled | 302 | Not measured / not reported | 0 | 3 | 300 | 1 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -11639,6 +12447,11 @@ RealTest.org — Fixed-Fixture Online Tool &amp; AI Utility Benchmark Dataset (v
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:cb7dd9e18e017ded9fe25df7b7ffbcd9e73bfcd2b52501c7332693af6d35ffe4 | Full supported-file manifest | full_profiled | 641 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -11698,6 +12511,11 @@ Recorded coding-agent research sessions with shell-tool calls, tool results and 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:65adc2cce05a2e7b2ede0cadf54eea2249d26d47e9ac83461abc233f46dc0448 | Full supported-file manifest | full_profiled | 704 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -11759,6 +12577,11 @@ Recorded coding-agent research sessions with shell-tool calls, tool results and 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7e72211d23dd0370a8b6680e7f71294aaae92b7a34b0c66f144daae3226d3759 | Full supported-file manifest | full_profiled | 340 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -11818,6 +12641,11 @@ Recorded coding-agent research sessions with shell-tool calls, tool results and 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:118153b880b3ebf0a95fb0ea70cd3d98c01fc2cd522eb523c0e2d1907f21b93b | Full supported-file manifest | full_profiled | 860 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -11879,6 +12707,11 @@ Recorded coding-agent research sessions with shell-tool calls, tool results and 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:db8332da57a80b5095bbf0a6663796d4c2253a439f00974f32fa93fd71e80a64 | Full supported-file manifest | full_profiled | 213 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -11938,6 +12771,11 @@ Recorded coding-agent research sessions with shell-tool calls, tool results and 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ce6e78c78810b26628d322236b9338393964e48d93989a3bd7aa2e954e97607c | Full supported-file manifest | full_profiled | 432 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -11999,6 +12837,9 @@ Berkeley Function Calling Leaderboard The Berkeley function calling leaderboard 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:0df5f1358e31e442ad3f1d81a117300c58b0e3fca03325c7fd4b7ebaae744e6c | Full supported-file manifest | full_profiled | 7,871 | Not measured / not reported | 0 | 135 | 4,441 | 3.04 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -12058,6 +12899,9 @@ Coding-agent run transcripts testing whether agents discover a Space’s documen
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:e9d63c8578c19fcdd95a6c31c297f104d4eedb09633c41c07054365d62ebb7a5 | Full supported-file manifest | full_profiled_with_findings | 5,612 | Not measured / not reported | 1 | 0 | 8 | 0 | 751 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -12119,6 +12963,11 @@ Sparse linear systems from applications Matrices (and right-hand sides) saved fr
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:6da3e16519271669947b3e66ca2471104873226953203ea9e62baacacd9ea890 | Full supported-file manifest | full_profiled | 256 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -12178,6 +13027,9 @@ Structure Closure: BFCL-derived evaluation, native-format v6 This development be
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:3cd1b72fe407012923de7f1892d4f620a93747243c63773761b9589d55bd0d21 | Full supported-file manifest | full_profiled | 14,788 | Not measured / not reported | 0 | 9,406 | 14,784 | 63.62 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -12239,6 +13091,11 @@ Protocol FTPO: aggregate results and figure Public evidence for Marin experiment
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:438d7c461c10b98933a050a4a6e5d15bb8bebfd5765e08b395b1a00637ef1b92 | Nonrandom content sample | sample_profiled | 19 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -12298,6 +13155,11 @@ BFCL multi-harness training campaign, October 2026 This is the public, screened 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:82c789078df6a77c70c917c95648949fdc9b43826e70d8586570feec6e55c6ca | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -12359,6 +13221,11 @@ Daily census snapshots of bot/agent traffic, request activity and client fingerp
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d99932f5433e37a00aef71b1084dc709fc3454ec881e0dcadbf90ce55af0d22d | Full supported-file manifest | full_profiled | 109 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -12418,6 +13285,9 @@ ToolACE ToolACE is an automatic agentic pipeline designed to generate Accurate, 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7b376c4d9de2775e99b0530cc051e6ddcc7a7cd5d000914c5b3e932b92a6f20a | Full supported-file manifest | full_profiled | 11,300 | Not measured / not reported | 0 | 135 | 11,300 | 1.19 | 3 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -12479,6 +13349,9 @@ nyleeaa0503/sft-fixture-v62-078-toolace ToolACE-style conversations with convers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4cd83f27e7eaf8c5064fb26fa7a803415c99ddc989e2492bd7ba78ad03ffcfe5 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -12538,6 +13411,9 @@ nyleeaa0503/sft-fixture-v62-079-toolace ToolACE-style conversations with convers
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:151d93e27634af1caee1d57590488b5c3369f1d092ebcc366dc5965daa111eaf | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -12599,6 +13475,9 @@ nyleeaa0503/sft-fixture-v62-080-toolace ToolACE-style conversations with convers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d61b2cf7de805def54459255a8f04d4e44a2378546ab1b13493b002995ec3e5c | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -12658,6 +13537,9 @@ nyleeaa0503/sft-fixture-v62-081-toolace ToolACE-style conversations with convers
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:73e47922a2dfce597100c450b4a313dfe49b62bfff5e3e06b5210eeb94dcf3f2 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -12719,6 +13601,9 @@ nyleeaa0503/sft-fixture-v62-082-toolace ToolACE-style conversations with convers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c51d77428c5ba72283d524aa04d982189055c21654152d9fe2cbd50ff44abbe9 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -12778,6 +13663,9 @@ nyleeaa0503/sft-fixture-v62-083-toolace ToolACE-style conversations with convers
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4d45b0ca7059621d633debe9cd270c269360250245113aeb8036daca4fe7d7a7 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -12839,6 +13727,9 @@ nyleeaa0503/sft-fixture-v62-084-toolace ToolACE-style conversations with convers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c2196c8db524062bae9bb044b5f6e5a472512d2258f94e2fb2a6476d7061382f | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -12898,6 +13789,9 @@ nyleeaa0503/sft-fixture-v62-085-toolace ToolACE-style conversations with convers
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:aab859af7a77903a3ddd1122d232f72dd014111812ac441ec333497e46c72b10 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -12959,6 +13853,9 @@ nyleeaa0503/sft-fixture-v62-086-toolace ToolACE-style conversations with convers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:285c8afba42d24fddf70c0e7464acad40ee54d813e766c88982fc73a6fba2b67 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -13018,6 +13915,9 @@ nyleeaa0503/sft-fixture-v62-087-toolace ToolACE-style conversations with convers
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:5d1e142ee828d5c58258f7bb59a2958b9fa348bd4f0777a1e4973c2863002d5f | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -13079,6 +13979,9 @@ nyleeaa0503/sft-fixture-v62-088-toolace ToolACE-style conversations with convers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8deb57ca62d114ecddbbd9b876af5c64a4343bbfec8606c83faad10c001b2009 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -13138,6 +14041,9 @@ nyleeaa0503/sft-fixture-v62-089-toolace ToolACE-style conversations with convers
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:86a05851ee0d6b8a46374feabbdf99c9b407fdf7613ac5b5ab9061d9a7566b69 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -13199,6 +14105,9 @@ nyleeaa0503/sft-fixture-v62-090-toolace ToolACE-style conversations with convers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4ad654fd62e13236cda2d1179ded2103c51ee28af0d63987eff57640d9892678 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -13258,6 +14167,9 @@ nyleeaa0503/sft-fixture-v62-091-toolace ToolACE-style conversations with convers
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d69228f1f24fd1d643bbb0d467d739bb553524f0ed7e1b9ea289534a7933cd29 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -13319,6 +14231,9 @@ nyleeaa0503/sft-fixture-v62-092-toolace ToolACE-style conversations with convers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d4e3167879538c388bae6374092a5ee89d3480a2473093773eb69cdf108f73c4 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -13378,6 +14293,9 @@ nyleeaa0503/sft-fixture-v62-093-toolace ToolACE-style conversations with convers
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:89b3dfcbd07b3e9b54c618964e6714707416456997af7f24de4c0d61d18e1511 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -13439,6 +14357,9 @@ ToolACE function-calling conversations (window 01) A contiguous slice of Team-AC
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ea0897095870276eb799a2b13fa28073908b8dffc8185895771b14a7ec8e6ac8 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -13498,6 +14419,9 @@ ToolACE function-calling conversations (window 02) A contiguous slice of Team-AC
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:65de8c2ca4b4a76fd549af86bcfa848c10ceb63495e819d62e0325840a0b3595 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -13559,6 +14483,9 @@ ToolACE function-calling conversations (window 03) A contiguous slice of Team-AC
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:131e808d2adf4e97cd6ebf73647829eff6bd27716cc47fa61bf50d57654b0d64 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -13618,6 +14545,9 @@ ToolACE function-calling conversations (window 04) A contiguous slice of Team-AC
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:e7e9833c8d71982c07a147b9bacd407f05146114202ece92689d62a02a26bc20 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 1 | 500 | 0.2 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -13679,6 +14609,9 @@ ToolACE function-calling conversations (window 05) A contiguous slice of Team-AC
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:52c34d1666657bda7a178e48090774bb6b10c0a9723206f76d8027ed8f2847bd | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -13738,6 +14671,9 @@ ToolACE function-calling conversations (window 06) A contiguous slice of Team-AC
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:da9856f38839847abad90af3682f3cecb5c77020be40724633025859f6d41386 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -13799,6 +14735,9 @@ ToolACE function-calling conversations (window 07) A contiguous slice of Team-AC
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4efe7b5be36cbcc0523c776a081b4d9648d45f951949341d205cd4118c78c4c8 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -13858,6 +14797,9 @@ ToolACE function-calling conversations (window 08) A contiguous slice of Team-AC
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:dc3516f1311765aa29ee59e73daa42e48278d24d5ec13ec03c912997a898d5a4 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -13919,6 +14861,9 @@ ToolACE function-calling conversations (window 09) A contiguous slice of Team-AC
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c5ec7b94540c9b8ab091e0dd2d4f4618b9270345e04d4c2bdbe85f76cbde4942 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -13978,6 +14923,9 @@ ToolACE function-calling conversations (window 10) A contiguous slice of Team-AC
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:bf08f8f46f472e267b5aabec452376a4a1d5fc4cad2c7f39f63e83a70f8e8262 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -14039,6 +14987,9 @@ ToolACE function-calling conversations (window 11) A contiguous slice of Team-AC
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:9659b754f4955526a5ed42d5ccff2195822b78ec1f46a12667b5f2d8d310cd10 | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -14098,6 +15049,9 @@ ToolACE function-calling conversations (window 12) A contiguous slice of Team-AC
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:96e1a73eb529062ab5c09a18b12e7542420d0d4b2c5bb7f227492e2e553aa23c | Full supported-file manifest | full_profiled | 500 | Not measured / not reported | 0 | 0 | 500 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -14159,6 +15113,9 @@ nyleeaa0503/sft-fixture-v62-094-toolace ToolACE-style conversations with convers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ef88c2852466ba64b813dc2d550632a5be765335dd459a169c28ba57fca85d26 | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | 0 | 200 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -14218,6 +15175,9 @@ ToolACE, prepared for SFT Derived from Team-ACE/ToolACE (revision 6bda777c88d21e
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:5748afba73191be3ca10da9d57a3e7d842c776762368ae15684ec3eecbc694f2 | Full supported-file manifest | full_profiled | 11,301 | Not measured / not reported | 0 | 2 | 10,666 | 0.02 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -14279,6 +15239,9 @@ xlam + toolace: function calling, prepared for SFT The union of these prepared d
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:ff8578ac2384bb1dc5c43a7a1d480482564b74ab1d25da6f83977b955a04507d | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | 0 | 200 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -14338,6 +15301,11 @@ Recorded dataset revision: `87436851754eebd395e2d3e0cfa7087805bffe42`. Review da
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:e16d89e5b28c8d7ba0e09fb03c7b1bc2be13f1b6db2ef542b81e68edcae243d6 | Full supported-file manifest | full_profiled | 1,167 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 1 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -14399,6 +15367,9 @@ TOUMAII-ACE TOUMAII-ACE contains 100,846 tool-calling preference pairs derived f
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:9d1433853c4284d4be8ea6ea494c8b53b5201773e573595153ef26deb0cc5eaa | Full supported-file manifest | full_profiled | 100,846 | Not measured / not reported | 0 | 93,320 | 100,846 | 92.54 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -14458,6 +15429,10 @@ A serialized research-coding agent session with messages and tool actions.
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:6c81727432f9211dd7bb5efaae0362f0d90a00feac96d325570a9ebb94b90dcc | Full supported-file manifest | full_profiled | 1 | Not measured / not reported | 0 | 0 | 1 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | The sole recognized input exceeds the 100,000-character tokenization cap. | Retain the repetition measurement. Review tokenization separately; do not truncate inputs silently or invent token lengths. |
 
 ### Reference coverage
 
@@ -14519,6 +15494,9 @@ TW-BFCL v4 A Taiwan Traditional Chinese (zh-TW) localization of the Berkeley Fun
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:771a0d6c4565ea00cfdf35fa03878ba762760a1b9d0717bfac89c9396cbb8c06 | Full supported-file manifest | full_profiled | 7,442 | Not measured / not reported | 0 | 436 | 4,291 | 10.16 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -14578,6 +15556,11 @@ UN Transcript Agent public metadata un-transcript-agent-public-metadata-v1 Sourc
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:3d1e184971b23c9af06a16d098136a80dbb70f94a0c18466740d12c7ff8b234a | Full supported-file manifest | full_profiled | 38,125 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 34,829 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Full supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Full supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -14639,6 +15622,11 @@ agent-memory Evidence-first memory for coding agents — a local CLI plus the co
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:900ad0a16bf326262bab46b6f60d2c128fbf0895aa898608aa15309a00eb28db | Nonrandom content sample | sample_profiled | 2 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -14698,6 +15686,9 @@ Summary APIGen-MT is an automated agentic data generation pipeline designed to s
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:faeb482dee212af44ec98ab1d18996fddb3ad5ed8259596e291ceae67b02fb1e | Nonrandom content sample | sample_profiled | 49 | Not measured / not reported | 0 | 0 | 49 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -14759,6 +15750,12 @@ APIGen Function-Calling Datasets Paper \| Website \| Models This repo contains 6
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:73858808d491687f559ff9a93fbe54fae3e12a78049cc56dbdfabc3e1cf96139 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -14818,6 +15815,11 @@ Robot demonstration records containing lidar observations, numeric state and con
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:fde0bf67c6280ebd495ac75d4b92d34e92739f516244bc57f608137ced426eaa | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -14879,6 +15881,11 @@ BFCL / Gorilla function-call records This dataset contains Ergon-native sharded 
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:071a6825247831d36f5c35ac01e08a2fa00bfe955e51a9ccf238ddd11e75862b | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -14938,6 +15945,11 @@ BFCL explorer index Query index for the genlm/rollouts BFCL public-traces explor
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c4e6ef56bb3c8a8a05e9fc86e848e09d82b7bb56efbfc5531744086772ae49c2 | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -14999,6 +16011,9 @@ BFCL v3 — Malay (Bahasa Malaysia) Edition A Malay edition of the Berkeley Func
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:f0be51f4c019784be76c6741d5a2d19009fb6eb6cbf133ad70a5e0a2a3bc120b | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | 0 | 200 | 0 | 0 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -15058,6 +16073,11 @@ KorMedMCQA — Checked Answers A checked layer over the public KorMedMCQA questi
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:f5bca0a1c5090aa048d26f4ab29c873dd9607505577578380423761b4924c06a | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -15119,6 +16139,11 @@ MedMCQA — Checked Answers, 81,000 Questions A checked layer over the public Me
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:e2de47bad8509382ae7d0d6b996b03081448f9536d76238fada77fd7eb0ca668 | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 26 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -15178,6 +16203,11 @@ Human reference perspectives, model replies and discussions used to study comple
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:41ca5f9bfc40baef3119b640ecbe300edd227e459067e4968f6137f32267f66d | Nonrandom content sample | sample_profiled | 200 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Nonrandom content sample | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Nonrandom content sample | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
 
 ### Reference coverage
 
@@ -15239,6 +16269,9 @@ Tool-call conversations with visible prompt/argument/response inconsistencies in
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:f01a762b01a22185948f653ee9db1039bcc8ea0f4a58c42f83d97dae23d23f21 | Nonrandom content sample | sample_profiled | 97 | Not measured / not reported | 3 | 7 | 94 | 7.45 | 5 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -15298,6 +16331,9 @@ Qwen-formatted software-engineering agent trajectories derived from NVIDIA Open-
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:cea93353823dea3502dcd7ca7841b91488bbcac1875d1266b72375e881c5fc77 | Partial supported-file manifest | deferred | 5,000 | Not measured / not reported | 0 | 0 | 5,000 | 0 | 0 |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
 
 ### Reference coverage
 
@@ -15359,6 +16395,12 @@ Access register This register is public. Requesting access adds you to it. accou
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:5dd50489d5aa4d595137c06f0cd6e873d0653a0898b1514a91392e365f9ad370 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -15418,6 +16460,12 @@ AgentS4D. A readable source card was not available for this exact version.
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:f22829a3a08e823cb549b23f863bcd3e665853bad76f9cf873d11f354a2277db | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| Partial supported-file manifest | Input tokens · p95 | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| Partial supported-file manifest | Repeated-input rate | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
 
 ### Reference coverage
 
@@ -15479,6 +16527,12 @@ An empty repository version containing only Git attribute configuration.
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8564be94695f275574e214b61b65b1d876f740e1f1e8ca425d996f439319b86b | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Input tokens · p95 | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Repeated-input rate | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -15538,6 +16592,12 @@ Summary APIGen-MT is an automated agentic data generation pipeline designed to s
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:4b485140f04ce0c0306f81d790f00ca0e150ef41f168dab3b476be053a2f7afe | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 
 ### Reference coverage
 
@@ -15599,6 +16659,12 @@ A paired browser-agent study with tasks, DOM and screenshot recordings, verifier
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d30a78ce02f3efe46cba13ac6934406559a48e37ef85618b87b79ff28ce8c1c3 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| Partial supported-file manifest | Input tokens · p95 | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| Partial supported-file manifest | Repeated-input rate | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -15658,6 +16724,12 @@ CAGE is a gated agent-evaluation framework; benchmark tasks are supplied separat
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:45dbf0c458e15b0b867e0fddff9a4b6dc2cdfe24944d263dcc746e462eca07fd | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 
 ### Reference coverage
 
@@ -15719,6 +16791,12 @@ code agent. A readable source card was not available for this exact version.
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:d0d33bb70fea7b1a8c6c89321fea322548f313967af67b06f199be4374e8c6ee | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -15778,6 +16856,12 @@ A commercial listing for source repositories and revision histories intended for
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:72753c4a6f4b7a0e8d6741cc395d31afb702ffbe88f7228fa47f9c9109c95df1 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 
 ### Reference coverage
 
@@ -15839,6 +16923,12 @@ A commercial listing for source repositories and revision histories intended for
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:974b15856351f3442442ec6ae9c2b2685057e010f5154c16606f38fe450c8ce3 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -15898,6 +16988,12 @@ A commercial proposal for healthcare-operation agent tasks checked against appli
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:0e3d5ad9ccd5e7a458b2a1f7acdde350c197be8619c9e1f3c7d0f8b248840100 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 
 ### Reference coverage
 
@@ -15959,6 +17055,12 @@ A commercial listing for source repositories and revision histories intended for
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:6d4c220ff65e4ca2fde2c7b876d333db8e8527d10c8b997a809fc0ecfcf66f0c | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -16018,6 +17120,12 @@ Jev boost: to-apigenmt-when2call: Qwen3.6-35B-A3B-FP8 state/action embeddings Sa
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7f27b15e03997a429012ac5fd7229499d9bc8a9269d768bacd65308b11f6324d | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Input tokens · p95 | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Repeated-input rate | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 
 ### Reference coverage
 
@@ -16079,6 +17187,12 @@ Jev boost: to-hammer-bfcl: Qwen3.6-35B-A3B-FP8 state/action embeddings MadeAgent
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:3febaff2d9b6ee996de77d1d8c5a3cd45328d137effd2f8e489f6f3811af38db | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Input tokens · p95 | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Repeated-input rate | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -16138,6 +17252,12 @@ Jev boost: to-hermes-bfcl: Qwen3.6-35B-A3B-FP8 state/action embeddings NousResea
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:8535c9de684c26ac3f7512a4721bbb15e5c479f33a48fe4acec51f0cb9385925 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Input tokens · p95 | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Repeated-input rate | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 
 ### Reference coverage
 
@@ -16199,6 +17319,12 @@ Jev boost: to-irrelevance-bfcl: Qwen3.6-35B-A3B-FP8 state/action embeddings Made
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:583c6fb474502617a7a0003f81642197e3658424123eecd9cd446549f6a2f080 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Input tokens · p95 | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Repeated-input rate | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -16258,6 +17384,12 @@ Jev boost: to-toolace-when2call: Qwen3.6-35B-A3B-FP8 state/action embeddings Tea
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:07a9d58c66a1b37050d41fe1eadc67f457de23bad2a94dfa017faf2746b7e370 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Input tokens · p95 | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Repeated-input rate | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 
 ### Reference coverage
 
@@ -16319,6 +17451,12 @@ Jev boost: to-xlam-bfcl: Qwen3.6-35B-A3B-FP8 state/action embeddings argilla/api
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:9691d899d91a78d4db315d2a8968f041be895f7cf9b7c1870d876a93f75c9b71 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Input tokens · p95 | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Repeated-input rate | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -16378,6 +17516,12 @@ Mobilerun Mobile Agent Data: sample Agent runs recorded on Android cloud phones.
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:f27825cf2efa80d5a72574e144a883d19374366eeb6514cdc9f773d612ab1d55 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 
 ### Reference coverage
 
@@ -16439,6 +17583,12 @@ MultiBFCL MultiBFCL is a machine-translated, multilingual version of the BFCL-v2
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:47f5fe4941daa7e99f8e7eb81f1795790b17b7f44278c576d012e287f4c3bd6f | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -16498,6 +17648,12 @@ Teaching Small Models When Not to Call Functions Research code and evaluation ut
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c93a8500c05247866d18095b0dc0714ee6283ae49236c8fba01507a49301e14c | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 
 ### Reference coverage
 
@@ -16559,6 +17715,12 @@ multistep tool. A readable source card was not available for this exact version.
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:36735576a34d1cb95fc2a9f021982e6cf82df1a8a0221427dcdd107a9aa60809 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| Partial supported-file manifest | Input tokens · p95 | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| Partial supported-file manifest | Repeated-input rate | The recorded scan exceeded a download, inventory, time, record-size or memory bound. | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -16618,6 +17780,12 @@ A placeholder repository containing a research-mirror note with a local file-pat
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c4eda7a47a541b06578780c9b1da9143d09f637ea54cea65d203d3f122ac745a | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Input tokens · p95 | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Repeated-input rate | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 
 ### Reference coverage
 
@@ -16679,6 +17847,12 @@ The Saraiki Tool Use SFT Dataset is a curated instruction-following dataset cont
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c3745f935217cc995039992e1a64c47e550b60e065515d488799017d2c7cbcce | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -16738,6 +17912,12 @@ A file collection of desktop utilities and software installers.
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:30370694c5486eec980e9468151ee66ab1a7753e78b76055175e33b1ed05124c | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Input tokens · p95 | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| Partial supported-file manifest | Repeated-input rate | No supported row files were selected, or the JSON container is unsupported. Excluded metadata and executable loaders are not scanned as task rows. | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 
 ### Reference coverage
 
@@ -16799,6 +17979,11 @@ Conformance vectors for agent-execution evidence formats, with expected accept/r
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:6a31201e06f1f23f08d0374b76fc0a26a9ed7a15e7f3befd6789427167cc3ab9 | Partial supported-file manifest | error | 4,996 | Not measured / not reported | 0 | Not measured / not reported | 0 | Not measured / not reported | 75 |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Input tokens · p95 | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+| Partial supported-file manifest | Repeated-input rate | No initial inputs were recognized in the recorded rows. The documentation review classifies this source as artifacts or outside the task scope. | Keep task-input metrics unavailable for this reviewed purpose. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -16858,6 +18043,12 @@ Annoy: This should be a paper Title 📑 Paper &amp;nbsp;&amp;nbsp; \| &amp;nbsp
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:cb9d95b4a80b8d7ece8df4d3314da3d3e5df56f4771c88d93a6ef8aa63fdc63f | Partial supported-file manifest | error | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+| Partial supported-file manifest | Input tokens · p95 | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+| Partial supported-file manifest | Repeated-input rate | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
 
 ### Reference coverage
 
@@ -16919,6 +18110,12 @@ Annoy: This should be a paper Title 📑 Paper &amp;nbsp;&amp;nbsp; \| &amp;nbsp
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7d83a3af088680bd2145411e9ed19aaee862dae239ea803c417b1072ed39ca73 | Partial supported-file manifest | error | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+| Partial supported-file manifest | Input tokens · p95 | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+| Partial supported-file manifest | Repeated-input rate | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -16978,6 +18175,12 @@ Annoy PyEdu Rs. A readable source card was not available for this exact version.
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:9e95f45f4161cea96e2d688fb4cee24923bad072a0027ae6f3405fc429490958 | Partial supported-file manifest | error | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+| Partial supported-file manifest | Input tokens · p95 | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+| Partial supported-file manifest | Repeated-input rate | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
 
 ### Reference coverage
 
@@ -17039,6 +18242,12 @@ Annoy PyEdu Rs Raw. A readable source card was not available for this exact vers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:c15c91482f375fb39dab9e2e1214bd163e8b835a3d9bb9d3015ca72ab3bacda9 | Partial supported-file manifest | error | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+| Partial supported-file manifest | Input tokens · p95 | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+| Partial supported-file manifest | Repeated-input rate | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -17099,6 +18308,12 @@ Annoy PyEdu Rs Raw. A readable source card was not available for this exact vers
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:7188682d433af8e5fe22b11dfbf4dbc976b0f99a23ce6911f593250d61e92c5e | Partial supported-file manifest | error | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+| Partial supported-file manifest | Input tokens · p95 | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+| Partial supported-file manifest | Repeated-input rate | The pinned repository was unavailable to the worker. This error does not distinguish deletion, renaming and private access. | Check the pinned source identity and permitted access; retain the old evidence until verified. |
+
 ### Reference coverage
 
 Presence under the recorded rule does not verify correct answers.
@@ -17158,6 +18373,12 @@ When2Call evaluates the next tool-use decision: choose a tool response, ask for 
 | Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
 |---|---|---|---|---|---|---|---|---|---|
 | discovery:94552bf7da303d22bcd33e1fca2774bda564bba57ba2fca1f0a8988ef8c5b3ad | Metadata only · measurements pending | metadata_only | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Metadata only · measurements pending | Rows scanned | No sufficiently specific scan diagnosis is recorded. | Inspect the recorded file outcomes or schedule the normal profiling pipeline; do not infer a measurement. |
+| Metadata only · measurements pending | Input tokens · p95 | No sufficiently specific scan diagnosis is recorded. | Inspect the recorded file outcomes or schedule the normal profiling pipeline; do not infer a measurement. |
+| Metadata only · measurements pending | Repeated-input rate | No sufficiently specific scan diagnosis is recorded. | Inspect the recorded file outcomes or schedule the normal profiling pipeline; do not infer a measurement. |
 
 ### Reference coverage
 

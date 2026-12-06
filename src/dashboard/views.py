@@ -261,6 +261,13 @@ def profile_details(snapshot, unit_key):
         ["Repeated records", number(facts["duplicate_records"])],
     ]
     findings.extend([label(key), number(value)] for key, value in (facts["issues"] or {}).items())
+    from src.datasets.measurements import MEASUREMENTS
+
+    findings.extend(
+        [f"{MEASUREMENTS[key]} · unavailable", f"{value['explanation']} {value['action']}"]
+        for key, value in facts["measurement_availability"].items()
+        if not value["available"]
+    )
     return html.Div(
         [
             html.Div(
@@ -309,7 +316,7 @@ def profile_details(snapshot, unit_key):
                     html.Div(
                         [
                             html.H4("Validation findings"),
-                            table(["Measurement / finding", "Count"], findings),
+                            table(["Measurement / finding", "Value / interpretation"], findings),
                             html.P(
                                 "Each method checks its recorded scope. A dash means not measured; a zero is an observed count. Duplicate counts are additional occurrences within this profile. Parsing success alone does not validate a task-specific schema.",
                                 className="footnote",
@@ -389,6 +396,12 @@ def profile_details(snapshot, unit_key):
                 + str(facts["latest_attempt"].get("reason") or "")
             )
             if facts["latest_attempt"]
+            else None,
+            html.P(
+                facts["scan_diagnosis"]["explanation"] + " " + facts["scan_diagnosis"]["action"],
+                className="footnote",
+            )
+            if facts["scan_diagnosis"]["category"] != "completed"
             else None,
             table(
                 ["Source file", "Rows observed", "Rows in file footer", "Outcome / limit"],

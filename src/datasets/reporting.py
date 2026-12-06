@@ -20,6 +20,7 @@ from src.dashboard.collections import publisher_collections, representatives
 from src.dashboard.datasets import configured_catalog, merge_snapshot, observed_columns, title
 from src.dashboard.profiles import explorer_units, profile_facts
 from src.dashboard.views import comparison_value
+from src.datasets.measurements import missing_summary, scan_diagnosis
 from src.datasets.profiling import distribution
 
 OUTPUT = Path("data/processed/dataset_reports")
@@ -164,6 +165,8 @@ class DatasetReport:
             "unsupported_files",
             "reason",
             "latest_attempt",
+            "measurement_availability",
+            "scan_diagnosis",
         )
         return {
             "unit_key": unit["unit_key"],
@@ -282,6 +285,7 @@ class DatasetReport:
             "reporter_sha256": hashlib.sha256(
                 Path(__file__).read_bytes()
                 + Path(__file__).with_name("report_render.py").read_bytes()
+                + Path(__file__).with_name("measurements.py").read_bytes()
             ).hexdigest(),
             "taxonomy_id": dataset_taxonomy().taxonomy_id,
             "publications": self.input.get("report_publications")
@@ -304,6 +308,26 @@ class DatasetReport:
                 for key in dataset_taxonomy().categories
             },
             "completeness": completeness,
+            "missing_measurements": missing_summary(profiles.values()),
+            "scan_attempts": [
+                {
+                    "repository": r["repository"],
+                    "revision": r["revision"],
+                    "preferred": any(r["entry_id"] == d["entry_id"] for d in datasets),
+                    "status": a.get("status", "not_attempted"),
+                    "reason": a.get("reason"),
+                    "run_id": a.get("run_id") or p.get("evidence_run_id", r.get("preview_run_id")),
+                    "observed_at": a.get("observed_at")
+                    or p.get("evidence_observed_at", r.get("preview_observed_at")),
+                    "retained_evidence_status": p.get("status")
+                    if p.get("latest_attempt")
+                    else None,
+                    **scan_diagnosis(a),
+                }
+                for r in all_rows
+                for p in [r.get("content_preview") or {}]
+                for a in [p.get("latest_attempt") or p]
+            ],
             "statistics": stats,
             "datasets": datasets,
             "recorded_versions": [
@@ -373,6 +397,8 @@ class DatasetReport:
                             "run_id",
                             "profile_id",
                             "source_url",
+                            "measurement_availability",
+                            "scan_diagnosis",
                         )
                     },
                 }
@@ -396,6 +422,8 @@ class DatasetReport:
             "datasets.csv": csv_bytes(dataset_rows),
             "profiles.csv": csv_bytes(profile_rows),
             "completeness.csv": csv_bytes(self.summary["completeness"]),
+            "missing_measurements.csv": csv_bytes(self.summary["missing_measurements"]),
+            "scan_attempts.csv": csv_bytes(self.summary["scan_attempts"]),
             "input.json.gz": gzip.compress(
                 json.dumps(self.input, ensure_ascii=False, allow_nan=False).encode(), mtime=0
             ),

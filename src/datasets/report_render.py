@@ -8,6 +8,7 @@ from src.catalog.reviews import DECISIONS
 from src.dashboard.data import PURPOSES
 from src.dashboard.profiles import DISTRIBUTIONS
 from src.dashboard.views import label
+from src.datasets.measurements import MEASUREMENTS
 
 DEFINITIONS = [
     "The catalog counts repositories and recorded immutable versions separately. Overview statistics select one evidence-preferred version per repository, exactly as Dataset Profiles does; alternate versions remain in the JSON inventory.",
@@ -99,6 +100,67 @@ def markdown(summary):
                 *[r[k] for k in ("available", "missing", "total", "available_pct")],
             ]
             for r in summary["completeness"]
+        ],
+    )
+    lines += [
+        "### Why measurements are unavailable",
+        "",
+        "Each missing value has one evidence-based primary reason. Counts reconcile to the completeness table; reasons are not inferred from dataset names. A recognition gap does not establish that a source has no usable tasks.",
+        "",
+    ]
+    lines += table(
+        [
+            "Measurement",
+            "Category",
+            "Recorded reason",
+            "Missing profiles",
+            "Interpretation",
+            "Next action",
+        ],
+        [
+            [
+                MEASUREMENTS[r["metric"]],
+                r["category"],
+                r["code"],
+                r["profiles"],
+                r["explanation"],
+                r["action"],
+            ]
+            for r in summary["missing_measurements"]
+        ],
+    )
+    attempts = [
+        a
+        for a in summary["scan_attempts"]
+        if a["status"] in {"error", "deferred", "schema_preview", "not_attempted"}
+    ]
+    lines += [
+        "### Scan investigation",
+        "",
+        "The following inventory uses the last recorded attempt for each immutable version, including alternate versions. It is distinct from the preferred-profile population above and may include retained older successful measurements. Exception names do not establish root cause by themselves. Full details are in scan_attempts.csv and summary.json.",
+        "",
+    ]
+    lines += table(
+        [
+            "Dataset",
+            "Preferred version",
+            "Attempt status",
+            "Category",
+            "Recorded reason",
+            "Retained evidence",
+            "Next action",
+        ],
+        [
+            [
+                a["repository"],
+                a["preferred"],
+                a["status"],
+                a["category"],
+                a["reason"],
+                a["retained_evidence_status"],
+                a["action"],
+            ]
+            for a in attempts
         ],
     )
     lines += ["## Dataset purposes and review outcomes", ""]
@@ -312,6 +374,15 @@ def profile_markdown(summary):
                     )
                 ]
                 for p in d["profiles"]
+            ],
+        )
+        lines += table(
+            ["Profile", "Unavailable measurement", "Reason", "Next action"],
+            [
+                [p["name"], MEASUREMENTS[key], value["explanation"], value["action"]]
+                for p in d["profiles"]
+                for key, value in p["measurement_availability"].items()
+                if not value["available"]
             ],
         )
         lines += [
