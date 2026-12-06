@@ -259,6 +259,23 @@ def test_quality_publication_is_compact_idempotent_and_exact_version_bound(tmp_p
         rows[snapshot["records"][0]["entry_id"]]["quality_audit"]["exact_counterpart_versions"] == 1
     )
     assert "quality_audit" not in rows[newer["entry_id"]]
+    from plotly.utils import PlotlyJSONEncoder
+
+    from src.dashboard.profiles import explorer_units
+    from src.dashboard.views import profile_details
+    from src.datasets.reporting import DatasetReport
+
+    unit = next(
+        u
+        for u in explorer_units(merged)
+        if u["catalog_entry_id"] == snapshot["records"][0]["entry_id"]
+    )
+    page = json.dumps(profile_details(merged, unit["unit_key"]), cls=PlotlyJSONEncoder)
+    assert "Dataset quality checks" in page
+    assert "Other versions with byte-identical files" in page
+    database_report = DatasetReport(merged)
+    assert database_report.summary["broader_quality"] == display
+    assert b"Broader CPU audit" in database_report.files()["DATASET_PROFILE_REPORT.md"]
 
 
 def test_weekly_quality_flow_and_saved_publication_do_not_require_gpu_or_rescan(

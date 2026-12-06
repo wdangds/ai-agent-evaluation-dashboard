@@ -276,6 +276,9 @@ def markdown(summary):
     )
     quality = summary.get("broader_quality") or {}
     if quality.get("state") == "ready":
+        from src.dashboard.names import DisplayNames
+
+        quality_names = DisplayNames({**row, "kind": "dataset"} for row in quality["records"])
         measured = quality["summary"]
         lines += [
             "",
@@ -294,7 +297,7 @@ def markdown(summary):
             ],
             [
                 [
-                    r["repository"] + " @ " + r["revision"][:8],
+                    quality_names.artifact("dataset", r["repository"], r["revision"]),
                     f"{r['audited_files']} / {r['manifest_files']}",
                     r["audit_status"],
                     r["counts"].get("recognized_request_rows"),

@@ -267,7 +267,7 @@ def profile_details(snapshot, unit_key):
         findings.extend(
             [
                 [
-                    "Dataset-version CPU quality audit",
+                    "Dataset quality checks",
                     f"{audit['audit_status'].replace('_', ' ')} · {audit['audited_files']} / {audit['manifest_files']} files",
                 ],
                 [
@@ -303,7 +303,7 @@ def profile_details(snapshot, unit_key):
                     f"{number(audit.get('exact_counterpart_versions'))} / {number(audit.get('near_counterpart_versions'))} · audited scopes only",
                 ],
                 [
-                    "Split labels",
+                    "File-associated split labels",
                     "; ".join(
                         f"{k.replace('_', ' ')}: {v}"
                         for k, v in audit.get("split_label_evidence", {}).items()
@@ -320,12 +320,12 @@ def profile_details(snapshot, unit_key):
                 ],
                 [
                     "Quality interpretation",
-                    "Argument/schema checks describe supported structures. Reference correctness, semantic equivalence and contamination remain unverified.",
+                    "These checks assess supported formats and argument structure. Correct answers and dataset independence still require review.",
                 ],
             ]
         )
         findings.extend(
-            ["CPU audit · " + key.replace("_", " "), number(value)]
+            ["Quality check · " + key.replace("_", " "), number(value)]
             for key, value in audit.get("issues", {}).items()
         )
         if audit.get("unavailable_reasons"):
