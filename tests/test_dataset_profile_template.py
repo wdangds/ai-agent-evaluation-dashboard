@@ -1,15 +1,13 @@
 """One explorer template preserves distinct scopes and unknown validation evidence."""
 
-import csv
 import gzip
-import io
 import json
 from copy import deepcopy
 from pathlib import Path
 
 import pytest
 
-from src.app import comparison_csv, create_app
+from src.app import create_app
 from src.dashboard.data import summary
 from src.dashboard.datasets import dataset_profile, merge_snapshot
 from src.dashboard.profiles import discovery_profile, explorer_units
@@ -57,11 +55,6 @@ def test_generic_metrics_do_not_become_schema_or_gold_validation_and_use_recogni
     assert dict(zip(figure.data[0].x, figure.data[0].y))["50–<55%"] == 1
     text = encoded(profile_details(snapshot, unit["unit_key"]))
     assert "Not measured" in text and "task-specific schema" in text
-    row = list(csv.DictReader(io.StringIO(comparison_csv([unit]))))[0]
-    assert row["invalid_rows"] == row["reference_coverage"] == ""
-    assert row["profile_kind"] == "generic_discovery"
-    assert row["duplicate_input_denominator"] == "2"
-    assert row["measurement_scope"] == "Full supported-file manifest"
     assert summary(snapshot) == summary(original)
     assert snapshot == original
     assert any(u["catalog_entry_id"] == selected for u in explorer_units(snapshot))
@@ -116,7 +109,7 @@ def test_metadata_only_and_new_revision_have_pending_profiles_not_inherited_meas
     assert not comparison_figure([unit], "duplicates").data
 
 
-def test_real_dash_callbacks_select_and_export_generic_evidence():
+def test_real_dash_callbacks_select_generic_evidence():
     snapshot, selected = discovered("sample_profiled", complete=False)
     app = create_app()
     result = post_callback(
@@ -130,9 +123,6 @@ def test_real_dash_callbacks_select_and_export_generic_evidence():
     assert dict(zip(sample["x"], sample["y"]))[">0–<10"] == 1
     text = encoded(post_callback(app, "profile-choice", [snapshot, key]))
     assert "Measured distributions" in text and "Nonrandom content sample" in text
-    exported = post_callback(app, "download", [1], [snapshot, selected, "all", "all", "rows"])
-    row = list(csv.DictReader(io.StringIO(exported["csv-download"]["data"]["content"])))[0]
-    assert row["rows_seen"] == "3" and row["reference_kind"] == "unverified"
 
 
 def test_every_shipped_dataset_renders_offline_in_the_shared_template():
@@ -152,7 +142,6 @@ def test_every_shipped_dataset_renders_offline_in_the_shared_template():
         encoded(comparison_table(units))
         for metric in ("rows", "tokens", "duplicates"):
             comparison_figure(units, metric).to_json()
-        comparison_csv(units)
     assert summary(snapshot) == before
 
 

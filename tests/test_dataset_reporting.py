@@ -1,22 +1,17 @@
 """One report preserves legacy evidence, catalog breadth and honest missing values."""
 
-import base64
 import csv
 import gzip
 import hashlib
 import io
 import json
-import zipfile
 from copy import deepcopy
 from pathlib import Path
 
 import pytest
 import yaml
 
-from src.app import create_app
-from src.dashboard.profiles import explorer_units
 from src.datasets.reporting import DatasetReport
-from tests.test_dashboard import post_callback
 from tests.test_dataset_groups import row, snapshot_with
 
 
@@ -115,24 +110,6 @@ def test_exports_are_hashed_replayable_and_do_not_publish_private_paths(tmp_path
     with pytest.raises(ValueError, match="private path"):
         report.write(tmp_path)
     assert (tmp_path / "latest_complete.json").read_bytes() == pointer
-
-
-def test_dashboard_zip_uses_delivered_data_and_matches_the_report(tmp_path, monkeypatch):
-    report = saved()
-    monkeypatch.setattr(
-        DatasetReport,
-        "from_database",
-        lambda *_: pytest.fail("Dashboard downloads must not query PostgreSQL"),
-    )
-    response = post_callback(create_app(), "download-dataset-report", [1], [report.input])
-    payload = response["dataset-report-download"]["data"]
-    assert payload["filename"] == "dataset-report.zip"
-    with zipfile.ZipFile(io.BytesIO(base64.b64decode(payload["content"]))) as archive:
-        summary = json.loads(archive.read("summary.json"))
-        assert summary["counts"] == report.summary["counts"]
-        completeness = list(csv.DictReader(io.StringIO(archive.read("completeness.csv").decode())))
-        assert next(r for r in completeness if r["field"] == "rows")["available"] == "249"
-        assert len(explorer_units(report.input)) == 289
 
 
 def test_report_task_uses_saved_input_and_redacts_database_errors(tmp_path, monkeypatch):

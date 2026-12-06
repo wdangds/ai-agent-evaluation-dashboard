@@ -10,7 +10,6 @@ import gzip
 import hashlib
 import io
 import json
-import zipfile
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -428,13 +427,6 @@ class DatasetReport:
             + "\n"
         ).encode()
         return files
-
-    def archive(self):
-        buffer = io.BytesIO()
-        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
-            for name, content in self.files().items():
-                archive.writestr(name, content)
-        return buffer.getvalue()
 
     def write(self, output=OUTPUT, *, publish_docs=False):
         from src.evaluation.checkpoints import atomic_json

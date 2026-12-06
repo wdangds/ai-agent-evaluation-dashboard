@@ -10,7 +10,7 @@ Performance has a searchable/sortable capability leaderboard, filters for family
 
 Model Profiles has exactly eight columns: Model Name, Repository, Evaluation Score, Completed Datasets, Model Family, Parameters, Last Observed and License. Repository labels link to pinned upstream revisions. Last Observed accurately describes the existing metadata observation timestamp: no user-view timestamp is recorded. Catalog statistics and family, size and license distributions are separate from benchmark performance. Unknown evidence is N/A, rather than an assertion that every model is unevaluated.
 
-Dataset Profiles opens on All Datasets. Its catalog contains one evidence-preferred version per repository, with reviewed datasets first. Publishers have readable names, and exact revisions and publisher collections remain selectable. Source links, standardized capability labels and observed row counts are shown when supported. Existing profile measurements, collection scope separation, source/version details, filters and full CSV export are preserved. Profile comparisons paginate all matches, 15 at a time. The database overview plots distributions across all preferred-version profiles, with no ten-profile limit, and distinguishes measurement scopes and missing values. Narrow screens keep long tables and charts scrollable within their containers.
+Dataset Profiles opens on All Datasets. Its catalog contains one evidence-preferred version per repository, with reviewed datasets first. Publishers have readable names, and exact revisions and publisher collections remain selectable. Source links, standardized capability labels and observed row counts are shown when supported. Existing profile measurements, collection scope separation, source/version details, filters are preserved. Website downloads and table exports have since been removed. Profile comparisons paginate all matches, 15 at a time. The database overview plots distributions across all preferred-version profiles, with no ten-profile limit, and distinguishes measurement scopes and missing values. Narrow screens keep long tables and charts scrollable within their containers.
 
 Pipeline & Methodology consolidates the implemented architecture, manual HPC boundary, actual scorers, metric formulas, comparison rules and limitations. About & Contributions provides project links, source citations, separate license categories and contribution guidance. GPU smoke evidence remains available to the pipeline but has no dashboard page or callback.
 
@@ -19,7 +19,7 @@ Pipeline & Methodology consolidates the implemented architecture, manual HPC bou
 | Change | Files |
 |---|---|
 | Created — shared analytical layer | `src/dashboard/capabilities.py`, `src/dashboard/analytics.py` |
-| Created — application separation | `src/dashboard/pages.py`, `src/dashboard/callbacks.py`, `src/dashboard/components.py`, `src/dashboard/exports.py` |
+| Created — application separation | `src/dashboard/pages.py`, `src/dashboard/callbacks.py`, `src/dashboard/components.py` |
 | Created — documentation/attribution | `src/dashboard/documentation.py`, `config/dashboard_sources.json`, this report |
 | Created — validation | `tests/test_dashboard_redesign.py` |
 | Refactored — application and pages | `src/app.py`, `src/dashboard/performance.py`, `src/dashboard/catalog.py`, `src/dashboard/datasets.py`, `src/dashboard/collection_views.py`, `src/dashboard/views.py`, `src/dashboard/names.py`, `src/assets/dashboard.css` |

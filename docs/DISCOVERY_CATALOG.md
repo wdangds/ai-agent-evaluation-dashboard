@@ -186,7 +186,7 @@ uploaded as GitHub artifacts for 30 days. Database history persists independentl
 The dashboard refreshes every 60 seconds. Model discovery provides model evaluation
 filters; Dataset explorer combines dataset discovery and coverage with verified-first
 ordering and clickable profiles for every version. Both catalogs provide native
-column filters, sorting, pagination and CSV export. Detailed selected-file
+column filters, sorting and pagination, without download or export controls. Detailed selected-file
 measurements and historical smoke evidence remain available.
 
 After a manual UVA evaluation, export and download reports, then run the validated

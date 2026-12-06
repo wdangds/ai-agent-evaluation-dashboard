@@ -5,7 +5,7 @@ from dash import dash_table, dcc, html
 from dash.dash_table.Format import Format, Scheme
 
 
-def data_table(identifier, columns, data=(), *, page_size=15, export=True):
+def data_table(identifier, columns, data=(), *, page_size=15):
     return dash_table.DataTable(
         id=identifier,
         data=list(data),
@@ -28,7 +28,7 @@ def data_table(identifier, columns, data=(), *, page_size=15, export=True):
         style_header={"fontWeight": "600"},
         style_cell_conditional=[{"if": {"column_id": "name"}, "minWidth": "200px"}],
         markdown_options={"link_target": "_blank", "html": False},
-        export_format="csv" if export else "none",
+        export_format="none",
     )
 
 

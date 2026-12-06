@@ -50,11 +50,9 @@ Credentials are resolved privately, and operational errors omit their details.
 | `input.json.gz` | Compact aggregate-only input for offline reproduction |
 | `manifest.json` | SHA-256 of each generated artifact |
 
-The dashboard's **Download database report** button produces the same bundle as a
-ZIP from its already delivered snapshot. It covers all datasets regardless of the
-table filters, performs no SQL or source requests, and adds no tab. Its source
-freshness is the dashboard snapshot's freshness. The existing filtered CSV export
-continues to work.
+Reports are generated through the operator CLI and CPU pipeline only. The public
+dashboard displays profiles and statistics without download buttons, CSV/table
+export controls or report-download callbacks.
 
 ## Weekly execution
 

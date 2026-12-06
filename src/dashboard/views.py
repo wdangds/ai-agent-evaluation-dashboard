@@ -129,7 +129,7 @@ def comparison_table(units):
                 .get("p95"),
             }
         )
-    return data_table("profile-comparison-table", columns, data, export=False)
+    return data_table("profile-comparison-table", columns, data)
 
 
 def comparison_value(unit, metric):

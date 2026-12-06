@@ -120,7 +120,7 @@ python -m src.app --hosted
 gunicorn app:server --bind 0.0.0.0:$PORT
 ```
 
-Open [localhost:8050](http://localhost:8050). The explorer supports dataset/purpose/status filters, charts, profile details and a filtered CSV download. It reads one complete stored bundle and refreshes from PostgreSQL every minute. It never runs profiling, migrations or GPU jobs from web requests. See [startup, database loading and troubleshooting](docs/DASHBOARD.md).
+Open [localhost:8050](http://localhost:8050). The explorer supports dataset/purpose/status filters, charts and profile details. The website has no download or export controls. A 15-minute browser poll uses shared cached publications. It never runs profiling, migrations or GPU jobs from web requests. See [startup, database loading and troubleshooting](docs/DASHBOARD.md).
 
 The Docker command starts Gunicorn and honors Render's `PORT`. Supabase database publication and manual Prefect Cloud flow execution are verified. The weekly GitHub workflow is active and its first hosted run passed; Render deployment remains pending. See [ORCHESTRATION.md](docs/ORCHESTRATION.md).
 

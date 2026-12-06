@@ -67,6 +67,34 @@ def test_wsgi_entry_point_remains_compatible():
     assert entry_point.server is entry_point.app.server
 
 
+def test_website_has_no_downloads_table_exports_or_image_export_controls():
+    from src.dashboard.catalog import catalog_overview
+    from src.dashboard.datasets import merge_snapshot
+    from src.dashboard.profiles import explorer_units
+    from src.dashboard.views import comparison_table
+
+    with gzip.open("data/sample/dashboard_snapshot.json.gz", "rt") as source:
+        sections = json.load(source)["sections"]
+    catalog = sections["catalog"]["value"]
+    snapshot = merge_snapshot(sections["snapshot"]["value"], catalog)
+    app = create_app()
+    nodes = list(
+        walk([app.layout(), catalog_overview(catalog), comparison_table(explorer_units(snapshot))])
+    )
+    for node in nodes:
+        kind = node.to_plotly_json()["type"]
+        assert kind != "Download"
+        if kind == "DataTable":
+            assert node.export_format == "none"
+        if kind == "Graph":
+            assert node.config["displayModeBar"] is False
+        if kind == "Button":
+            assert not any(word in str(node.children).lower() for word in ("download", "export"))
+    for key, callback in app.callback_map.items():
+        assert "download" not in key.lower()
+        assert all("download" not in spec["id"].lower() for spec in callback["inputs"])
+
+
 def test_compact_sql_reader_preserves_conflicting_repeated_scores():
     from sqlalchemy import select
 
