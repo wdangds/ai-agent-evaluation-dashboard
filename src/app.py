@@ -8,7 +8,6 @@ from dash import Dash
 
 from src.dashboard.cache import SnapshotCache
 from src.dashboard.callbacks import register_callbacks
-from src.dashboard.exports import comparison_csv as comparison_csv
 from src.dashboard.pages import layout
 from src.dashboard.repository import DashboardRepository
 

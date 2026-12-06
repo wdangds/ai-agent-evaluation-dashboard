@@ -1,8 +1,6 @@
 """Publisher collections preserve revision identities and compatible denominators."""
 
-import csv
 import gzip
-import io
 import json
 from copy import deepcopy
 from pathlib import Path
@@ -204,7 +202,7 @@ def test_exact_version_scores_count_unique_models_without_marking_siblings_evalu
     )
 
 
-def test_actual_callback_selects_collection_and_exports_exact_member_rows():
+def test_actual_callback_selects_collection_and_retains_exact_member_rows():
     snapshot = snapshot_with(
         row("Team/a", rows=100, recognized=80, repeats=8),
         row("Team/b", rows=200, recognized=100, repeats=20),
@@ -222,10 +220,8 @@ def test_actual_callback_selects_collection_and_exports_exact_member_rows():
     )
     assert len(comparison["profile-choice"]["options"]) == 2
     assert sum(sum(t["y"]) for t in comparison["comparison-chart"]["figure"]["data"]) == 2
-    exported = post_callback(app, "download", [1], [snapshot, selected, "all", "all", "rows"])
-    rows = list(csv.DictReader(io.StringIO(exported["csv-download"]["data"]["content"])))
-    assert {r["member_repository"] for r in rows} == {"Team/a", "Team/b"}
-    assert all(r["revision"] == "a" * 40 and r["reference_coverage"] == "" for r in rows)
+    units = explorer_units(snapshot, selected)
+    assert {u["member_repository"] for u in units} == {"Team/a", "Team/b"}
     assert "Aggregate analysis" in encoded(dataset_profile(snapshot, selected))
 
 

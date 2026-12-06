@@ -1,13 +1,11 @@
 """No publisher or reviewed dataset bypasses the shared explorer presentation."""
 
-import csv
 import gzip
-import io
 import json
 from copy import deepcopy
 from pathlib import Path
 
-from src.app import comparison_csv, create_app
+from src.app import create_app
 from src.dashboard.collections import publisher_collections
 from src.dashboard.datasets import catalog_data, dataset_profile, merge_snapshot
 from src.dashboard.profiles import discovery_profile, explorer_units, profile_facts
@@ -71,7 +69,7 @@ def test_all_profiles_share_sections_without_losing_stored_evidence():
     assert snapshot == original
 
 
-def test_all_catalog_callback_and_csv_include_more_than_the_legacy_bundle():
+def test_all_catalog_callback_includes_more_than_the_legacy_bundle():
     snapshot = saved()
     profiles = explorer_units(snapshot)
     assert {u["member_repository"] for u in profiles} == {
@@ -88,9 +86,7 @@ def test_all_catalog_callback_and_csv_include_more_than_the_legacy_bundle():
     assert figure["layout"]["meta"]["profiles"] == len(profiles)
     assert len(result["comparison"]["children"]["props"]["data"]) == len(profiles)
     assert result["comparison"]["children"]["props"]["page_size"] == 15
-    rows = list(csv.DictReader(io.StringIO(comparison_csv(profiles))))
-    assert len(rows) == len(profiles)
-    assert {r["member_repository"] for r in rows} == {u["member_repository"] for u in profiles}
+    assert result["comparison"]["children"]["props"]["export_format"] == "none"
     assert all(
         trace["marker"]["color"] in {"#222", "#666", "#999", "#ccc"}
         for trace in result["comparison-chart"]["figure"]["data"]

@@ -2,14 +2,13 @@
 
 from datetime import UTC, datetime
 
-from dash import Input, Output, State, dcc, no_update
+from dash import Input, Output, State, no_update
 from dash.exceptions import PreventUpdate
 
 from src.catalog.model_metadata import enrich_models
 from src.dashboard.catalog import catalog_overview
 from src.dashboard.collections import selection_ids
 from src.dashboard.datasets import catalog_data, configured_catalog, dataset_profile, merge_snapshot
-from src.dashboard.exports import comparison_csv
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
 from src.dashboard.profiles import explorer_units, profile_name
 from src.dashboard.views import (
@@ -196,41 +195,3 @@ def register_callbacks(app, cache):
             {"display": "block" if selected == page else "none"}
             for page in ("performance", "catalog", "datasets", "pipeline", "about")
         ]
-
-    @app.callback(
-        Output("csv-download", "data"),
-        Input("download", "n_clicks"),
-        State("snapshot", "data"),
-        State("dataset-filter", "value"),
-        State("purpose-filter", "value"),
-        State("status-filter", "value"),
-        State("sort", "value"),
-        prevent_initial_call=True,
-    )
-    def download_csv(clicks, snapshot, dataset, purpose, status, sort):
-        if not clicks or not snapshot:
-            raise PreventUpdate
-        units = explorer_units(snapshot, dataset, purpose, status, sort)
-        if not units:
-            raise PreventUpdate
-        return dcc.send_string(
-            comparison_csv(units), f"dataset-profiles-{snapshot.get('run_id') or 'discovery'}.csv"
-        )
-
-    @app.callback(
-        Output("dataset-report-download", "data"),
-        Input("download-dataset-report", "n_clicks"),
-        State("snapshot", "data"),
-        prevent_initial_call=True,
-    )
-    def download_dataset_report(clicks, snapshot):
-        if (
-            not clicks
-            or not snapshot
-            or snapshot.get("state") != "ready"
-            or snapshot.get("catalog_state") != "ready"
-        ):
-            raise PreventUpdate
-        from src.datasets.reporting import DatasetReport
-
-        return dcc.send_bytes(DatasetReport(snapshot).archive(), "dataset-report.zip")

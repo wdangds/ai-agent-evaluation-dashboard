@@ -1,7 +1,5 @@
 """Bundle isolation, truthful presentation, and real Dash callback responses."""
 
-import csv
-import io
 import json
 from copy import deepcopy
 
@@ -9,7 +7,7 @@ import pytest
 from plotly.utils import PlotlyJSONEncoder
 from sqlalchemy import create_engine, event
 
-from src.app import comparison_csv, create_app
+from src.app import create_app
 from src.dashboard.data import filtered_units, load_snapshot, read_snapshot, summary
 from src.dashboard.views import comparison_figure, profile_details
 from src.datasets.profile_store import initialize, persist
@@ -129,9 +127,6 @@ def test_filters_unknown_tokens_and_reference_semantics(database):
     assert not figure.data and "did not measure" in figure.layout.annotations[0].text
     assert "does not verify answer correctness" in encoded(profile_details(snapshot, "b"))
     assert snapshot["sources"][0]["reason"] == "Gated content not downloaded"
-    rows = list(csv.DictReader(io.StringIO(comparison_csv(units))))
-    assert rows[0]["initial_input_tokens_p95"] == ""
-    assert rows[0]["purpose"] == "training"
 
 
 def post_callback(app, output_id, values, states=()):
@@ -164,7 +159,7 @@ def post_callback(app, output_id, values, states=()):
     return response.get_json()["response"]
 
 
-def test_dash_endpoints_refresh_filter_details_and_csv(database):
+def test_dash_endpoints_refresh_filter_and_details(database):
     app = create_app(engine=database)
     client = app.server.test_client()
     for path in ("/", "/_dash-layout", "/_dash-dependencies", "/assets/dashboard.css", "/healthz"):
@@ -183,10 +178,6 @@ def test_dash_endpoints_refresh_filter_details_and_csv(database):
     detail = post_callback(app, "profile-choice", [snapshot, "b"])
     assert "Assistant-response presence" in json.dumps(detail)
     assert "Training collection" not in json.dumps(detail)
-    download = post_callback(app, "download", [1], [snapshot, "toolace", "all", "all", "rows"])
-    content = download["csv-download"]["data"]["content"]
-    rows = list(csv.DictReader(io.StringIO(content)))
-    assert len(rows) == 1 and rows[0]["canonical_dataset"] == "toolace"
     styles = post_callback(app, "view", ["pipeline"])
     assert styles["pipeline-page"]["style"]["display"] == "block"
     assert styles["datasets-page"]["style"]["display"] == "none"

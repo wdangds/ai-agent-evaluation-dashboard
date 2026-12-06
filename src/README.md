@@ -33,4 +33,4 @@ builders support existing evidence; new cohorts use the configurable suite path.
 Do not modify archived upload trees or scoring-bound source files while their
 returns are outstanding. See [architecture and expansion guide](../docs/ARCHITECTURE.md).
 
-Database-wide reports use `datasets/reporting.py` for input ownership, analysis and export, and `datasets/report_render.py` for the shared Markdown templates. `orchestration/profiles.py report` adds the CPU Prefect stage. The dashboard download and the former export script call the same generator.
+Database-wide reports use `datasets/reporting.py` for input ownership, analysis and export, and `datasets/report_render.py` for the shared Markdown templates. `orchestration/profiles.py report` adds the CPU Prefect stage. The operator CLI, Prefect stage and former export script call the same generator.
