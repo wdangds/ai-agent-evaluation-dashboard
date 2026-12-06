@@ -53,7 +53,8 @@ def test_generic_metrics_do_not_become_schema_or_gold_validation_and_use_recogni
     assert unit["metrics"]["rows_seen"] == 3
     assert unit["metrics"]["duplicate_input_denominator"] == 2
     assert "valid_rows" not in unit["metrics"] and "reference_coverage" not in unit["metrics"]
-    assert comparison_figure([unit], "duplicates").data[0].x[0] == 50
+    figure = comparison_figure([unit], "duplicates")
+    assert dict(zip(figure.data[0].x, figure.data[0].y))["50–<55%"] == 1
     text = encoded(profile_details(snapshot, unit["unit_key"]))
     assert "Not measured" in text and "task-specific schema" in text
     row = list(csv.DictReader(io.StringIO(comparison_csv([unit]))))[0]
@@ -123,7 +124,10 @@ def test_real_dash_callbacks_select_and_export_generic_evidence():
     )
     key = result["profile-choice"]["value"]
     assert key == "discovery:" + selected
-    assert result["comparison-chart"]["figure"]["data"][0]["x"] == [3]
+    figure = result["comparison-chart"]["figure"]
+    assert figure["layout"]["meta"]["profiles"] == len(explorer_units(snapshot))
+    sample = next(t for t in figure["data"] if t["name"] == "Nonrandom content sample")
+    assert dict(zip(sample["x"], sample["y"]))[">0–<10"] == 1
     text = encoded(post_callback(app, "profile-choice", [snapshot, key]))
     assert "Measured distributions" in text and "Nonrandom content sample" in text
     exported = post_callback(app, "download", [1], [snapshot, selected, "all", "all", "rows"])

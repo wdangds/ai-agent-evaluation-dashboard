@@ -221,7 +221,7 @@ def test_actual_callback_selects_collection_and_exports_exact_member_rows():
         app, "dataset-filter", [snapshot, selected, "all", "all", "rows", "duplicates"], [None]
     )
     assert len(comparison["profile-choice"]["options"]) == 2
-    assert len(comparison["comparison-chart"]["figure"]["data"]) == 2
+    assert sum(sum(t["y"]) for t in comparison["comparison-chart"]["figure"]["data"]) == 2
     exported = post_callback(app, "download", [1], [snapshot, selected, "all", "all", "rows"])
     rows = list(csv.DictReader(io.StringIO(exported["csv-download"]["data"]["content"])))
     assert {r["member_repository"] for r in rows} == {"Team/a", "Team/b"}

@@ -86,7 +86,7 @@ def dataset_layout():
                     html.Div(id="comparison"),
                     html.Div(
                         [
-                            html.H3("Size, length & repetition"),
+                            html.H3("Dataset metric distributions"),
                             control(
                                 "chart-metric",
                                 "Measurement",
@@ -100,6 +100,12 @@ def dataset_layout():
                         ],
                         className="panel-heading",
                     ),
+                    html.P(
+                        "Database-wide overview using one evidence-preferred version per dataset. "
+                        "Each file profile counts separately; full scans and samples retain separate scopes. "
+                        "The filters above apply to the table and details, not this overview."
+                    ),
+                    html.P(id="distribution-summary", role="status"),
                     html.Div(
                         dcc.Graph(
                             id="comparison-chart",
