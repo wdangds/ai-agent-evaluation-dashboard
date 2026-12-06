@@ -7,7 +7,7 @@ from copy import deepcopy
 import ijson
 import pytest
 
-from src.datasets.quality import CONFIG, QualityAudit, QualityIndex, document
+from src.datasets.quality import CONFIG, QualityAudit, QualityIndex, analysis_key, document
 from src.datasets.quality_checks import file_split, inspect_row
 from src.evaluation.execution_bundle import digest, sha256
 
@@ -310,3 +310,73 @@ def test_weekly_quality_flow_and_saved_publication_do_not_require_gpu_or_rescan(
         if "python -m src.orchestration.profiles quality" in s.get("run", "")
     )
     assert "--profiles" in command and "--target" in command
+
+
+def test_split_near_analysis_uses_sparse_pairs_under_a_bounded_sql_work_budget(tmp_path):
+    snapshot, profiles, _ = audit_inputs(tmp_path)
+    audit = QualityAudit(snapshot, profiles, document(CONFIG), tmp_path / "audit")
+    try:
+        content = analysis_key(audit.files[0])
+        result = {
+            "counts": {"rows": 2000, "recognized_request_rows": 2000},
+            "issues": {},
+            "parse_errors": 0,
+            "rows_scanned": 2000,
+        }
+        audit.index.db.execute("INSERT INTO contents VALUES (?,?)", (content, json.dumps(result)))
+        hashes = [digest(str(i)) for i in range(2000)]
+        audit.index.db.executemany(
+            "INSERT INTO inputs VALUES (?,?,?,?)",
+            [(content, h, h, "train" if i < 1000 else "test") for i, h in enumerate(hashes)],
+        )
+        a, b = sorted((hashes[0], hashes[1000]))
+        audit.index.db.execute("INSERT INTO near_pairs VALUES (?,?,?)", (a, b, 0.9))
+        audit.index.db.commit()
+        steps = [0]
+
+        def budget():
+            steps[0] += 1
+            return int(steps[0] > 5000)
+
+        audit.index.db.set_progress_handler(budget, 1000)
+        report = audit.report()
+        assert len(report["near_split_overlaps"]) == 2
+        assert all(r["verified_near_request_pairs"] == 1 for r in report["near_split_overlaps"])
+    finally:
+        audit.index.close()
+
+
+def test_newly_observed_pinned_file_receipts_avoid_repeated_downloads(tmp_path, monkeypatch):
+    from src.datasets import quality
+
+    snapshot, profiles, cache = audit_inputs(tmp_path)
+    content = (cache / "content.bin").read_bytes()
+    for row in profiles["records"]:
+        row.update(status="deferred", complete_scan=False)
+        row["files"][0].pop("sha256")
+    profiles["counts"] = {"deferred": 2}
+    profiles["report_sha256"] = digest({k: v for k, v in profiles.items() if k != "report_sha256"})
+    calls = []
+
+    def fetch(url, size, path, budget, deadline, **kwargs):
+        calls.append(url)
+        budget.claim(size)
+        path.write_bytes(content)
+        return {"sha256": sha256(path), "downloaded_bytes": size}
+
+    monkeypatch.setattr(quality, "download", fetch)
+    output = tmp_path / "audit"
+    first = QualityAudit(snapshot, profiles, document(CONFIG), output)
+    try:
+        report = document(first.run())
+        assert len(calls) == 2
+    finally:
+        first.index.close()
+    second = QualityAudit(snapshot, profiles, document(CONFIG), output)
+    try:
+        replay = document(second.run(offline=True))
+        assert replay["summary"] == report["summary"]
+        assert replay["requested_content_bytes"] == 0
+        assert len(calls) == 2
+    finally:
+        second.index.close()

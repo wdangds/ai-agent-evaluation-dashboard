@@ -213,6 +213,7 @@ jobs:
           key: dataset-quality-${{ runner.os }}-${{ hashFiles('config/dataset_quality.json', 'src/datasets/quality*.py', 'src/datasets/full_io.py', 'src/datasets/profiling.py', 'src/datasets/preview_metrics.py') }}-${{ github.run_id }}
           restore-keys: |
             dataset-quality-${{ runner.os }}-${{ hashFiles('config/dataset_quality.json', 'src/datasets/quality*.py', 'src/datasets/full_io.py', 'src/datasets/profiling.py', 'src/datasets/preview_metrics.py') }}-
+            dataset-quality-${{ runner.os }}-
       - name: Check full files, mirrors, split overlap and lexical near-duplicates
         env:
           DATASET_DATABASE_URL: ${{ secrets.DATASET_DATABASE_URL }}

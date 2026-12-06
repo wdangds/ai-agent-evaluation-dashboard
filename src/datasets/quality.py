@@ -5,6 +5,7 @@ import csv
 import gzip
 import heapq
 import importlib.metadata
+import inspect
 import io
 import json
 import sqlite3
@@ -55,11 +56,21 @@ def signature(policy):
             "code": {
                 name: sha256(Path(__file__).with_name(name))
                 for name in (
-                    "quality.py",
                     "quality_checks.py",
                     "full_io.py",
                     "profiling.py",
                     "preview_metrics.py",
+                )
+            },
+            # Report rendering/query changes cannot invalidate completed scans.
+            "scanner": {
+                name: digest(inspect.getsource(globals()[name]))
+                for name in (
+                    "QualityIndex",
+                    "QualityMetrics",
+                    "json_records",
+                    "scan_quality_file",
+                    "analysis_key",
                 )
             },
         }
@@ -377,6 +388,22 @@ class QualityAudit:
         checkpoint = self.output / "checkpoints" / signature(policy)
         checkpoint.mkdir(parents=True, exist_ok=True)
         self.index = QualityIndex(checkpoint / "index.sqlite", policy)
+        self.receipt_path = checkpoint / "file_receipts.json"
+        if self.receipt_path.exists():
+            receipt = document(self.receipt_path)
+            if receipt.get("signature") != signature(policy) or receipt.get("sha256") != digest(
+                {k: v for k, v in receipt.items() if k != "sha256"}
+            ):
+                self.index.close()
+                raise ValueError("Quality file-receipt identity mismatch")
+            previous = {(f["entry_id"], f["path"]): f for f in receipt["files"]}
+            for file in self.files:
+                old = previous.get((file["entry_id"], file["path"]))
+                if old and old["url"] == file["url"] and old["size_bytes"] == file["size_bytes"]:
+                    if file.get("sha256") and file["sha256"] != old["sha256"]:
+                        self.index.close()
+                        raise ValueError("Pinned profile differs from prior quality file receipt")
+                    file["sha256"] = old["sha256"]
 
     def local_files(self, directories):
         wanted = {f["sha256"] for f in self.files if f.get("sha256")}
@@ -498,7 +525,22 @@ class QualityAudit:
             if file.get("sha256") and self.index.cached(analysis_key(file)):
                 file.update(audit_status="complete")
                 file.pop("audit_reason", None)
-        report = self.report()
+        receipts = {
+            "signature": signature(self.policy),
+            "files": [
+                {k: f[k] for k in ("entry_id", "path", "url", "size_bytes", "sha256")}
+                for f in self.files
+                if f.get("sha256")
+            ],
+        }
+        atomic_json(self.receipt_path, {**receipts, "sha256": digest(receipts)})
+        # Bound aggregate SQL too, and let pending interrupts reach Python promptly.
+        report_deadline = time.monotonic() + 600
+        self.index.db.set_progress_handler(lambda: int(time.monotonic() > report_deadline), 10000)
+        try:
+            report = self.report()
+        finally:
+            self.index.db.set_progress_handler(None, 0)
         report.update(
             requested_content_bytes=budget.used,
             wall_seconds=round(time.monotonic() - started, 2),
@@ -571,7 +613,8 @@ class QualityAudit:
             for row in db.execute("""
             WITH sets AS (SELECT DISTINCT entry,split,request FROM scope_inputs WHERE split!='unknown'), matches AS (
               SELECT DISTINCT a.entry,min(a.split,b.split) AS left_split,max(a.split,b.split) AS right_split,n.a,n.b,n.similarity
-              FROM near_pairs n JOIN sets a ON a.request=n.a JOIN sets b ON b.request=n.b WHERE a.entry=b.entry AND a.split!=b.split)
+              FROM near_pairs n CROSS JOIN sets a CROSS JOIN sets b
+              WHERE a.request=n.a AND b.request=n.b AND a.entry=b.entry AND a.split!=b.split)
             SELECT entry AS entry_id,left_split,right_split,count(*) AS verified_near_request_pairs,
                    min(similarity) AS min_jaccard,max(similarity) AS max_jaccard
             FROM matches GROUP BY entry,left_split,right_split
@@ -645,7 +688,15 @@ class QualityAudit:
             "run_id": datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ"),
             "observed_at": datetime.now(UTC).isoformat(),
             "catalog_run_id": self.catalog.get("run_id"),
-            "input_sha256": digest({"catalog": self.rows, "profiles": self.profile_input_hash}),
+            "input_sha256": digest(
+                {
+                    "catalog": self.rows,
+                    "profiles": self.profile_input_hash,
+                    "reviews": sha256(PROJECT_ROOT / "config/dataset_reviews.json"),
+                }
+            ),
+            "audit_code_sha256": sha256(__file__),
+            "review_sha256": sha256(PROJECT_ROOT / "config/dataset_reviews.json"),
             "signature": signature(self.policy),
             "versions": {
                 name: importlib.metadata.version(name)
