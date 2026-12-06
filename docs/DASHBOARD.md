@@ -62,3 +62,5 @@ After saving Settings/Environment, choose **Manual Deploy → Deploy latest comm
 If your existing Render service uses **Docker**, keep the repository root and let the Dockerfile run `gunicorn src.app:server`; there is no Python build/start command to set. Supply the same two hosted environment variables. Do not use `--local-compose` on Render. For a host-side Gunicorn process only, `DASHBOARD_LOCAL_COMPOSE=1` enables the local mapping.
 
 The root entry point remains unchanged. This redesign is verified locally; publishing it and checking the live deployment are separate steps. Supabase's pooler ignored session-startup read-only options in testing; the hosted connection additionally enforces psycopg's per-transaction read-only setting.
+
+Dataset Profiles also offers **Download database report**, a database-wide ZIP of the shared statistical report, per-dataset sheets, completeness CSV and machine-readable evidence. The download uses delivered aggregates and does not query PostgreSQL. The [reporting runbook](DATASET_REPORTING.md) covers weekly generation and offline replay.

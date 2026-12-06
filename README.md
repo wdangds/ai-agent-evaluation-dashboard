@@ -7,6 +7,7 @@ The dashboard has five pages: **Performance**, **Model Profiles**, **Dataset Pro
 Hugging Face/GitHub metadata and dataset profiles refresh through weekly GitHub Actions and Prefect flows. PostgreSQL runs in Docker locally and Supabase for hosting; Dash/Gunicorn serves the website on Render. GPU inference and private result transfer remain manual UVA Slurm operations. New results appear only after validated import; visiting the website never launches data ingestion or evaluation.
 
 - [Dashboard runbook](docs/DASHBOARD.md)
+- [Automatic dataset report and completeness summary](docs/DATASET_REPORTING.md)
 - [Implemented architecture](docs/ARCHITECTURE.md)
 - [Capability mappings and score methodology](docs/PERFORMANCE.md)
 - [Dashboard refactoring report](docs/DASHBOARD_REDESIGN.md)

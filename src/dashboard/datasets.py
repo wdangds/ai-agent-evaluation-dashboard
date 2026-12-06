@@ -4,6 +4,7 @@ from copy import deepcopy
 
 from dash import html
 
+from src.catalog.coverage import annotate
 from src.catalog.discovery import curated_entries
 from src.catalog.reviews import DECISIONS, dataset_reviews
 from src.catalog.reviews import PURPOSES as REVIEW_PURPOSES
@@ -93,6 +94,26 @@ def identity(repository, revision):
     return digest({"kind": "dataset", "repository": repository, "revision": revision})
 
 
+def configured_catalog(catalog):
+    """Keep configured pinned sources visible in both the dashboard and report."""
+    catalog = deepcopy(catalog)
+    if catalog.get("state") == "ready":
+        known = {r["entry_id"] for r in catalog.get("records", [])}
+        missing = [
+            r for r in curated_entries() if r["kind"] == "dataset" and r["entry_id"] not in known
+        ]
+        evidence = (
+            catalog.get("coverage", [])
+            if catalog.get("evaluation_evidence_state") == "ready"
+            else None
+        )
+        missing_ids = {r["entry_id"] for r in missing}
+        catalog.setdefault("records", []).extend(
+            r for r in annotate(missing, evidence, None) if r["entry_id"] in missing_ids
+        )
+    return catalog
+
+
 def merge_snapshot(snapshot, catalog):
     """Presentation-only join; metadata or scores never transfer between versions/mirrors."""
     result = deepcopy(snapshot)
@@ -175,6 +196,15 @@ def merge_snapshot(snapshot, catalog):
     result["dataset_coverage"] = catalog.get("coverage", [])
     result["catalog_state"] = catalog.get("state", "unavailable")
     result["catalog_observed_at"] = catalog.get("observed_at")
+    result["report_publications"] = {
+        "catalog_run_id": catalog.get("run_id"),
+        "catalog_observed_at": catalog.get("observed_at"),
+        "profiles_run_id": result.get("run_id"),
+        "profiles_completed_at": result.get("completed_at"),
+        "discovery_profiles_run_id": previews.get("run_id"),
+        "discovery_profiles_observed_at": previews.get("observed_at"),
+        "latest_discovery_attempt_counts": previews.get("latest_attempt_counts", {}),
+    }
     return result
 
 

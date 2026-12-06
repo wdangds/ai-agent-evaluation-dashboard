@@ -1,23 +1,271 @@
-Generated from run `20261204T024921323007Z` on 2026-12-03 (America/New_York). Rebuild with `python scripts/export_dataset_profile_report.py` after a pipeline run.
+# Database-wide dataset report
 
-Total source rows scanned: **125,300**. Canonical datasets profiled: **3**; selected files: **6**. Counts concern these pinned released files, not all datasets or all BFCL categories. The full selected-file scans do not require sampling confidence intervals; selection/generalizability limitations remain.
+Generated: 2026-12-06T04:56:41.748797+00:00. This report describes published dataset metadata and profiling evidence; it contains no new model evaluation results.
 
-# Dataset bundle agent-dataset-profile-v0.1
+**286 datasets · 312 recorded versions · 289 preferred-version profiles.**
 
-Run: `20261204T024921323007Z`; status: **completed_with_findings**.
+All datasets, including the original reviewed sources, use the same reporting path. Full per-dataset sheets are in [DATASET_PROFILES.md](DATASET_PROFILES.md). JSON and CSV exports accompany each generated report bundle.
 
-Complete scans of selected files; these counts are not whole-benchmark totals. Training sources remain training data. No benchmark model scores are computed.
+## Completeness
 
-| Benchmark | Unit | Purpose | Rows | Invalid | Duplicate inputs | Reference coverage | Status |
-|---|---|---|---:|---:|---:|---:|---|
-| bfcl | bfcl_v4_irrelevance | evaluation | 240 | 0 | 0 | 1.0 | validated |
-| bfcl | bfcl_v4_multiple | evaluation | 200 | 0 | 0 | 1.0 | validated |
-| bfcl | bfcl_v4_parallel | evaluation | 200 | 0 | 0 | 1.0 | validated |
-| bfcl | bfcl_v4_simple_python | evaluation | 400 | 0 | 0 | 1.0 | validated |
-| glaive | glaive_train | training | 112960 | 7 | 27642 | 1.0 | needs_review |
-| toolace | toolace_train | training | 11300 | 0 | 39 | 1.0 | needs_review |
+A missing measurement can mean unavailable access, an incomplete scan, an unsupported input shape, no eligible inputs, or a check that was not run. Metadata-only and outside-scope sources are retained rather than assigned invented measurements.
 
-## Measurement definitions
+| Population | Field | Available | Missing | Total | Available (%) |
+|---|---|---|---|---|---|
+| Preferred datasets | Description | 286 | 0 | 286 | 100 |
+| Preferred datasets | Purpose | 227 | 59 | 286 | 79.37 |
+| Preferred datasets | License declaration | 190 | 96 | 286 | 66.43 |
+| Preferred datasets | Languages declared | 150 | 136 | 286 | 52.45 |
+| Preferred datasets | Split declarations | 34 | 252 | 286 | 11.89 |
+| Preferred datasets | Declared columns | 36 | 250 | 286 | 12.59 |
+| Preferred datasets | Observed columns | 246 | 40 | 286 | 86.01 |
+| Preferred datasets | Source modification date | 252 | 34 | 286 | 88.11 |
+| Preferred datasets | Documentation decision recorded | 286 | 0 | 286 | 100 |
+| Preferred datasets | Capability classification | 275 | 11 | 286 | 96.15 |
+| Profiles | Rows scanned | 249 | 40 | 289 | 86.16 |
+| Profiles | Invalid-row checks | 6 | 283 | 289 | 2.08 |
+| Profiles | Repeated-input rate | 128 | 161 | 289 | 44.29 |
+| Profiles | Reference presence checks | 6 | 283 | 289 | 2.08 |
+| Profiles | Input tokens · p95 | 127 | 162 | 289 | 43.94 |
+
+## Dataset purposes and review outcomes
+
+| Purpose | Datasets |
+|---|---|
+| Outside project scope | 55 |
+| Evaluation candidate | 21 |
+| Research artifacts | 53 |
+| Training | 98 |
+| unreviewed | 59 |
+
+| Documentation decision | Datasets |
+|---|---|
+| Access confirmation needed | 22 |
+| Results or research artifacts | 56 |
+| Research candidate | 20 |
+| Existing scoped review | 3 |
+| More documentation needed | 35 |
+| Outside project scope | 55 |
+| Training reference | 95 |
+
+## Shared capabilities
+
+Counts use the preferred dataset version once per category, not file profiles. Not applicable means the source has no relevant task; pending means evidence is insufficient.
+
+| Category | Datasets |
+|---|---|
+| Function Calling | 159 |
+| Tool-use Decisions | 48 |
+| Agent Workflows &amp; Planning | 84 |
+| Information Retrieval | 17 |
+| Coding | 15 |
+| Safety &amp; Security | 13 |
+| Structured Output | 2 |
+
+| Disposition | Recorded versions |
+|---|---|
+| mapped | 217 |
+| not_applicable | 84 |
+| pending | 11 |
+
+## Distributions of profile measurements
+
+These are descriptive statistics across profile values within each scope and purpose. The p95 of per-profile input-token p95 values is not a pooled token quantile. Small groups and nonrandom samples are reported as recorded, without claims of population representativeness.
+
+### Rows scanned per profile
+
+| Scope | Purpose | Measured profiles | Missing | Min | Median | p95 | Max |
+|---|---|---|---|---|---|---|---|
+| File metadata only | Outside project scope | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| File metadata only | Research artifacts | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| File metadata only | Training | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Full supported-file manifest | Outside project scope | 44 | 0 | Not measured / not reported | 19,711.5 | 431,691.85 | 5,940,466 |
+| Full supported-file manifest | Evaluation candidate | 18 | 0 | Not measured / not reported | 2,407.5 | 16,060.3 | 23,270 |
+| Full supported-file manifest | Research artifacts | 32 | 0 | Not measured / not reported | 2,083.5 | 89,362.4 | 731,884 |
+| Full supported-file manifest | Training | 88 | 0 | Not measured / not reported | 11,775.5 | 153,956 | 190,836 |
+| Full supported-file manifest | unreviewed | 32 | 0 | Not measured / not reported | 5,000 | 70,039.55 | 143,085 |
+| Metadata only · measurements pending | Evaluation candidate | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Nonrandom content sample | Outside project scope | 5 | 0 | Not measured / not reported | 200 | 200 | 200 |
+| Nonrandom content sample | Evaluation candidate | 1 | 0 | Not measured / not reported | 200 | 200 | 200 |
+| Nonrandom content sample | Research artifacts | 10 | 0 | Not measured / not reported | 123 | 200 | 200 |
+| Nonrandom content sample | Training | 5 | 0 | Not measured / not reported | 200 | 200 | 200 |
+| Nonrandom content sample | unreviewed | 6 | 0 | Not measured / not reported | 200 | 200 | 200 |
+| Partial supported-file manifest | Outside project scope | 1 | 4 | Not measured / not reported | 4,996 | 4,996 | 4,996 |
+| Partial supported-file manifest | Research artifacts | 0 | 10 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | Training | 1 | 1 | Not measured / not reported | 5,000 | 5,000 | 5,000 |
+| Partial supported-file manifest | unreviewed | 0 | 21 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| complete selected file | Evaluation candidate | 4 | 0 | Not measured / not reported | 220 | 376 | 400 |
+| complete selected file | Training | 2 | 0 | Not measured / not reported | 62,130 | 107,877 | 112,960 |
+
+### Input tokens · per-profile p95
+
+| Scope | Purpose | Measured profiles | Missing | Min | Median | p95 | Max |
+|---|---|---|---|---|---|---|---|
+| File metadata only | Outside project scope | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| File metadata only | Research artifacts | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| File metadata only | Training | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Full supported-file manifest | Outside project scope | 5 | 39 | Not measured / not reported | 16 | 41.6 | 46 |
+| Full supported-file manifest | Evaluation candidate | 11 | 7 | Not measured / not reported | 185.4 | 637.75 | 707 |
+| Full supported-file manifest | Research artifacts | 15 | 17 | Not measured / not reported | 83 | 3,025.32 | 6,454.2 |
+| Full supported-file manifest | Training | 51 | 37 | Not measured / not reported | 200.05 | 3,634.17 | 8,850 |
+| Full supported-file manifest | unreviewed | 26 | 6 | Not measured / not reported | 2,581.3 | 7,957.9 | 8,648.35 |
+| Metadata only · measurements pending | Evaluation candidate | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Nonrandom content sample | Outside project scope | 0 | 5 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Nonrandom content sample | Evaluation candidate | 1 | 0 | Not measured / not reported | 86.2 | 86.2 | 86.2 |
+| Nonrandom content sample | Research artifacts | 3 | 7 | Not measured / not reported | 440.45 | 696.86 | 725.35 |
+| Nonrandom content sample | Training | 3 | 2 | Not measured / not reported | 912.5 | 2,397.05 | 2,562 |
+| Nonrandom content sample | unreviewed | 5 | 1 | Not measured / not reported | 872.9 | 3,196.1 | 3,196.1 |
+| Partial supported-file manifest | Outside project scope | 0 | 5 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | Research artifacts | 0 | 10 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | Training | 1 | 1 | Not measured / not reported | 1,772.05 | 1,772.05 | 1,772.05 |
+| Partial supported-file manifest | unreviewed | 0 | 21 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| complete selected file | Evaluation candidate | 4 | 0 | Not measured / not reported | 278.15 | 571.94 | 617.05 |
+| complete selected file | Training | 2 | 0 | Not measured / not reported | 627 | 955.5 | 992 |
+
+### Repeated-input rate per profile (%)
+
+| Scope | Purpose | Measured profiles | Missing | Min | Median | p95 | Max |
+|---|---|---|---|---|---|---|---|
+| File metadata only | Outside project scope | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| File metadata only | Research artifacts | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| File metadata only | Training | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Full supported-file manifest | Outside project scope | 5 | 39 | Not measured / not reported | 92.41 | 98.24 | 98.52 |
+| Full supported-file manifest | Evaluation candidate | 11 | 7 | Not measured / not reported | 7.63 | 99.6 | 99.6 |
+| Full supported-file manifest | Research artifacts | 15 | 17 | Not measured / not reported | 0 | 91.57 | 99.74 |
+| Full supported-file manifest | Training | 51 | 37 | Not measured / not reported | 0 | 50.38 | 99.76 |
+| Full supported-file manifest | unreviewed | 27 | 5 | Not measured / not reported | 1.52 | 57.27 | 89.33 |
+| Metadata only · measurements pending | Evaluation candidate | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Nonrandom content sample | Outside project scope | 0 | 5 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Nonrandom content sample | Evaluation candidate | 1 | 0 | Not measured / not reported | 0 | 0 | 0 |
+| Nonrandom content sample | Research artifacts | 3 | 7 | Not measured / not reported | 0 | 0 | 0 |
+| Nonrandom content sample | Training | 3 | 2 | Not measured / not reported | 0 | 0 | 0 |
+| Nonrandom content sample | unreviewed | 5 | 1 | Not measured / not reported | 0 | 6.16 | 7.45 |
+| Partial supported-file manifest | Outside project scope | 0 | 5 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | Research artifacts | 0 | 10 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | Training | 1 | 1 | Not measured / not reported | 0 | 0 | 0 |
+| Partial supported-file manifest | unreviewed | 0 | 21 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| complete selected file | Evaluation candidate | 4 | 0 | Not measured / not reported | 0 | 0 | 0 |
+| complete selected file | Training | 2 | 0 | Not measured / not reported | 12.41 | 23.26 | 24.47 |
+
+## Quality findings and incomplete evidence
+
+Counts below retain their original meanings. A parse finding is not a failed model prediction, and absence of a recorded issue is not proof of semantic correctness.
+
+| Dataset | Profile | Status | Rows | Invalid rows | Parse errors | Recorded finding / scope note |
+|---|---|---|---|---|---|---|
+| BFCL | irrelevance | Structure validated | 240 | 0 | Not measured / not reported | See profile provenance |
+| BFCL | multiple | Structure validated | 200 | 0 | Not measured / not reported | See profile provenance |
+| BFCL | parallel | Structure validated | 200 | 0 | Not measured / not reported | See profile provenance |
+| BFCL | simple python | Structure validated | 400 | 0 | Not measured / not reported | See profile provenance |
+| Glaive v2 | tool use dialogue | Needs review | 112,960 | 7 | Not measured / not reported | invalid_required_argument_schema: 6; invalid_tool_structure: 7; required_argument_not_in_properties: 4 |
+| ToolACE | tool use dialogue | Needs review | 11,300 | 0 | Not measured / not reported | required_argument_not_in_properties: 1 |
+| 2026-12-04-am-qwen36-0-da-tools-15-a | Nonrandom content sample | Sample only · unverified | 2 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| apigen-mt-5k | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| toolace-parsed | File metadata only | File metadata only | Not measured / not reported | Not measured / not reported | Not measured / not reported | Pinned file schema and footer inspected; row sampling deferred by recorded file limits. |
+| APIGen-MT-5k-with-cot | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| APIGen-MT-5k-with-cot-v1-deepseek_deepseek | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| APIGen_5k_cleaned_tau2tool_nothink_replacedv3 | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| APIGen_5k_processed_replacedv3 | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| apigen_zhtw_done | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| SmartThings App Review Mood Around the Sept 2026 Fridge Firmware Incident \| Gripeline | Nonrandom content sample | Sample only · unverified | 126 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| Open Domain Ranks (10.3M domains) \| Linkheft | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | repository_tree_limit |
+| bfcl-activations-think | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| bfcl-rollouts | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| bfcl | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| bfcl_func_tool_multi_turn_proc_2 | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| Replication Package for &quot;Do Decades of Bug Research Transfer to AI Coding Agents? An Empirical Study of Frequency, Location, and Defect Prediction&quot; | File metadata only | File metadata only | Not measured / not reported | Not measured / not reported | Not measured / not reported | Pinned file schema and footer inspected; row sampling deferred by recorded file limits. |
+| certificates | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | repository_tree_limit |
+| final-certificates | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| CNIL Deliberations Dataset | File metadata only | File metadata only | Not measured / not reported | Not measured / not reported | Not measured / not reported | Pinned file schema and footer inspected; row sampling deferred by recorded file limits. |
+| Function-Calling SFT: Email Drafting Tools | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| Function-Calling SFT: Loan Application Tools | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| paper-urls-v2-glm-53-opencode-124-traces | Nonrandom content sample | Sample only · unverified | 18 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| qwen35-27b-hf-hub-qa-mcp-v05-open-ended-grounded-pi-160-traces | Nonrandom content sample | Sample only · unverified | 46 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| Space agents.md discovery – agent traces | Full supported-file manifest | Full scan · parse findings | 5,612 | Not measured / not reported | 1 | Every supported file in the automatic manifest was downloaded and scanned to EOF. Generic structure and answer semantics remain unapproved. |
+| Protocol FTPO campaign aggregate results | Nonrandom content sample | Sample only · unverified | 19 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| BFCL-RL-Campaign-Artifacts-2026.10.11 | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| toolace fixture batch 094 | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| xlam-toolace-sft | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| agent-memory | Nonrandom content sample | Sample only · unverified | 2 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| APIGen-MT-5k | Nonrandom content sample | Sample only · unverified | 49 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| xLAM / APIGen | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| Assignment-2 | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| BFCL / Gorilla function-call records | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| bfcl-index | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| bfcl-ms | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| kormedmcqa-checked-answers-slice-1 | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| medmcqa-checked-answers-slice-1 | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| Measuring Completeness in Agent Societies | Nonrandom content sample | Sample only · unverified | 200 | Not measured / not reported | 0 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| toolace-function-calls | Nonrandom content sample | Sample only · unverified | 97 | Not measured / not reported | 3 | Bounded content sample profiled; not a full scan or benchmark approval. |
+| Agent SWE Traces - Qwen3.8 Flash | Partial supported-file manifest | Profiling deferred | 5,000 | Not measured / not reported | 0 | record_size_limit |
+| Agent-Orchestration-Patterns — multi-agent design rules | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| AgentS4D | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | run_time_limit |
+| AgentS4D | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| APIGen-MT-5k | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| browser-agent-tasks | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | repository_tree_limit |
+| CAGE | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| code-agent | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| exc-10-metaverse-city-platform-and-ai-persona-agents | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| rl-03-outpatient-diagnostics-platform-as-an-agentic-environment | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| jev-boost-to-apigenmt-when2call-qwen3.6-35b-a3b-fp8-embeddings | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| jev-boost-to-hammer-bfcl-qwen3.6-35b-a3b-fp8-embeddings | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| jev-boost-to-hermes-bfcl-qwen3.6-35b-a3b-fp8-embeddings | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| jev-boost-to-irrelevance-bfcl-qwen3.6-35b-a3b-fp8-embeddings | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| jev-boost-to-toolace-when2call-qwen3.6-35b-a3b-fp8-embeddings | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| jev-boost-to-xlam-bfcl-qwen3.6-35b-a3b-fp8-embeddings | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| Mobilerun Mobile Agent Data (sample) | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| MultiBFCL | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| Multilingual BFCL | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| multistep-tool | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | dataset_size_limit |
+| olmo-mirror-dolma-toolkit-suite | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| saraiki-tool-use-sft | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| Tools | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| agent-evidence-vectors | Partial supported-file manifest | Error | 4,996 | Not measured / not reported | 0 | IncompleteJSONError |
+| Annoy-PyEdu-Rs | Partial supported-file manifest | Error | Not measured / not reported | Not measured / not reported | Not measured / not reported | RepositoryNotFoundError |
+| Annoy-PyEdu-Rs-Raw | Partial supported-file manifest | Error | Not measured / not reported | Not measured / not reported | Not measured / not reported | RepositoryNotFoundError |
+| Annoy-PyEdu-Rs | Partial supported-file manifest | Error | Not measured / not reported | Not measured / not reported | Not measured / not reported | RepositoryNotFoundError |
+| Annoy-PyEdu-Rs-Raw | Partial supported-file manifest | Error | Not measured / not reported | Not measured / not reported | Not measured / not reported | RepositoryNotFoundError |
+| Annoy-PyEdu-Rs-Raw | Partial supported-file manifest | Error | Not measured / not reported | Not measured / not reported | Not measured / not reported | RepositoryNotFoundError |
+| When2Call | Metadata only · measurements pending | Metadata only | Not measured / not reported | Not measured / not reported | Not measured / not reported | See profile provenance |
+
+## Recorded exact-input overlap
+
+Only pairs explicitly computed by the schema-specific bundle are included. Missing pairs are not zero. Exact normalized-input equality does not establish training contamination; near-duplicate and semantic overlap remain unmeasured.
+
+| Left profile | Right profile | Shared unique initial inputs |
+|---|---|---|
+| bfcl_v4_irrelevance | bfcl_v4_multiple | 0 |
+| bfcl_v4_irrelevance | bfcl_v4_parallel | 0 |
+| bfcl_v4_irrelevance | bfcl_v4_simple_python | 0 |
+| bfcl_v4_irrelevance | glaive_train | 0 |
+| bfcl_v4_irrelevance | toolace_train | 0 |
+| bfcl_v4_multiple | bfcl_v4_parallel | 0 |
+| bfcl_v4_multiple | bfcl_v4_simple_python | 0 |
+| bfcl_v4_multiple | glaive_train | 0 |
+| bfcl_v4_multiple | toolace_train | 0 |
+| bfcl_v4_parallel | bfcl_v4_simple_python | 0 |
+| bfcl_v4_parallel | glaive_train | 0 |
+| bfcl_v4_parallel | toolace_train | 0 |
+| bfcl_v4_simple_python | glaive_train | 0 |
+| bfcl_v4_simple_python | toolace_train | 0 |
+| glaive_train | toolace_train | 0 |
+
+## Measurement definitions and limitations
+
+- The catalog counts repositories and recorded immutable versions separately. Overview statistics select one evidence-preferred version per repository, exactly as Dataset Profiles does; alternate versions remain in the JSON inventory.
+- One dataset may have multiple selected-file profiles. Each profile is an observation; selected files, full supported-file manifests, partial manifests and nonrandom samples retain separate scopes and purposes.
+- Rows are physical scanned records in that scope, not globally unique questions. Alternate exports and mirrors may overlap. No global unique-example total is inferred.
+- Numeric completeness means a recorded value is available. Observed zero is available; null, absent fields and a repetition denominator of zero are unavailable. Availability is not semantic correctness or approval.
+- Input-token p95 statistics below summarize per-profile p95 values, not pooled row-level token lengths. Tokenizers and input-recognition methods must be checked before interpreting comparisons.
+- Repeated-input rate is repeated initial inputs / eligible inputs within each profile. Schema-specific checks use scanned rows; generic diagnostics use recognized inputs. Rates are not pooled between profiles.
+- Reference coverage measures presence under the recorded reference rule. An assistant response in training data is not a verified correct answer. Full generic scanning does not validate task schemas, gold answers or model evaluation eligibility.
+- Declared splits, languages, columns and licenses are source declarations; observed columns and computed counts are separate. Missing declarations are not guessed from repository names or mirrors.
+- Capability labels are reviewed descriptions, not performance scores. Categories may overlap; their counts should not be summed into a dataset total.
+- Failed or deferred latest attempts do not erase older successful exact-version evidence. Their separate provenance is retained. No new API downloads, source execution, model inference, training or scored-result publication occurs during reporting.
+
+### Definitions retained from the selected-file profiler
 
 - Initial input = canonical JSON of messages before the first assistant response plus parsed tool definitions, excluding system prose. Token lengths use the pinned tokenizer without special/chat-template tokens; they do not establish model context fit.
 - Conversation characters = system text plus every parsed message's content, including reference responses. Glaive roles are recovered heuristically from transcript markers.
@@ -26,53 +274,18 @@ Complete scans of selected files; these counts are not whole-benchmark totals. T
 - Schema validation checks container/message/tool structure and required-argument definitions. It does not execute functions, check tool availability or establish official benchmark pass rates.
 - Native IDs are retained for BFCL; training files use revision-bound source-row positions. Unknown statistics are null, never inferred zero.
 
-## Sources
+## Source and report provenance
 
-- bfcl_github_v4: ready; https://api.github.com/repos/ShishirPatil/gorilla/git/commits/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000
-- toolace: ready; https://huggingface.co/api/datasets/Team-ACE/ToolACE/revision/6bda777c88d21e5a204703c1ee45597a8fa4f734
-- glaive: ready; https://huggingface.co/api/datasets/glaiveai/glaive-function-calling-v2/revision/e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac
-- bfcl_hf: metadata_only; https://huggingface.co/api/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/revision/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda
-- xlam: metadata_only; https://huggingface.co/api/datasets/Salesforce/xlam-function-calling-60k/revision/26d14ebfe18b1f7b524bd39b404b50af5dc97866
+| Publication | Recorded identity / timestamp |
+|---|---|
+| catalog_observed_at | 2026-12-05T02:38:35.604277+00:00 |
+| catalog_run_id | 20261205T023835604277Z |
+| discovery_profiles_observed_at | 2026-12-05T04:59:51.600328+00:00 |
+| discovery_profiles_run_id | 20261205T023951197346Z |
+| latest_discovery_attempt_counts | deferred: 71; error: 7; full_profiled: 232; full_profiled_with_findings: 1 |
+| profiles_completed_at | 2026-12-05T02:39:04.729597+00:00 |
+| profiles_run_id | 20261205T023837763483Z |
 
-## Lengths and task structure
+Input SHA-256: `6115f55715c23b238b063b01b18f020810bfae1944077b570625eec298c04d7c`. Taxonomy: `agent-capability-groups-v1`. Artifact hashes are in `manifest.json`; `input.json.gz` supports offline regeneration. Full revisions and source/profile identities are retained in the sheets and machine-readable files.
 
-Token lengths are diagnostic initial-input lengths, not rendered model contexts.
-
-| Unit | Input tokens p50 | Input tokens p95 | Input tokens max | Tools p50 | Record duplicates |
-|---|---:|---:|---:|---:|---:|
-| bfcl_v4_irrelevance | 166.0 | 212.04999999999998 | 298 | 1.0 | 0 |
-| bfcl_v4_multiple | 389.0 | 617.05 | 803 | 3.0 | 0 |
-| bfcl_v4_parallel | 210.0 | 316.2999999999999 | 361 | 1.0 | 0 |
-| bfcl_v4_simple_python | 173.0 | 240.0 | 332 | 1.0 | 0 |
-| glaive_train | 127.0 | 262.0 | 6081 | 1.0 | 8917 |
-| toolace_train | 441.0 | 992.0 | 2494 | 3.0 | 3 |
-
-## Quality findings
-
-- glaive_train: `{"invalid_required_argument_schema": 6, "invalid_tool_structure": 7, "required_argument_not_in_properties": 4}`. Row positions are retained in its issues.jsonl file.
-- toolace_train: `{"required_argument_not_in_properties": 1}`. Row positions are retained in its issues.jsonl file.
-
-## Exact initial-input overlap
-
-- bfcl_v4_irrelevance vs bfcl_v4_multiple: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_irrelevance vs bfcl_v4_parallel: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_irrelevance vs bfcl_v4_simple_python: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_irrelevance vs glaive_train: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_irrelevance vs toolace_train: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_multiple vs bfcl_v4_parallel: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_multiple vs bfcl_v4_simple_python: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_multiple vs glaive_train: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_multiple vs toolace_train: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_parallel vs bfcl_v4_simple_python: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_parallel vs glaive_train: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_parallel vs toolace_train: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_simple_python vs glaive_train: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- bfcl_v4_simple_python vs toolace_train: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-- glaive_train vs toolace_train: 0 shared unique normalized initial inputs. This test does not measure near-duplicate or semantic overlap.
-
-## Scope and limitations
-
-- Only manifest-selected files are profiled; the broader discovery catalog remains unreviewed.
-- Languages and dataset purposes are publisher labels; no language detector or near-duplicate search is applied.
-- Dataset code and generated tools are never executed. Official BFCL scoring, model-training exposure and semantic gold validation remain separate work.
-- Metadata-only and gated sources are counted separately from successfully profiled canonical datasets.
+Regenerate from PostgreSQL with `python -m src.datasets.reporting --target hosted`, or replay the saved input with `python -m src.datasets.reporting --snapshot PATH/input.json.gz`. The weekly Prefect flow uses the same generator after profiling publication.

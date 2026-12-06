@@ -103,3 +103,7 @@ The same weekly clock now has an independent CPU-only model evidence job and Pre
 ## Discovery and coverage branch
 
 The same Monday clock also runs `src.orchestration.catalog_flow`: bounded HF model/dataset discovery, explicit curated head checks, immutable metadata snapshots and Supabase publication. The dashboard's Discovery & coverage view combines those snapshots with imported scored results by exact revision. Metadata refreshes do not submit UVA jobs or download all weights; selected Slurm jobs own weight downloads. See [DISCOVERY_CATALOG.md](DISCOVERY_CATALOG.md) for status definitions, first schema initialization, limits and replay commands.
+
+## Database-wide report
+
+After the catalog and both profiling branches finish, the same weekly workflow runs `python -m src.orchestration.profiles report --target hosted`. The `agent-dataset-database-report` Prefect flow reads compact published aggregates and exports the shared report, dataset sheets and completeness summary. BFCL, Glaive and ToolACE are included through the same evidence adapters. A manual `report_only=true` dispatch skips source and model jobs. See [DATASET_REPORTING.md](DATASET_REPORTING.md) for outputs, provenance and limitations.
