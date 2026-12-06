@@ -270,4 +270,5 @@ def profile_facts(snapshot, unit):
         "measurement_availability": measurement_availability(unit),
         "scan_diagnosis": scan_diagnosis(preview.get("latest_attempt") or preview),
         "full_mode": full,
+        "quality_audit": row.get("quality_audit"),
     }

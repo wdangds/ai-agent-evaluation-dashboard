@@ -136,6 +136,7 @@ def test_weekly_report_runs_after_profiling_and_report_only_skips_source_jobs():
         "profile-bundle",
         "discovery-catalog",
         "dataset-previews",
+        "dataset-quality",
     ]
     assert "!cancelled()" in jobs["dataset-report"]["if"]
     for key in ["profile-bundle", "model-evidence", "discovery-catalog", "dataset-previews"]:

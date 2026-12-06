@@ -189,10 +189,75 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+  dataset-quality:
+    name: broader dataset quality audit
+    if: ${{ !cancelled() && inputs.report_only != true }}
+    needs: [dataset-previews]
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-previews.txt
+      - run: pip install -r requirements-previews.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: dataset-full-profiles-${{ github.run_id }}
+          path: data/processed/quality_profile_input
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/processed/dataset_quality/checkpoints
+          key: dataset-quality-${{ runner.os }}-${{ hashFiles('config/dataset_quality.json', 'src/datasets/quality*.py', 'src/datasets/full_io.py', 'src/datasets/profiling.py', 'src/datasets/preview_metrics.py') }}-${{ github.run_id }}
+          restore-keys: |
+            dataset-quality-${{ runner.os }}-${{ hashFiles('config/dataset_quality.json', 'src/datasets/quality*.py', 'src/datasets/full_io.py', 'src/datasets/profiling.py', 'src/datasets/preview_metrics.py') }}-
+            dataset-quality-${{ runner.os }}-
+      - name: Check full files, mirrors, split overlap and lexical near-duplicates
+        env:
+          DATASET_DATABASE_URL: ${{ secrets.DATASET_DATABASE_URL }}
+          PREFECT_API_URL: ${{ secrets.PREFECT_API_URL }}
+          PREFECT_API_KEY: ${{ secrets.PREFECT_API_KEY }}
+          PREFECT_SERVER_ANALYTICS_ENABLED: 'false'
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+        shell: bash
+        run: |
+          quality_profiles=$(find data/processed/quality_profile_input -name report.json -type f | sort | tail -1)
+          if [[ -z "$quality_profiles" ]]; then
+            echo 'No sealed full-profile report available; retain previous quality evidence.'
+            exit 0
+          fi
+          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
+          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          quality_target=none
+          quality_init=()
+          if [[ -n "${DATASET_DATABASE_URL:-}" ]]; then
+            quality_target=hosted
+            quality_init=(--init-db)
+          fi
+          python -m src.orchestration.profiles quality --profiles "$quality_profiles" --target "$quality_target" "${quality_init[@]}"
+      - name: Retain completed content fingerprints for the next weekly audit
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/processed/dataset_quality/checkpoints
+          key: dataset-quality-${{ runner.os }}-${{ hashFiles('config/dataset_quality.json', 'src/datasets/quality*.py', 'src/datasets/full_io.py', 'src/datasets/profiling.py', 'src/datasets/preview_metrics.py') }}-${{ github.run_id }}
+      - name: Preserve aggregate quality reports without local fingerprint indexes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dataset-quality-${{ github.run_id }}
+          path: |
+            data/processed/dataset_quality/
+            !data/processed/dataset_quality/checkpoints/**
+          if-no-files-found: warn
+          retention-days: 30
+
   dataset-report:
     name: database-wide dataset report
     if: ${{ !cancelled() }}
-    needs: [profile-bundle, discovery-catalog, dataset-previews]
+    needs: [profile-bundle, discovery-catalog, dataset-previews, dataset-quality]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

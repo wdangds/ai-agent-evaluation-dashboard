@@ -188,16 +188,96 @@ def database_report_flow(target="hosted", snapshot_path=None, output=None):
     return generate_database_report(target, snapshot_path, output)
 
 
+@task(name="audit-dataset-quality", timeout_seconds=4200, **TASK_OPTIONS)
+def audit_quality(snapshot_path, profiles_path, policy_path, output, offline):
+    from src.datasets.quality import CONFIG as QUALITY_CONFIG
+    from src.datasets.quality import OUTPUT as QUALITY_OUTPUT
+    from src.datasets.quality import document, run
+
+    profile_path = Path(profiles_path)
+    if snapshot_path:
+        snapshot = document(snapshot_path)
+    else:
+        frozen = document(profile_path.parent / "input.json")
+        snapshot = {
+            "state": "ready",
+            "run_id": frozen["catalog_run_id"],
+            "records": frozen["datasets"],
+        }
+    with paced_requests():
+        return str(
+            run(
+                snapshot,
+                document(profile_path),
+                policy_path=policy_path or QUALITY_CONFIG,
+                output=output or QUALITY_OUTPUT,
+                offline=offline,
+                local=[PROJECT_ROOT / "data/raw/dataset_profiles/cache"],
+            )
+        )
+
+
+@task(name="publish-dataset-quality", retries=2, retry_delay_seconds=[5, 15], **TASK_OPTIONS)
+def publish_quality(report_path, target, init_db=False):
+    from src.datasets import quality_store
+
+    report = json.loads(Path(report_path).read_text())
+    quality_store.validate(report)
+    engine = database(target)
+    try:
+        if init_db:
+            quality_store.initialize(
+                engine, supabase=target == "hosted" and provider_for(engine.url) == "supabase"
+            )
+        return quality_store.persist(engine, report)
+    finally:
+        engine.dispose()
+
+
+@flow(name="agent-dataset-quality", persist_result=False, log_prints=False, timeout_seconds=4500)
+def quality_flow(
+    target="none",
+    snapshot_path=None,
+    profiles_path=None,
+    policy_path=None,
+    output=None,
+    report_path=None,
+    init_db=False,
+    offline=False,
+):
+    if target not in {"none", "local-compose", "hosted"} or (not report_path and not profiles_path):
+        raise ValueError("Quality audit requires a full-profile report or a saved quality report")
+    path = report_path or audit_quality(snapshot_path, profiles_path, policy_path, output, offline)
+    from src.datasets import quality_store
+
+    report = json.loads(Path(path).read_text())
+    quality_store.validate(report)
+    published = (
+        publish_quality(path, target, init_db)
+        if target != "none"
+        else {"publication": "not_requested"}
+    )
+    return {"report": str(path), "summary": report["summary"], **published}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("preview", "full", "report"))
+    parser.add_argument("mode", choices=("preview", "full", "report", "quality"))
     parser.add_argument("--target", choices=("none", "local-compose", "hosted"), default="hosted")
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--policy", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--report", type=Path)
     parser.add_argument("--init-db", action="store_true")
+    parser.add_argument("--profiles", type=Path, help="Frozen full-profile input for quality mode")
+    parser.add_argument(
+        "--offline", action="store_true", help="Quality audit from cached content only"
+    )
     args = parser.parse_args()
+    if args.mode != "quality" and (args.profiles or args.offline):
+        parser.error("--profiles and --offline belong to quality mode")
+    if args.mode == "quality" and not (args.profiles or args.report):
+        parser.error("Quality mode requires --profiles PATH or --report PATH")
     if args.mode == "report" and (
         args.policy or args.report or args.init_db or (args.target == "none" and not args.snapshot)
     ):
@@ -211,6 +291,19 @@ def main():
                 PREFECT_SERVER_ANALYTICS_ENABLED: False,
             }
         ):
+            if args.mode == "quality":
+                result = quality_flow(
+                    target=args.target,
+                    snapshot_path=str(args.snapshot) if args.snapshot else None,
+                    profiles_path=str(args.profiles) if args.profiles else None,
+                    policy_path=str(args.policy) if args.policy else None,
+                    output=str(args.output) if args.output else None,
+                    report_path=str(args.report) if args.report else None,
+                    init_db=args.init_db,
+                    offline=args.offline,
+                )
+                print(json.dumps(result, indent=2))
+                return
             if args.mode == "report":
                 result = database_report_flow(
                     target=args.target,

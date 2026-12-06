@@ -261,6 +261,83 @@ def profile_details(snapshot, unit_key):
         ["Repeated records", number(facts["duplicate_records"])],
     ]
     findings.extend([label(key), number(value)] for key, value in (facts["issues"] or {}).items())
+    audit = facts.get("quality_audit")
+    if audit:
+        counts = audit.get("counts", {})
+        findings.extend(
+            [
+                [
+                    "Dataset quality checks",
+                    f"{audit['audit_status'].replace('_', ' ')} · {audit['audited_files']} / {audit['manifest_files']} files",
+                ],
+                [
+                    "Audit rows / recognized requests",
+                    f"{number(counts.get('rows'))} / {number(counts.get('recognized_request_rows'))}",
+                ],
+                [
+                    "Rows with tool schemas inspected",
+                    number(counts.get("tool_schema_checked_rows")),
+                ],
+                [
+                    "Rows with call references inspected",
+                    number(counts.get("call_reference_checked_rows")),
+                ],
+                [
+                    "Reference argument calls checked",
+                    number(counts.get("reference_argument_checked_calls")),
+                ],
+                [
+                    "References with structural findings",
+                    number(counts.get("reference_with_structural_findings_rows")),
+                ],
+                [
+                    "Other versions with byte-identical files",
+                    number(audit.get("byte_mirror_counterpart_versions")),
+                ],
+                [
+                    "Other versions with identical supported-file inventories",
+                    number(audit.get("byte_identical_manifest_counterpart_versions")),
+                ],
+                [
+                    "Other dataset versions with observed exact / near request matches",
+                    f"{number(audit.get('exact_counterpart_versions'))} / {number(audit.get('near_counterpart_versions'))} · audited scopes only",
+                ],
+                [
+                    "File-associated split labels",
+                    "; ".join(
+                        f"{k.replace('_', ' ')}: {v}"
+                        for k, v in audit.get("split_label_evidence", {}).items()
+                    )
+                    or "Not established",
+                ],
+                [
+                    "Observed split overlap",
+                    "; ".join(
+                        f"{p['left_split']} / {p['right_split']}: {p['shared_unique_requests']} shared requests"
+                        for p in audit.get("split_overlaps", [])
+                    )
+                    or "No observed match in the audited scope; independence is not established",
+                ],
+                [
+                    "Quality interpretation",
+                    "These checks assess supported formats and argument structure. Correct answers and dataset independence still require review.",
+                ],
+            ]
+        )
+        findings.extend(
+            ["Quality check · " + key.replace("_", " "), number(value)]
+            for key, value in audit.get("issues", {}).items()
+        )
+        if audit.get("unavailable_reasons"):
+            findings.append(
+                [
+                    "Quality checks still unavailable",
+                    "; ".join(
+                        f"{k.replace('_', ' ')}: {v} files"
+                        for k, v in audit["unavailable_reasons"].items()
+                    ),
+                ]
+            )
     from src.datasets.measurements import MEASUREMENTS
 
     findings.extend(

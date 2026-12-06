@@ -141,7 +141,19 @@ def merge_snapshot(snapshot, catalog):
             }
     previews = catalog.get("dataset_previews", {})
     preview_rows = {r["entry_id"]: r for r in previews.get("records", [])}
+    quality = catalog.get("dataset_quality", {})
+    quality_rows = {r["entry_id"]: r for r in quality.get("records", [])}
     for row in rows.values():
+        audit = quality_rows.get(row["entry_id"])
+        if audit and (audit["repository"], audit["revision"]) == (
+            row["repository"],
+            row["revision"],
+        ):
+            row["quality_audit"] = {
+                **audit,
+                "run_id": quality.get("run_id"),
+                "observed_at": quality.get("observed_at"),
+            }
         review = dataset_reviews().get(row["repository"], row["revision"])
         if review:
             row["documentation_review"] = review
@@ -194,6 +206,7 @@ def merge_snapshot(snapshot, catalog):
         ),
     )
     result["dataset_coverage"] = catalog.get("coverage", [])
+    result["dataset_quality"] = quality
     result["catalog_state"] = catalog.get("state", "unavailable")
     result["catalog_observed_at"] = catalog.get("observed_at")
     result["report_publications"] = {
@@ -204,6 +217,7 @@ def merge_snapshot(snapshot, catalog):
         "discovery_profiles_run_id": previews.get("run_id"),
         "discovery_profiles_observed_at": previews.get("observed_at"),
         "latest_discovery_attempt_counts": previews.get("latest_attempt_counts", {}),
+        "quality_run_id": quality.get("run_id"),
     }
     return result
 

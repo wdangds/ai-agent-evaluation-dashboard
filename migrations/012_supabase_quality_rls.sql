@@ -1,0 +1,1 @@
+ALTER TABLE dataset_quality_runs ENABLE ROW LEVEL SECURITY;

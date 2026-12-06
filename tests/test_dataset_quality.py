@@ -1,0 +1,382 @@
+"""Whole-file audit correctness, boundary evidence, and failure-safe reuse."""
+
+import json
+import time
+from copy import deepcopy
+
+import ijson
+import pytest
+
+from src.datasets.quality import CONFIG, QualityAudit, QualityIndex, analysis_key, document
+from src.datasets.quality_checks import file_split, inspect_row
+from src.evaluation.execution_bundle import digest, sha256
+
+
+def tool():
+    return {
+        "name": "add",
+        "parameters": {
+            "type": "object",
+            "properties": {"a": {"type": "integer"}},
+            "required": ["a"],
+            "additionalProperties": False,
+        },
+    }
+
+
+def test_structural_checks_preserve_reference_limits_and_representations():
+    row = {
+        "messages": [
+            {"role": "user", "content": "Add one"},
+            {
+                "role": "assistant",
+                "tool_calls": [{"function": {"name": "add", "arguments": '{"a": 1}'}}],
+            },
+        ],
+        "tools": [{"type": "function", "function": tool()}],
+    }
+    initial, context, counts, issues = inspect_row(row)
+    assert initial == ["Add one"] and context
+    assert counts["reference_argument_checked_calls"] == 1 and not issues
+    bad = deepcopy(row)
+    bad["messages"][1]["tool_calls"][0]["function"]["arguments"] = '{"a": "one"}'
+    assert inspect_row(bad)[3]["reference_arguments_fail_schema"] == 1
+    bad["messages"][1]["tool_calls"][0]["function"]["name"] = "invented"
+    assert inspect_row(bad)[3]["reference_tool_not_offered"] == 1
+    answer = inspect_row({"question": "What is one plus one?", "answer": "two"})
+    assert answer[2]["reference_present_rows"] == 1
+    assert answer[2]["reference_format_unsupported_rows"] == 1
+    assert not answer[2]["call_reference_checked_rows"]
+
+
+def test_schema_refs_are_unmeasured_and_request_contexts_are_distinct():
+    remote = {"name": "add", "parameters": {"$ref": "https://invalid.example/schema.json"}}
+    request, _, counts, issues = inspect_row(
+        {"query": "Add one", "tools": [remote], "calls": [{"name": "add", "arguments": {"a": 1}}]}
+    )
+    assert request == ["Add one"]
+    assert issues["schema_reference_unsupported"] == 1
+    assert counts["reference_argument_check_unavailable_calls"] == 1
+    native = inspect_row(
+        {
+            "query": "Native schema",
+            "tools": [{"name": "native", "parameters": {"type": "dict", "properties": {}}}],
+        }
+    )
+    assert native[3]["parameter_schema_dialect_unsupported"] == 1
+    assert not native[3]["invalid_parameter_schema"]
+    assert (
+        inspect_row({"prompt": "Add one", "tools": []})[1]
+        != inspect_row({"prompt": "Add one", "tools": [tool()]})[1]
+    )
+    assert file_split("data/test-00000.parquet", []) == ("test", "filename_inferred")
+    assert file_split("data.json", [{"split": "train"}]) == ("train", "single_declared_split")
+    assert file_split("data.json", [{"split": "train"}, {"split": "test"}]) == (
+        "unknown",
+        "not_established",
+    )
+
+
+def parser_policy():
+    rules = document(CONFIG.parent / "dataset_full_profiles.json")
+    return {**rules, **document(CONFIG)}
+
+
+def test_late_parse_failure_rolls_back_inputs_and_near_index(tmp_path):
+    index = QualityIndex(tmp_path / "index.sqlite", document(CONFIG))
+    path = tmp_path / "data"
+    path.write_text('[{"query":"valid initial question"}, {"query":"second question"}] trailing')
+    try:
+        with pytest.raises(ijson.JSONError):
+            index.scan(path, "data.json", "content", parser_policy(), time.monotonic() + 30)
+        for table in ("inputs", "requests", "features", "near_pairs", "contents"):
+            assert index.db.execute("SELECT count(*) FROM " + table).fetchone()[0] == 0
+    finally:
+        index.close()
+
+
+def test_complete_packed_splits_keep_all_rows_and_report_near_pair_once(tmp_path):
+    index = QualityIndex(tmp_path / "index.sqlite", document(CONFIG))
+    path = tmp_path / "data"
+    request = " ".join(f"word{i}" for i in range(100))
+    modified = request.replace("word50", "replaced")
+    path.write_text(
+        json.dumps(
+            {"train": [{"query": request}] * 513, "test": [{"query": request}, {"query": modified}]}
+        )
+    )
+    try:
+        result = index.scan(path, "data.json", "content", parser_policy(), time.monotonic() + 30)
+        assert result["rows_scanned"] == 515
+        assert result["counts"]["recognized_request_rows"] == 515
+        assert index.db.execute("SELECT count(*) FROM inputs").fetchone()[0] == 3
+        assert {r[0] for r in index.db.execute("SELECT DISTINCT split FROM inputs")} == {
+            "train",
+            "test",
+        }
+        assert index.db.execute("SELECT count(*) FROM near_pairs").fetchone()[0] == 1
+        # A cached content replay does not regenerate request pairs or change counts.
+        assert (
+            index.scan(path, "data.json", "content", parser_policy(), time.monotonic() + 30)
+            == result
+        )
+    finally:
+        index.close()
+
+
+def audit_inputs(tmp_path):
+    local = tmp_path / "cache"
+    local.mkdir()
+    request = " ".join(f"word{i}" for i in range(100))
+    data = {
+        "train": [{"query": request}],
+        "test": [{"query": request}, {"query": request.replace("word50", "replaced")}],
+    }
+    path = local / "content.bin"
+    path.write_text(json.dumps(data))
+    rows, records = [], []
+    for repo in ("test/a", "test/b"):
+        row = {"kind": "dataset", "repository": repo, "revision": "a" * 40, "access": "public"}
+        row["entry_id"] = digest({k: row[k] for k in ("kind", "repository", "revision")})
+        rows.append(row)
+        manifest = [{"path": "data.json", "size_bytes": path.stat().st_size, "blob_id": "blob"}]
+        records.append(
+            {
+                "entry_id": row["entry_id"],
+                "repository": repo,
+                "revision": row["revision"],
+                "status": "full_profiled",
+                "coverage": "all_rows_all_supported_manifest_files",
+                "complete_scan": True,
+                "tree_complete": True,
+                "manifest": manifest,
+                "manifest_file_count": 1,
+                "manifest_sha256": digest(manifest),
+                "files": [
+                    {
+                        **manifest[0],
+                        "status": "scanned",
+                        "entire_file_scanned": True,
+                        "downloaded_bytes": path.stat().st_size,
+                        "sha256": sha256(path),
+                        "rows_scanned": 3,
+                    }
+                ],
+                "metrics": {"rows_scanned": 3},
+                "profile_id": digest(repo),
+            }
+        )
+    payload = {
+        "schema": "agent-dataset-previews-v1",
+        "status": "complete",
+        "run_id": "test",
+        "records": records,
+        "expected_entry_ids": [r["entry_id"] for r in rows],
+        "policy": {"profiling_mode": "full"},
+        "counts": {"full_profiled": 2},
+    }
+    payload["report_sha256"] = digest(payload)
+    snapshot = {"state": "ready", "run_id": "test", "records": rows}
+    return snapshot, payload, local
+
+
+def test_audit_mirrors_exact_context_split_and_near_counts_without_raw_outputs(tmp_path):
+    snapshot, profiles, cache = audit_inputs(tmp_path)
+    audit = QualityAudit(snapshot, profiles, document(CONFIG), tmp_path / "audit")
+    try:
+        report = document(audit.run(local=[cache], offline=True))
+        assert report["summary"]["dataset_statuses"] == {"complete": 2}
+        assert report["summary"]["byte_mirror_groups"] == 1
+        assert report["exact_overlaps"][0]["shared_unique_requests"] == 2
+        assert report["exact_overlaps"][0]["shared_unique_request_tool_contexts"] == 2
+        assert report["summary"]["split_overlap_pairs"] == 2
+        assert report["summary"]["near_split_pairs"] == 2
+        assert report["near_overlaps"][0]["verified_near_request_pairs"] == 1
+        assert report["requested_content_bytes"] == 0
+        assert "word50" not in json.dumps(report)
+        assert "word50".encode() not in audit.index.path.read_bytes()
+        assert (
+            digest({k: v for k, v in report.items() if k != "report_sha256"})
+            == report["report_sha256"]
+        )
+    finally:
+        audit.index.close()
+
+
+def test_resource_deferrals_and_unrecognized_inputs_do_not_become_zero_quality(tmp_path):
+    snapshot, profiles, cache = audit_inputs(tmp_path)
+    policy = {**document(CONFIG), "max_bytes_per_file": 1}
+    audit = QualityAudit(snapshot, profiles, policy, tmp_path / "audit")
+    try:
+        report = document(audit.run(local=[cache], offline=True))
+        assert report["summary"]["audited_files"] == 0
+        assert all(d["unavailable_reasons"] == {"file_size_limit": 1} for d in report["datasets"])
+        assert report["exact_overlaps"] == []
+        assert all(d["audit_status"] == "not_measured" for d in report["datasets"])
+        assert inspect_row({"unrelated": "artifact"})[2]["input_unrecognized_rows"] == 1
+    finally:
+        audit.index.close()
+
+
+def test_quality_publication_is_compact_idempotent_and_exact_version_bound(tmp_path):
+    from sqlalchemy import create_engine, func, select
+
+    from src.dashboard.datasets import merge_snapshot
+    from src.dashboard.repository import read_version
+    from src.datasets import quality_store
+
+    snapshot, profiles, cache = audit_inputs(tmp_path)
+    audit = QualityAudit(snapshot, profiles, document(CONFIG), tmp_path / "audit")
+    try:
+        path = audit.run(local=[cache], offline=True)
+        report = document(path)
+    finally:
+        audit.index.close()
+    display = quality_store.compact(report)
+    assert "files" not in display and "byte_mirrors" not in display
+    engine = create_engine("sqlite://")
+    quality_store.initialize(engine)
+    initial = read_version(engine)
+    quality_store.persist(engine, report)
+    quality_store.persist(engine, report)
+    assert read_version(engine) != initial
+    with engine.connect() as connection:
+        assert connection.scalar(select(func.count()).select_from(quality_store.runs)) == 1
+        assert quality_store.read_snapshot(connection) == display
+    changed = deepcopy(report)
+    changed["observed_at"] = "different"
+    changed["report_sha256"] = digest({k: v for k, v in changed.items() if k != "report_sha256"})
+    with pytest.raises(ValueError, match="replace"):
+        quality_store.persist(engine, changed)
+    newer = {**snapshot["records"][0], "revision": "b" * 40}
+    newer["entry_id"] = digest({k: newer[k] for k in ("kind", "repository", "revision")})
+    merged = merge_snapshot(
+        {"state": "ready", "units": []},
+        {**snapshot, "records": [*snapshot["records"], newer], "dataset_quality": display},
+    )
+    rows = {r["entry_id"]: r for r in merged["dataset_records"]}
+    assert (
+        rows[snapshot["records"][0]["entry_id"]]["quality_audit"]["exact_counterpart_versions"] == 1
+    )
+    assert "quality_audit" not in rows[newer["entry_id"]]
+    from plotly.utils import PlotlyJSONEncoder
+
+    from src.dashboard.profiles import explorer_units
+    from src.dashboard.views import profile_details
+    from src.datasets.reporting import DatasetReport
+
+    unit = next(
+        u
+        for u in explorer_units(merged)
+        if u["catalog_entry_id"] == snapshot["records"][0]["entry_id"]
+    )
+    page = json.dumps(profile_details(merged, unit["unit_key"]), cls=PlotlyJSONEncoder)
+    assert "Dataset quality checks" in page
+    assert "Other versions with byte-identical files" in page
+    database_report = DatasetReport(merged)
+    assert database_report.summary["broader_quality"] == display
+    assert b"Broader CPU audit" in database_report.files()["DATASET_PROFILE_REPORT.md"]
+
+
+def test_weekly_quality_flow_and_saved_publication_do_not_require_gpu_or_rescan(
+    tmp_path, monkeypatch
+):
+    import yaml
+
+    from src.config import PROJECT_ROOT
+    from src.orchestration import profiles as flows
+
+    snapshot, profiles, cache = audit_inputs(tmp_path)
+    audit = QualityAudit(snapshot, profiles, document(CONFIG), tmp_path / "audit")
+    try:
+        path = audit.run(local=[cache], offline=True)
+    finally:
+        audit.index.close()
+
+    def no_scan(*args, **kwargs):
+        raise AssertionError("A saved publication must not rescan sources")
+
+    monkeypatch.setattr(flows, "audit_quality", no_scan)
+    result = flows.quality_flow.fn(target="none", report_path=str(path))
+    assert result["publication"] == "not_requested"
+    workflow = yaml.safe_load((PROJECT_ROOT / ".github/workflows/dataset-profiles.yml").read_text())
+    job = workflow["jobs"]["dataset-quality"]
+    assert job["needs"] == ["dataset-previews"]
+    assert "dataset-quality" in workflow["jobs"]["dataset-report"]["needs"]
+    assert "report_only" in job["if"]
+    command = next(
+        s["run"]
+        for s in job["steps"]
+        if "python -m src.orchestration.profiles quality" in s.get("run", "")
+    )
+    assert "--profiles" in command and "--target" in command
+
+
+def test_split_near_analysis_uses_sparse_pairs_under_a_bounded_sql_work_budget(tmp_path):
+    snapshot, profiles, _ = audit_inputs(tmp_path)
+    audit = QualityAudit(snapshot, profiles, document(CONFIG), tmp_path / "audit")
+    try:
+        content = analysis_key(audit.files[0])
+        result = {
+            "counts": {"rows": 2000, "recognized_request_rows": 2000},
+            "issues": {},
+            "parse_errors": 0,
+            "rows_scanned": 2000,
+        }
+        audit.index.db.execute("INSERT INTO contents VALUES (?,?)", (content, json.dumps(result)))
+        hashes = [digest(str(i)) for i in range(2000)]
+        audit.index.db.executemany(
+            "INSERT INTO inputs VALUES (?,?,?,?)",
+            [(content, h, h, "train" if i < 1000 else "test") for i, h in enumerate(hashes)],
+        )
+        a, b = sorted((hashes[0], hashes[1000]))
+        audit.index.db.execute("INSERT INTO near_pairs VALUES (?,?,?)", (a, b, 0.9))
+        audit.index.db.commit()
+        steps = [0]
+
+        def budget():
+            steps[0] += 1
+            return int(steps[0] > 5000)
+
+        audit.index.db.set_progress_handler(budget, 1000)
+        report = audit.report()
+        assert len(report["near_split_overlaps"]) == 2
+        assert all(r["verified_near_request_pairs"] == 1 for r in report["near_split_overlaps"])
+    finally:
+        audit.index.close()
+
+
+def test_newly_observed_pinned_file_receipts_avoid_repeated_downloads(tmp_path, monkeypatch):
+    from src.datasets import quality
+
+    snapshot, profiles, cache = audit_inputs(tmp_path)
+    content = (cache / "content.bin").read_bytes()
+    for row in profiles["records"]:
+        row.update(status="deferred", complete_scan=False)
+        row["files"][0].pop("sha256")
+    profiles["counts"] = {"deferred": 2}
+    profiles["report_sha256"] = digest({k: v for k, v in profiles.items() if k != "report_sha256"})
+    calls = []
+
+    def fetch(url, size, path, budget, deadline, **kwargs):
+        calls.append(url)
+        budget.claim(size)
+        path.write_bytes(content)
+        return {"sha256": sha256(path), "downloaded_bytes": size}
+
+    monkeypatch.setattr(quality, "download", fetch)
+    output = tmp_path / "audit"
+    first = QualityAudit(snapshot, profiles, document(CONFIG), output)
+    try:
+        report = document(first.run())
+        assert len(calls) == 2
+    finally:
+        first.index.close()
+    second = QualityAudit(snapshot, profiles, document(CONFIG), output)
+    try:
+        replay = document(second.run(offline=True))
+        assert replay["summary"] == report["summary"]
+        assert replay["requested_content_bytes"] == 0
+        assert len(calls) == 2
+    finally:
+        second.index.close()
