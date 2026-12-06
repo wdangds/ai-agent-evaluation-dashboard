@@ -1,6 +1,7 @@
 """Presentation components built from stored measurements, never invented scores."""
 
 from datetime import UTC, datetime
+from math import floor, log10
 from urllib.parse import urlparse
 
 import plotly.graph_objects as go
@@ -33,7 +34,6 @@ LABELS = {
     "deferred": "Profiling deferred",
     "existing_full_profile": "Previously profiled",
 }
-CHART_LIMIT = 10
 
 
 def label(value):
@@ -146,46 +146,94 @@ def comparison_value(unit, metric):
 
 
 def comparison_figure(units, metric):
-    eligible = [(unit, comparison_value(unit, metric)) for unit in units]
-    measured = [(unit, value) for unit, value in eligible if value is not None]
+    """Count all measured profiles in ranges, retaining distinct measurement scopes.
+
+    Callers supply one evidence-preferred version per repository. File profiles
+    remain separate observations: quantiles and duplicate rates are never pooled.
+    """
+    measured = [
+        (unit, value) for unit in units if (value := comparison_value(unit, metric)) is not None
+    ]
     figure = go.Figure()
-    if not units:
-        figure.add_annotation(text="No matching measurements", showarrow=False)
+    if not measured:
+        figure.add_annotation(
+            text="Available profiles did not measure this metric", showarrow=False
+        )
     else:
-        for unit, value in reversed(measured[:CHART_LIMIT]):
-            short = profile_name(unit)
-            short = short[:37] + "…" if len(short) > 40 else short
-            scope = unit["spec"].get("category", unit["unit_key"]).replace("_", " ")
-            name = f"{profile_name(unit)} · {scope}"
-            axis_name = short + "<br>" + scope
-            if value is not None:
-                figure.add_trace(
-                    go.Bar(
-                        x=[value],
-                        y=[axis_name],
-                        customdata=[name],
-                        orientation="h",
-                        showlegend=False,
-                        text=[number(value, 1 if metric != "rows" else 0)],
-                        textposition="auto",
-                        hovertemplate="%{customdata}<br>%{x:,.1f}<extra></extra>",
-                    )
+        if metric == "duplicates":
+            ranges = ["0%", ">0–<5%"] + [f"{i}–<{i + 5}%" for i in range(5, 95, 5)]
+            ranges.append("95–100%")
+
+            def bucket(value):
+                return 0 if value == 0 else min(20, int(value // 5) + 1)
+
+        else:
+            highest = max(0, floor(log10(max(value for _, value in measured) or 1)))
+            ranges = ["0", ">0–<10"] + [
+                f"{10**i:,}–<{10 ** (i + 1):,}" for i in range(1, highest + 1)
+            ]
+
+            def bucket(value):
+                return 0 if value == 0 else max(0, floor(log10(value))) + 1
+
+        scopes = {}
+        for unit, value in measured:
+            scope = unit.get("coverage") or "Scope not recorded"
+            if scope == "complete_selected_file":
+                scope = "Selected complete files"
+            counts = scopes.setdefault(scope, [0] * len(ranges))
+            counts[bucket(value)] += 1
+        for index, (scope, counts) in enumerate(sorted(scopes.items())):
+            figure.add_trace(
+                go.Bar(
+                    name=scope,
+                    x=ranges,
+                    y=counts,
+                    marker_color=["#222", "#666", "#999", "#ccc"][index % 4],
+                    hovertemplate="%{x}<br>%{y:,} profiles<extra>%{fullData.name}</extra>",
                 )
-        if not figure.data:
-            figure.add_annotation(text="This profile did not measure this metric", showarrow=False)
+            )
     titles = {
-        "rows": "Rows scanned",
-        "tokens": "Initial-input tokens · p95",
-        "duplicates": "Repeated initial inputs / eligible inputs (%)",
+        "rows": "Rows scanned per profile · ranges grow by powers of ten",
+        "tokens": "Initial-input tokens per profile · p95 · ranges grow by powers of ten",
+        "duplicates": "Repeated initial inputs / eligible inputs per profile (%)",
     }
+    explanations = {
+        "rows": "Scanned rows describe the profiled files or sample, not necessarily the entire upstream dataset.",
+        "tokens": "Each observation is a profile’s p95 input length, not pooled token lengths. Tokenizers may differ.",
+        "duplicates": "Each observation is a within-profile repeated-input rate. Profiles with no eligible inputs are excluded.",
+    }
+    repositories = {unit.get("member_repository", unit["canonical_id"]) for unit in units}
+    measured_repositories = {
+        unit.get("member_repository", unit["canonical_id"]) for unit, _ in measured
+    }
+    figure.update_layout(
+        meta={
+            "profiles": len(units),
+            "datasets": len(repositories),
+            "measured_profiles": len(measured),
+            "measured_datasets": len(measured_repositories),
+            "missing_profiles": len(units) - len(measured),
+            "description": (
+                f"All {len(repositories):,} datasets · {len(units):,} profiles. "
+                f"Measured: {len(measured):,} profiles across {len(measured_repositories):,} datasets; "
+                f"not measured: {len(units) - len(measured):,} profiles. "
+                + explanations.get(metric, explanations["rows"])
+            ),
+        }
+    )
     figure.update_layout(
         template="none",
         font={"family": "system-ui, sans-serif", "size": 13},
-        height=420,
-        margin=dict(l=0, r=25, t=12, b=42),
-        xaxis=dict(title=titles.get(metric, "Rows scanned"), rangemode="tozero"),
-        yaxis=dict(automargin=True),
-        bargap=0.4,
+        height=480,
+        margin=dict(l=55, r=25, t=20, b=120),
+        xaxis=dict(title=titles.get(metric, titles["rows"]), type="category", tickangle=-25),
+        yaxis=dict(
+            title="Number of profiles", rangemode="tozero", dtick=1 if len(measured) < 10 else None
+        ),
+        barmode="stack",
+        bargap=0.15,
+        legend=dict(orientation="h", y=-0.35, x=0),
     )
     return figure
 

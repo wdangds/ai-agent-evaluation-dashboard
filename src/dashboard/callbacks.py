@@ -15,7 +15,6 @@ from src.dashboard.exports import comparison_csv
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
 from src.dashboard.profiles import explorer_units, profile_name
 from src.dashboard.views import (
-    CHART_LIMIT,
     comparison_figure,
     comparison_table,
     date_text,
@@ -134,6 +133,7 @@ def register_callbacks(app, cache):
         Output("profile-choice", "options"),
         Output("profile-choice", "value"),
         Output("matching-count", "children"),
+        Output("distribution-summary", "children"),
         Input("snapshot", "data"),
         Input("dataset-filter", "value"),
         Input("purpose-filter", "value"),
@@ -155,8 +155,8 @@ def register_callbacks(app, cache):
         choice = selected if selected in keys else units[0]["unit_key"] if units else None
         files = len(units)
         datasets = len({unit.get("member_repository", unit["canonical_id"]) for unit in units})
-        count = f"{files} profiles · {datasets} datasets · chart shows up to {CHART_LIMIT} profiles"
-        figure = comparison_figure(units, metric)
+        count = f"{files} profiles · {datasets} datasets matching the table filters"
+        figure = comparison_figure(explorer_units(snapshot or {}), metric)
         return (
             comparison_table(units),
             figure,
@@ -164,6 +164,7 @@ def register_callbacks(app, cache):
             options,
             choice,
             count,
+            figure.layout.meta["description"],
         )
 
     @app.callback(
