@@ -47,6 +47,8 @@ Credentials are resolved privately, and operational errors omit their details.
 | `datasets.csv` | One row per preferred repository version |
 | `profiles.csv` | All preferred profiles, with denominators, schema findings, reference presence and character/token/tool/turn distributions where measured |
 | `completeness.csv` | Available, missing and total values for each metadata or measurement field |
+| `missing_measurements.csv` | Mutually exclusive primary reasons for each missing measurement, with investigation/retry actions |
+| `scan_attempts.csv` | Last recorded attempt per immutable version, including alternate versions, retained evidence and scan diagnosis |
 | `input.json.gz` | Compact aggregate-only input for offline reproduction |
 | `manifest.json` | SHA-256 of each generated artifact |
 
@@ -75,7 +77,7 @@ gh workflow run dataset-profiles.yml \
 Scheduled runs use the normal complete pipeline. Report generation does not
 commit files back to GitHub or trigger a Render redeployment. The checked-in
 Markdown files are a dated generated edition; weekly artifacts and dashboard
-exports reflect the publications available when generated.
+profiles reflect the publications available when generated.
 
 ## Interpretation
 
@@ -87,6 +89,27 @@ Per-profile token-p95 distributions are not distributions of every individual
 input token length. Physical rows are not globally unique benchmark questions.
 
 Zeros are retained as measurements; missing values are not converted to zero.
+Missing row, token-p95 and repeated-input values receive evidence-based reasons
+through `src/datasets/measurements.py`, shared by the profile UI and report. No
+additional database queries or source scans are needed to classify stored
+evidence. Weekly reports automatically refresh the reason counts and per-version
+investigation inventory. The missing counts reconcile separately for each metric;
+scan-attempt counts concern versions, not preferred file profiles.
+
+Gated access, anonymously unavailable repositories, unsupported files/containers,
+input recognition gaps, resource bounds, parser/encoding failures and unattempted
+sources are distinct. A Hub not-found exception does not prove deletion or private
+access. A JSON/encoding exception does not by itself prove malformed source data.
+Scanned rows without recognized inputs retain their row counts. Artifact/outside-
+scope documentation decisions explain task-input metrics that may remain
+unavailable; other input shapes require an explicit reviewed mapping and rescan.
+Column names alone never establish a valid input adapter. Older token-skip counts
+combine absent tokenizer and length skips; the reason stays uncertain unless the
+stored length distribution proves the cap was exceeded. No silent truncation,
+substitution of answers as inputs, automatic access bypass or blanket budget
+increase is performed. Failed files do not contribute partially scanned rows;
+completed-file aggregates and prior successful exact-version evidence survive.
+
 A recorded documentation decision may still be pending or access-deferred.
 Generic scans do not supply schema-validity or gold-correctness results. Declared
 metadata stays distinct from observed columns and measured counts. Training
@@ -103,3 +126,41 @@ names to 100; whole-manifest row/file counts retain their stored denominators.
 This report is a reproducible analytical read model, not an ingestion, scoring or
 source-integrity-verification input. Raw examples, answer keys, predictions,
 model weights and database connection strings are not report artifacts.
+
+## Investigation of recorded scan failures (2026-12-06)
+
+The original full-profiling artifact from [workflow run 47468714889](https://github.com/wdangds/ai-agent-evaluation-dashboard/actions/runs/47468714889)
+was inspected separately from the compact dashboard projection. The projection
+shows only the first 50 file outcomes and can omit the failing file. The original
+artifact's aggregate `report.json` was read with bounded byte ranges without
+downloading its checkpoint databases. These observations do not change stored
+measurements or claim a successful rescan:
+
+- `probityai/agent-evidence-vectors`: the failing pinned file is
+  `vectors-aci/deployments/violates-aci-ser-001/trust.json` at revision
+  `670511c0db3ae7d69b70a029308cd29b4423ea19`. All 18 bytes were retrieved;
+  the standard JSON parser also rejects it at character 2. This confirms an
+  unsupported/malformed JSON source file, rather than a download-size limit.
+  The path suggests a negative test fixture, but intent has not been established.
+  Its failed file is rolled back; 4,996 rows from completed files remain a
+  **partial** manifest observation, not the size of the full repository.
+- `agent-distillation-hf/paper-urls-v2-glm-53-opencode-124-traces`: the recorded
+  failure is `UnicodeEncodeError` on `episodes/teacher/train-0of3.jsonl`, revision
+  `d41665ec349882c83b8657da183b5687cfd1c21d`. A bounded 2 MiB prefix contained
+  17 complete JSONL records that did not reproduce the fingerprint encoding
+  failure. The exact offending record and whether it fails fingerprinting or
+  tokenization remain unresolved. Do not replace invalid text silently, alter
+  canonical fingerprints, or call this a resource/access failure. Preserve the
+  earlier sample until an isolated reproduction and reviewed rescan succeed.
+- Five `RepositoryNotFoundError` attempts have no failed-file outcomes because
+  repository lookup failed before scanning. Their access/deletion/rename cause
+  is unresolved; they are classified as unavailable sources rather than gated
+  sources or parsing failures.
+
+Input recognition is intentionally unchanged by this investigation. Existing
+quantiles, duplicate fingerprints, complete checkpoints, schema-specific profiles
+and evaluation artifacts retain their original definitions and identities.
+Recoverable schema gaps are listed per profile in the generated report, together
+with observed columns and the existing documentation decision. Reviewed task
+adapters must define what counts as an initial input before new metrics are
+computed; expanding a field-name allowlist alone is not sufficient validation.
