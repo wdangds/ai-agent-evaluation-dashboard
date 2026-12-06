@@ -2,6 +2,11 @@ name: dataset profiles
 
 on:
   workflow_dispatch:
+    inputs:
+      report_only:
+        description: Generate the database-wide report from published aggregates without rescanning sources
+        type: boolean
+        default: false
   schedule:
     - cron: '17 7 * * 1'
 
@@ -14,6 +19,7 @@ concurrency:
 
 jobs:
   profile-bundle:
+    if: ${{ inputs.report_only != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -57,6 +63,7 @@ jobs:
           retention-days: 30
 
   model-evidence:
+    if: ${{ inputs.report_only != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -90,6 +97,7 @@ jobs:
           retention-days: 30
 
   discovery-catalog:
+    if: ${{ inputs.report_only != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -126,7 +134,7 @@ jobs:
 
   dataset-previews:
     name: full dataset profiles
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.report_only != true }}
     needs: [discovery-catalog, profile-bundle]
     runs-on: ubuntu-latest
     timeout-minutes: 175
@@ -178,5 +186,43 @@ jobs:
           path: |
             data/processed/dataset_full_profiles/
             !data/processed/dataset_full_profiles/checkpoints/incomplete/**
+          if-no-files-found: warn
+          retention-days: 30
+
+  dataset-report:
+    name: database-wide dataset report
+    if: ${{ !cancelled() }}
+    needs: [profile-bundle, discovery-catalog, dataset-previews]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-orchestration.txt
+      - run: pip install -r requirements-orchestration.txt
+      - name: Generate the shared report from published database evidence
+        env:
+          DATASET_DATABASE_URL: ${{ secrets.DATASET_DATABASE_URL }}
+          PREFECT_API_URL: ${{ secrets.PREFECT_API_URL }}
+          PREFECT_API_KEY: ${{ secrets.PREFECT_API_KEY }}
+          PREFECT_SERVER_ANALYTICS_ENABLED: 'false'
+        shell: bash
+        run: |
+          if [[ -z "${DATASET_DATABASE_URL:-}" ]]; then
+            echo 'Database report skipped: hosted database is not configured.'
+            exit 0
+          fi
+          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
+          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          python -m src.orchestration.profiles report --target hosted
+      - name: Preserve the database-wide report and completeness summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dataset-database-report-${{ github.run_id }}
+          path: data/processed/dataset_reports/
           if-no-files-found: warn
           retention-days: 30

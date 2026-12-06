@@ -79,6 +79,9 @@ def dataset_layout():
                         [
                             html.H3("Profile comparison"),
                             html.Button("Download CSV", id="download", n_clicks=0),
+                            html.Button(
+                                "Download database report", id="download-dataset-report", n_clicks=0
+                            ),
                         ],
                         className="panel-heading",
                     ),
@@ -136,6 +139,7 @@ def layout():
             dcc.Store(id="dataset-profile-focus"),
             dcc.Interval(id="poll", interval=900_000, n_intervals=0),
             dcc.Download(id="csv-download"),
+            dcc.Download(id="dataset-report-download"),
             html.Header(
                 [
                     html.H1("AI Agent Evaluation Dashboard"),

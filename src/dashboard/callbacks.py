@@ -5,12 +5,10 @@ from datetime import UTC, datetime
 from dash import Input, Output, State, dcc, no_update
 from dash.exceptions import PreventUpdate
 
-from src.catalog.coverage import annotate
-from src.catalog.discovery import curated_entries
 from src.catalog.model_metadata import enrich_models
 from src.dashboard.catalog import catalog_overview
 from src.dashboard.collections import selection_ids
-from src.dashboard.datasets import catalog_data, dataset_profile, merge_snapshot
+from src.dashboard.datasets import catalog_data, configured_catalog, dataset_profile, merge_snapshot
 from src.dashboard.exports import comparison_csv
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
 from src.dashboard.profiles import explorer_units, profile_name
@@ -85,22 +83,7 @@ def register_callbacks(app, cache):
             return no_update, no_update, message, no_update
         snapshot, catalog = values["snapshot"], values["catalog"]
         catalog["records"] = enrich_models(catalog.get("records", []))
-        if catalog.get("state") == "ready":
-            known = {r["entry_id"] for r in catalog["records"]}
-            missing = [
-                r
-                for r in curated_entries()
-                if r["kind"] == "dataset" and r["entry_id"] not in known
-            ]
-            evidence = (
-                catalog.get("coverage", [])
-                if catalog.get("evaluation_evidence_state") == "ready"
-                else None
-            )
-            missing_ids = {r["entry_id"] for r in missing}
-            catalog["records"].extend(
-                r for r in annotate(missing, evidence, None) if r["entry_id"] in missing_ids
-            )
+        catalog = configured_catalog(catalog)
         return (
             merge_snapshot(snapshot, catalog),
             catalog,
@@ -233,3 +216,21 @@ def register_callbacks(app, cache):
         return dcc.send_string(
             comparison_csv(units), f"dataset-profiles-{snapshot.get('run_id') or 'discovery'}.csv"
         )
+
+    @app.callback(
+        Output("dataset-report-download", "data"),
+        Input("download-dataset-report", "n_clicks"),
+        State("snapshot", "data"),
+        prevent_initial_call=True,
+    )
+    def download_dataset_report(clicks, snapshot):
+        if (
+            not clicks
+            or not snapshot
+            or snapshot.get("state") != "ready"
+            or snapshot.get("catalog_state") != "ready"
+        ):
+            raise PreventUpdate
+        from src.datasets.reporting import DatasetReport
+
+        return dcc.send_bytes(DatasetReport(snapshot).archive(), "dataset-report.zip")
