@@ -66,8 +66,8 @@ weekly ingestion never promotes them automatically. Review joins do not alter
 stored statistics, adapters, frozen HPC jobs, gold references or scored coverage.
 
 Every recorded version also has an explicit capability disposition in its review:
-167 are mapped from documentation or recorded-task evidence, 58 are not applicable,
-and 86 await sufficient task documentation. These fill the existing Capabilities
+216 are mapped from documentation or recorded-task evidence, 84 are not applicable,
+and 11 await sufficient task documentation or authorized access. These fill the existing Capabilities
 column, profile information and publisher aggregate fields. No new tab or section
 is added. Each mapping includes its rationale and distinguishes documented tasks,
 recorded experiments, synthetic fixtures and publisher-only descriptions. New
@@ -93,6 +93,25 @@ their evidence remain in the existing information table. Publisher summaries cou
 each member once per broad category, even when several of its modes map there.
 Pending sources display **Unclassified**, while sources without a relevant model
 task display **Not applicable**; neither is a task category or a zero capability.
+
+The 2026-12-05 follow-up reviewed all 86 previously unclassified versions across
+75 repositories. Pinned cards, file listings and bounded first-record inspections
+resolved 49 versions to shared capability tags and 26 to Not applicable. Raw
+examples remain private; `pinned_data_examples` evidence records retain the source
+URL, inspected record count, sample checksum and available byte-range provenance.
+This semantic inspection does not replace full structural profiles or establish
+corpus-wide correctness. For example, `dusersad12/toolace-function-calls` contains
+visible request/argument/response mismatches in inspected records, and
+`cccxi/debug_apigen` omits user requests in inspected examples. Their profiles
+record these limitations before evaluation use. Commercial Tervel listings use
+publisher-only scope, with access and rights limitations retained.
+
+The remaining 11 versions are AgentS4D (AISec-Team), multistep-tool (EdwardSJ151),
+five Toolathlon Annoy copies, two dipta007 chain-of-thought variants,
+qwen4-pi-agent-sft-v2 (jamesarslan), and code-agent (ming9999). Ten require readable
+authorized source content; multistep-tool has resource directories without a
+documented prompt/action/reference task. Their existing profiles state the
+specific blocker and next review step. No tags are inferred from mirror names.
 The mapping is derived from reviewed detailed tags, without dataset-name rules,
 parent inheritance, new database columns or changes to scoring. This is our project
 taxonomy, not a claim of an external standard. Update its version when category
