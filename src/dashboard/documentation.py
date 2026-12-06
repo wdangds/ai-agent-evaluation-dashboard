@@ -93,7 +93,11 @@ def pipeline_methodology():
                 ],
             ),
             html.P(
-                "GPU submission and result transfer remain manual. Weekly metadata/profiling refreshes do not launch model training or HPC evaluation."
+                [
+                    "GPU submission and result transfer remain manual. Weekly metadata/profiling refreshes do not launch model training or HPC evaluation.",
+                    html.Br(),
+                    html.Span(id="pipeline-publication-status"),
+                ]
             ),
             html.H3("Evaluation protocols"),
             table(

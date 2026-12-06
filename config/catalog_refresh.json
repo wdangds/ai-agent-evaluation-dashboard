@@ -1,5 +1,6 @@
 {
   "catalog_id": "agent-discovery-v1",
+  "evaluation_dataset_registry": "config/evaluation_suite.json",
   "model_limit_per_query": 50,
   "dataset_limit_per_query": 40,
   "dataset_search_terms": [

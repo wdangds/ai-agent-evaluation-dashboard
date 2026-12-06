@@ -96,7 +96,7 @@ def identity(repository, revision):
 def merge_snapshot(snapshot, catalog):
     """Presentation-only join; metadata or scores never transfer between versions/mirrors."""
     result = deepcopy(snapshot)
-    pins = {r["profile_source_key"]: r for r in curated_entries() if r["kind"] == "dataset"}
+    pins = {r["profile_source_key"]: r for r in curated_entries() if r.get("profile_source_key")}
     rows = {
         r["entry_id"]: deepcopy(r) for r in catalog.get("records", []) if r["kind"] == "dataset"
     }
@@ -257,6 +257,18 @@ def text_values(value, mapping=None):
     )
 
 
+def observed_columns(row, profiles):
+    """Use measured column names without rewriting publisher declarations."""
+    columns = [
+        c.get("name")
+        for c in ((row.get("content_preview") or {}).get("metrics") or {}).get("columns", [])
+        if isinstance(c, dict)
+    ]
+    for profile in profiles:
+        columns.extend((profile.get("metrics", {}).get("top_level_field_types") or {}).keys())
+    return sorted({c for c in columns if isinstance(c, str) and c})[:100]
+
+
 def dataset_profile(snapshot, selected):
     if selected == "all" or not selected:
         return html.Div()
@@ -396,7 +408,13 @@ def dataset_profile(snapshot, selected):
                             else html.P(
                                 "Split names and row counts were not reported in the collected metadata."
                             ),
-                            html.P("Reported columns: " + text_values(row.get("fields_reported"))),
+                            html.P("Reported columns: " + text_values(row.get("fields_reported")))
+                            if row.get("fields_reported") or not observed_columns(row, profiles)
+                            else html.P(
+                                "Observed columns (profiled files): "
+                                + ", ".join(observed_columns(row, profiles))
+                                + ". These are measured field names, not publisher declarations or schema approval."
+                            ),
                         ]
                     ),
                 ],

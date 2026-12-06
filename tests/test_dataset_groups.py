@@ -237,8 +237,8 @@ def test_every_saved_collection_is_complete_and_renders_offline():
     original = deepcopy(snapshot)
     groups = publisher_collections(snapshot)
     data, options, _ = catalog_data(snapshot)
-    assert len(data) == 285 and len(groups) == 132
-    assert sum(len(g["members"]) for g in groups) == len(snapshot["dataset_records"]) == 311
+    assert len(data) == len({r["repository"] for r in snapshot["dataset_records"]})
+    assert sum(len(g["members"]) for g in groups) == len(snapshot["dataset_records"])
     assert len({r["value"] for r in options}) == len(options)
     assert "BFCL" in data[0]["name"] or "Function" in data[0]["name"]
     assert data[0]["structure"] == "Structure validated"

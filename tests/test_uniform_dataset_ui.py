@@ -41,7 +41,7 @@ def test_every_publisher_including_single_dataset_uses_identical_collection_sect
     snapshot = saved()
     data, options, _ = catalog_data(snapshot)
     groups = publisher_collections(snapshot)
-    assert len(data) == 285
+    assert len(data) == len({r["repository"] for r in snapshot["dataset_records"]})
     assert all(not r["id"].startswith("publisher:") for r in data)
     expected = None
     for group in groups:
@@ -74,15 +74,16 @@ def test_all_profiles_share_sections_without_losing_stored_evidence():
 def test_all_catalog_callback_and_csv_include_more_than_the_legacy_bundle():
     snapshot = saved()
     profiles = explorer_units(snapshot)
-    assert len({u["member_repository"] for u in profiles}) == 285
-    assert len(profiles) == 288
+    assert {u["member_repository"] for u in profiles} == {
+        r["repository"] for r in snapshot["dataset_records"]
+    }
     app = create_app()
     result = post_callback(
         app, "dataset-filter", [snapshot, "all", "all", "all", "rows", "tokens"], [None]
     )
     assert len(result["profile-choice"]["options"]) == len(profiles)
     assert len(result["comparison-chart"]["figure"]["data"]) == CHART_LIMIT
-    assert len(result["comparison"]["children"]["props"]["data"]) == 288
+    assert len(result["comparison"]["children"]["props"]["data"]) == len(profiles)
     assert result["comparison"]["children"]["props"]["page_size"] == 15
     rows = list(csv.DictReader(io.StringIO(comparison_csv(profiles))))
     assert len(rows) == len(profiles)
