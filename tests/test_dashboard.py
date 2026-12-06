@@ -139,6 +139,7 @@ def post_callback(app, output_id, values, states=()):
         (key, config)
         for key, config in app.callback_map.items()
         if any(part["id"] == output_id for part in config["inputs"])
+        and len(config["inputs"]) == len(values)
     )
     outputs = config["output"]
     if not states:
