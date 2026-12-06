@@ -341,6 +341,11 @@ def profile_markdown(summary):
                 ["Reference interpretation", d["reference_notes"]],
                 ["Limitations", d["limitations"]],
                 ["Next review step", d["next_step"]],
+                ["Access review", (d.get("access_review") or {}).get("reason")],
+                [
+                    "Documentation gaps",
+                    (d.get("documentation_findings") or {}).get("missing_fields"),
+                ],
             ],
         )
         lines += ["### Validation findings", ""]

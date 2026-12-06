@@ -92,6 +92,41 @@ class DatasetReviews:
             }:
                 raise ValueError("Unsupported documentation purpose")
             mapping = row.get("capability_mapping")
+            access = row.get("access_review")
+            if access is not None and (
+                not isinstance(access, dict)
+                or access.get("status")
+                not in {
+                    "gated",
+                    "public_metadata",
+                    "anonymous_unavailable",
+                    "source_unavailable",
+                    "not_established",
+                }
+                or not access.get("reason")
+                or not access.get("checked_on")
+                or f"/revision/{key[1]}" not in access.get("url", "")
+                or not access["url"].startswith("https://")
+            ):
+                raise ValueError("Invalid dataset access review")
+            findings = row.get("documentation_findings")
+            if findings is not None and (
+                not isinstance(findings, dict)
+                or findings.get("status") != "reviewed_with_gaps"
+                or not findings.get("reason")
+                or not findings.get("checked_on")
+                or not isinstance(findings.get("missing_fields"), list)
+                or set(findings["missing_fields"])
+                - {
+                    "provenance",
+                    "reference_validation",
+                    "split_independence",
+                    "license_declaration",
+                    "task_definition",
+                    "access",
+                }
+            ):
+                raise ValueError("Invalid documentation findings")
             if mapping is not None:
                 status, ids = mapping.get("status"), mapping.get("capabilities")
                 if (

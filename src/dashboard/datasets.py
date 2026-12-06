@@ -496,6 +496,30 @@ def review_fields(review):
     return [
         ["Source review", DECISIONS[review["decision"]] + " · " + review["reviewed_on"]],
         ["Useful for", review.get("use_case") or "Not established"],
+        *(
+            [
+                [
+                    "Access checked",
+                    review["access_review"]["checked_on"]
+                    + " · "
+                    + review["access_review"]["reason"],
+                ]
+            ]
+            if review.get("access_review")
+            else []
+        ),
+        *(
+            [
+                [
+                    "Documentation gaps",
+                    ", ".join(review["documentation_findings"]["missing_fields"]).replace("_", " ")
+                    + ". "
+                    + review["documentation_findings"]["reason"],
+                ]
+            ]
+            if review.get("documentation_findings")
+            else []
+        ),
         ["References and answers", review["reference_notes"]],
         ["Limitations", review["limitations"]],
         ["Next step", review["next_step"]],

@@ -1,6 +1,6 @@
 # Database-wide dataset report
 
-Generated: 2026-12-06T05:30:29.985230+00:00. This report describes published dataset metadata and profiling evidence; it contains no new model evaluation results.
+Generated: 2026-12-06T16:59:12.973127+00:00. This report describes published dataset metadata and profiling evidence; it contains no new model evaluation results.
 
 **286 datasets · 312 recorded versions · 289 preferred-version profiles.**
 
@@ -13,15 +13,15 @@ A missing measurement can mean unavailable access, an incomplete scan, an unsupp
 | Population | Field | Available | Missing | Total | Available (%) |
 |---|---|---|---|---|---|
 | Preferred datasets | Description | 286 | 0 | 286 | 100 |
-| Preferred datasets | Purpose | 227 | 59 | 286 | 79.37 |
+| Preferred datasets | Purpose | 249 | 37 | 286 | 87.06 |
 | Preferred datasets | License declaration | 190 | 96 | 286 | 66.43 |
-| Preferred datasets | Languages declared | 150 | 136 | 286 | 52.45 |
-| Preferred datasets | Split declarations | 34 | 252 | 286 | 11.89 |
+| Preferred datasets | Languages declared | 154 | 132 | 286 | 53.85 |
+| Preferred datasets | Split declarations | 39 | 247 | 286 | 13.64 |
 | Preferred datasets | Declared columns | 36 | 250 | 286 | 12.59 |
 | Preferred datasets | Observed columns | 246 | 40 | 286 | 86.01 |
 | Preferred datasets | Source modification date | 252 | 34 | 286 | 88.11 |
 | Preferred datasets | Documentation decision recorded | 286 | 0 | 286 | 100 |
-| Preferred datasets | Capability classification | 275 | 11 | 286 | 96.15 |
+| Preferred datasets | Capability classification | 276 | 10 | 286 | 96.5 |
 | Profiles | Rows scanned | 249 | 40 | 289 | 86.16 |
 | Profiles | Invalid-row checks | 6 | 283 | 289 | 2.08 |
 | Profiles | Repeated-input rate | 128 | 161 | 289 | 44.29 |
@@ -110,6 +110,7 @@ The following inventory uses the last recorded attempt for each immutable versio
 | CatQualia/agent-orchestration-patterns-v1 | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | AISec-Team/AgentS4D | 1 | deferred | resource_limit | run_time_limit | Not measured / not reported | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
 | AS-T/AgentS4D | 1 | deferred | unsupported_source | No supported non-metadata data files in the complete pinned tree. | Not measured / not reported | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| tervel-ai/exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | alucent/mirror-APIGen-MT-5k | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | tuandunghcmut/apigen-mt-5k | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | dipta007/APIGen-MT-5k-with-cot | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
@@ -122,9 +123,8 @@ The following inventory uses the last recorded attempt for each immutable versio
 | agents-course/certificates | 1 | deferred | resource_limit | repository_tree_limit | Not measured / not reported | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
 | agents-course/certificates | 0 | deferred | resource_limit | repository_tree_limit | Not measured / not reported | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
 | agents-course/certificates | 0 | deferred | resource_limit | repository_tree_limit | Not measured / not reported | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
+| tervel-ai/tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | ming9999/code-agent | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| tervel-ai/exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| tervel-ai/exc-10-metaverse-city-platform-and-ai-persona-agents | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | agents-course/final-certificates | 0 | deferred | unsupported_source | No supported non-metadata data files in the complete pinned tree. | Not measured / not reported | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 | agents-course/final-certificates | 1 | deferred | unsupported_source | No supported non-metadata data files in the complete pinned tree. | Not measured / not reported | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 | agents-course/final-certificates | 0 | deferred | unsupported_source | No supported non-metadata data files in the complete pinned tree. | Not measured / not reported | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
@@ -134,6 +134,7 @@ The following inventory uses the last recorded attempt for each immutable versio
 | clm-project/jev-boost-to-irrelevance-bfcl-qwen3.6-35b-a3b-fp8-embeddings | 1 | deferred | unsupported_source | No supported non-metadata data files in the complete pinned tree. | Not measured / not reported | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 | clm-project/jev-boost-to-toolace-when2call-qwen3.6-35b-a3b-fp8-embeddings | 1 | deferred | unsupported_source | No supported non-metadata data files in the complete pinned tree. | Not measured / not reported | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 | clm-project/jev-boost-to-xlam-bfcl-qwen3.6-35b-a3b-fp8-embeddings | 1 | deferred | unsupported_source | No supported non-metadata data files in the complete pinned tree. | Not measured / not reported | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
+| tervel-ai/exc-10-metaverse-city-platform-and-ai-persona-agents | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | Sleyn77/mobilerun-mobile-agent-data-sample | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | syvai/multi-bfcl | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | qualgo-technologies/Multilingual-BFCL | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
@@ -142,7 +143,6 @@ The following inventory uses the last recorded attempt for each immutable versio
 | CyberMax-tools/open-domain-ranks | 1 | deferred | resource_limit | repository_tree_limit | Not measured / not reported | Resume time-limited work in the weekly pipeline. Review persistent size/inventory bounds before allocating a larger worker. |
 | tervel-ai/rl-03-outpatient-diagnostics-platform-as-an-agentic-environment | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | themohal/saraiki-tool-use-sft | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| tervel-ai/tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | CatLee123/Tools | 1 | deferred | unsupported_source | No supported non-metadata data files in the complete pinned tree. | Not measured / not reported | Review the manifest and a passive format adapter; a data-free repository may legitimately remain unmeasured. |
 | Salesforce/xlam-function-calling-60k | 1 | deferred | access_restriction | Gated source; anonymous full scan unavailable. | Not measured / not reported | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
 | probityai/agent-evidence-vectors | 1 | error | scan_failure | IncompleteJSONError | Not measured / not reported | Reproduce the failing pinned file in isolation, inspect its format/encoding and repair the adapter or source before retrying. |
@@ -159,19 +159,19 @@ The following inventory uses the last recorded attempt for each immutable versio
 |---|---|
 | Outside project scope | 55 |
 | Evaluation candidate | 21 |
-| Research artifacts | 53 |
-| Training | 98 |
-| unreviewed | 59 |
+| Research artifacts | 55 |
+| Training | 118 |
+| unreviewed | 37 |
 
 | Documentation decision | Datasets |
 |---|---|
 | Access confirmation needed | 22 |
-| Results or research artifacts | 56 |
+| Results or research artifacts | 58 |
 | Research candidate | 20 |
 | Existing scoped review | 3 |
-| More documentation needed | 35 |
+| More documentation needed | 13 |
 | Outside project scope | 55 |
-| Training reference | 95 |
+| Training reference | 115 |
 
 ## Shared capabilities
 
@@ -190,8 +190,8 @@ Counts use the preferred dataset version once per category, not file profiles. N
 | Disposition | Recorded versions |
 |---|---|
 | mapped | 217 |
-| not_applicable | 84 |
-| pending | 11 |
+| not_applicable | 85 |
+| pending | 10 |
 
 ## Distributions of profile measurements
 
@@ -206,19 +206,19 @@ These are descriptive statistics across profile values within each scope and pur
 | File metadata only | Training | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Full supported-file manifest | Outside project scope | 44 | 0 | Not measured / not reported | 19,711.5 | 431,691.85 | 5,940,466 |
 | Full supported-file manifest | Evaluation candidate | 18 | 0 | Not measured / not reported | 2,407.5 | 16,060.3 | 23,270 |
-| Full supported-file manifest | Research artifacts | 32 | 0 | Not measured / not reported | 2,083.5 | 89,362.4 | 731,884 |
-| Full supported-file manifest | Training | 88 | 0 | Not measured / not reported | 11,775.5 | 153,956 | 190,836 |
-| Full supported-file manifest | unreviewed | 32 | 0 | Not measured / not reported | 5,000 | 70,039.55 | 143,085 |
+| Full supported-file manifest | Research artifacts | 33 | 0 | Not measured / not reported | 1,167 | 81,490.8 | 731,884 |
+| Full supported-file manifest | Training | 105 | 0 | Not measured / not reported | 7,211 | 153,955.6 | 190,836 |
+| Full supported-file manifest | unreviewed | 14 | 0 | Not measured / not reported | 3,501.5 | 56,904.75 | 143,085 |
 | Metadata only · measurements pending | Evaluation candidate | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Nonrandom content sample | Outside project scope | 5 | 0 | Not measured / not reported | 200 | 200 | 200 |
 | Nonrandom content sample | Evaluation candidate | 1 | 0 | Not measured / not reported | 200 | 200 | 200 |
 | Nonrandom content sample | Research artifacts | 10 | 0 | Not measured / not reported | 123 | 200 | 200 |
-| Nonrandom content sample | Training | 5 | 0 | Not measured / not reported | 200 | 200 | 200 |
-| Nonrandom content sample | unreviewed | 6 | 0 | Not measured / not reported | 200 | 200 | 200 |
+| Nonrandom content sample | Training | 8 | 0 | Not measured / not reported | 200 | 200 | 200 |
+| Nonrandom content sample | unreviewed | 3 | 0 | Not measured / not reported | 200 | 200 | 200 |
 | Partial supported-file manifest | Outside project scope | 1 | 4 | Not measured / not reported | 4,996 | 4,996 | 4,996 |
-| Partial supported-file manifest | Research artifacts | 0 | 10 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | Research artifacts | 0 | 11 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Partial supported-file manifest | Training | 1 | 1 | Not measured / not reported | 5,000 | 5,000 | 5,000 |
-| Partial supported-file manifest | unreviewed | 0 | 21 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | unreviewed | 0 | 20 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | complete selected file | Evaluation candidate | 4 | 0 | Not measured / not reported | 220 | 376 | 400 |
 | complete selected file | Training | 2 | 0 | Not measured / not reported | 62,130 | 107,877 | 112,960 |
 
@@ -231,19 +231,19 @@ These are descriptive statistics across profile values within each scope and pur
 | File metadata only | Training | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Full supported-file manifest | Outside project scope | 5 | 39 | Not measured / not reported | 16 | 41.6 | 46 |
 | Full supported-file manifest | Evaluation candidate | 11 | 7 | Not measured / not reported | 185.4 | 637.75 | 707 |
-| Full supported-file manifest | Research artifacts | 15 | 17 | Not measured / not reported | 83 | 3,025.32 | 6,454.2 |
-| Full supported-file manifest | Training | 51 | 37 | Not measured / not reported | 200.05 | 3,634.17 | 8,850 |
-| Full supported-file manifest | unreviewed | 26 | 6 | Not measured / not reported | 2,581.3 | 7,957.9 | 8,648.35 |
+| Full supported-file manifest | Research artifacts | 16 | 17 | Not measured / not reported | 92.22 | 2,780.4 | 6,454.2 |
+| Full supported-file manifest | Training | 66 | 39 | Not measured / not reported | 213.1 | 6,169.79 | 8,850 |
+| Full supported-file manifest | unreviewed | 10 | 4 | Not measured / not reported | 791.45 | 2,621.67 | 2,976 |
 | Metadata only · measurements pending | Evaluation candidate | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Nonrandom content sample | Outside project scope | 0 | 5 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Nonrandom content sample | Evaluation candidate | 1 | 0 | Not measured / not reported | 86.2 | 86.2 | 86.2 |
 | Nonrandom content sample | Research artifacts | 3 | 7 | Not measured / not reported | 440.45 | 696.86 | 725.35 |
-| Nonrandom content sample | Training | 3 | 2 | Not measured / not reported | 912.5 | 2,397.05 | 2,562 |
-| Nonrandom content sample | unreviewed | 5 | 1 | Not measured / not reported | 872.9 | 3,196.1 | 3,196.1 |
+| Nonrandom content sample | Training | 5 | 3 | Not measured / not reported | 2,562 | 3,196.1 | 3,196.1 |
+| Nonrandom content sample | unreviewed | 3 | 0 | Not measured / not reported | 467.05 | 832.31 | 872.9 |
 | Partial supported-file manifest | Outside project scope | 0 | 5 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | Research artifacts | 0 | 10 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | Research artifacts | 0 | 11 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Partial supported-file manifest | Training | 1 | 1 | Not measured / not reported | 1,772.05 | 1,772.05 | 1,772.05 |
-| Partial supported-file manifest | unreviewed | 0 | 21 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | unreviewed | 0 | 20 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | complete selected file | Evaluation candidate | 4 | 0 | Not measured / not reported | 278.15 | 571.94 | 617.05 |
 | complete selected file | Training | 2 | 0 | Not measured / not reported | 627 | 955.5 | 992 |
 
@@ -256,19 +256,19 @@ These are descriptive statistics across profile values within each scope and pur
 | File metadata only | Training | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Full supported-file manifest | Outside project scope | 5 | 39 | Not measured / not reported | 92.41 | 98.24 | 98.52 |
 | Full supported-file manifest | Evaluation candidate | 11 | 7 | Not measured / not reported | 7.63 | 99.6 | 99.6 |
-| Full supported-file manifest | Research artifacts | 15 | 17 | Not measured / not reported | 0 | 91.57 | 99.74 |
-| Full supported-file manifest | Training | 51 | 37 | Not measured / not reported | 0 | 50.38 | 99.76 |
-| Full supported-file manifest | unreviewed | 27 | 5 | Not measured / not reported | 1.52 | 57.27 | 89.33 |
+| Full supported-file manifest | Research artifacts | 16 | 17 | Not measured / not reported | 0 | 90.98 | 99.74 |
+| Full supported-file manifest | Training | 66 | 39 | Not measured / not reported | 0.03 | 50.57 | 99.76 |
+| Full supported-file manifest | unreviewed | 11 | 3 | Not measured / not reported | 1.52 | 56.25 | 58.8 |
 | Metadata only · measurements pending | Evaluation candidate | 0 | 1 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Nonrandom content sample | Outside project scope | 0 | 5 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Nonrandom content sample | Evaluation candidate | 1 | 0 | Not measured / not reported | 0 | 0 | 0 |
 | Nonrandom content sample | Research artifacts | 3 | 7 | Not measured / not reported | 0 | 0 | 0 |
-| Nonrandom content sample | Training | 3 | 2 | Not measured / not reported | 0 | 0 | 0 |
-| Nonrandom content sample | unreviewed | 5 | 1 | Not measured / not reported | 0 | 6.16 | 7.45 |
+| Nonrandom content sample | Training | 5 | 3 | Not measured / not reported | 0 | 0 | 0 |
+| Nonrandom content sample | unreviewed | 3 | 0 | Not measured / not reported | 1 | 6.8 | 7.45 |
 | Partial supported-file manifest | Outside project scope | 0 | 5 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | Research artifacts | 0 | 10 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | Research artifacts | 0 | 11 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | Partial supported-file manifest | Training | 1 | 1 | Not measured / not reported | 0 | 0 | 0 |
-| Partial supported-file manifest | unreviewed | 0 | 21 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | unreviewed | 0 | 20 | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
 | complete selected file | Evaluation candidate | 4 | 0 | Not measured / not reported | 0 | 0 | 0 |
 | complete selected file | Training | 2 | 0 | Not measured / not reported | 12.41 | 23.26 | 24.47 |
 
@@ -326,14 +326,14 @@ Counts below retain their original meanings. A parse finding is not a failed mod
 | Agent-Orchestration-Patterns — multi-agent design rules | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
 | AgentS4D | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | run_time_limit |
 | AgentS4D | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
+| AI crypto-trading terminal and autonomous trading agent | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| Metaverse city platform and AI persona agents | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| Outpatient diagnostics platform as an agentic environment | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
+| Cloud CI runners and an LLM build-fixing agent | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
 | APIGen-MT-5k | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
 | browser-agent-tasks | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | repository_tree_limit |
 | CAGE | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
 | code-agent | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
-| exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
-| exc-10-metaverse-city-platform-and-ai-persona-agents | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
-| rl-03-outpatient-diagnostics-platform-as-an-agentic-environment | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
-| tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Gated source; anonymous full scan unavailable. |
 | jev-boost-to-apigenmt-when2call-qwen3.6-35b-a3b-fp8-embeddings | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
 | jev-boost-to-hammer-bfcl-qwen3.6-35b-a3b-fp8-embeddings | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
 | jev-boost-to-hermes-bfcl-qwen3.6-35b-a3b-fp8-embeddings | Partial supported-file manifest | Profiling deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | No supported non-metadata data files in the complete pinned tree. |
@@ -411,6 +411,6 @@ Only pairs explicitly computed by the schema-specific bundle are included. Missi
 | profiles_completed_at | 2026-12-05T02:39:04.729597+00:00 |
 | profiles_run_id | 20261205T023837763483Z |
 
-Input SHA-256: `6115f55715c23b238b063b01b18f020810bfae1944077b570625eec298c04d7c`. Taxonomy: `agent-capability-groups-v1`. Artifact hashes are in `manifest.json`; `input.json.gz` supports offline regeneration. Full revisions and source/profile identities are retained in the sheets and machine-readable files.
+Input SHA-256: `eee06a0e7b1a753a159d9debb08085e32f13dbb4bd03077fba4d43fa55a62753`. Taxonomy: `agent-capability-groups-v1`. Artifact hashes are in `manifest.json`; `input.json.gz` supports offline regeneration. Full revisions and source/profile identities are retained in the sheets and machine-readable files.
 
 Regenerate from PostgreSQL with `python -m src.datasets.reporting --target hosted`, or replay the saved input with `python -m src.datasets.reporting --snapshot PATH/input.json.gz`. The weekly Prefect flow uses the same generator after profiling publication.
