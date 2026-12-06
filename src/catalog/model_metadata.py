@@ -48,9 +48,21 @@ class ModelMetadata:
                     "rationale",
                     "evidence",
                     "reviewed_on",
+                    "field_reviews",
+                    "parameter_count_source",
                 }
             ):
                 raise ValueError("Invalid model metadata review")
+            fields = row.get("field_reviews", {})
+            if (
+                not isinstance(fields, dict)
+                or set(fields) - {"family", "parameters", "license"}
+                or any(
+                    not isinstance(v, dict) or not v.get("status") or not v.get("reason")
+                    for v in fields.values()
+                )
+            ):
+                raise ValueError("Invalid model metadata field review")
             if any(
                 row.get(k) for k in ("family_group", "parameter_count_reported", "license_reported")
             ) and not row.get("evidence"):
@@ -69,6 +81,11 @@ class ModelMetadata:
                 "family_group"
             ):
                 result["family_group"] = review["family_group"]
+                result["family_mapping_status"] = review.get("family_mapping_status")
+            if not record.get("parameter_count_reported") and review.get(
+                "parameter_count_reported"
+            ):
+                result["parameter_count_source"] = review.get("parameter_count_source")
         return result
 
 
@@ -85,11 +102,21 @@ def model_metadata():
 def enrich_models(records):
     """Reuse publisher anchors and declared parent graphs on every weekly refresh."""
     enriched = [model_metadata().fill(r) if r["kind"] == "model" else deepcopy(r) for r in records]
-    nodes = {
-        r["repository"]: {"parents": r.get("declared_parents") or []}
-        for r in enriched
-        if r["kind"] == "model"
-    }
+    nodes = {}
+    # Reviewed ancestor pins establish broad families, never a historical parent
+    # revision, inherited parameter count or inherited license. Conflicting
+    # version declarations are unioned rather than resolved by iteration order.
+    for row in [
+        *[{"repository": r["model_id"], **r} for r in model_metadata().records.values()],
+        *[r for r in enriched if r["kind"] == "model"],
+    ]:
+        node = nodes.setdefault(row["repository"], {"parents": []})
+        node["parents"] = sorted(set(node["parents"]) | set(row.get("declared_parents") or []))
+        if row.get("family_group") not in {None, "", "Unreviewed"}:
+            node.setdefault("reviewed_families", set()).add(row["family_group"])
+    for node in nodes.values():
+        if len(node.get("reviewed_families", set())) == 1:
+            node["override"] = {"family_group": next(iter(node["reviewed_families"]))}
     for record in enriched:
         for parent in record.get("declared_parents") or []:
             nodes.setdefault(parent, {"parents": []})

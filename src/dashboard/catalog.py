@@ -33,6 +33,7 @@ def catalog_overview(snapshot, kind="model", status="all"):
     analysis = build_analysis(snapshot)
     scored = {r["identity"]: r for r in analysis["models"]}
     data = []
+    tooltips = []
     for row in selected:
         evidence = scored.get((row["repository"], row["revision"]), {})
         license_value = row.get("license_reported") or (row.get("license_evidence") or {}).get(
@@ -62,13 +63,34 @@ def catalog_overview(snapshot, kind="model", status="all"):
                         "partial_lineage": "Family partly resolved",
                         "unresolved": "Family unresolved",
                     }.get(
-                        row.get("metadata_review", {}).get("family_mapping_status")
-                        or row.get("family_mapping_status"),
+                        row.get("family_mapping_status")
+                        or row.get("metadata_review", {}).get("family_mapping_status"),
                         "Awaiting metadata review",
                     )
                     + (" · size unknown" if not row.get("parameter_count_reported") else "")
                     + (" · license unknown" if not license_value else "")
                 ),
+            }
+        )
+        review = row.get("metadata_review") or {}
+        fields = review.get("field_reviews") or {}
+        tooltips.append(
+            {
+                "review": {
+                    "value": "\n".join(
+                        ["Metadata reviewed: " + str(review.get("reviewed_on") or "Not recorded")]
+                        + [
+                            "Parameter declaration source: "
+                            + str(
+                                row.get("parameter_count_source")
+                                or review.get("parameter_count_source")
+                                or "Existing recorded declaration"
+                            )
+                        ]
+                        + [key.capitalize() + ": " + item["reason"] for key, item in fields.items()]
+                    ),
+                    "type": "text",
+                }
             }
         )
     columns = [
@@ -96,6 +118,9 @@ def catalog_overview(snapshot, kind="model", status="all"):
             for r in candidates
         ]
     )
+    profile_table = data_table("model-profile-table", columns, data)
+    profile_table.tooltip_data = tooltips
+    profile_table.tooltip_duration = None
     return html.Div(
         [
             stat_strip(
@@ -114,7 +139,7 @@ def catalog_overview(snapshot, kind="model", status="all"):
             html.P(
                 "Family groups use publisher anchors or declared lineage. Metadata review does not approve tool-use eligibility; unknown sizes and licensing remain pending."
             ),
-            data_table("model-profile-table", columns, data),
+            profile_table,
             html.Div(
                 [
                     dcc.Graph(

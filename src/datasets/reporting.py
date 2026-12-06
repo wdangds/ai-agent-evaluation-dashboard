@@ -210,6 +210,8 @@ class DatasetReport:
                     "limitations": review.get("limitations"),
                     "next_step": review.get("next_step"),
                     "review_evidence": review.get("evidence", []),
+                    "access_review": review.get("access_review"),
+                    "documentation_findings": review.get("documentation_findings"),
                     "profiles": [profiles[u["unit_key"]] for u in units],
                 }
             )

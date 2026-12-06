@@ -81,6 +81,44 @@ profiles reflect the publications available when generated.
 
 ## Interpretation
 
+### Metadata review follow-up
+
+The [metadata review report](METADATA_REVIEW_REPORT.md) inventories outstanding
+dataset documentation/access reviews and model family, size and licensing gaps.
+It describes a saved catalog cohort joined to current exact-version reviews;
+ancestor evidence records are not additional dashboard model versions.
+
+```bash
+# Resume bounded anonymous metadata/card collection for unresolved catalog versions:
+python -m src.catalog.metadata_evidence
+
+# Regenerate the review summary without network or database requests:
+python -m src.catalog.metadata_evidence --report-only --publish-report
+```
+
+Evidence stays in ignored operator storage under `data/processed/metadata_review/`.
+Only reviewed declarations, pinned source URLs/hashes and plain-language findings
+are published in the existing configuration files. Collection does not approve
+reviews automatically. Existing source configurations retain the reviewed
+ancestor graph; family lineage never transfers model sizes, licenses or scores.
+Conflicting parent-version declarations are not resolved by iteration order.
+
+Weekly model discovery now reads declared GGUF totals as well as Safetensors
+totals, with a distinct source label. Missing totals stay unknown; filenames,
+parent sizes and active-MoE sizes are not substitutes. Reviewed publisher-series
+rules apply to future metadata refreshes. Review prose and source-document lists
+are joined from configuration by the dashboard rather than duplicated in every
+new weekly database entry; catalog reports retain the review configuration hashes.
+
+Dataset access findings distinguish confirmed gates, unavailable anonymous
+requests and public metadata. Externally licensed listings identify when no data
+is hosted on the Hub. A training-reference disposition describes declared format
+and inspected content; the explicit documentation gaps still govern provenance,
+split, reference and terms follow-up. These reviews do not validate gold targets
+or change UVA job bundles, imported scores or the website's download restrictions.
+
+### Measurement interpretation
+
 Repository, immutable-version and file-profile counts are distinct. One preferred
 version per repository contributes to the overview; all retained versions remain
 inventoried in JSON. Scope and purpose remain separate when summarizing profile

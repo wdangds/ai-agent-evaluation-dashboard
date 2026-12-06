@@ -69,6 +69,7 @@ def model_record(row, origin, config):
         origin=origin,
         source_url=f"https://huggingface.co/{row['model_id']}/tree/{row['sha']}",
         parameter_count_reported=row.get("parameter_count_reported"),
+        parameter_count_source=row.get("parameter_count_source"),
         downloads=row.get("downloads"),
         likes=row.get("likes"),
         license_reported=row.get("license_reported"),
@@ -271,13 +272,25 @@ def collect(config_path=CONFIG, *, api=None, get=None):
         add(row)
     from src.catalog.model_metadata import enrich_models
 
-    rows = {r["entry_id"]: r for r in enrich_models(list(rows.values()))}
+    # Reviews live in revision-bound source configurations and are joined by the
+    # dashboard. Persist their values and config identities, not duplicate full
+    # source-document lists and review prose in every weekly database entry.
+    rows = {
+        r["entry_id"]: {key: value for key, value in r.items() if key != "metadata_review"}
+        for r in enrich_models(list(rows.values()))
+    }
     payload = {
         "schema": "agent-discovery-catalog-v1",
         "run_id": observed.strftime("%Y%m%dT%H%M%S%fZ"),
         "observed_at": observed.isoformat(),
         "status": "partial" if failures else "complete",
         "configuration_sha256": digest(config),
+        "model_reviews_sha256": digest(
+            json.loads((PROJECT_ROOT / "config/model_metadata_reviews.json").read_text())
+        ),
+        "family_rules_sha256": digest(
+            json.loads((PROJECT_ROOT / "config/model_family_rules.json").read_text())
+        ),
         "queries": queries,
         "failures": failures,
         "records": sorted(rows.values(), key=lambda r: (r["kind"], r["repository"], r["revision"])),

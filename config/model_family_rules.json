@@ -1,5 +1,5 @@
 {
-  "version": "family-rules-v1",
+  "version": "family-rules-v2",
   "method": "Publisher checkpoint anchors plus declared parent graph; architecture alone never assigns a family.",
   "caveat": "Broad family groups are conservative sampling groups, not a claim of independent training or a verified historical parent revision.",
   "anchors": [
@@ -130,6 +130,270 @@
     {
       "family_group": "GPT-2",
       "publisher_id_pattern": "^(?:openai-community/|openai/)?gpt2"
+    },
+    {
+      "family_group": "Gemma",
+      "publisher_id_pattern": "^google/functiongemma",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/google/functiongemma-270m-it/resolve/39eccb091651513a5dfb56892d3714c1b5b8276c/README.md",
+      "sha256": "83d5bc5eab2536cd4064fc502cc40e987388cc0ed7136067a423bafab1ece81d",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Mistral",
+      "publisher_id_pattern": "^mistralai/Ministral",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/mistralai/Ministral-3-3B-Base-2512/resolve/6f9c4b12a95b139af68670a6713616b757923735/README.md",
+      "sha256": "0729eb8f38fca5aa4885684550d7f6e8f1338970a6c7b9834acec9e417c91233",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "GPT-OSS",
+      "publisher_id_pattern": "^openai/gpt-oss",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/openai/gpt-oss-20b/resolve/6cee5e81ee83917806bbde320786a8fb61efebee/README.md",
+      "sha256": "03c2fcf292549176757b85c911e7dcf527aef3e4241d64b6caec94af3ecf3ac2",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Nemotron",
+      "publisher_id_pattern": "^nvidia/(?:NVIDIA-)?Nemotron-(?!Labs-Dory|Labs-Diffusion)",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-Base/resolve/78dc93a79e2533922ac8ad2c16f79b7fb747970d/README.md",
+      "sha256": "cbc7057b640bec02997edfb4728eb1341c818470b21960dfdebd45c9865dcc03",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Dory",
+      "publisher_id_pattern": "^nvidia/NVIDIA-Nemotron-Labs-Dory",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/resolve/ee517dd388a9b348890ae1e00dacc5eb4d0c750d/README.md",
+      "sha256": "3db3d81d4b89a9616f6a775181679497c1363a3b62b97c3cfdc73178378a3ce4",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Nemotron-Diffusion",
+      "publisher_id_pattern": "^nvidia/Nemotron-Labs-Diffusion",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-3B/resolve/0d51902da1f8869f83413ce642fab402fa5641e0/README.md",
+      "sha256": "ac96f71d75eae0bf983c9e5b8f7fea942bdd7e3c24d600f9fef3bfba2036adfc",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Hymba",
+      "publisher_id_pattern": "^nvidia/Hymba",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/nvidia/Hymba-1.5B-Base/resolve/c085c63815412892a7af9d0b53fad3421b2abdf8/README.md",
+      "sha256": "5cf38ff2fdec59fddff330e252230e58224c7784422608065cb2b73a65babef7",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Ling",
+      "publisher_id_pattern": "^inclusionAI/Ling",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/inclusionAI/Ling-3.0-tiny/resolve/9a98e35fe1c9ee255f78dd64771c7ae15a799481/README.md",
+      "sha256": "f86dd6517632df8cc98eaf3599d8524ccf63ba345413251a826d8ef450c0ffb5",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Realtime-Venus",
+      "publisher_id_pattern": "^inclusionAI/Realtime-Venus",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/inclusionAI/Realtime-Venus/resolve/a1d95d3ac61416c8db34736b152241396850a6ed/README.md",
+      "sha256": "639ea854f8fdf0a769d9731f0c04ecf670f3e7154922d24e543ad774cd1c0e78",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "GLM",
+      "publisher_id_pattern": "^zai-org/GLM",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/zai-org/GLM-4.7-Flash/resolve/7dd20894a642a0aa287e9827cb1a1f7f91386b67/README.md",
+      "sha256": "7bfcbced42741ceb3fff8809f8d6c84ada9696850e257c4e53e6c2fe9ef4f9bf",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "BitNet",
+      "publisher_id_pattern": "^microsoft/bitnet",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/microsoft/bitnet-b1.58-2B-4T/resolve/04c3b9ad9361b824064a1f25ea60a8be9599b127/README.md",
+      "sha256": "d945337057d24807958449cadead36fb57bf38ab259f3dc8d75c07e2fe7188c2",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Mellum",
+      "publisher_id_pattern": "^JetBrains/Mellum",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/JetBrains/Mellum-4b-base/resolve/83cce2605fbdf6a3868627e9b0a5924e0072b94d/README.md",
+      "sha256": "915403e62b8fb989f6160eaf542327239f6dfe88a51c92a0e93034f1c0b57713",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "StarCoder2",
+      "publisher_id_pattern": "^bigcode/starcoder2",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/bigcode/starcoder2-3b/resolve/733247c55e3f73af49ce8e9c7949bf14af205928/README.md",
+      "sha256": "935c418b71ef9007801532d2680f4b6239b8e57841e103ac521747e7ac6eca4b",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "KAZAMI",
+      "publisher_id_pattern": "^PROJECT-KAZAMI/KAZAMI",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/PROJECT-KAZAMI/KAZAMI-1B-v0.1-base/resolve/5f9eae6b949f9c34b05c9aabe2b70d4943f155cf/README.md",
+      "sha256": "a3efbd21a4679d12a516ecd557937c5ebe67077f6f927101612673692b814a76",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Raon",
+      "publisher_id_pattern": "^KRAFTON/Raon",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/KRAFTON/Raon-1-mini/resolve/0e4f53b9a81dd0fac2da1cf0967a8a960b9f7e25/README.md",
+      "sha256": "707a61ee0993632f0453c3c94ea34eb64a68b6ba6c086119cf96315348b7b533",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Inkling",
+      "publisher_id_pattern": "^thinkingmachines/Inkling",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/README.md",
+      "sha256": "275cf5967a1633d7dfd1d0891fb117999870ec6e7ac4e08cafbd65f022d7c610",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Spark",
+      "publisher_id_pattern": "^XHToken/Spark",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/XHToken/Spark-X2.5-4B-Base/resolve/df0e5accafb1eb049430476439b61f4793a7d2f7/README.md",
+      "sha256": "e81cd24c95c30774cc6ecb43d36de3a0bcce712802b8443e367216e490226e81",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Bonsai",
+      "publisher_id_pattern": "^prism-ml/(?:Ternary-)?Bonsai",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/prism-ml/Bonsai-1.7B-unpacked/resolve/a7f720bd688d7563714f3118edd97b83d06f0615/README.md",
+      "sha256": "1415f9f1fcfc442235abe010ded0e07c59b56e8b8b11baf705fbd58a13bebb4f",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Hunyuan",
+      "publisher_id_pattern": "^tencent/Hunyuan",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/tencent/Hunyuan-1.8B-Instruct/resolve/de940610ab5d45b4fedbd37e08444d0dc502837c/README.md",
+      "sha256": "d07e13f4cdc45f5ac5ae0f1211443b5b34e4ad25bd2fa6d034705f4aa25ac89e",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Youtu",
+      "publisher_id_pattern": "^tencent/Youtu",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/tencent/Youtu-LLM-2B-Base/resolve/7b32c99715f9459c8b9ed2ba44dea5af507ae264/README.md",
+      "sha256": "84c2ee6b96c96512b8282da20d0062e7b8b9c9b0d290155a197f2b541093c07d",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "HyperCLOVA",
+      "publisher_id_pattern": "^naver-hyperclovax/HyperCLOVAX",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B/resolve/a78900bdac94cabc4648fe42c9ed31c3f4d522bd/README.md",
+      "sha256": "efc51f43de9d02add1304ff27887fb17ee183ce9f6455ac37c75b4286a40dfe1",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "HRM",
+      "publisher_id_pattern": "^sapientinc/HRM",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/sapientinc/HRM-Text-1B/resolve/22097cbcecdd1301afe30a19a3ee61b96a9863e5/README.md",
+      "sha256": "db60e48d1f33e3b09d162463ef7e8732a24b82ccf92ec2e7c1b8b54f09a422da",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Huginn",
+      "publisher_id_pattern": "^tomg-group-umd/huginn",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/tomg-group-umd/huginn-0125/resolve/bb6621b65e90b6a4b9b29ef88dc83866d450470c/README.md",
+      "sha256": "66a7c428fc8aa7dd63ec0682009c1eee099fe86d251e704918bef642f4e755fa",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "DeciCoder",
+      "publisher_id_pattern": "^Deci/DeciCoder",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/Deci/DeciCoder-1b/resolve/d045c14763eab7225fe79a6bc309890fda7b1483/README.md",
+      "sha256": "46f82541b5ddcaa2042c3cca42575ad49a66fc06ad9563866804947145446402",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "DeepSeek-Math",
+      "publisher_id_pattern": "^deepseek-ai/deepseek-math",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-base/resolve/036a8c6189aac6e2fc4e07b46e1e57c6b647bca5/README.md",
+      "sha256": "218882f5e6ceb51c580f9e286edac9a09d4775b2328ddaf23d47777f2b1a18b0",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "DeepSeek-V4",
+      "publisher_id_pattern": "^deepseek-ai/DeepSeek-V4",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md",
+      "sha256": "b72b796e4f4c739eca5d0ad360a7679b39118ca7eb64891f7151a527b292c42a",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "MNN-Pocket",
+      "publisher_id_pattern": "^taobao-mnn/MNN-Pocket",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/taobao-mnn/MNN-Pocket-0.3B-Base/resolve/95184b69adca5614db311c47b15fb4c447f92f84/README.md",
+      "sha256": "1a0ce5f2653d979ee9e15314e005482c2f4580d094c296506076eb4e8076fe2b",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Sarashina",
+      "publisher_id_pattern": "^sbintuitions/sarashina",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/sbintuitions/sarashina2.2-0.5b/resolve/5fb086c49f49824cfc93f09cc4ed5cd5917bef3d/README.md",
+      "sha256": "2a521ede519e33613070149e7e67b5ed3576e5471441657d29bed8240e00da8a",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Agents-A1",
+      "publisher_id_pattern": "^InternScience/Agents-A1",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/InternScience/Agents-A1/resolve/e4a30b76e439b5093ac4c14efa6017718781d48f/README.md",
+      "sha256": "e3252696bd8c38283a24ad7d8bf7c53bc804e5099ccc2adc8ebcc06fc066f4db",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "Flint",
+      "publisher_id_pattern": "^RecursiveSI/[Ff]lint",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/RecursiveSI/flint-v1.1/resolve/db1fdc0fbffecf3b1df4fa2b0d44b75e5237e469/README.md",
+      "sha256": "b7d57986a3a166296931dfe2951fb3ba39d2712bbab3ace0840ecc94baea680e",
+      "scope": "Publisher model series; does not infer training-parent commits or tool-use eligibility."
+    },
+    {
+      "family_group": "CodeLlama",
+      "publisher_id_pattern": "^codellama/CodeLlama",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/codellama/CodeLlama-7b-hf/resolve/6c284d1468fe6c413cf56183e69b194dcfa27fe6/README.md",
+      "sha256": "9cafb4e6d8a41f0655f4edde465f8f4eae47ceb8db2e4dce36bcdd16abab59f2",
+      "scope": "Publisher checkpoint series; architecture does not imply a historical Llama training parent."
+    },
+    {
+      "family_group": "Zenyx",
+      "publisher_id_pattern": "^Arko007/Zenyx",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/Arko007/Zenyx-V3-Base/resolve/4ce72c9ca9d6aef9cf7014168a04fe311af04932/README.md",
+      "sha256": "1504c5e6dfbfb75489a48d8b8f03e1b216b2ceced8a7ebab60d6a2eed6da4928",
+      "scope": "Publisher-declared from-scratch model series, not inherited architecture lineage or evaluation approval."
+    },
+    {
+      "family_group": "Zagreus",
+      "publisher_id_pattern": "^giux78/zagreus",
+      "reviewed_on": "2026-12-06",
+      "evidence_url": "https://huggingface.co/giux78/zagreus-3B-sft-v4-rl-tooluse/resolve/7076a36dbe893dea75f83152f9a0163a1bc9d290/README.md",
+      "sha256": "1ce5bf0e15cde7ff1454d2fe648e934d03abc5712c13e108159dba16ff026d1a",
+      "scope": "Publisher-declared from-scratch model series, not inherited architecture lineage or evaluation approval."
     }
   ]
 }

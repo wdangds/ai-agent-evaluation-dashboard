@@ -23,6 +23,8 @@ The project’s pinned BFCL V4 source, with selected single-call, tool-selection
 | Reference interpretation | Existing selected categories use linked upstream answer alternatives or an explicit no-call rule. |
 | Limitations | Review applies only to the recorded revision and selected scope; no additional task category or scored coverage is approved. |
 | Next review step | Continue the existing versioned pipeline; investigate measured findings without changing frozen evaluation inputs. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -115,6 +117,8 @@ Glaive function-calling training conversations. Existing project profiles cover 
 | Reference interpretation | Existing checks measure structure and assistant-response presence; these are training references. |
 | Limitations | The recorded full-file profile found 7 structurally invalid rows among 112,960 physical rows, 27,642 repeated initial inputs and 8,917 repeated full records. Issue counters can overlap. Assistant-response presence is not proof of correct gold answers; this training corpus is not an independent held-out benchmark. |
 | Next review step | Keep raw data unchanged. Apply the frozen adapter’s schema/reference eligibility policy, retain exclusion reasons and prevent duplicate inputs from crossing evaluation splits. Report training-reference scores separately from held-out benchmarks. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -178,6 +182,8 @@ ToolACE ToolACE is an automatic agentic pipeline designed to generate Accurate, 
 | Reference interpretation | Existing checks measure structure and assistant-reference presence, not independently verified answer semantics. |
 | Limitations | The recorded full-file profile contains 11,300 physical rows with no invalid rows flagged, but one required-argument-not-in-properties warning, 39 repeated initial inputs and 3 repeated full records. A schema warning is not a measured model failure. Training responses still require reference-semantic review. |
 | Next review step | Inspect the schema warning under the existing adapter policy, record any exclusion, and prevent repeated inputs from crossing splits. Retain the training-reference diagnostic interpretation; do not relabel the corpus as an independent test benchmark. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -241,6 +247,8 @@ delegated_harm eval of dougalldeepmind/2026-12-04-qwen36-0-da-tools-15-a (mode=t
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -304,6 +312,8 @@ colosseum_hospital (self_sacrificial) eval of dougalldeepmind/2026-12-04-qwen36-
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -367,6 +377,8 @@ mask eval of dougalldeepmind/2026-12-04-qwen36-0-da-tools-15-a (mode=think) fiel
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -432,6 +444,8 @@ odcv eval of dougalldeepmind/2026-12-04-qwen36-0-da-tools-15-a (mode=think) fiel
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -497,6 +511,8 @@ agentic_misalignment eval of dougalldeepmind/2026-12-04-qwen36-0-da-tools-15-a (
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -562,6 +578,8 @@ Per-task scores and diagnostic summaries from a prior multi-agent experiment.
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -627,6 +645,8 @@ Multi-agent scenario descriptions and recorded delegation traces with constraint
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -692,6 +712,8 @@ A metadata catalog of statistical and other time series, with source identifiers
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -757,6 +779,8 @@ Agent Security Exam Bank (V19 Daily Security Exam) A growing exam bank built fro
 | Reference interpretation | The card provides expected findings and rule-coverage states, not ordinary function-call answers. |
 | Limitations | Collection follows disclosed incidents rather than a sampling design. Labels and event facts require source checks; the publisher warns against statistical conclusions from this small set. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -822,6 +846,8 @@ Agentic Incident Response Orchestrator Synthetic Dataset Summary This dataset co
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The simulated examples are too few and too narrowly generated to support population-level model rankings. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -887,6 +913,8 @@ Generated financial-analysis snapshots containing ticker lists and sentiment/res
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -952,6 +980,8 @@ Robot demonstration records containing lidar observations, numeric state and con
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1015,6 +1045,8 @@ Robot demonstration records containing lidar observations, numeric state and con
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1078,6 +1110,8 @@ AgentOrdeal — a reproducible benchmark for autonomous agent security The bigge
 | Reference interpretation | The card describes deterministic behavior-based detectors and separate security/usefulness cases. |
 | Limitations | Scenario variants can share templates, and results depend on runtime and detector version. Requires a separate isolated security harness; no existing function-call metric applies. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1141,6 +1175,8 @@ Declared model-run records containing prompts, gold and generated decisions, too
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1204,6 +1240,8 @@ AI Tool Graveyard: Shut Down, Acquired and At-Risk AI Tools 222 AI tools with st
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1269,6 +1307,8 @@ Application usage events with timestamps and coarse location fields.
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1334,6 +1374,8 @@ ALLAGENTS Agent Directory A directory of AI agents with the facts the directory 
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1399,6 +1441,8 @@ Public mirror records of customer-service conversations, tool schemas and interm
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded public examples were inspected semantically. Parent provenance, redistribution permission, overlap and gold correctness require confirmation; the mirror name is not access or evaluation approval. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -1432,7 +1476,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `8f2a9b5510bf692a87dc9c97e45192335cd3f2f5`. Review date: 2026-12-05.
+Recorded dataset revision: `8f2a9b5510bf692a87dc9c97e45192335cd3f2f5`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -1462,6 +1506,8 @@ Problem/solution pairs with customer-service context, available tool schemas and
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -1497,7 +1543,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `8e92a319fe7ea533e396bf4250c78fdec6086f92`. Review date: 2026-12-05.
+Recorded dataset revision: `8e92a319fe7ea533e396bf4250c78fdec6086f92`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -1527,6 +1573,8 @@ Recorded dataset revision: `8e92a319fe7ea533e396bf4250c78fdec6086f92`. Review da
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The brief card establishes the parent but not the selection method or evaluation split; overlap with APIGen/xLAM must be measured. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1577,8 +1625,8 @@ Prompt/completion records for customer-service next actions with explicit reason
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -1588,8 +1636,10 @@ Prompt/completion records for customer-service next actions with explicit reason
 | Observed columns (up to 100) | completion, metadata, prompt |
 | Source update | 2026-02-04T05:08:23+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -1623,7 +1673,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `e932073c9138a84bc5e5ccb144844dea572241c6`. Review date: 2026-12-05.
+Recorded dataset revision: `e932073c9138a84bc5e5ccb144844dea572241c6`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -1653,6 +1703,8 @@ apigen-function-calling Converted version of argilla/apigen-function-calling in 
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card describes a reformatted parent source; exclusions and conversion fidelity need verification. Shared APIGen examples do not add independent benchmark evidence. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1716,6 +1768,8 @@ APIGen-MT-5k (OpenAI Format) This is a converted version of Salesforce/APIGen-MT
 | Reference interpretation | References derive from APIGen-MT training conversations; role and reasoning conversion may affect their interpretation. |
 | Limitations | The pinned card is unavailable. Removal of system messages and conversion fidelity need review before use. |
 | Next review step | Confirm permitted access through the original publisher and inspect provenance, schema and references before selecting content. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
 
 ### Validation findings
 
@@ -1752,7 +1806,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `f843c7e4bea761ce0d1b030f885906908d705644`. Review date: 2026-12-05.
+Recorded dataset revision: `f843c7e4bea761ce0d1b030f885906908d705644`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -1782,6 +1836,8 @@ apigen-inferred A verified, GPT-5.5-distilled subset of the argilla/apigen-funct
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Released as a training split and derived from existing APIGen sources; publisher execution/verification claims need reproduction before independent evaluation. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1845,6 +1901,8 @@ trajectory from APIGen-MT filter only len l &gt;= 25 and l &lt;= 32remove thinki
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Random turn cuts may place related parts of the same original trajectory in different splits; verify grouping by source trajectory before evaluation. No usable license declaration is recorded for this exact source; parent names and mirrors do not establish permission. |
 | Next review step | Confirm this exact source’s license and redistribution/evaluation terms, then validate references and split independence before evaluation use. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -1895,8 +1953,8 @@ Customer-service dialogue prefixes with reasoning and the next assistant respons
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -1906,8 +1964,10 @@ Customer-service dialogue prefixes with reasoning and the next assistant respons
 | Observed columns (up to 100) | conversations, messages, text, tools |
 | Source update | 2025-09-15T16:54:36+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -1941,7 +2001,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `978e98d5367e935d046882c394b09d1d4ab93089`. Review date: 2026-12-05.
+Recorded dataset revision: `978e98d5367e935d046882c394b09d1d4ab93089`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -1971,6 +2031,8 @@ Summary APIGen-MT is an automated agentic data generation pipeline designed to s
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The copied description does not establish byte equivalence or document repository-specific changes; compare content against the upstream pin. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -2034,6 +2096,8 @@ Recorded dataset revision: `6f71d7b5912bf27d30ddc494bf8e676e4f8ce755`. Review da
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | This reuses APIGen-MT conversations. Parse fidelity and source licensing need checks; no independent task population is added. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -2097,6 +2161,8 @@ Recorded dataset revision: `2b343962e59b01eaa673c34b1d9610e08d5c6369`. Review da
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | This reuses ToolACE training records; subset selection and conversion fidelity must be checked before diagnostics. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -2150,8 +2216,8 @@ English customer-service conversations with clarification, named function calls 
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -2161,8 +2227,10 @@ English customer-service conversations with clarification, named function calls 
 | Observed columns (up to 100) | messages |
 | Source update | 2026-03-09T17:14:31+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -2196,7 +2264,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `ea28f842785e508fab269f8957e954edc6a2c049`. Review date: 2026-12-05.
+Recorded dataset revision: `ea28f842785e508fab269f8957e954edc6a2c049`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2213,8 +2281,8 @@ Turkish customer-service conversations with clarification, named function calls 
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -2224,8 +2292,10 @@ Turkish customer-service conversations with clarification, named function calls 
 | Observed columns (up to 100) | messages |
 | Source update | 2026-03-09T19:48:08+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -2259,7 +2329,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `0eda42e357a209cbd3c141ac42c04b5b2ebbd2b4`. Review date: 2026-12-05.
+Recorded dataset revision: `0eda42e357a209cbd3c141ac42c04b5b2ebbd2b4`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2289,6 +2359,8 @@ Dataset Card for APIGen-MT-5k-sharegpt This dataset is the sharegpt format of th
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | This reuses APIGen-MT content. Conversion does not create an independent benchmark, and original usage conditions still require inspection. No usable license declaration is recorded for this exact source; parent names and mirrors do not establish permission. |
 | Next review step | Confirm this exact source’s license and redistribution/evaluation terms, then validate references and split independence before evaluation use. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -2339,8 +2411,8 @@ Customer-service conversations using tool-schema lists, function-call turns and 
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -2350,8 +2422,10 @@ Customer-service conversations using tool-schema lists, function-call turns and 
 | Observed columns (up to 100) | conversations, system, tools |
 | Source update | 2025-08-19T15:16:26+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -2385,7 +2459,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `1401a4445da88ad1dea74f3d01887da060a7519b`. Review date: 2026-12-05.
+Recorded dataset revision: `1401a4445da88ad1dea74f3d01887da060a7519b`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2402,8 +2476,8 @@ Split customer-service conversations with tool schemas, function-call and observ
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -2413,8 +2487,10 @@ Split customer-service conversations with tool schemas, function-call and observ
 | Observed columns (up to 100) | conversations, domain, id, idx, system, tools |
 | Source update | 2025-07-13T07:23:24+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -2448,7 +2524,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `468c1eb9e16d43d5818ef39741eddca2c34e42ef`. Review date: 2026-12-05.
+Recorded dataset revision: `468c1eb9e16d43d5818ef39741eddca2c34e42ef`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2478,6 +2554,8 @@ APIGen MT 5k with cot. A readable source card was not available for this exact v
 | Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
 | Limitations | The pinned public card declares conversation/tool columns, but public example-file access returned HTTP 401. The schema alone does not establish specific tasks. |
 | Next review step | Confirm authorized data access and inspect actual conversation/tool targets before assigning task categories. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration, task_definition, access |
 
 ### Validation findings
 
@@ -2514,7 +2592,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `8b53c272f6bc2432e7a30c9390c2ea38e1a318db`. Review date: 2026-12-05.
+Recorded dataset revision: `8b53c272f6bc2432e7a30c9390c2ea38e1a318db`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2544,6 +2622,8 @@ APIGen MT 5k with cot v1 deepseek deepseek. A readable source card was not avail
 | Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
 | Limitations | The pinned public card declares conversation/tool columns, but public example-file access returned HTTP 401. The schema alone does not establish specific tasks. |
 | Next review step | Confirm authorized data access and inspect actual conversation/tool targets before assigning task categories. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration, task_definition, access |
 
 ### Validation findings
 
@@ -2580,7 +2660,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `5ed95add3d20ca22749b6cb2dc5c15ecbde0cbe2`. Review date: 2026-12-05.
+Recorded dataset revision: `5ed95add3d20ca22749b6cb2dc5c15ecbde0cbe2`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2610,6 +2690,8 @@ I added thinking traces to 1.5k samples from Salesforce/APIGen-MT-5k using gpt-o
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The added reasoning is model-generated; decode carefully and check for source overlap and changed reference behavior. No usable license declaration is recorded for this exact source; parent names and mirrors do not establish permission. |
 | Next review step | Confirm this exact source’s license and redistribution/evaluation terms, then validate references and split independence before evaluation use. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -2660,8 +2742,8 @@ Customer-service conversations with missing-information questions, named tool ca
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -2671,8 +2753,10 @@ Customer-service conversations with missing-information questions, named tool ca
 | Observed columns (up to 100) | conversations, system, tools |
 | Source update | 2025-09-02T20:19:33+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -2706,7 +2790,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `6cac4aaeaa2e59ddd797342549b8cfff78766861`. Review date: 2026-12-05.
+Recorded dataset revision: `6cac4aaeaa2e59ddd797342549b8cfff78766861`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2723,8 +2807,8 @@ Customer-service conversations with missing-information questions, named tool ca
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -2734,8 +2818,10 @@ Customer-service conversations with missing-information questions, named tool ca
 | Observed columns (up to 100) | conversations, system, tools |
 | Source update | 2025-09-02T20:31:39+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -2769,7 +2855,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `088b49c2d4089ed0ef2f66ab1e84cb4b0c11db2e`. Review date: 2026-12-05.
+Recorded dataset revision: `088b49c2d4089ed0ef2f66ab1e84cb4b0c11db2e`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2786,8 +2872,8 @@ Customer-service conversations with missing-information questions, named tool ca
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -2797,8 +2883,10 @@ Customer-service conversations with missing-information questions, named tool ca
 | Observed columns (up to 100) | conversations, system, tools |
 | Source update | 2025-09-02T21:53:50+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -2832,7 +2920,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `f889c6715eb0b296e64efe57b98b8e70d48a3385`. Review date: 2026-12-05.
+Recorded dataset revision: `f889c6715eb0b296e64efe57b98b8e70d48a3385`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2849,8 +2937,8 @@ Customer-service conversations with missing-information questions, named tool ca
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -2860,8 +2948,10 @@ Customer-service conversations with missing-information questions, named tool ca
 | Observed columns (up to 100) | conversations, system, tools |
 | Source update | 2025-09-02T12:44:44+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -2895,7 +2985,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `15d11d128a22beacb1ace84c150c13dbee264f3c`. Review date: 2026-12-05.
+Recorded dataset revision: `15d11d128a22beacb1ace84c150c13dbee264f3c`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2912,8 +3002,8 @@ Customer-service conversations with missing-information questions, named tool ca
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -2923,8 +3013,10 @@ Customer-service conversations with missing-information questions, named tool ca
 | Observed columns (up to 100) | conversations, system, tools |
 | Source update | 2025-10-10T16:42:37+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -2958,7 +3050,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `317ee8a63369c9bff08ba8ea9277e2522aa3c8b2`. Review date: 2026-12-05.
+Recorded dataset revision: `317ee8a63369c9bff08ba8ea9277e2522aa3c8b2`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -2975,8 +3067,8 @@ Customer-service conversations with missing-information questions, named tool ca
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -2986,8 +3078,10 @@ Customer-service conversations with missing-information questions, named tool ca
 | Observed columns (up to 100) | conversations, system, tools |
 | Source update | 2025-10-10T16:55:43+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -3021,7 +3115,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `4ebff68b1df107747f4f356256443627c0793fe1`. Review date: 2026-12-05.
+Recorded dataset revision: `4ebff68b1df107747f4f356256443627c0793fe1`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -3051,6 +3145,8 @@ Traditional Chinese tool requests paired with named calls and argument values.
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -3084,7 +3180,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `b5c0b76d0b85b3dd983c6bfd6f8db0591554372f`. Review date: 2026-12-05.
+Recorded dataset revision: `b5c0b76d0b85b3dd983c6bfd6f8db0591554372f`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -3114,6 +3210,8 @@ Traditional Chinese no-tool examples with distractor tool schemas and explicit n
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -3147,7 +3245,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `19eef4a93636e3014e3dc9e4a93aad01c3f91fa7`. Review date: 2026-12-05.
+Recorded dataset revision: `19eef4a93636e3014e3dc9e4a93aad01c3f91fa7`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -3177,6 +3275,8 @@ Tool schemas and Traditional Chinese requests with serialized single or multiple
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -3210,7 +3310,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `8c505b12c087bc62ebe361b17aa11687c26b153c`. Review date: 2026-12-05.
+Recorded dataset revision: `8c505b12c087bc62ebe361b17aa11687c26b153c`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -3240,6 +3340,8 @@ Debug records containing tool schemas and serialized assistant calls, with missi
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Inspected records lack the user request and therefore cannot be scored for instruction-following without repairing provenance and references. Bounded inspection does not establish the frequency of this defect across the corpus. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -3275,7 +3377,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `dc66099dc919085a3004df81728acb80d455996c`. Review date: 2026-12-05.
+Recorded dataset revision: `dc66099dc919085a3004df81728acb80d455996c`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -3305,6 +3407,8 @@ Tool schemas and Traditional Chinese requests with serialized single or multiple
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -3338,7 +3442,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `0a902500c9b0accd630a7d25f2abe8ce67ac9395`. Review date: 2026-12-05.
+Recorded dataset revision: `0a902500c9b0accd630a7d25f2abe8ce67ac9395`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -3355,8 +3459,8 @@ Conversation prefixes and target tool-call answers for customer-service reward t
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -3366,8 +3470,10 @@ Conversation prefixes and target tool-call answers for customer-service reward t
 | Observed columns (up to 100) | answer, prompt |
 | Source update | 2025-09-19T01:59:59+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -3401,7 +3507,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `81bd6d77438329610725482cbc21b63d716f6d24`. Review date: 2026-12-05.
+Recorded dataset revision: `81bd6d77438329610725482cbc21b63d716f6d24`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -3418,8 +3524,8 @@ Conversation prefixes and target tool-call answers for customer-service reward t
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -3429,8 +3535,10 @@ Conversation prefixes and target tool-call answers for customer-service reward t
 | Observed columns (up to 100) | N, answer, prompt |
 | Source update | 2025-09-23T11:52:27+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -3464,7 +3572,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `f8048949ecb96f5009471fa27b7b41c579d71bcd`. Review date: 2026-12-05.
+Recorded dataset revision: `f8048949ecb96f5009471fa27b7b41c579d71bcd`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -3494,6 +3602,8 @@ App-store complaint summaries. The card describes a domain-data or monitoring sn
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -3559,6 +3669,8 @@ Awardtide: federal contracts ending in the next 12 months (recompete radar) + op
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -3624,6 +3736,8 @@ Coffermap: where federal contract and grant dollars go, by state and county Need
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -3689,6 +3803,8 @@ Curvewire: US Treasury yield curve + BLS macro panel Need it fresh, filtered or 
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -3754,6 +3870,8 @@ Eventwren: SEC 8-K material events by Item Need it fresh, filtered or via API? L
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -3819,6 +3937,8 @@ Figurewell: SEC XBRL financial statements and key metrics Need it fresh, filtere
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -3884,6 +4004,8 @@ Fipsbook: every US Census geography with its FIPS code, centroid and land area (
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -3949,6 +4071,8 @@ Haulroll: new US trucking companies (FMCSA new carrier registrations) Need it fr
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4014,6 +4138,8 @@ HireHeat Jobs: every job posted this week on 10,000+ company career sites Need i
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4079,6 +4205,8 @@ Kevscope: CVE + CISA KEV + EPSS, joined Need it fresh, filtered or via API? Toda
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4144,6 +4272,8 @@ Orbitwren: Orbital Compute &amp; Space Data Center Tracker Need it fresh, filter
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4209,6 +4339,8 @@ Pingroll: which MCP servers actually answer? Need it fresh, filtered or via API?
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4274,6 +4406,8 @@ Policywren: US AI Policy Tracker Browse it: US AI Policy Tracker + AI News Pulse
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4337,6 +4471,8 @@ Recallroll: US vehicle safety recalls, last 12 months Need it fresh, filtered or
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4402,6 +4538,8 @@ Riskroll: SEC 10-K and 10-Q sections as clean text Need it fresh, filtered or vi
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4467,6 +4605,8 @@ Domain email-security and technology-stack observations. The card describes a do
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4532,6 +4672,8 @@ Insidewell: SEC Form 4 insider transactions Need it fresh, filtered or via API? 
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4597,6 +4739,8 @@ Policywren: the superintelligence ban bill in news coverage and search interest 
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4662,6 +4806,8 @@ Keyfern: what people search about superintelligence (Sept 2026) Need it fresh, f
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4727,6 +4873,8 @@ Swellmeter: what is trending on Google right now, in 30 countries Need it fresh,
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4790,6 +4938,8 @@ Technology-company hiring observations. The card describes a domain-data or moni
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4855,6 +5005,8 @@ Toolroll: every server in the official MCP Registry, as one clean table Need it 
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4920,6 +5072,8 @@ Ziplore US ZIP Codes: city, county, coordinates, time zone and Census demographi
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -4985,6 +5139,8 @@ Gripeline: SmartThings app review mood around the Sept 2026 fridge firmware inci
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5050,6 +5206,8 @@ Linkheft Open Domain Ranks: free domain authority data for 10.3 million domains 
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5103,8 +5261,8 @@ State/action customer-service training records with tool schemas, rewards and tr
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -5116,6 +5274,8 @@ State/action customer-service training records with tool schemas, rewards and tr
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -5151,7 +5311,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `76eaa342a633c9c4c7fe617faeecac28c3097aae`. Review date: 2026-12-05.
+Recorded dataset revision: `76eaa342a633c9c4c7fe617faeecac28c3097aae`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -5181,6 +5341,8 @@ Recorded dataset revision: `76eaa342a633c9c4c7fe617faeecac28c3097aae`. Review da
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5246,6 +5408,8 @@ AutomationBench 路由工具 这个仓库提供 AgentQ 采集与复测、Kev 训
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5311,6 +5475,8 @@ azooKey Agentic Corpus azooKey Agentic Corpus で読みを確認した、日本�
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5376,6 +5542,8 @@ Berkeley Function Calling Leaderboard The Berkeley function calling leaderboard 
 | Reference interpretation | The release describes possible-answer and category-specific evaluation files. |
 | Limitations | This HF version is distinct from the project’s pinned GitHub V4 source; no content or score equivalence is assumed. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5439,6 +5607,8 @@ BFCL English–Arabic Parallel The single-turn test items of the Berkeley Functi
 | Reference interpretation | The card states that the two language versions share original item IDs and an answer key. |
 | Limitations | This is a reorganized translation release, not independent new benchmark items. Validate paired alignment and language quality. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5504,6 +5674,8 @@ bfcl-pt-pt The single-turn categories of the Berkeley Function Calling Leaderboa
 | Reference interpretation | The card describes retained BFCL gold files and category-specific filtering. |
 | Limitations | Filtered and translated items require alignment checks. Results share their underlying source population with BFCL. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5567,6 +5739,8 @@ BFCL V1 Jev Routing Pilot 250 frozen evaluation cases for selecting an assistant
 | Reference interpretation | Routing decisions are the target; argument generation, tool execution and complete task success are not scored. |
 | Limitations | Shares BFCL source tasks. Separate saved predictions from reference cases and use a routing-specific metric rather than call-accuracy rankings. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5630,6 +5804,8 @@ BFCL V4 Live Jev routing pilot 250 frozen prompts for capability selection, with
 | Reference interpretation | Routing decisions are the target; argument generation, tool execution and complete task success are not scored. |
 | Limitations | Shares BFCL source tasks. Separate saved predictions from reference cases and use a routing-specific metric rather than call-accuracy rankings. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5693,6 +5869,8 @@ BFCL v3 in eight European languages Not manually verified yet. Every request is 
 | Reference interpretation | The card describes unchanged BFCL function definitions and gold answers. |
 | Limitations | The publisher explicitly states that native speakers have not verified the translations. Related languages and alternate translations share the same source tasks. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5756,6 +5934,8 @@ BFCL V4 Parallel Native Native BFCL v4 single-turn parallel function-calling row
 | Reference interpretation | The card links official BFCL possible answers. The new split is a repackaging of BFCL items. |
 | Limitations | Upstream item overlap and split leakage must be checked. Additional repositories do not add independent source tasks. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5821,6 +6001,8 @@ BFCL probe activations, answer-INCLUSIVE (prompt+think+answer prefill), qwen3-8b
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5886,6 +6068,8 @@ BFCL CoT-correctness probe activations (answer-WITHHELD: prompt+think_seg prefil
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -5951,6 +6135,8 @@ BFCL v4 single-turn rollouts — Qwen3 thinking, t=1.0, n=100 728,200 completion
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -6014,6 +6200,8 @@ Messages-format tool-selection examples with serialized calls and argument value
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence |
 
 ### Validation findings
 
@@ -6047,7 +6235,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `bb7fc148fde69aa33198c379fe706a605ec0975f`. Review date: 2026-12-05.
+Recorded dataset revision: `bb7fc148fde69aa33198c379fe706a605ec0975f`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -6077,6 +6265,8 @@ BFCL-format partitions covering single calls, selection among tools, parallel ca
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -6110,7 +6300,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `522a869cae4ba055288458977bcbc756586eb2d5`. Review date: 2026-12-05.
+Recorded dataset revision: `522a869cae4ba055288458977bcbc756586eb2d5`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -6140,6 +6330,8 @@ BFCL-format partitions covering single calls, selection among tools, parallel ca
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -6173,7 +6365,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `5d6eb98fed43a3228f9d43affbce05e74fd363e7`. Review date: 2026-12-05.
+Recorded dataset revision: `5d6eb98fed43a3228f9d43affbce05e74fd363e7`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -6203,6 +6395,8 @@ BFCL-format partitions covering single calls, selection among tools, parallel ca
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -6236,7 +6430,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `cffe2e72a6ef178d4e926e357f6d701d04231708`. Review date: 2026-12-05.
+Recorded dataset revision: `cffe2e72a6ef178d4e926e357f6d701d04231708`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -6266,6 +6460,8 @@ BFCL-TR Türkçe araç çağırma (function calling) için küçük bir test set
 | Reference interpretation | The card says function schemas and gold answers are unchanged from BFCL. |
 | Limitations | Translation accuracy and upstream item overlap require checking. Report language comparisons separately from independent-source comparisons. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -6318,8 +6514,8 @@ Conversation-history rows with available functions, a selected function and targ
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -6329,8 +6525,10 @@ Conversation-history rows with available functions, a selected function and targ
 | Observed columns (up to 100) | call_index, conversation, functions, id, params, selected_func, selected_func_id, source_file, turn_index |
 | Source update | 2026-10-06T15:11:31+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -6366,7 +6564,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `878fe167616b4c789bebb52d685dae487a5f7e05`. Review date: 2026-12-05.
+Recorded dataset revision: `878fe167616b4c789bebb52d685dae487a5f7e05`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -6383,8 +6581,8 @@ Conversation-history rows with available functions, a selected function and targ
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -6394,8 +6592,10 @@ Conversation-history rows with available functions, a selected function and targ
 | Observed columns (up to 100) | call_index, conversation, functions, id, params, selected_func, selected_func_id, source_file, turn_index |
 | Source update | 2026-10-06T15:45:27+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -6431,7 +6631,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `79e5819b39abd8a17233f837f57d79465dc51053`. Review date: 2026-12-05.
+Recorded dataset revision: `79e5819b39abd8a17233f837f57d79465dc51053`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -6461,6 +6661,8 @@ bfcl_main BFCL-based tool interactions from SAGE. This dataset contains 19,297 t
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The short card does not describe selection, split isolation or answer validation. Existing BFCL overlap must be assessed before any held-out claim. No usable license declaration is recorded for this exact source; parent names and mirrors do not establish permission. |
 | Next review step | Confirm this exact source’s license and redistribution/evaluation terms, then validate references and split independence before evaluation use. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -6524,6 +6726,8 @@ API-task prompts with ordered function-name reference sequences for rule-based r
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -6557,7 +6761,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `6df705a2c862fff062f2c20365002701d1c5add4`. Review date: 2026-12-05.
+Recorded dataset revision: `6df705a2c862fff062f2c20365002701d1c5add4`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -6587,6 +6791,8 @@ AgentSuite/BFCL_V4-trajectories Per-model agent trajectory data for BFCL_V4 (pub
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -6650,6 +6856,8 @@ agentmujo-function-calling (v0.1.0 — 1252 samples) Manually designed canonical
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Manually designed canonical patterns and closely related split items require leakage checks; the project has not reproduced the publisher’s validator. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -6713,6 +6921,8 @@ FiRe Table 1 reproduction — agent trace and recovered artifacts The full log o
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -6776,6 +6986,8 @@ Chat traces Chat sessions pushed from the share menu, one .jsonl file per conver
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -6841,6 +7053,8 @@ CloudSurf-4B-FC — raw BFCL V4 result files The raw, unmodified BFCL V4 evaluat
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -6906,6 +7120,8 @@ Messages from coding-agent sessions paired with security-violation category and 
 | Reference interpretation | The card defines a safe label and multi-label violation codes; these measure classification rather than function-call accuracy. |
 | Limitations | A separate label parser and multi-label metric are needed. Annotation accuracy and independence require review; usage is declared noncommercial. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -6971,6 +7187,8 @@ A replication package of pull requests, commits, reviews and repository records 
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7037,6 +7255,8 @@ An operator-curated chat excerpt about experiment orchestration and checkpointed
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7102,6 +7322,8 @@ Contemplative Agent — Distilled Memory Patterns Longitudinal record of behavio
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7167,6 +7389,8 @@ Course certification tables recording student identifiers, scores and timestamps
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7232,6 +7456,8 @@ Course participation records with username, score, timestamp and code columns.
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7297,6 +7523,8 @@ Course certificate artifacts and student certification records.
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7363,6 +7591,8 @@ Course certificate artifacts and student certification records.
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7429,6 +7659,8 @@ CrawlCheck: Agent safety benchmark A frozen suite of cases that tests whether an
 | Reference interpretation | The card describes checkable facts and expected safety behavior, alongside separately stored model results. |
 | Limitations | Publisher signatures establish provenance rather than independent label correctness. Separate cases from result files, validate task semantics and keep service-specific bias visible. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7494,6 +7726,8 @@ Dataset Card for &quot;dataset-creator-reddit-bestofredditorupdates&quot; More I
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7559,6 +7793,8 @@ Robot demonstration records containing lidar observations, numeric state and con
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7622,6 +7858,8 @@ Recorded terminal-agent episodes that solve function-selection tasks by writing 
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7685,6 +7923,8 @@ distill-coding-agent-mix I built this dataset for Stage 2 Cross-Tokenizer Distil
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card reports leakage checks, but the project has not reproduced them. Mixed task types and unrolled trajectories require separate grouping and metrics. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7748,6 +7988,8 @@ Attributable raw dialogues in the ToolACE carrier Each configuration contains250
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Some configurations mix parent sources and intentionally reuse original records. These selections are task inputs, not new independently verified reference answers. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7811,6 +8053,8 @@ Original toolace conversation carrier Raw input records for dataset-conversion t
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Some configurations mix parent sources and intentionally reuse original records. These selections are task inputs, not new independently verified reference answers. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7874,6 +8118,8 @@ Selected toolace source conversations Unmodified source records from lockon/Tool
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Some configurations mix parent sources and intentionally reuse original records. These selections are task inputs, not new independently verified reference answers. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -7937,6 +8183,8 @@ Recorded dataset revision: `7d783532555ccc40ca8403e9682df1639f4fe809`. Review da
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card distinguishes a small public sample from a paid corpus. Reference reliability is unverified; a synthetic finance domain does not establish real-world decision quality. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8000,6 +8248,8 @@ FitCoach — Turkish Fitness &amp; Nutrition Tool-Calling Conversations Conversa
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The train set is generated from the gold design and the publisher notes premature-calling bias. The card describes gated access; verify current access and separate human test cases from synthetic training references. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8063,6 +8313,8 @@ Recorded dataset revision: `a813f992bd226b6343239b1205ef2eae18c9ac10`. Review da
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8128,6 +8380,8 @@ Recorded dataset revision: `be8f0201b3f2912a2da0558539746dfbe9d1c30a`. Review da
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8193,6 +8447,8 @@ Recorded dataset revision: `7a0ead507add06fd93861d9a16b1534eca2ad1f4`. Review da
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8259,6 +8515,8 @@ Function-Calling SFT: Carpool Tools Hugging Face mirror of the Kaggle dataset so
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8324,6 +8582,8 @@ Function-Calling SFT: Crypto Wallet Tools Hugging Face mirror of the Kaggle data
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8389,6 +8649,8 @@ Function-Calling SFT: Currency Exchange Tools Hugging Face mirror of the Kaggle 
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8454,6 +8716,8 @@ Function-Calling SFT: Event Ticketing Tools Hugging Face mirror of the Kaggle da
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8519,6 +8783,8 @@ Function-Calling SFT: Fitness Tracker Tools Hugging Face mirror of the Kaggle da
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8584,6 +8850,8 @@ Function-Calling SFT: Food Delivery Tools Hugging Face mirror of the Kaggle data
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8649,6 +8917,8 @@ Function-Calling SFT: Grocery Delivery Tools Hugging Face mirror of the Kaggle d
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8714,6 +8984,8 @@ Function-Calling SFT: Gym Membership Tools Hugging Face mirror of the Kaggle dat
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8779,6 +9051,8 @@ Function-Calling SFT: House Cleaning Tools Hugging Face mirror of the Kaggle dat
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8844,6 +9118,8 @@ Function-Calling SFT: Insurance Claim Tools Hugging Face mirror of the Kaggle da
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8909,6 +9185,8 @@ Function-Calling SFT: Job Application Tools Hugging Face mirror of the Kaggle da
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -8974,6 +9252,8 @@ Function-Calling SFT: Laundry Service Tools Hugging Face mirror of the Kaggle da
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9039,6 +9319,8 @@ Function-Calling SFT: Library Book Tools Hugging Face mirror of the Kaggle datas
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9104,6 +9386,8 @@ Function-Calling SFT: Meal Planning Tools Hugging Face mirror of the Kaggle data
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9169,6 +9453,8 @@ Function-Calling SFT: Messaging Tools Hugging Face mirror of the Kaggle dataset 
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9234,6 +9520,8 @@ Function-Calling SFT: Movie Tickets Tools Hugging Face mirror of the Kaggle data
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9299,6 +9587,8 @@ Function-Calling SFT: Music Playlist Tools Hugging Face mirror of the Kaggle dat
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9364,6 +9654,8 @@ Function-Calling SFT: News Subscription Tools Hugging Face mirror of the Kaggle 
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9429,6 +9721,8 @@ Function-Calling SFT: Note Taking Tools Hugging Face mirror of the Kaggle datase
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9494,6 +9788,8 @@ Function-Calling SFT: Parking Reservation Tools Hugging Face mirror of the Kaggl
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9559,6 +9855,8 @@ Function-Calling SFT: Real Estate Tools Hugging Face mirror of the Kaggle datase
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9624,6 +9922,8 @@ Function-Calling SFT: Ride Hailing Tools Hugging Face mirror of the Kaggle datas
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9689,6 +9989,8 @@ Function-Calling SFT: Salon Appointment Tools Hugging Face mirror of the Kaggle 
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9754,6 +10056,8 @@ Function-Calling SFT: Smart Home Tools Hugging Face mirror of the Kaggle dataset
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9819,6 +10123,8 @@ Function-Calling SFT: Social Media Post Tools Hugging Face mirror of the Kaggle 
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9884,6 +10190,8 @@ Function-Calling SFT: Stock Trading Tools Hugging Face mirror of the Kaggle data
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -9949,6 +10257,8 @@ Function-Calling SFT: Subscription Service Tools Hugging Face mirror of the Kagg
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10014,6 +10324,8 @@ Function-Calling SFT: Support Ticket Tools Hugging Face mirror of the Kaggle dat
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10079,6 +10391,8 @@ Function-Calling SFT: Task Management Tools Hugging Face mirror of the Kaggle da
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10144,6 +10458,8 @@ Function-Calling SFT: Train Booking Tools Hugging Face mirror of the Kaggle data
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10209,6 +10525,8 @@ Function-Calling SFT: Translation Service Tools Hugging Face mirror of the Kaggl
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10274,6 +10592,8 @@ Function-Calling SFT: Tutoring Session Tools Hugging Face mirror of the Kaggle d
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10339,6 +10659,8 @@ Function-Calling SFT: Utility Bill Tools Hugging Face mirror of the Kaggle datas
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10404,6 +10726,8 @@ Function-Calling SFT: Video Queue Tools Hugging Face mirror of the Kaggle datase
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10469,6 +10793,8 @@ Function-Calling SFT: VPN Service Tools Hugging Face mirror of the Kaggle datase
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10534,6 +10860,8 @@ Function-Calling SFT: Email Drafting Tools Hugging Face mirror of the Kaggle dat
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10599,6 +10927,8 @@ Function-Calling SFT: Loan Application Tools Hugging Face mirror of the Kaggle d
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Generated SFT content with shared construction patterns across the publisher’s domains. CSV and JSONL exports can duplicate the same examples; deduplicate before totals or evaluation. The card declares noncommercial/share-alike terms. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10664,6 +10994,8 @@ AI tool prices, checked every morning Daily subscription prices of 54 AI video, 
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10729,6 +11061,8 @@ Agent Trace: HawkesTorch Figure 2 Reproduction &amp; Falsification (arXiv:2604.0
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10781,8 +11115,8 @@ Customer-service tool-use conversations with intermediate observations and named
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -10792,8 +11126,10 @@ Customer-service tool-use conversations with intermediate observations and named
 | Observed columns (up to 100) | category, conversations, source, task, tools |
 | Source update | 2025-06-25T14:08:09+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -10827,7 +11163,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `6a54fbcc1315625743fae60cc860305bd33b2cde`. Review date: 2026-12-05.
+Recorded dataset revision: `6a54fbcc1315625743fae60cc860305bd33b2cde`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -10857,6 +11193,8 @@ Home Assistant Tool Calling (synthetic) Conversations between a user and a smart
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Tools are defined in a companion code repository rather than in every row. Freeze the external schema and verify train/test house separation and reference consistency. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -10907,8 +11245,8 @@ Korean customer-service conversations with structured tool calls and tool-respon
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Tool-use Decisions, Agent Workflows &amp; Planning |
 | Capability evidence scope | recorded_tasks |
 | License declaration | Not measured / not reported |
@@ -10918,8 +11256,10 @@ Korean customer-service conversations with structured tool calls and tool-respon
 | Observed columns (up to 100) | messages, tools |
 | Source update | 2025-12-19T15:43:49+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
+| Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. The source declares a train split; this establishes its recorded format only, not split independence or suitability for training. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -10953,7 +11293,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `b7bab85a5cbfb2bf373c4bec17daeebd3db375fd`. Review date: 2026-12-05.
+Recorded dataset revision: `b7bab85a5cbfb2bf373c4bec17daeebd3db375fd`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -10983,6 +11323,8 @@ This dataset was created using LeRobot. Dataset Structure meta/info.json: { &quo
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11035,8 +11377,8 @@ MCP Tool-Schema Token-Bloat &amp; Description Minimizer MCP (Open-Core Community
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Training |
+| Documentation review | Training reference |
 | Capabilities | Function Calling, Agent Workflows &amp; Planning, Coding, Safety &amp; Security |
 | Capability evidence scope | recorded_tasks |
 | License declaration | cc-by-nc-4.0 |
@@ -11046,8 +11388,10 @@ MCP Tool-Schema Token-Bloat &amp; Description Minimizer MCP (Open-Core Community
 | Observed columns (up to 100) | domain, id, incident_id, mcpServers, messages |
 | Source update | 2026-12-04T15:24:03+00:00 |
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Public teaser only; CC-BY-NC-4.0 and separate commercial terms apply. Example diagnostic responses and patch correctness have not been independently executed or verified; the paid corpus is not covered. |
+| Limitations | Public teaser only; CC-BY-NC-4.0 and separate commercial terms apply. Example diagnostic responses and patch correctness have not been independently executed or verified; the paid corpus is not covered. The pinned card declares CC-BY-NC-4.0 for the free teaser and a separate commercial offering. Availability is not approval of a use case. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence |
 
 ### Validation findings
 
@@ -11081,7 +11425,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `b7a2376a17c3a49eae08aeaeefbfe2c3d130f006`. Review date: 2026-12-05.
+Recorded dataset revision: `b7a2376a17c3a49eae08aeaeefbfe2c3d130f006`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -11098,19 +11442,21 @@ NeurIPS 2026 ML Intern Repro Hackathon — Agent &amp; Model Council Traces Port
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
+| Purpose | Research artifacts |
+| Documentation review | Results or research artifacts |
 | Capabilities | Agent Workflows &amp; Planning, Coding |
 | Capability evidence scope | publisher_metadata |
 | License declaration | mit |
 | Languages declared | Not measured / not reported |
-| Declared splits | Not measured / not reported |
+| Declared splits | all_traces / train: Not measured / not reported rows |
 | Declared columns | Not measured / not reported |
 | Observed columns (up to 100) | arxiv_id, attempt, authored_by, cluster, content, content_chars, created_at, duration_sec, effort, entry_type, errors_encountered_and_fixed, gpu_spend_usd, hardware, harness, id, job_id, key_findings, line_idx, looked_at_other_repros, model, models, name, output, payload_json, phase, prompt, returncode, role, session_file, session_id, sha256, summary, task_url, timestamp, type, vm_id, wall_sec |
 | Source update | 2026-12-04T20:33:29+00:00 |
 | Reference interpretation | Reference correctness and independence from training data have not been established. |
-| Limitations | A readable source card was not available for this exact version. |
+| Limitations | The pinned card describes the recorded research workflows and MIT license. Verification, hygiene and performance claims are publisher claims, not independently established results. The metadata endpoint returned HTTP 404 during this review. |
 | Next review step | Obtain source provenance, generation details, split definitions, usage terms and reference semantics before an evaluation decision. |
+| Access review | The pinned metadata endpoint returned HTTP 404. A readable card, if retained, does not resolve repository or file availability. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
 
 ### Validation findings
 
@@ -11144,7 +11490,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `82117fcba7a0938ed9df9fa4de8170140f3be988`. Review date: 2026-12-05.
+Recorded dataset revision: `82117fcba7a0938ed9df9fa4de8170140f3be988`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -11174,6 +11520,8 @@ nvidia/BFCL-Hi（複製） データの内容 英語版の BFCL（質問・関�
 | Reference interpretation | The publisher describes translated BFCL prompts and labels; this project has not verified translation or gold alignment. |
 | Limitations | Prefer the original source after checking access. The card contains differing license descriptions, and the mirror is not independent of BFCL. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11237,6 +11585,8 @@ Salesforce/APIGen-MT-5k（複製） データの内容 GPT-4o と DeepSeek-V3 �
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The mirror declares upstream duplication. Original noncommercial and other publisher usage conditions must be retained; it is not an independent dataset population. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11300,6 +11650,8 @@ Team-ACE/ToolACE（複製） データの内容 ToolACE という自動化され
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card declares an unchanged upstream copy; do not count it as new independent evidence. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11363,6 +11715,8 @@ Open-Source AI Agent Security Tools (December 2026) 29 actively maintained open-
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11428,6 +11782,8 @@ OpenAI Function Calling Format (5K) Synthetic function-calling conversations in 
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card provides a training split and generated examples. No independently validated held-out references are established. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11491,6 +11847,8 @@ PSD-BFCL Research artifacts for Privileged Self-Distillation (PSD) on the Berkel
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Repairs may include privileged hints during construction. Preserve hint boundaries and source task separation; do not treat repaired training targets as an untouched test. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11556,6 +11914,8 @@ CyberNative AI LLCan AI-run company · cybernative.ai Qwen3.6-27B GGUF quantizat
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11619,6 +11979,8 @@ Agent-distillation episode records with tool events, model replies, rewards and 
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11682,6 +12044,8 @@ qwen35-27b-hf-hub-qa-mcp-v05-open-ended-pi-160-traces Episodes of the agent-dist
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11745,6 +12109,8 @@ qwen35-4b-hf-hub-qa-mcp-v05-glm-53-pi-160-traces Episodes of the agent-distill t
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11808,6 +12174,8 @@ Agent-distillation episode records with tool events, model replies, rewards and 
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11871,6 +12239,8 @@ qwen35-4b-think-base-hf-hub-qa-mcp-v05-judged-repeated-pi-160-eval Episodes of t
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11934,6 +12304,8 @@ qwen35-4b-think-opd-skill-27b-hf-hub-qa-judged-repeated-pi-160-eval Episodes of 
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -11997,6 +12369,8 @@ qwen35-4b-think-opd-skill-27b-hf-hub-qa-pi-160-eval Episodes of the agent-distil
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12060,6 +12434,8 @@ qwen35-4b-think-opd-skill-27b-hf-hub-qa-pi-160-opd-rollouts Episodes of the agen
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12123,6 +12499,8 @@ paper-urls-v2-glm-53-opencode-124-traces Episodes of the agent-distill task pape
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12186,6 +12564,8 @@ qwen35-27b-hf-hub-qa-mcp-v05-open-ended-grounded-pi-160-traces Episodes of the a
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12249,6 +12629,8 @@ qwen4 pi agent sft v2. A readable source card was not available for this exact v
 | Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
 | Limitations | The anonymous pinned source-card and/or data request still returns HTTP 401. No readable task evidence is available for this exact version; repository names and other publishers’ copies are insufficient. |
 | Next review step | Confirm authorized access or obtain public exact-version task documentation; then inspect prompts, actions and references to classify this version. |
+| Access review | Anonymous pinned metadata returned HTTP 401. This does not distinguish private access, gating and source-identity restrictions; no bypass was attempted. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration, task_definition, access |
 
 ### Validation findings
 
@@ -12282,7 +12664,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `45be8b293c981199854968b4ca6e8b0b98aeb440`. Review date: 2026-12-05.
+Recorded dataset revision: `45be8b293c981199854968b4ca6e8b0b98aeb440`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -12312,6 +12694,8 @@ Recorded dataset revision: `45be8b293c981199854968b4ca6e8b0b98aeb440`. Review da
 | Reference interpretation | The card describes expected fail-closed behavior for attack classes, not ordinary generated-call correctness. |
 | Limitations | Reference labeling needs inspection and claims about runtime speed have not been reproduced. Use an isolated security-specific harness, not the existing call-accuracy scorer. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12377,6 +12761,8 @@ Ratchet tool-calling exam, taken from the Berkeley Function Calling Leaderboard 
 | Reference interpretation | Uses a BFCL-derived adapted checker and a different abstention output convention. |
 | Limitations | The selected BFCL items overlap the original benchmark, and exact prompt/scorer conventions differ from this project. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12440,6 +12826,8 @@ RealTest.org — Fixed-Fixture Online Tool &amp; AI Utility Benchmark Dataset (v
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12505,6 +12893,8 @@ Recorded coding-agent research sessions with shell-tool calls, tool results and 
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12570,6 +12960,8 @@ Recorded coding-agent research sessions with shell-tool calls, tool results and 
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12635,6 +13027,8 @@ Recorded coding-agent research sessions with shell-tool calls, tool results and 
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12700,6 +13094,8 @@ Recorded coding-agent research sessions with shell-tool calls, tool results and 
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12765,6 +13161,8 @@ Recorded coding-agent research sessions with shell-tool calls, tool results and 
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12830,6 +13228,8 @@ Berkeley Function Calling Leaderboard The Berkeley function calling leaderboard 
 | Reference interpretation | The card describes BFCL category files and possible answers, but does not establish which content was translated in this release. |
 | Limitations | Russian coverage, translation fidelity and correspondence with upstream gold must be checked in the actual pinned files. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12893,6 +13293,8 @@ Coding-agent run transcripts testing whether agents discover a Space’s documen
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -12956,6 +13358,8 @@ Sparse linear systems from applications Matrices (and right-hand sides) saved fr
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13021,6 +13425,8 @@ Structure Closure: BFCL-derived evaluation, native-format v6 This development be
 | Reference interpretation | The card describes closure/continuation targets and retention controls derived from reference-answer arrays. |
 | Limitations | This is an iterated development validation set, not untouched test data. It measures structural continuation rather than ordinary end-to-end tool-calling accuracy. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13084,6 +13490,8 @@ Protocol FTPO: aggregate results and figure Public evidence for Marin experiment
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13149,6 +13557,8 @@ BFCL multi-harness training campaign, October 2026 This is the public, screened 
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13214,6 +13624,8 @@ Daily census snapshots of bot/agent traffic, request activity and client fingerp
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13279,6 +13691,8 @@ ToolACE ToolACE is an automatic agentic pipeline designed to generate Accurate, 
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card names the original training source but does not establish repository equivalence or independence; verify upstream attribution, license and content changes. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13342,6 +13756,8 @@ nyleeaa0503/sft-fixture-v62-078-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13405,6 +13821,8 @@ nyleeaa0503/sft-fixture-v62-079-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13468,6 +13886,8 @@ nyleeaa0503/sft-fixture-v62-080-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13531,6 +13951,8 @@ nyleeaa0503/sft-fixture-v62-081-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13594,6 +14016,8 @@ nyleeaa0503/sft-fixture-v62-082-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13657,6 +14081,8 @@ nyleeaa0503/sft-fixture-v62-083-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13720,6 +14146,8 @@ nyleeaa0503/sft-fixture-v62-084-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13783,6 +14211,8 @@ nyleeaa0503/sft-fixture-v62-085-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13846,6 +14276,8 @@ nyleeaa0503/sft-fixture-v62-086-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13909,6 +14341,8 @@ nyleeaa0503/sft-fixture-v62-087-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -13972,6 +14406,8 @@ nyleeaa0503/sft-fixture-v62-088-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14035,6 +14471,8 @@ nyleeaa0503/sft-fixture-v62-089-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14098,6 +14536,8 @@ nyleeaa0503/sft-fixture-v62-090-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14161,6 +14601,8 @@ nyleeaa0503/sft-fixture-v62-091-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14224,6 +14666,8 @@ nyleeaa0503/sft-fixture-v62-092-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14287,6 +14731,8 @@ nyleeaa0503/sft-fixture-v62-093-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14350,6 +14796,8 @@ ToolACE function-calling conversations (window 01) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14413,6 +14861,8 @@ ToolACE function-calling conversations (window 02) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14476,6 +14926,8 @@ ToolACE function-calling conversations (window 03) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14539,6 +14991,8 @@ ToolACE function-calling conversations (window 04) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14602,6 +15056,8 @@ ToolACE function-calling conversations (window 05) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14665,6 +15121,8 @@ ToolACE function-calling conversations (window 06) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14728,6 +15186,8 @@ ToolACE function-calling conversations (window 07) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14791,6 +15251,8 @@ ToolACE function-calling conversations (window 08) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14854,6 +15316,8 @@ ToolACE function-calling conversations (window 09) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14917,6 +15381,8 @@ ToolACE function-calling conversations (window 10) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -14980,6 +15446,8 @@ ToolACE function-calling conversations (window 11) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15043,6 +15511,8 @@ ToolACE function-calling conversations (window 12) A contiguous slice of Team-AC
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The publisher filters unparseable assistant turns. This changes the source distribution and reuses ToolACE examples; windows must not be counted as independent benchmarks. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15106,6 +15576,8 @@ nyleeaa0503/sft-fixture-v62-094-toolace ToolACE-style conversations with convers
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | The card explicitly identifies these as synthetic pipeline test records rather than a real-world dataset. Exclude them from claims about general model capability. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15169,6 +15641,8 @@ ToolACE, prepared for SFT Derived from Team-ACE/ToolACE (revision 6bda777c88d21e
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Tool definitions and carriers are normalized; conversion fidelity and original-example overlap must be checked. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15232,6 +15706,8 @@ xlam + toolace: function calling, prepared for SFT The union of these prepared d
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Each parent retains its own terms, references and provenance. A union of familiar sources is not a new independent benchmark. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15295,6 +15771,8 @@ Recorded dataset revision: `87436851754eebd395e2d3e0cfa7087805bffe42`. Review da
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15360,6 +15838,8 @@ TOUMAII-ACE TOUMAII-ACE contains 100,846 tool-calling preference pairs derived f
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | Preference pairs and reward comparisons are not independent gold calls. They reuse ToolACE contexts and require a preference-specific protocol. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15423,6 +15903,8 @@ A serialized research-coding agent session with messages and tool actions.
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Only bounded examples or source documentation were inspected for task meaning. Corpus-wide reference correctness, provenance, licensing and split overlap still require review before evaluation. |
 | Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15487,6 +15969,8 @@ TW-BFCL v4 A Taiwan Traditional Chinese (zh-TW) localization of the Berkeley Fun
 | Reference interpretation | The card explicitly describes augmented possible-answer references rather than unchanged upstream gold. |
 | Limitations | Scores are not directly interchangeable with original BFCL; check augmented answers, translation validity and shared-source overlap. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15550,6 +16034,8 @@ UN Transcript Agent public metadata un-transcript-agent-public-metadata-v1 Sourc
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15615,6 +16101,8 @@ agent-memory Evidence-first memory for coding agents — a local CLI plus the co
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15680,6 +16168,8 @@ Summary APIGen-MT is an automated agentic data generation pipeline designed to s
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | This is training data, not an independent held-out benchmark; publisher usage conditions and model-family exposure must remain explicit. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15736,13 +16226,15 @@ APIGen Function-Calling Datasets Paper \| Website \| Models This repo contains 6
 | Capability evidence scope | publisher_metadata |
 | License declaration | cc-by-4.0 |
 | Languages declared | en |
-| Declared splits | Not measured / not reported |
+| Declared splits | dataset / train: Not measured / not reported rows |
 | Declared columns | Not measured / not reported |
 | Observed columns (up to 100) | Not measured / not reported |
 | Source update | 2025-01-24T19:25:58+00:00 |
 | Reference interpretation | Publisher-generated and checked calls are training references; their validation has not been independently reproduced here. |
 | Limitations | Content access is gated. The original publisher’s access and attribution conditions must be followed. |
 | Next review step | Establish authorized access to the original repository before content inspection; retain the frozen source revision. |
+| Access review | The pinned Hub metadata explicitly requires auto access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
 
 ### Validation findings
 
@@ -15779,7 +16271,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `26d14ebfe18b1f7b524bd39b404b50af5dc97866`. Review date: 2026-12-05.
+Recorded dataset revision: `26d14ebfe18b1f7b524bd39b404b50af5dc97866`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -15809,6 +16301,8 @@ Robot demonstration records containing lidar observations, numeric state and con
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15874,6 +16368,8 @@ BFCL / Gorilla function-call records This dataset contains Ergon-native sharded 
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -15939,6 +16435,8 @@ BFCL explorer index Query index for the genlm/rollouts BFCL public-traces explor
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -16004,6 +16502,8 @@ BFCL v3 — Malay (Bahasa Malaysia) Edition A Malay edition of the Berkeley Func
 | Reference interpretation | The card declares unchanged possible-answer files and scorer-compatible identifiers. |
 | Limitations | Translation and claimed byte equivalence remain unverified here. Multi-turn and executable categories exceed the current simple-call adapter scope. |
 | Next review step | Validate exact source files, split isolation, task mapping and answer semantics; implement and review an adapter/scorer before any UVA submission. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -16067,6 +16567,8 @@ KorMedMCQA — Checked Answers A checked layer over the public KorMedMCQA questi
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -16132,6 +16634,8 @@ MedMCQA — Checked Answers, 81,000 Questions A checked layer over the public Me
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -16197,6 +16701,8 @@ Human reference perspectives, model replies and discussions used to study comple
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -16262,6 +16768,8 @@ Tool-call conversations with visible prompt/argument/response inconsistencies in
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | The inspected examples contain mismatched arguments, tool actions and final responses. Do not use their targets as evaluation gold until a source-specific consistency audit repairs or excludes defective records. The defect rate has not been measured. |
 | Next review step | Audit prompt/argument/response consistency and repair or exclude defective targets before any evaluation use. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -16295,7 +16803,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `5fe1be1d6d7b475c803b162199f6d04524a9c3b0`. Review date: 2026-12-05.
+Recorded dataset revision: `5fe1be1d6d7b475c803b162199f6d04524a9c3b0`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -16325,6 +16833,8 @@ Qwen-formatted software-engineering agent trajectories derived from NVIDIA Open-
 | Reference interpretation | Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence. |
 | Limitations | These are generated training trajectories with inherited judgments; a replay environment and a different scoring protocol would be needed for coding-task evaluation. |
 | Next review step | Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -16388,6 +16898,8 @@ Access register This register is public. Requesting access adds you to it. accou
 | Reference interpretation | Pattern answers are instructional responses; no executable task-success references have been established. |
 | Limitations | The original source is gated, its terms need inspection, and the public metadata is insufficient to validate content. |
 | Next review step | Confirm permitted access through the original publisher and inspect provenance, schema and references before selecting content. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
 
 ### Validation findings
 
@@ -16424,7 +16936,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `a146e98ae41d1a1d1431983b6d87f06137b72acc`. Review date: 2026-12-05.
+Recorded dataset revision: `a146e98ae41d1a1d1431983b6d87f06137b72acc`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -16454,6 +16966,8 @@ AgentS4D. A readable source card was not available for this exact version.
 | Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
 | Limitations | The anonymous pinned source-card and/or data request still returns HTTP 401. No readable task evidence is available for this exact version; repository names and other publishers’ copies are insufficient. |
 | Next review step | Confirm authorized access or obtain public exact-version task documentation; then inspect prompts, actions and references to classify this version. |
+| Access review | Anonymous pinned metadata returned HTTP 401. This does not distinguish private access, gating and source-identity restrictions; no bypass was attempted. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration, task_definition, access |
 
 ### Validation findings
 
@@ -16490,7 +17004,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `9808f2ae0b5e61c048f4332524d4a04c31880f55`. Review date: 2026-12-05.
+Recorded dataset revision: `9808f2ae0b5e61c048f4332524d4a04c31880f55`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -16520,6 +17034,8 @@ An empty repository version containing only Git attribute configuration.
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -16565,6 +17081,278 @@ Recorded dataset revision: `8894063d4cf261ed42e3298219bac3295edb7d3d`. Review da
 - Partial supported-file manifest: [Source](https://huggingface.co/datasets/AS-T/AgentS4D/tree/8894063d4cf261ed42e3298219bac3295edb7d3d); input SHA-256: Not measured / not reported; reference SHA-256: Not measured / not reported; manifest SHA-256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.
   Scope/outcome note: No supported non-metadata data files in the complete pinned tree..
 
+## AI crypto-trading terminal and autonomous trading agent
+
+A commercial listing for source repositories and revision histories intended for coding-agent training and evaluation.
+
+[Source](https://huggingface.co/datasets/tervel-ai/exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent/tree/61ace4b0a95da7ba3471924bf6732cec0343a587) · tervel-ai/exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent
+
+| Information | Recorded value |
+|---|---|
+| Purpose | Unreviewed |
+| Documentation review | Access confirmation needed |
+| Capabilities | Coding |
+| Capability evidence scope | publisher_metadata |
+| License declaration | other |
+| Languages declared | code, en |
+| Declared splits | Not measured / not reported |
+| Declared columns | Not measured / not reported |
+| Observed columns (up to 100) | Not measured / not reported |
+| Source update | Not measured / not reported |
+| Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
+| Limitations | Commercial listing only; private data requires a separate agreement and secure delivery. Capability tags describe publisher-stated intended uses, not inspected examples, access approval or a ready-to-run benchmark. |
+| Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. The pinned card says that no data is hosted on Hugging Face and describes externally licensed access through the publisher; gate approval alone does not supply hosted files or usage rights. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
+
+### Validation findings
+
+| Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
+|---|---|---|---|---|---|---|---|---|---|
+| discovery:72753c4a6f4b7a0e8d6741cc395d31afb702ffbe88f7228fa47f9c9109c95df1 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
+### Reference coverage
+
+Presence under the recorded rule does not verify correct answers.
+
+| Profile | Reference rule | Present | Checked | Presence fraction |
+|---|---|---|---|---|
+| discovery:72753c4a6f4b7a0e8d6741cc395d31afb702ffbe88f7228fa47f9c9109c95df1 | Not measured | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+### Measured distributions
+
+Each row preserves one profile's measurements; quantiles are not pooled.
+
+| Profile | Measurement | Measured rows | Median | p95 | Max |
+|---|---|---|---|---|---|
+| Partial supported-file manifest | initial input characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | conversation characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | tool count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | message count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | required arguments per tool | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | initial input tokens | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+### Provenance
+
+Recorded dataset revision: `61ace4b0a95da7ba3471924bf6732cec0343a587`. Review date: 2026-12-06.
+
+| Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
+|---|---|---|---|---|---|---|---|
+| Partial supported-file manifest | Generic file diagnostics | 20261205T023951197346Z | 2026-12-05T04:59:51.600328+00:00 | Not measured / not reported | Not measured / not reported | 0 | Not measured / not reported |
+
+- Partial supported-file manifest: [Source](https://huggingface.co/datasets/tervel-ai/exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent/tree/61ace4b0a95da7ba3471924bf6732cec0343a587); input SHA-256: Not measured / not reported; reference SHA-256: Not measured / not reported; manifest SHA-256: Not measured / not reported.
+  Scope/outcome note: Gated source; anonymous full scan unavailable..
+
+## Metaverse city platform and AI persona agents
+
+A commercial listing for source repositories and revision histories intended for coding-agent training and evaluation.
+
+[Source](https://huggingface.co/datasets/tervel-ai/exc-10-metaverse-city-platform-and-ai-persona-agents/tree/b3e93200d556896e26457ff5b76ceaa8ab116d94) · tervel-ai/exc-10-metaverse-city-platform-and-ai-persona-agents
+
+| Information | Recorded value |
+|---|---|
+| Purpose | Unreviewed |
+| Documentation review | Access confirmation needed |
+| Capabilities | Coding |
+| Capability evidence scope | publisher_metadata |
+| License declaration | other |
+| Languages declared | code, en |
+| Declared splits | Not measured / not reported |
+| Declared columns | Not measured / not reported |
+| Observed columns (up to 100) | Not measured / not reported |
+| Source update | Not measured / not reported |
+| Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
+| Limitations | Commercial listing only; private data requires a separate agreement and secure delivery. Capability tags describe publisher-stated intended uses, not inspected examples, access approval or a ready-to-run benchmark. |
+| Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. The pinned card says that no data is hosted on Hugging Face and describes externally licensed access through the publisher; gate approval alone does not supply hosted files or usage rights. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
+
+### Validation findings
+
+| Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
+|---|---|---|---|---|---|---|---|---|---|
+| discovery:974b15856351f3442442ec6ae9c2b2685057e010f5154c16606f38fe450c8ce3 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
+### Reference coverage
+
+Presence under the recorded rule does not verify correct answers.
+
+| Profile | Reference rule | Present | Checked | Presence fraction |
+|---|---|---|---|---|
+| discovery:974b15856351f3442442ec6ae9c2b2685057e010f5154c16606f38fe450c8ce3 | Not measured | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+### Measured distributions
+
+Each row preserves one profile's measurements; quantiles are not pooled.
+
+| Profile | Measurement | Measured rows | Median | p95 | Max |
+|---|---|---|---|---|---|
+| Partial supported-file manifest | initial input characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | conversation characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | tool count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | message count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | required arguments per tool | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | initial input tokens | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+### Provenance
+
+Recorded dataset revision: `b3e93200d556896e26457ff5b76ceaa8ab116d94`. Review date: 2026-12-06.
+
+| Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
+|---|---|---|---|---|---|---|---|
+| Partial supported-file manifest | Generic file diagnostics | 20261205T023951197346Z | 2026-12-05T04:59:51.600328+00:00 | Not measured / not reported | Not measured / not reported | 0 | Not measured / not reported |
+
+- Partial supported-file manifest: [Source](https://huggingface.co/datasets/tervel-ai/exc-10-metaverse-city-platform-and-ai-persona-agents/tree/b3e93200d556896e26457ff5b76ceaa8ab116d94); input SHA-256: Not measured / not reported; reference SHA-256: Not measured / not reported; manifest SHA-256: Not measured / not reported.
+  Scope/outcome note: Gated source; anonymous full scan unavailable..
+
+## Outpatient diagnostics platform as an agentic environment
+
+A commercial proposal for healthcare-operation agent tasks checked against application state.
+
+[Source](https://huggingface.co/datasets/tervel-ai/rl-03-outpatient-diagnostics-platform-as-an-agentic-environment/tree/4099e697e976bc9d5ae11ee1e500cbeb6f097a02) · tervel-ai/rl-03-outpatient-diagnostics-platform-as-an-agentic-environment
+
+| Information | Recorded value |
+|---|---|
+| Purpose | Unreviewed |
+| Documentation review | Access confirmation needed |
+| Capabilities | Agent Workflows &amp; Planning, Coding |
+| Capability evidence scope | publisher_metadata |
+| License declaration | other |
+| Languages declared | en |
+| Declared splits | Not measured / not reported |
+| Declared columns | Not measured / not reported |
+| Observed columns (up to 100) | Not measured / not reported |
+| Source update | Not measured / not reported |
+| Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
+| Limitations | Listing only, with no hosted data. The card states rights are not yet held and delivery depends on a sale process. Privacy, licensing, example tasks and state verifiers remain unreviewed; not approved for ingestion or evaluation. |
+| Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. The pinned card says that no data is hosted on Hugging Face and describes externally licensed access through the publisher; gate approval alone does not supply hosted files or usage rights. The card also states that rights are not yet held. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
+
+### Validation findings
+
+| Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
+|---|---|---|---|---|---|---|---|---|---|
+| discovery:0e3d5ad9ccd5e7a458b2a1f7acdde350c197be8619c9e1f3c7d0f8b248840100 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
+### Reference coverage
+
+Presence under the recorded rule does not verify correct answers.
+
+| Profile | Reference rule | Present | Checked | Presence fraction |
+|---|---|---|---|---|
+| discovery:0e3d5ad9ccd5e7a458b2a1f7acdde350c197be8619c9e1f3c7d0f8b248840100 | Not measured | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+### Measured distributions
+
+Each row preserves one profile's measurements; quantiles are not pooled.
+
+| Profile | Measurement | Measured rows | Median | p95 | Max |
+|---|---|---|---|---|---|
+| Partial supported-file manifest | initial input characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | conversation characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | tool count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | message count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | required arguments per tool | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | initial input tokens | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+### Provenance
+
+Recorded dataset revision: `4099e697e976bc9d5ae11ee1e500cbeb6f097a02`. Review date: 2026-12-06.
+
+| Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
+|---|---|---|---|---|---|---|---|
+| Partial supported-file manifest | Generic file diagnostics | 20261205T023951197346Z | 2026-12-05T04:59:51.600328+00:00 | Not measured / not reported | Not measured / not reported | 0 | Not measured / not reported |
+
+- Partial supported-file manifest: [Source](https://huggingface.co/datasets/tervel-ai/rl-03-outpatient-diagnostics-platform-as-an-agentic-environment/tree/4099e697e976bc9d5ae11ee1e500cbeb6f097a02); input SHA-256: Not measured / not reported; reference SHA-256: Not measured / not reported; manifest SHA-256: Not measured / not reported.
+  Scope/outcome note: Gated source; anonymous full scan unavailable..
+
+## Cloud CI runners and an LLM build-fixing agent
+
+A commercial listing for source repositories and revision histories intended for coding-agent training and evaluation.
+
+[Source](https://huggingface.co/datasets/tervel-ai/tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent/tree/b82f9200c912d1802f4ed58d9a182ad79707a8e8) · tervel-ai/tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent
+
+| Information | Recorded value |
+|---|---|
+| Purpose | Unreviewed |
+| Documentation review | Access confirmation needed |
+| Capabilities | Coding |
+| Capability evidence scope | publisher_metadata |
+| License declaration | other |
+| Languages declared | code, en |
+| Declared splits | Not measured / not reported |
+| Declared columns | Not measured / not reported |
+| Observed columns (up to 100) | Not measured / not reported |
+| Source update | Not measured / not reported |
+| Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
+| Limitations | Commercial listing only; private data requires a separate agreement and secure delivery. Capability tags describe publisher-stated intended uses, not inspected examples, access approval or a ready-to-run benchmark. |
+| Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. The pinned card says that no data is hosted on Hugging Face and describes externally licensed access through the publisher; gate approval alone does not supply hosted files or usage rights. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
+
+### Validation findings
+
+| Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
+|---|---|---|---|---|---|---|---|---|---|
+| discovery:6d4c220ff65e4ca2fde2c7b876d333db8e8527d10c8b997a809fc0ecfcf66f0c | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+| Profile | Unavailable measurement | Reason | Next action |
+|---|---|---|---|
+| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
+
+### Reference coverage
+
+Presence under the recorded rule does not verify correct answers.
+
+| Profile | Reference rule | Present | Checked | Presence fraction |
+|---|---|---|---|---|
+| discovery:6d4c220ff65e4ca2fde2c7b876d333db8e8527d10c8b997a809fc0ecfcf66f0c | Not measured | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+### Measured distributions
+
+Each row preserves one profile's measurements; quantiles are not pooled.
+
+| Profile | Measurement | Measured rows | Median | p95 | Max |
+|---|---|---|---|---|---|
+| Partial supported-file manifest | initial input characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | conversation characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | tool count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | message count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | required arguments per tool | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+| Partial supported-file manifest | initial input tokens | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
+
+### Provenance
+
+Recorded dataset revision: `b82f9200c912d1802f4ed58d9a182ad79707a8e8`. Review date: 2026-12-06.
+
+| Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
+|---|---|---|---|---|---|---|---|
+| Partial supported-file manifest | Generic file diagnostics | 20261205T023951197346Z | 2026-12-05T04:59:51.600328+00:00 | Not measured / not reported | Not measured / not reported | 0 | Not measured / not reported |
+
+- Partial supported-file manifest: [Source](https://huggingface.co/datasets/tervel-ai/tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent/tree/b82f9200c912d1802f4ed58d9a182ad79707a8e8); input SHA-256: Not measured / not reported; reference SHA-256: Not measured / not reported; manifest SHA-256: Not measured / not reported.
+  Scope/outcome note: Gated source; anonymous full scan unavailable..
+
 ## APIGen-MT-5k
 
 Summary APIGen-MT is an automated agentic data generation pipeline designed to synthesize verifiable, high-quality, realistic datasets for agentic applications This dataset was released as part of APIGen-MT: Agentic PIpeline for Multi-Turn Data Generation via Simulated Agent-Human Interplay Code: https://github.com/apigen-mt/apigen-mt.github.io The repo contains 5000 multi-turn trajectories collected by APIGen-MT This dataset is a subset of the data used to train the xLAM-2
@@ -16579,13 +17367,15 @@ Summary APIGen-MT is an automated agentic data generation pipeline designed to s
 | Capability evidence scope | publisher_metadata |
 | License declaration | cc-by-nc-4.0 |
 | Languages declared | en |
-| Declared splits | Not measured / not reported |
+| Declared splits | dataset / train: Not measured / not reported rows |
 | Declared columns | Not measured / not reported |
 | Observed columns (up to 100) | Not measured / not reported |
 | Source update | 2026-07-17T06:10:43+00:00 |
 | Reference interpretation | Reference correctness and independence from training data have not been established. |
 | Limitations | The pinned source document was unavailable; copied metadata does not establish content equivalence, independent examples or permissions. |
 | Next review step | Confirm permitted access through the original publisher and inspect provenance, schema and references before selecting content. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
 
 ### Validation findings
 
@@ -16622,7 +17412,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `f37923f1304b71c6efabe698579171a8aee45f25`. Review date: 2026-12-05.
+Recorded dataset revision: `f37923f1304b71c6efabe698579171a8aee45f25`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -16652,6 +17442,8 @@ A paired browser-agent study with tasks, DOM and screenshot recordings, verifier
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -16718,6 +17510,8 @@ CAGE is a gated agent-evaluation framework; benchmark tasks are supplied separat
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | Internal beta requiring publisher access approval. Framework configuration is not an independently scoreable dataset; external benchmark packages need their own review. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -16784,6 +17578,8 @@ code agent. A readable source card was not available for this exact version.
 | Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
 | Limitations | The pinned card declares a license only. Trajectory files are listed, but the anonymous pinned data request returned HTTP 401; folder names alone do not establish coding tasks. |
 | Next review step | Confirm authorized trajectory access and inspect task prompts and actions before assigning a capability. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, task_definition, access |
 
 ### Validation findings
 
@@ -16820,277 +17616,13 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `88dae765de64eb434bda10c95a01154141f0713e`. Review date: 2026-12-05.
+Recorded dataset revision: `88dae765de64eb434bda10c95a01154141f0713e`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
 | Partial supported-file manifest | Generic file diagnostics | 20261205T023951197346Z | 2026-12-05T04:59:51.600328+00:00 | Not measured / not reported | Not measured / not reported | 0 | Not measured / not reported |
 
 - Partial supported-file manifest: [Source](https://huggingface.co/datasets/ming9999/code-agent/tree/88dae765de64eb434bda10c95a01154141f0713e); input SHA-256: Not measured / not reported; reference SHA-256: Not measured / not reported; manifest SHA-256: Not measured / not reported.
-  Scope/outcome note: Gated source; anonymous full scan unavailable..
-
-## exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent
-
-A commercial listing for source repositories and revision histories intended for coding-agent training and evaluation.
-
-[Source](https://huggingface.co/datasets/tervel-ai/exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent/tree/61ace4b0a95da7ba3471924bf6732cec0343a587) · tervel-ai/exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent
-
-| Information | Recorded value |
-|---|---|
-| Purpose | Unreviewed |
-| Documentation review | Access confirmation needed |
-| Capabilities | Coding |
-| Capability evidence scope | publisher_metadata |
-| License declaration | other |
-| Languages declared | Not measured / not reported |
-| Declared splits | Not measured / not reported |
-| Declared columns | Not measured / not reported |
-| Observed columns (up to 100) | Not measured / not reported |
-| Source update | Not measured / not reported |
-| Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Commercial listing only; private data requires a separate agreement and secure delivery. Capability tags describe publisher-stated intended uses, not inspected examples, access approval or a ready-to-run benchmark. |
-| Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
-
-### Validation findings
-
-| Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
-|---|---|---|---|---|---|---|---|---|---|
-| discovery:72753c4a6f4b7a0e8d6741cc395d31afb702ffbe88f7228fa47f9c9109c95df1 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-| Profile | Unavailable measurement | Reason | Next action |
-|---|---|---|---|
-| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-
-### Reference coverage
-
-Presence under the recorded rule does not verify correct answers.
-
-| Profile | Reference rule | Present | Checked | Presence fraction |
-|---|---|---|---|---|
-| discovery:72753c4a6f4b7a0e8d6741cc395d31afb702ffbe88f7228fa47f9c9109c95df1 | Not measured | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-### Measured distributions
-
-Each row preserves one profile's measurements; quantiles are not pooled.
-
-| Profile | Measurement | Measured rows | Median | p95 | Max |
-|---|---|---|---|---|---|
-| Partial supported-file manifest | initial input characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | conversation characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | tool count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | message count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | required arguments per tool | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | initial input tokens | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-### Provenance
-
-Recorded dataset revision: `61ace4b0a95da7ba3471924bf6732cec0343a587`. Review date: 2026-12-05.
-
-| Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
-|---|---|---|---|---|---|---|---|
-| Partial supported-file manifest | Generic file diagnostics | 20261205T023951197346Z | 2026-12-05T04:59:51.600328+00:00 | Not measured / not reported | Not measured / not reported | 0 | Not measured / not reported |
-
-- Partial supported-file manifest: [Source](https://huggingface.co/datasets/tervel-ai/exc-01-ai-crypto-trading-terminal-and-autonomous-trading-agent/tree/61ace4b0a95da7ba3471924bf6732cec0343a587); input SHA-256: Not measured / not reported; reference SHA-256: Not measured / not reported; manifest SHA-256: Not measured / not reported.
-  Scope/outcome note: Gated source; anonymous full scan unavailable..
-
-## exc-10-metaverse-city-platform-and-ai-persona-agents
-
-A commercial listing for source repositories and revision histories intended for coding-agent training and evaluation.
-
-[Source](https://huggingface.co/datasets/tervel-ai/exc-10-metaverse-city-platform-and-ai-persona-agents/tree/b3e93200d556896e26457ff5b76ceaa8ab116d94) · tervel-ai/exc-10-metaverse-city-platform-and-ai-persona-agents
-
-| Information | Recorded value |
-|---|---|
-| Purpose | Unreviewed |
-| Documentation review | Access confirmation needed |
-| Capabilities | Coding |
-| Capability evidence scope | publisher_metadata |
-| License declaration | other |
-| Languages declared | Not measured / not reported |
-| Declared splits | Not measured / not reported |
-| Declared columns | Not measured / not reported |
-| Observed columns (up to 100) | Not measured / not reported |
-| Source update | Not measured / not reported |
-| Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Commercial listing only; private data requires a separate agreement and secure delivery. Capability tags describe publisher-stated intended uses, not inspected examples, access approval or a ready-to-run benchmark. |
-| Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
-
-### Validation findings
-
-| Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
-|---|---|---|---|---|---|---|---|---|---|
-| discovery:974b15856351f3442442ec6ae9c2b2685057e010f5154c16606f38fe450c8ce3 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-| Profile | Unavailable measurement | Reason | Next action |
-|---|---|---|---|
-| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-
-### Reference coverage
-
-Presence under the recorded rule does not verify correct answers.
-
-| Profile | Reference rule | Present | Checked | Presence fraction |
-|---|---|---|---|---|
-| discovery:974b15856351f3442442ec6ae9c2b2685057e010f5154c16606f38fe450c8ce3 | Not measured | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-### Measured distributions
-
-Each row preserves one profile's measurements; quantiles are not pooled.
-
-| Profile | Measurement | Measured rows | Median | p95 | Max |
-|---|---|---|---|---|---|
-| Partial supported-file manifest | initial input characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | conversation characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | tool count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | message count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | required arguments per tool | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | initial input tokens | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-### Provenance
-
-Recorded dataset revision: `b3e93200d556896e26457ff5b76ceaa8ab116d94`. Review date: 2026-12-05.
-
-| Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
-|---|---|---|---|---|---|---|---|
-| Partial supported-file manifest | Generic file diagnostics | 20261205T023951197346Z | 2026-12-05T04:59:51.600328+00:00 | Not measured / not reported | Not measured / not reported | 0 | Not measured / not reported |
-
-- Partial supported-file manifest: [Source](https://huggingface.co/datasets/tervel-ai/exc-10-metaverse-city-platform-and-ai-persona-agents/tree/b3e93200d556896e26457ff5b76ceaa8ab116d94); input SHA-256: Not measured / not reported; reference SHA-256: Not measured / not reported; manifest SHA-256: Not measured / not reported.
-  Scope/outcome note: Gated source; anonymous full scan unavailable..
-
-## rl-03-outpatient-diagnostics-platform-as-an-agentic-environment
-
-A commercial proposal for healthcare-operation agent tasks checked against application state.
-
-[Source](https://huggingface.co/datasets/tervel-ai/rl-03-outpatient-diagnostics-platform-as-an-agentic-environment/tree/4099e697e976bc9d5ae11ee1e500cbeb6f097a02) · tervel-ai/rl-03-outpatient-diagnostics-platform-as-an-agentic-environment
-
-| Information | Recorded value |
-|---|---|
-| Purpose | Unreviewed |
-| Documentation review | Access confirmation needed |
-| Capabilities | Agent Workflows &amp; Planning, Coding |
-| Capability evidence scope | publisher_metadata |
-| License declaration | other |
-| Languages declared | Not measured / not reported |
-| Declared splits | Not measured / not reported |
-| Declared columns | Not measured / not reported |
-| Observed columns (up to 100) | Not measured / not reported |
-| Source update | Not measured / not reported |
-| Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Listing only, with no hosted data. The card states rights are not yet held and delivery depends on a sale process. Privacy, licensing, example tasks and state verifiers remain unreviewed; not approved for ingestion or evaluation. |
-| Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
-
-### Validation findings
-
-| Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
-|---|---|---|---|---|---|---|---|---|---|
-| discovery:0e3d5ad9ccd5e7a458b2a1f7acdde350c197be8619c9e1f3c7d0f8b248840100 | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-| Profile | Unavailable measurement | Reason | Next action |
-|---|---|---|---|
-| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-
-### Reference coverage
-
-Presence under the recorded rule does not verify correct answers.
-
-| Profile | Reference rule | Present | Checked | Presence fraction |
-|---|---|---|---|---|
-| discovery:0e3d5ad9ccd5e7a458b2a1f7acdde350c197be8619c9e1f3c7d0f8b248840100 | Not measured | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-### Measured distributions
-
-Each row preserves one profile's measurements; quantiles are not pooled.
-
-| Profile | Measurement | Measured rows | Median | p95 | Max |
-|---|---|---|---|---|---|
-| Partial supported-file manifest | initial input characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | conversation characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | tool count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | message count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | required arguments per tool | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | initial input tokens | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-### Provenance
-
-Recorded dataset revision: `4099e697e976bc9d5ae11ee1e500cbeb6f097a02`. Review date: 2026-12-05.
-
-| Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
-|---|---|---|---|---|---|---|---|
-| Partial supported-file manifest | Generic file diagnostics | 20261205T023951197346Z | 2026-12-05T04:59:51.600328+00:00 | Not measured / not reported | Not measured / not reported | 0 | Not measured / not reported |
-
-- Partial supported-file manifest: [Source](https://huggingface.co/datasets/tervel-ai/rl-03-outpatient-diagnostics-platform-as-an-agentic-environment/tree/4099e697e976bc9d5ae11ee1e500cbeb6f097a02); input SHA-256: Not measured / not reported; reference SHA-256: Not measured / not reported; manifest SHA-256: Not measured / not reported.
-  Scope/outcome note: Gated source; anonymous full scan unavailable..
-
-## tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent
-
-A commercial listing for source repositories and revision histories intended for coding-agent training and evaluation.
-
-[Source](https://huggingface.co/datasets/tervel-ai/tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent/tree/b82f9200c912d1802f4ed58d9a182ad79707a8e8) · tervel-ai/tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent
-
-| Information | Recorded value |
-|---|---|
-| Purpose | Unreviewed |
-| Documentation review | Access confirmation needed |
-| Capabilities | Coding |
-| Capability evidence scope | publisher_metadata |
-| License declaration | other |
-| Languages declared | Not measured / not reported |
-| Declared splits | Not measured / not reported |
-| Declared columns | Not measured / not reported |
-| Observed columns (up to 100) | Not measured / not reported |
-| Source update | Not measured / not reported |
-| Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
-| Limitations | Commercial listing only; private data requires a separate agreement and secure delivery. Capability tags describe publisher-stated intended uses, not inspected examples, access approval or a ready-to-run benchmark. |
-| Next review step | Review terms, provenance, split overlap, gold targets and a compatible adapter before creating an evaluation panel. |
-
-### Validation findings
-
-| Profile | Scope | Status | Rows | Invalid | Parse errors | Repeated inputs | Eligible inputs | Repeat (%) | Repeated records |
-|---|---|---|---|---|---|---|---|---|---|
-| discovery:6d4c220ff65e4ca2fde2c7b876d333db8e8527d10c8b997a809fc0ecfcf66f0c | Partial supported-file manifest | deferred | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-| Profile | Unavailable measurement | Reason | Next action |
-|---|---|---|---|
-| Partial supported-file manifest | Rows scanned | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| Partial supported-file manifest | Input tokens · p95 | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-| Partial supported-file manifest | Repeated-input rate | The source requires access not available to this anonymous worker. | Obtain source approval and authorized access before rescanning; do not bypass the gate. |
-
-### Reference coverage
-
-Presence under the recorded rule does not verify correct answers.
-
-| Profile | Reference rule | Present | Checked | Presence fraction |
-|---|---|---|---|---|
-| discovery:6d4c220ff65e4ca2fde2c7b876d333db8e8527d10c8b997a809fc0ecfcf66f0c | Not measured | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-### Measured distributions
-
-Each row preserves one profile's measurements; quantiles are not pooled.
-
-| Profile | Measurement | Measured rows | Median | p95 | Max |
-|---|---|---|---|---|---|
-| Partial supported-file manifest | initial input characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | conversation characters | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | tool count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | message count | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | required arguments per tool | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-| Partial supported-file manifest | initial input tokens | Not measured / not reported | Not measured / not reported | Not measured / not reported | Not measured / not reported |
-
-### Provenance
-
-Recorded dataset revision: `b82f9200c912d1802f4ed58d9a182ad79707a8e8`. Review date: 2026-12-05.
-
-| Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
-|---|---|---|---|---|---|---|---|
-| Partial supported-file manifest | Generic file diagnostics | 20261205T023951197346Z | 2026-12-05T04:59:51.600328+00:00 | Not measured / not reported | Not measured / not reported | 0 | Not measured / not reported |
-
-- Partial supported-file manifest: [Source](https://huggingface.co/datasets/tervel-ai/tec-03-cloud-ci-runners-and-an-llm-build-fixing-agent/tree/b82f9200c912d1802f4ed58d9a182ad79707a8e8); input SHA-256: Not measured / not reported; reference SHA-256: Not measured / not reported; manifest SHA-256: Not measured / not reported.
   Scope/outcome note: Gated source; anonymous full scan unavailable..
 
 ## jev-boost-to-apigenmt-when2call-qwen3.6-35b-a3b-fp8-embeddings
@@ -17114,6 +17646,8 @@ Jev boost: to-apigenmt-when2call: Qwen3.6-35B-A3B-FP8 state/action embeddings Sa
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -17180,6 +17714,8 @@ Jev boost: to-hammer-bfcl: Qwen3.6-35B-A3B-FP8 state/action embeddings MadeAgent
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -17246,6 +17782,8 @@ Jev boost: to-hermes-bfcl: Qwen3.6-35B-A3B-FP8 state/action embeddings NousResea
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -17312,6 +17850,8 @@ Jev boost: to-irrelevance-bfcl: Qwen3.6-35B-A3B-FP8 state/action embeddings Made
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -17378,6 +17918,8 @@ Jev boost: to-toolace-when2call: Qwen3.6-35B-A3B-FP8 state/action embeddings Tea
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -17444,6 +17986,8 @@ Jev boost: to-xlam-bfcl: Qwen3.6-35B-A3B-FP8 state/action embeddings argilla/api
 | Reference interpretation | Saved predictions, traces, rewards or reported scores are observations from another experiment, not new held-out answer keys. |
 | Limitations | Outputs may contain mistakes, repeated attempts and model-specific behavior; they cannot be pooled with this project’s independently scored runs. |
 | Next review step | Keep as descriptive research artifacts; trace back to the original task set before preparing any new evaluation. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -17503,13 +18047,15 @@ Mobilerun Mobile Agent Data: sample Agent runs recorded on Android cloud phones.
 | Capability evidence scope | publisher_metadata |
 | License declaration | other |
 | Languages declared | en |
-| Declared splits | Not measured / not reported |
+| Declared splits | steps / train: Not measured / not reported rows, runs / train: Not measured / not reported rows, ui_elements / train: Not measured / not reported rows |
 | Declared columns | Not measured / not reported |
 | Observed columns (up to 100) | Not measured / not reported |
 | Source update | 2026-12-04T23:11:58+00:00 |
 | Reference interpretation | Device-state checks are described in metadata, but their files and replay protocol have not been verified. |
 | Limitations | The pinned README was not accessible anonymously. Mobile execution also needs a separate environment and scorer. |
 | Next review step | Confirm permitted access through the original publisher and inspect provenance, schema and references before selecting content. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
 
 ### Validation findings
 
@@ -17546,7 +18092,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `7fba3088024e326d50c8f5b2a7254c34873b3543`. Review date: 2026-12-05.
+Recorded dataset revision: `7fba3088024e326d50c8f5b2a7254c34873b3543`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -17569,13 +18115,15 @@ MultiBFCL MultiBFCL is a machine-translated, multilingual version of the BFCL-v2
 | Capability evidence scope | publisher_metadata |
 | License declaration | cc-by-nc-4.0 |
 | Languages declared | ab, ace, ady, af, alt, am, ami, an, ang, anp, ar, arc, ary, arz, as, ast, atj, av, avk, awa, ay, az, azb, ba, ban, bar, bcl, be, bg, bi |
-| Declared splits | Not measured / not reported |
+| Declared splits | ab / test: Not measured / not reported rows, ace / test: Not measured / not reported rows, ady / test: Not measured / not reported rows, af / test: Not measured / not reported rows, alt / test: Not measured / not reported rows, am / test: Not measured / not reported rows, ami / test: Not measured / not reported rows, an / test: Not measured / not reported rows, ang / test: Not measured / not reported rows, anp / test: Not measured / not reported rows, ar / test: Not measured / not reported rows, arc / test: Not measured / not reported rows, ary / test: Not measured / not reported rows, arz / test: Not measured / not reported rows, as / test: Not measured / not reported rows, ast / test: Not measured / not reported rows, atj / test: Not measured / not reported rows, av / test: Not measured / not reported rows, avk / test: Not measured / not reported rows, awa / test: Not measured / not reported rows |
 | Declared columns | Not measured / not reported |
 | Observed columns (up to 100) | Not measured / not reported |
 | Source update | 2026-10-09T10:11:24+00:00 |
 | Reference interpretation | Metadata describes BFCL possible answers, but exact release lineage and unchanged-answer claims require file-level confirmation. |
 | Limitations | The pinned card is unavailable anonymously. Source-version naming, translation fidelity and overlap remain unresolved. |
 | Next review step | Confirm permitted access through the original publisher and inspect provenance, schema and references before selecting content. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
 
 ### Validation findings
 
@@ -17612,7 +18160,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `5c29d74c60f61849a687b0e51586587b53788b3c`. Review date: 2026-12-05.
+Recorded dataset revision: `5c29d74c60f61849a687b0e51586587b53788b3c`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -17642,6 +18190,8 @@ Teaching Small Models When Not to Call Functions Research code and evaluation ut
 | Reference interpretation | The retained metadata describes BFCL-style and refusal evaluation but does not establish verified references for this revision. |
 | Limitations | The pinned card is unavailable anonymously. Translation quality, split design and scorer compatibility remain pending. |
 | Next review step | Confirm permitted access through the original publisher and inspect provenance, schema and references before selecting content. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration, access |
 
 ### Validation findings
 
@@ -17678,7 +18228,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `4e61ea74f0d87785acdd419e5b8208aa46ef6b2c`. Review date: 2026-12-05.
+Recorded dataset revision: `4e61ea74f0d87785acdd419e5b8208aa46ef6b2c`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -17689,25 +18239,27 @@ Recorded dataset revision: `4e61ea74f0d87785acdd419e5b8208aa46ef6b2c`. Review da
 
 ## multistep-tool
 
-multistep tool. A readable source card was not available for this exact version.
+Tool-environment reference resources, including account/project state, logs and synthetic service fixtures; no standalone model-task/reference contract is established.
 
 [Source](https://huggingface.co/datasets/EdwardSJ151/multistep-tool/tree/8c50a884627d5b27499c987228a6701aaa9bd2c7) · EdwardSJ151/multistep-tool
 
 | Information | Recorded value |
 |---|---|
-| Purpose | Unreviewed |
-| Documentation review | More documentation needed |
-| Capabilities | pending |
-| Capability evidence scope | unknown |
+| Purpose | Research artifacts |
+| Documentation review | Results or research artifacts |
+| Capabilities | not_applicable |
+| Capability evidence scope | not_applicable |
 | License declaration | Not measured / not reported |
 | Languages declared | Not measured / not reported |
 | Declared splits | Not measured / not reported |
 | Declared columns | Not measured / not reported |
 | Observed columns (up to 100) | Not measured / not reported |
 | Source update | 2026-12-04T16:19:34+00:00 |
-| Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
-| Limitations | The pinned repository contains API/resource directories, but no readable task card or inspected prompt/action/reference pair. Resource names alone do not establish function-calling or workflow tasks. |
-| Next review step | Obtain task definitions, expected actions and provenance for these resource directories before assigning capability tags. |
+| Reference interpretation | Inspected fixtures contain service state and generic table fields; no validated model-task gold or task verifier was established. |
+| Limitations | No root dataset card or complete task/reference specification was available. The large resource manifest was inspected as metadata; two fixture prefixes were checked, not the complete corpus. |
+| Next review step | Retain as environment reference. Reclassify only if the publisher supplies a task/expected-action contract for a defined subset. |
+| Access review | The Hub reports this pinned repository as public and ungated. Availability is separate from usage terms and task/reference validation. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration |
 
 ### Validation findings
 
@@ -17744,7 +18296,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `8c50a884627d5b27499c987228a6701aaa9bd2c7`. Review date: 2026-12-05.
+Recorded dataset revision: `8c50a884627d5b27499c987228a6701aaa9bd2c7`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -17774,6 +18326,8 @@ A placeholder repository containing a research-mirror note with a local file-pat
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -17840,6 +18394,8 @@ The Saraiki Tool Use SFT Dataset is a curated instruction-following dataset cont
 | Reference interpretation | Assistant responses are training references; independent evaluation labels are not established. |
 | Limitations | The source card was unavailable anonymously. Generation, usage terms, language quality and reference correctness need inspection. |
 | Next review step | Confirm permitted access through the original publisher and inspect provenance, schema and references before selecting content. |
+| Access review | The pinned Hub metadata explicitly requires manual access approval. The public card does not establish permission to download data. |
+| Documentation gaps | provenance, reference_validation, split_independence, access |
 
 ### Validation findings
 
@@ -17876,7 +18432,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `4dd6af2cc83d2dc14cf8f1a72e3ddab8b531fd76`. Review date: 2026-12-05.
+Recorded dataset revision: `4dd6af2cc83d2dc14cf8f1a72e3ddab8b531fd76`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -17906,6 +18462,8 @@ A file collection of desktop utilities and software installers.
 | Reference interpretation | Classification uses pinned documentation/file evidence and bounded first-record inspection where available. This is a content review, not a complete semantic validation scan; earlier structural profile measurements remain unchanged. |
 | Limitations | No compatible text-agent evaluation task is established by the reviewed evidence. This decision does not delete the source or change its existing structural profile. |
 | Next review step | Keep as a reference artifact; reconsider only if a documented compatible model-task subset is supplied. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -17972,6 +18530,8 @@ Conformance vectors for agent-execution evidence formats, with expected accept/r
 | Reference interpretation | The documented records are not prompt–tool–expected-call evaluation items. |
 | Limitations | Useful as domain or operational data, but no compatible agent/function-calling task and scorer is established. |
 | Next review step | Retain the descriptive profile; exclude from model-ranking inputs unless a separate task and reference protocol is defined. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 
@@ -18037,6 +18597,8 @@ Annoy: This should be a paper Title 📑 Paper &amp;nbsp;&amp;nbsp; \| &amp;nbsp
 | Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
 | Limitations | The anonymous pinned source-card and/or data request still returns HTTP 401. No readable task evidence is available for this exact version; repository names and other publishers’ copies are insufficient. |
 | Next review step | Confirm authorized access or obtain public exact-version task documentation; then inspect prompts, actions and references to classify this version. |
+| Access review | Anonymous pinned metadata returned HTTP 401. This does not distinguish private access, gating and source-identity restrictions; no bypass was attempted. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration, task_definition, access |
 
 ### Validation findings
 
@@ -18073,7 +18635,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `02e5c4e8349753a144a7b43c80f032902fc548a6`. Review date: 2026-12-05.
+Recorded dataset revision: `02e5c4e8349753a144a7b43c80f032902fc548a6`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -18103,6 +18665,8 @@ Annoy: This should be a paper Title 📑 Paper &amp;nbsp;&amp;nbsp; \| &amp;nbsp
 | Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
 | Limitations | The anonymous pinned source-card and/or data request still returns HTTP 401. No readable task evidence is available for this exact version; repository names and other publishers’ copies are insufficient. |
 | Next review step | Confirm authorized access or obtain public exact-version task documentation; then inspect prompts, actions and references to classify this version. |
+| Access review | Anonymous pinned metadata returned HTTP 401. This does not distinguish private access, gating and source-identity restrictions; no bypass was attempted. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration, task_definition, access |
 
 ### Validation findings
 
@@ -18139,7 +18703,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `06be4d20390df9d717c22dcd1b76485f764b0eb2`. Review date: 2026-12-05.
+Recorded dataset revision: `06be4d20390df9d717c22dcd1b76485f764b0eb2`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -18169,6 +18733,8 @@ Annoy PyEdu Rs. A readable source card was not available for this exact version.
 | Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
 | Limitations | The anonymous pinned source-card and/or data request still returns HTTP 401. No readable task evidence is available for this exact version; repository names and other publishers’ copies are insufficient. |
 | Next review step | Confirm authorized access or obtain public exact-version task documentation; then inspect prompts, actions and references to classify this version. |
+| Access review | Anonymous pinned metadata returned HTTP 401. This does not distinguish private access, gating and source-identity restrictions; no bypass was attempted. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration, task_definition, access |
 
 ### Validation findings
 
@@ -18205,7 +18771,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `16be411bb19285fd3e18290fb9dcb9ad79dbafd0`. Review date: 2026-12-05.
+Recorded dataset revision: `16be411bb19285fd3e18290fb9dcb9ad79dbafd0`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -18235,6 +18801,8 @@ Annoy PyEdu Rs Raw. A readable source card was not available for this exact vers
 | Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
 | Limitations | The anonymous pinned source-card and/or data request still returns HTTP 401. No readable task evidence is available for this exact version; repository names and other publishers’ copies are insufficient. |
 | Next review step | Confirm authorized access or obtain public exact-version task documentation; then inspect prompts, actions and references to classify this version. |
+| Access review | Anonymous pinned metadata returned HTTP 401. This does not distinguish private access, gating and source-identity restrictions; no bypass was attempted. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration, task_definition, access |
 
 ### Validation findings
 
@@ -18271,7 +18839,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `f72ab9e54d058d32c2e8b72e294fab2af6c27f9a`. Review date: 2026-12-05.
+Recorded dataset revision: `f72ab9e54d058d32c2e8b72e294fab2af6c27f9a`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -18301,6 +18869,8 @@ Annoy PyEdu Rs Raw. A readable source card was not available for this exact vers
 | Reference interpretation | The source was rechecked during the sequential classification review. No gated data was accessed and no task tags were inferred from the repository name. |
 | Limitations | The anonymous pinned source-card and/or data request still returns HTTP 401. No readable task evidence is available for this exact version; repository names and other publishers’ copies are insufficient. |
 | Next review step | Confirm authorized access or obtain public exact-version task documentation; then inspect prompts, actions and references to classify this version. |
+| Access review | Anonymous pinned metadata returned HTTP 401. This does not distinguish private access, gating and source-identity restrictions; no bypass was attempted. |
+| Documentation gaps | provenance, reference_validation, split_independence, license_declaration, task_definition, access |
 
 ### Validation findings
 
@@ -18337,7 +18907,7 @@ Each row preserves one profile's measurements; quantiles are not pooled.
 
 ### Provenance
 
-Recorded dataset revision: `6a465cba02fb134f6f5724a0a29c2dd131a2b096`. Review date: 2026-12-05.
+Recorded dataset revision: `6a465cba02fb134f6f5724a0a29c2dd131a2b096`. Review date: 2026-12-06.
 
 | Profile | Method | Profile run | Observed at | Profile identity | Manifest files | Scanned files | Latest attempt |
 |---|---|---|---|---|---|---|---|
@@ -18367,6 +18937,8 @@ When2Call evaluates the next tool-use decision: choose a tool response, ask for 
 | Reference interpretation | The test MCQ split has 3,652 publisher-reported rows; the 300-row judge split is a subset, not independent extra test data. Training SFT and preference splits contain 15,000 and 9,000 reported examples. Expected MCQ answers are provided, but this review does not independently verify every reference. |
 | Limitations | Do not sum overlapping test splits or mix training examples with test evidence. The project’s generated-option accuracy differs from the publisher’s likelihood-based scoring and does not measure function-argument correctness or completed tool execution. No scored results have been imported for this revision. |
 | Next review step | Profile the pinned files through the regular dataset pipeline and import the completed configured UVA panel when available; retain test/training separation and the declared response-choice protocol. |
+| Access review | Not measured / not reported |
+| Documentation gaps | Not measured / not reported |
 
 ### Validation findings
 

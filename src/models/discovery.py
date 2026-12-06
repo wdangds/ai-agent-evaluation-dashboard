@@ -27,6 +27,7 @@ EXPAND = [
     "private",
     "gated",
     "safetensors",
+    "gguf",
     "cardData",
     "config",
     "library_name",
@@ -59,6 +60,15 @@ def model_to_dict(model):
         if isinstance(safetensors, dict)
         else getattr(safetensors, "total", None)
     )
+    parameter_source = "hub_safetensors_total"
+    if type(parameter_count) is not int or parameter_count <= 0:
+        gguf = getattr(model, "gguf", None) or {}
+        parameter_count = (
+            gguf.get("total") if isinstance(gguf, dict) else getattr(gguf, "total", None)
+        )
+        parameter_source = "hub_gguf_total"
+    if type(parameter_count) is not int or parameter_count <= 0:
+        parameter_count = None
     config = getattr(model, "config", None) or {}
     modified = getattr(model, "last_modified", None)
     return {
@@ -74,7 +84,7 @@ def model_to_dict(model):
         "private": getattr(model, "private", None),
         "gated": getattr(model, "gated", None),
         "parameter_count_reported": parameter_count,
-        "parameter_count_source": "hub_safetensors_total" if parameter_count is not None else None,
+        "parameter_count_source": parameter_source if parameter_count is not None else None,
         "license_reported": card.get("license"),
         "base_model_reported": card.get("base_model"),
         "base_model_relation_reported": card.get("base_model_relation"),
