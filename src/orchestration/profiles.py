@@ -11,13 +11,11 @@ from prefect.settings import PREFECT_HOME, PREFECT_SERVER_ANALYTICS_ENABLED, tem
 
 from src.catalog.coverage import read_snapshot as read_catalog
 from src.config import PROJECT_ROOT
-from src.datasets import full_profiles, preview_store
+from src.datasets import preview_store
 from src.datasets.hosted_database import provider_for
 from src.datasets.preview_rate import paced_requests
 from src.datasets.preview_reporting import write_reports
 from src.datasets.previews import CONFIG, OUTPUT, run
-from src.datasets.reporting import OUTPUT as REPORT_OUTPUT
-from src.datasets.reporting import DatasetReport
 from src.evaluation.checkpoints import atomic_json
 from src.evaluation.result_pipeline import database
 from src.orchestration import TASK_OPTIONS
@@ -102,6 +100,8 @@ class ProfilePipeline:
 
 @task(name="scan-all-supported-dataset-files", timeout_seconds=9300, **TASK_OPTIONS)
 def scan_catalog(snapshot, policy_path, output, cached):
+    from src.datasets import full_profiles
+
     with paced_requests():
         return str(
             full_profiles.run(
@@ -140,15 +140,17 @@ def preview_flow(
 def full_profile_flow(
     target="hosted",
     snapshot_path=None,
-    policy_path=str(full_profiles.CONFIG),
-    output=str(full_profiles.OUTPUT),
+    policy_path=None,
+    output=None,
     report_path=None,
 ):
+    from src.datasets import full_profiles
+
     return ProfilePipeline(scan_catalog).run(
         target=target,
         snapshot_path=snapshot_path,
-        policy_path=policy_path,
-        output=output,
+        policy_path=policy_path or str(full_profiles.CONFIG),
+        output=output or str(full_profiles.OUTPUT),
         report_path=report_path,
     )
 
@@ -161,12 +163,15 @@ def full_profile_flow(
 )
 def generate_database_report(target, snapshot_path, output):
     try:
+        from src.datasets.reporting import OUTPUT as REPORT_OUTPUT
+        from src.datasets.reporting import DatasetReport
+
         report = (
             DatasetReport.from_file(snapshot_path)
             if snapshot_path
             else DatasetReport.from_database(target)
         )
-        return report.write(output)
+        return report.write(output or REPORT_OUTPUT)
     except Exception:
         raise RuntimeError(
             "Database dataset report failed; retain previous reports and inspect source publication availability. Private details omitted."
@@ -179,7 +184,7 @@ def generate_database_report(target, snapshot_path, output):
     log_prints=False,
     timeout_seconds=600,
 )
-def database_report_flow(target="hosted", snapshot_path=None, output=str(REPORT_OUTPUT)):
+def database_report_flow(target="hosted", snapshot_path=None, output=None):
     return generate_database_report(target, snapshot_path, output)
 
 
@@ -210,13 +215,17 @@ def main():
                 result = database_report_flow(
                     target=args.target,
                     snapshot_path=str(args.snapshot) if args.snapshot else None,
-                    output=str(args.output or REPORT_OUTPUT),
+                    output=str(args.output) if args.output else None,
                 )
                 print(json.dumps(result, indent=2))
                 return
             if args.mode == "full" and args.init_db:
                 parser.error("Initialize the shared preview schema using preview mode first")
-            defaults = full_profiles if args.mode == "full" else None
+            defaults = None
+            if args.mode == "full":
+                from src.datasets import full_profiles
+
+                defaults = full_profiles
             operation = full_profile_flow if args.mode == "full" else preview_flow
             options = {} if args.mode == "full" else {"init_db": args.init_db}
             result = operation(

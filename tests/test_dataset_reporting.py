@@ -205,3 +205,33 @@ def test_database_export_is_read_only_and_retries_when_publications_change(monke
     result = DatasetReport.from_database("hosted")
     assert result.summary["counts"]["repositories"] == 286
     assert calls == ["read", "read", "disposed"]
+
+
+@pytest.mark.parametrize(
+    "blocked,generate", [(("dash", "plotly"), False), (("ijson", "pyarrow"), True)]
+)
+def test_profiling_and_report_modes_keep_their_runtime_dependencies_separate(
+    tmp_path, blocked, generate
+):
+    import subprocess
+    import sys
+
+    code = """
+import importlib.abc,sys
+class Block(importlib.abc.MetaPathFinder):
+    def find_spec(self,fullname,path=None,target=None):
+        if fullname.split('.')[0] in BLOCKED:
+            raise ModuleNotFoundError('Unavailable in this worker: '+fullname)
+sys.meta_path.insert(0,Block())
+from src.orchestration import profiles
+if GENERATE:
+    result=profiles.generate_database_report.fn('none','data/sample/dashboard_snapshot.json.gz',DESTINATION)
+    assert result['repositories']==286
+"""
+    code = (
+        code.replace("BLOCKED", repr(blocked))
+        .replace("GENERATE", repr(generate))
+        .replace("DESTINATION", repr(str(tmp_path)))
+    )
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
