@@ -650,8 +650,8 @@
       "summary": "An APIGen-MT conversion into ShareGPT-style conversations for function-calling fine-tuning.",
       "use_case": "Comparing conversation formats and training-reference tool calls.",
       "reference_notes": "Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence.",
-      "limitations": "This reuses APIGen-MT content. Conversion does not create an independent benchmark, and original usage conditions still require inspection.",
-      "next_step": "Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol.",
+      "limitations": "This reuses APIGen-MT content. Conversion does not create an independent benchmark, and original usage conditions still require inspection. No usable license declaration is recorded for this exact source; parent names and mirrors do not establish permission.",
+      "next_step": "Confirm this exact source’s license and redistribution/evaluation terms, then validate references and split independence before evaluation use.",
       "evidence": [
         {
           "kind": "pinned_dataset_card",
@@ -4898,8 +4898,8 @@
       "summary": "ToolACE synthetic tool-use training conversations. Existing project profiles cover a selected training file.",
       "use_case": "The existing, explicitly scoped project profiling and evaluation protocols.",
       "reference_notes": "Existing checks measure structure and assistant-reference presence, not independently verified answer semantics.",
-      "limitations": "Review applies only to the recorded revision and selected scope; no additional task category or scored coverage is approved.",
-      "next_step": "Continue the existing versioned pipeline; investigate measured findings without changing frozen evaluation inputs.",
+      "limitations": "The recorded full-file profile contains 11,300 physical rows with no invalid rows flagged, but one required-argument-not-in-properties warning, 39 repeated initial inputs and 3 repeated full records. A schema warning is not a measured model failure. Training responses still require reference-semantic review.",
+      "next_step": "Inspect the schema warning under the existing adapter policy, record any exclusion, and prevent repeated inputs from crossing splits. Retain the training-reference diagnostic interpretation; do not relabel the corpus as an independent test benchmark.",
       "evidence": [
         {
           "kind": "pinned_dataset_card",
@@ -6439,8 +6439,8 @@
       "summary": "APIGen-MT trajectories filtered by conversation length and cut into next-action examples.",
       "use_case": "Next-action training diagnostics.",
       "reference_notes": "Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence.",
-      "limitations": "Random turn cuts may place related parts of the same original trajectory in different splits; verify grouping by source trajectory before evaluation.",
-      "next_step": "Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol.",
+      "limitations": "Random turn cuts may place related parts of the same original trajectory in different splits; verify grouping by source trajectory before evaluation. No usable license declaration is recorded for this exact source; parent names and mirrors do not establish permission.",
+      "next_step": "Confirm this exact source’s license and redistribution/evaluation terms, then validate references and split independence before evaluation use.",
       "evidence": [
         {
           "kind": "pinned_dataset_card",
@@ -8990,8 +8990,8 @@
       "summary": "Glaive function-calling training conversations. Existing project profiles cover the selected training file.",
       "use_case": "The existing, explicitly scoped project profiling and evaluation protocols.",
       "reference_notes": "Existing checks measure structure and assistant-response presence; these are training references.",
-      "limitations": "Review applies only to the recorded revision and selected scope; no additional task category or scored coverage is approved.",
-      "next_step": "Continue the existing versioned pipeline; investigate measured findings without changing frozen evaluation inputs.",
+      "limitations": "The recorded full-file profile found 7 structurally invalid rows among 112,960 physical rows, 27,642 repeated initial inputs and 8,917 repeated full records. Issue counters can overlap. Assistant-response presence is not proof of correct gold answers; this training corpus is not an independent held-out benchmark.",
+      "next_step": "Keep raw data unchanged. Apply the frozen adapter’s schema/reference eligibility policy, retain exclusion reasons and prevent duplicate inputs from crossing evaluation splits. Report training-reference scores separately from held-out benchmarks.",
       "evidence": [
         {
           "kind": "pinned_dataset_card",
@@ -10602,8 +10602,8 @@
       "summary": "APIGen-MT examples augmented with model-generated thinking traces and stored as encoded JSON strings.",
       "use_case": "Reasoning-trace and training-format exploration.",
       "reference_notes": "Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence.",
-      "limitations": "The added reasoning is model-generated; decode carefully and check for source overlap and changed reference behavior.",
-      "next_step": "Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol.",
+      "limitations": "The added reasoning is model-generated; decode carefully and check for source overlap and changed reference behavior. No usable license declaration is recorded for this exact source; parent names and mirrors do not establish permission.",
+      "next_step": "Confirm this exact source’s license and redistribution/evaluation terms, then validate references and split independence before evaluation use.",
       "evidence": [
         {
           "kind": "pinned_dataset_card",
@@ -12241,8 +12241,8 @@
       "summary": "BFCL-based tool interactions released as SAGE training samples.",
       "use_case": "BFCL-derived training-data exploration.",
       "reference_notes": "Assistant calls or preferred responses are training references. Their presence does not establish verified gold correctness or held-out independence.",
-      "limitations": "The short card does not describe selection, split isolation or answer validation. Existing BFCL overlap must be assessed before any held-out claim.",
-      "next_step": "Document the parent source, deduplicate against existing selections, validate the schema and score only under a clearly labelled training-reference protocol.",
+      "limitations": "The short card does not describe selection, split isolation or answer validation. Existing BFCL overlap must be assessed before any held-out claim. No usable license declaration is recorded for this exact source; parent names and mirrors do not establish permission.",
+      "next_step": "Confirm this exact source’s license and redistribution/evaluation terms, then validate references and split independence before evaluation use.",
       "evidence": [
         {
           "kind": "pinned_dataset_card",
@@ -13027,6 +13027,94 @@
         ],
         "scope": "recorded_tasks",
         "rationale": "Inspected records request missing customer details, call get_reservation_details and continue after the tool observation. Schema-list storage does not itself imply quality or a new task mode."
+      }
+    },
+    {
+      "entry_id": "94552bf7da303d22bcd33e1fca2774bda564bba57ba2fca1f0a8988ef8c5b3ad",
+      "repository": "nvidia/When2Call",
+      "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+      "reviewed_on": "2026-12-05",
+      "review_method": "Pinned publisher dataset-card and cached exact-version metadata inspection. No new evaluation or gold approval.",
+      "decision": "candidate",
+      "purpose": "evaluation",
+      "summary": "When2Call evaluates the next tool-use decision: choose a tool response, ask for missing information, or explain why the available tools cannot answer. It includes multiple-choice and judge test sets plus separate supervised and preference training sets.",
+      "use_case": "Tool-use decision evaluation and separate training-reference analysis. The configured project adapter scores generated multiple-choice selections.",
+      "reference_notes": "The test MCQ split has 3,652 publisher-reported rows; the 300-row judge split is a subset, not independent extra test data. Training SFT and preference splits contain 15,000 and 9,000 reported examples. Expected MCQ answers are provided, but this review does not independently verify every reference.",
+      "limitations": "Do not sum overlapping test splits or mix training examples with test evidence. The project’s generated-option accuracy differs from the publisher’s likelihood-based scoring and does not measure function-argument correctness or completed tool execution. No scored results have been imported for this revision.",
+      "next_step": "Profile the pinned files through the regular dataset pipeline and import the completed configured UVA panel when available; retain test/training separation and the declared response-choice protocol.",
+      "metadata_fill": {
+        "title_reported": "When2Call",
+        "languages_reported": [
+          "en"
+        ],
+        "tasks_reported": [
+          "text-generation"
+        ],
+        "size_categories_reported": [
+          "10K<n<100K"
+        ],
+        "license_reported": "cc-by-4.0",
+        "access": "public",
+        "source_modified_at": "2025-04-29T00:14:10.000Z",
+        "splits_reported": [
+          {
+            "configuration": "test",
+            "split": "mcq",
+            "rows": 3652
+          },
+          {
+            "configuration": "test",
+            "split": "llm_judge",
+            "rows": 300
+          },
+          {
+            "configuration": "train_sft",
+            "split": "train",
+            "rows": 15000
+          },
+          {
+            "configuration": "train_pref",
+            "split": "train",
+            "rows": 9000
+          }
+        ],
+        "fields_reported": [
+          "uuid",
+          "source",
+          "source_id",
+          "question",
+          "correct_answer",
+          "answers",
+          "target_tool",
+          "tools",
+          "orig_tools",
+          "orig_question",
+          "held_out_param",
+          "messages",
+          "chosen_response",
+          "rejected_response"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "pinned_source_card",
+          "url": "https://huggingface.co/datasets/nvidia/When2Call/resolve/0582f7749df63a96fdc3070932e83e72396ace53/README.md",
+          "sha256": "14217217ba73b9421b5c8ac9b35b0c210836212ea007b65ec866513fdb67aa75"
+        },
+        {
+          "kind": "pinned_api_metadata",
+          "url": "https://huggingface.co/api/datasets/nvidia/When2Call/revision/0582f7749df63a96fdc3070932e83e72396ace53"
+        }
+      ],
+      "capability_mapping": {
+        "status": "mapped",
+        "capabilities": [
+          "response_choice",
+          "abstention",
+          "clarification"
+        ],
+        "scope": "documented_tasks",
+        "rationale": "The pinned card documents choosing the correct next response, asking follow-up questions and declining unavailable tool requests. These support Tool-use Decisions and Agent Workflows & Planning; they do not establish argument-generation or execution accuracy."
       }
     }
   ],

@@ -33,7 +33,7 @@ def test_shared_titles_remain_distinct():
     assert len({names.artifact("model", r["repository"], REV) for r in records}) == 2
 
 
-def test_profiles_keep_revision_only_in_source_information_and_catalog_has_eight_columns():
+def test_profiles_keep_revision_only_in_source_information_and_catalog_has_metadata_columns():
     data = snapshot_with(row("Team/data", "a"), row("Team/data", "b"))
     _, choices, _ = catalog_data(data)
     versions = [
@@ -43,8 +43,18 @@ def test_profiles_keep_revision_only_in_source_information_and_catalog_has_eight
     assert REV in encoded(dataset_profile(data, versions[0]["value"]))
     catalog = snapshot(scored(offset=10))
     view = catalog_overview(catalog)
-    main_table = view.children[2]
-    assert len(main_table.columns) == 8
+    main_table = next(c for c in view.children if getattr(c, "id", None) == "model-profile-table")
+    assert {c["id"] for c in main_table.columns} == {
+        "name",
+        "repository",
+        "score",
+        "completed",
+        "family",
+        "parameters",
+        "observed",
+        "license",
+        "review",
+    }
     assert all(REV not in r["name"] for r in main_table.data)
     assert all("/tree/" + REV in r["repository"] for r in main_table.data)
     for removed in (

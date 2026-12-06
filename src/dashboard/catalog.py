@@ -54,6 +54,21 @@ def catalog_overview(snapshot, kind="model", status="all"):
                 "license": ", ".join(license_value)
                 if isinstance(license_value, list)
                 else license_value or "N/A",
+                "review": (
+                    {
+                        "supported_declared_lineage": "Family from declared parents",
+                        "supported_publisher_anchor": "Publisher family",
+                        "supported_family_only": "Source-reviewed family",
+                        "partial_lineage": "Family partly resolved",
+                        "unresolved": "Family unresolved",
+                    }.get(
+                        row.get("metadata_review", {}).get("family_mapping_status")
+                        or row.get("family_mapping_status"),
+                        "Awaiting metadata review",
+                    )
+                    + (" · size unknown" if not row.get("parameter_count_reported") else "")
+                    + (" · license unknown" if not license_value else "")
+                ),
             }
         )
     columns = [
@@ -65,6 +80,7 @@ def catalog_overview(snapshot, kind="model", status="all"):
         {"name": "Parameters", "id": "parameters"},
         {"name": "Last Observed", "id": "observed"},
         {"name": "License", "id": "license"},
+        {"name": "Metadata review", "id": "review"},
     ]
     evaluated = sum((r["repository"], r["revision"]) in scored for r in candidates)
     evidence_known = snapshot.get("evaluation_evidence_state") == "ready"
@@ -94,6 +110,9 @@ def catalog_overview(snapshot, kind="model", status="all"):
             ),
             html.P(
                 "Evaluation score uses the same common benchmark sample as Performance. Last observed records catalog metadata collection, not user access."
+            ),
+            html.P(
+                "Family groups use publisher anchors or declared lineage. Metadata review does not approve tool-use eligibility; unknown sizes and licensing remain pending."
             ),
             data_table("model-profile-table", columns, data),
             html.Div(

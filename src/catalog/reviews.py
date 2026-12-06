@@ -44,6 +44,8 @@ METADATA_FIELDS = {
     "splits_reported",
     "fields_reported",
     "license_reported",
+    "access",
+    "source_modified_at",
 }
 
 
@@ -79,6 +81,8 @@ class DatasetReviews:
                 raise ValueError("A completed documentation decision needs source evidence")
             if set(row.get("metadata_fill", {})) - METADATA_FIELDS:
                 raise ValueError("Review metadata cannot override identity, measurements or scores")
+            if row.get("metadata_fill", {}).get("access") not in {None, "public", "gated"}:
+                raise ValueError("Invalid publisher access declaration")
             if row.get("purpose") not in {
                 None,
                 "evaluation",

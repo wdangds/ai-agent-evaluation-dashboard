@@ -51,6 +51,7 @@ def dataset_record(info, origin):
 
 def model_record(row, origin, config):
     from src.models.discovery import screen_record
+    from src.models.review import declared_parents
 
     screen = screen_record(
         row,
@@ -74,6 +75,7 @@ def model_record(row, origin, config):
         review_status=screen["status"],
         reason_codes=screen["reason_codes"],
         family_group="Unreviewed",
+        declared_parents=declared_parents(row, {})[0],
         access="public" if row.get("private") is False and row.get("gated") is False else "unknown",
         scope="Tool-use candidate; full eligibility review pending.",
     )
@@ -134,6 +136,26 @@ def curated_entries():
                 license_evidence=source.get("license_evidence"),
             )
         )
+    registry_path = json.loads(CONFIG.read_text()).get("evaluation_dataset_registry")
+    if registry_path:
+        registry = json.loads((PROJECT_ROOT / registry_path).read_text())
+        existing = {(r["kind"], r["repository"], r["revision"]) for r in rows}
+        for source in registry["datasets"]:
+            key = ("dataset", source["repository"], source["revision"])
+            if key in existing:
+                continue
+            rows.append(
+                entry(
+                    *key,
+                    origin="evaluation_registry",
+                    source_url=f"https://huggingface.co/datasets/{source['repository']}/tree/{source['revision']}",
+                    purpose="evaluation" if source["purpose"] == "evaluation" else "training",
+                    license_reported=source.get("license"),
+                    review_status="evaluation_configured",
+                    scope="Configured evaluation source; imported results and content validation remain separate.",
+                )
+            )
+            existing.add(key)
     return rows
 
 
@@ -247,6 +269,9 @@ def collect(config_path=CONFIG, *, api=None, get=None):
             except Exception as error:
                 failure(f"pin:dataset:{row['repository']}", error)
         add(row)
+    from src.catalog.model_metadata import enrich_models
+
+    rows = {r["entry_id"]: r for r in enrich_models(list(rows.values()))}
     payload = {
         "schema": "agent-discovery-catalog-v1",
         "run_id": observed.strftime("%Y%m%dT%H%M%S%fZ"),

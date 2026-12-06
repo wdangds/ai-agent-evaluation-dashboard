@@ -66,7 +66,7 @@ weekly ingestion never promotes them automatically. Review joins do not alter
 stored statistics, adapters, frozen HPC jobs, gold references or scored coverage.
 
 Every recorded version also has an explicit capability disposition in its review:
-216 are mapped from documentation or recorded-task evidence, 84 are not applicable,
+217 are mapped from documentation or recorded-task evidence, 84 are not applicable,
 and 11 await sufficient task documentation or authorized access. These fill the existing Capabilities
 column, profile information and publisher aggregate fields. No new tab or section
 is added. Each mapping includes its rationale and distinguishes documented tasks,

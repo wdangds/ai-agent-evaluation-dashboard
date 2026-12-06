@@ -5,6 +5,9 @@ from datetime import UTC, datetime
 from dash import Input, Output, State, dcc, no_update
 from dash.exceptions import PreventUpdate
 
+from src.catalog.coverage import annotate
+from src.catalog.discovery import curated_entries
+from src.catalog.model_metadata import enrich_models
 from src.dashboard.catalog import catalog_overview
 from src.dashboard.collections import selection_ids
 from src.dashboard.datasets import catalog_data, dataset_profile, merge_snapshot
@@ -22,6 +25,30 @@ from src.dashboard.views import (
 
 def register_callbacks(app, cache):
     register_performance_callbacks(app)
+
+    @app.callback(
+        Output("pipeline-publication-status", "children"),
+        Input("snapshot", "data"),
+        Input("catalog-snapshot", "data"),
+    )
+    def publication_status(snapshot, catalog):
+        snapshot, catalog = snapshot or {}, catalog or {}
+        preview = catalog.get("dataset_previews") or {}
+        counts = preview.get("latest_attempt_counts") or {}
+        profile_status = (snapshot.get("status") or "unknown").replace("_", " ")
+        outcomes = (
+            f"Latest discovery attempt: {counts.get('error', 0)} failed, {counts.get('deferred', 0)} deferred. "
+            if preview.get("state") == "ready"
+            else "Discovery profiling outcomes are unavailable. "
+        )
+        return (
+            f"Latest published evidence — catalog: {date_text(catalog.get('observed_at'))}; "
+            f"selected-file profiling: {date_text(snapshot.get('completed_at'))} ({profile_status}); "
+            f"discovery profiling: {date_text(preview.get('observed_at'))}. "
+            + outcomes
+            + "These timestamps describe published evidence, not live job state."
+        )
+
     app.clientside_callback(
         """function(content, selected, previous) {
             if (selected && selected !== 'all' && selected !== previous) {
@@ -58,6 +85,23 @@ def register_callbacks(app, cache):
         if seen_version == status["revision"]:
             return no_update, no_update, message, no_update
         snapshot, catalog = values["snapshot"], values["catalog"]
+        catalog["records"] = enrich_models(catalog.get("records", []))
+        if catalog.get("state") == "ready":
+            known = {r["entry_id"] for r in catalog["records"]}
+            missing = [
+                r
+                for r in curated_entries()
+                if r["kind"] == "dataset" and r["entry_id"] not in known
+            ]
+            evidence = (
+                catalog.get("coverage", [])
+                if catalog.get("evaluation_evidence_state") == "ready"
+                else None
+            )
+            missing_ids = {r["entry_id"] for r in missing}
+            catalog["records"].extend(
+                r for r in annotate(missing, evidence, None) if r["entry_id"] in missing_ids
+            )
         return (
             merge_snapshot(snapshot, catalog),
             catalog,

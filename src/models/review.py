@@ -8,8 +8,6 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from huggingface_hub import ModelCard
-
 from src.config import PROJECT_ROOT
 from src.models.evidence import EVIDENCE_DIR, evidence_path
 
@@ -28,6 +26,8 @@ def strings(value):
 def card_metadata(text):
     if not text.startswith("---"):
         return {}
+    from huggingface_hub import ModelCard
+
     try:
         return ModelCard(text, ignore_metadata_errors=True).data.to_dict()
     except (ValueError, TypeError):

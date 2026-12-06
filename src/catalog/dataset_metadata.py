@@ -161,6 +161,21 @@ def dataset_metadata(info):
         for feature in (declared_features if isinstance(declared_features, list) else [])[:30]:
             if isinstance(feature, dict) and isinstance(feature.get("name"), str):
                 fields.append(feature["name"][:100])
+    # Some cards declare files/splits without a dataset_info statistics block.
+    known_splits = {(s["configuration"], s["split"]) for s in splits}
+    configs = card.get("configs")
+    for config in (configs if isinstance(configs, list) else [])[:20]:
+        if not isinstance(config, dict):
+            continue
+        name = plain_text(config.get("config_name"), 100) or "default"
+        data_files = config.get("data_files")
+        for data_file in (data_files if isinstance(data_files, list) else [])[:20]:
+            if not isinstance(data_file, dict) or not isinstance(data_file.get("split"), str):
+                continue
+            split = plain_text(data_file["split"], 100)
+            if (name, split) not in known_splits:
+                splits.append({"configuration": name, "split": split, "rows": None})
+                known_splits.add((name, split))
     modified = getattr(info, "last_modified", None)
     return {
         "title_reported": plain_text(card.get("pretty_name"), 160),
