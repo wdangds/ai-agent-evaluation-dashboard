@@ -23,15 +23,16 @@
 - [database_schema.dbml](database_schema.dbml): seven legacy metadata tables plus additive profiling and model evidence tables, column meanings and relationships. Render with a DBML viewer such as dbdiagram; no public schema site has been deployed.
 
 Implementation schemas live in `src/db.py`, the dataset profile/preview stores,
-`src/catalog/store.py`, and the evaluation model/result stores. Migrations 001–010
+`src/catalog/store.py`, and the evaluation model/result stores. Migrations 001–012
 cover profiling, deployment evidence, scored results, discovery and content
-profiles with Supabase RLS. Evaluation submission and return collection are
+profiles and compact quality audit publications with Supabase RLS. Evaluation submission and return collection are
 implemented; submitting and monitoring UVA jobs remains manual.
 
 Generated profile tables and data sheets now accompany the dataset bundle run. Keep metadata-only sources separate from computed content findings.
 
 - [Automatic full dataset-file profiling](DATASET_FULL_PROFILES.md): weekly full manifests, streaming statistics, revision reuse and explicit incomplete coverage.
 - [Catalog-wide dataset previews](DATASET_PREVIEWS.md): optional bounded CPU diagnostics and historical sample evidence.
+- [Broader CPU dataset quality audit](DATASET_QUALITY.md): whole-file schema/reference checks, byte mirrors, exact/split overlap, lexical near-duplicates and weekly resumable coverage.
 
 - [Five datasets × ten checkpoints](FIVE_DATASET_EVALUATION.md): one private upload, five resumable UVA job arrays and the existing score publication flow.
 

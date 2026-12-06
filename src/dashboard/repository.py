@@ -15,7 +15,7 @@ from sqlalchemy.dialects.postgresql import JSONB, JSONPATH
 from src.catalog.coverage import annotate, scored_coverage
 from src.catalog.discovery import CONFIG, curated_entries
 from src.catalog.store import entries, runs
-from src.datasets import preview_store
+from src.datasets import preview_store, quality_store
 from src.datasets.profile_store import profiles
 from src.evaluation.execution_bundle import digest
 
@@ -79,6 +79,7 @@ def read_version(engine):
                 (profile_runs, "run_id"),
                 (runs, "run_id"),
                 (preview_store.runs, "run_id"),
+                (quality_store.runs, "run_id"),
                 (collections, "imported_at"),
             )
             if table.name in names
@@ -297,6 +298,11 @@ def read_catalog(engine):
                 previews = read_previews(connection)
         except Exception:
             previews = {"state": "unavailable", "records": []}
+        try:
+            with connection.begin_nested():
+                quality = quality_store.read_snapshot(connection)
+        except Exception:
+            quality = {"state": "unavailable", "records": []}
     return {
         "state": "ready",
         **dict(latest),
@@ -306,4 +312,5 @@ def read_catalog(engine):
         "profile_evidence_state": "unavailable" if profiled is None else "ready",
         "coverage": evidence or [],
         "dataset_previews": previews,
+        "dataset_quality": quality,
     }

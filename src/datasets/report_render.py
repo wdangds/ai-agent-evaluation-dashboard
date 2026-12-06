@@ -264,7 +264,7 @@ def markdown(summary):
     lines += [
         "## Recorded exact-input overlap",
         "",
-        "Only pairs explicitly computed by the schema-specific bundle are included. Missing pairs are not zero. Exact normalized-input equality does not establish training contamination; near-duplicate and semantic overlap remain unmeasured.",
+        "The original schema-specific pairs below retain their original definitions and scope. Missing pairs are not zero. Exact normalized-input equality does not establish training contamination. A separate CPU quality audit, when present below, extends coverage using explicitly different request-only and request/tool-context definitions.",
         "",
     ]
     lines += table(
@@ -274,6 +274,44 @@ def markdown(summary):
             for r in summary["exact_input_overlaps"]
         ],
     )
+    quality = summary.get("broader_quality") or {}
+    if quality.get("state") == "ready":
+        measured = quality["summary"]
+        lines += [
+            "",
+            f"Broader CPU audit: {quality['observed_at']}. {measured['dataset_versions']} recorded versions; {measured['audited_files']:,} / {measured['inventoried_files']:,} files audited; {measured['byte_mirror_groups']} byte-identical file groups across repositories; {measured['cross_repository_exact_pairs']} cross-repository version pairs with exact request matches; {measured['split_overlap_pairs']} split pairs with exact request matches; {measured['near_dataset_pairs']} version pairs with verified lexical-near matches.",
+            "",
+        ]
+        lines += table(
+            [
+                "Dataset version",
+                "Files audited / inventory",
+                "Status",
+                "Recognized requests",
+                "Tool-schema rows inspected",
+                "Call-reference rows inspected",
+                "Outstanding scope",
+            ],
+            [
+                [
+                    r["repository"] + " @ " + r["revision"][:8],
+                    f"{r['audited_files']} / {r['manifest_files']}",
+                    r["audit_status"],
+                    r["counts"].get("recognized_request_rows"),
+                    r["counts"].get("tool_schema_checked_rows"),
+                    r["counts"].get("call_reference_checked_rows"),
+                    r["unavailable_reasons"],
+                ]
+                for r in quality["records"]
+            ],
+        )
+        lines += ["", *["- " + line for line in quality["limitations"]], ""]
+    else:
+        lines += [
+            "",
+            "Broader CPU quality evidence has not been published in this report input. Near-duplicate and semantic overlap are not inferred from the original bundle.",
+            "",
+        ]
     lines += [
         "## Measurement definitions and limitations",
         "",

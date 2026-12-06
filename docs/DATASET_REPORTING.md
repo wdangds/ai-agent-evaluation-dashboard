@@ -59,7 +59,8 @@ export controls or report-download callbacks.
 ## Weekly execution
 
 The existing Monday 07:17 UTC workflow runs `agent-dataset-database-report` after
-selected-file profiling, catalog discovery and full supported-file profiling.
+selected-file profiling, catalog discovery, full supported-file profiling and
+the [broader CPU quality audit](DATASET_QUALITY.md).
 The job reads published database evidence, including retained earlier successes
 when a later source attempt failed. Source publication IDs/timestamps and latest
 attempt counts distinguish that situation; a report is not a claim that every

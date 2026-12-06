@@ -80,6 +80,7 @@ class DatasetReport:
             "dataset_records",
             "catalog_observed_at",
             "report_publications",
+            "dataset_quality",
         )
         self.input = json.loads(json.dumps({k: snapshot.get(k) for k in keys}, allow_nan=False))
         self.rows = [r for g in publisher_collections(self.input) for r in representatives(g)]
@@ -167,6 +168,7 @@ class DatasetReport:
             "latest_attempt",
             "measurement_availability",
             "scan_diagnosis",
+            "quality_audit",
         )
         return {
             "unit_key": unit["unit_key"],
@@ -342,6 +344,8 @@ class DatasetReport:
             ],
             "selected_file_definitions": self.input.get("definitions") or [],
             "exact_input_overlaps": self.input.get("overlaps") or [],
+            "broader_quality": self.input.get("dataset_quality")
+            or {"state": "empty", "records": []},
             "tokenizer": self.input.get("tokenizer"),
         }
 
