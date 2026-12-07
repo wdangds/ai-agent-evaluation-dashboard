@@ -148,6 +148,10 @@ def persist(engine, report, *, supabase=False):
         )
         if count != len(report["records"]):
             raise ValueError("Stored catalog inventory mismatch")
+        if report["status"] == "complete":
+            from src.warehouse import sync_catalog
+
+            sync_catalog(connection, report["records"], report["run_id"])
     return {
         "run_id": report["run_id"],
         "status": report["status"],

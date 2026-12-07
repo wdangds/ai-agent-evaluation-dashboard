@@ -18,14 +18,15 @@
 - [DATASET_NEXT_STEPS.md](DATASET_NEXT_STEPS.md): CPU-side source review, BFCL profiling, evaluator checks and the first database path while GPU jobs queue.
 - [DATASET_PIPELINE.md](DATASET_PIPELINE.md): implemented multi-dataset CLI, measurements, validation gates, PostgreSQL replay and weekly workflow setup.
 - [DATASET_PROFILE_REPORT.md](DATASET_PROFILE_REPORT.md): generated statistical report from the pinned bundle's full selected-file scans.
-- [DASHBOARD.md](DASHBOARD.md): local Dash startup, read-only PostgreSQL views, filtering, CSV exports and deployment boundaries.
+- [DASHBOARD.md](DASHBOARD.md): local Dash startup, read-only PostgreSQL views, filtering and deployment boundaries; site downloads are disabled.
 - [ORCHESTRATION.md](ORCHESTRATION.md): verified Supabase publication, complete Prefect Cloud refresh, private configuration and weekly GitHub activation steps.
-- [database_schema.dbml](database_schema.dbml): seven legacy metadata tables plus additive profiling and model evidence tables, column meanings and relationships. Render with a DBML viewer such as dbdiagram; no public schema site has been deployed.
+- [DATABASE.md](DATABASE.md): normalized business entities, capability/license junctions, retained audit evidence and reporting SQL.
+- [database_schema.dbml](database_schema.dbml): generated from actual hosted PostgreSQL constraints, grouped into business data, pipeline evidence and migration control. No public schema site has been deployed.
 
 Implementation schemas live in `src/db.py`, the dataset profile/preview stores,
-`src/catalog/store.py`, and the evaluation model/result stores. Migrations 001–012
+`src/catalog/store.py`, `src/warehouse.py`, and the evaluation model/result stores. Migrations 001–014
 cover profiling, deployment evidence, scored results, discovery and content
-profiles and compact quality audit publications with Supabase RLS. Evaluation submission and return collection are
+profiles, compact quality audit publications and the normalized business catalog with RLS. Evaluation submission and return collection are
 implemented; submitting and monitoring UVA jobs remains manual.
 
 Generated profile tables and data sheets now accompany the dataset bundle run. Keep metadata-only sources separate from computed content findings.

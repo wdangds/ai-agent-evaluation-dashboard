@@ -2,6 +2,14 @@
 
 The platform maintains two related outputs: dataset profiling and model evaluation. Profiling describes a source; it does not approve a benchmark or score a model.
 
+PostgreSQL separates normalized business relationships in `core` from immutable
+pipeline evidence in `public`. Capabilities and licenses use junction tables;
+profile observations have scalar measurements. Database triggers maintain the
+relationships during existing publications. The dashboard reads authoritative
+business metadata from `core`; audit/profile/scoring evidence retains its
+bounded projections. Review-only publications invalidate the shared cache. See the
+[database design and generated ER diagram](DATABASE.md).
+
 ```mermaid
 flowchart TD
     APIs[Hugging Face Hub and benchmark GitHub APIs] --> RAW[Timestamped raw metadata and pinned source files]
@@ -26,7 +34,13 @@ The weekly workflow refreshes model/dataset metadata, reviewed profiling and sup
 
 Existing additive migrations preserve dataset profile runs, immutable profile versions and run/unit links; discovery runs and artifact versions; full-profile metadata and file outcomes; and evaluation samples, collections, model results and case assessments. Collection/model/case links retain exact revisions, frozen sample identity and scorer/runtime provenance. Original data and raw prediction journals remain outside the web serving process.
 
-This redesign adds no tables or migrations. Display names, taxonomy and comparison panels are read models over existing facts. SQL projections exclude complete repeated collection reports and large manifest/file inventories. An hourly shared cache checks compact publication IDs before refreshing; browser polling and controls reuse delivered snapshots. Supabase read-only enforcement and last-good fallback remain intact.
+The earlier display redesign added no tables. The subsequent normalized metadata
+integration uses migrations 013/014, with `core` as the authoritative business
+catalog. Display names and comparison panels remain read models over existing
+facts. SQL projections exclude complete repeated collection reports and large
+file inventories. An hourly shared cache checks compact publication IDs before
+refreshing; browser polling and controls reuse delivered snapshots. Supabase
+read-only enforcement and last-good fallback remain intact.
 
 ## Application modules
 

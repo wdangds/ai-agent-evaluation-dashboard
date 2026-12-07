@@ -1,5 +1,10 @@
 # Project cleanup — 2026-12-05
 
+The later 2026-12-06 database normalization is documented in
+[DATABASE.md](DATABASE.md). Its `core` schema and generated ER diagram supersede
+the earlier diagram; the historical maintenance measurements below are retained
+with their original date.
+
 This cleanup is local preparation for the dashboard release. It does not publish
 code, deploy Render, or change the weekly workflow or submitted UVA jobs.
 

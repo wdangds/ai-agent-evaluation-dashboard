@@ -81,7 +81,8 @@ def register_callbacks(app, cache):
         if seen_version == status["revision"]:
             return no_update, no_update, message, no_update
         snapshot, catalog = values["snapshot"], values["catalog"]
-        catalog["records"] = enrich_models(catalog.get("records", []))
+        if catalog.get("metadata_backend") != "core":
+            catalog["records"] = enrich_models(catalog.get("records", []))
         catalog = configured_catalog(catalog)
         return (
             merge_snapshot(snapshot, catalog),

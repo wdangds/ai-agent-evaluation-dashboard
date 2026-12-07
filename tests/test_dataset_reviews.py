@@ -28,7 +28,18 @@ def test_every_saved_version_has_review_fields_without_rewriting_evidence_or_lay
     for row in merged["dataset_records"]:
         review = reviews.get(row["repository"], row["revision"])
         assert review is not None
-        assert row["documentation_review"] == review
+        stored = row["documentation_review"]
+        for field in set(review) - {"evidence", "capability_mapping"}:
+            assert stored.get(field) == review[field]
+        expected_mapping = deepcopy(review["capability_mapping"])
+        stored_mapping = deepcopy(stored["capability_mapping"])
+        # Junction-table assignments are sets, with no configuration-file order.
+        expected_mapping["capabilities"] = sorted(expected_mapping["capabilities"])
+        stored_mapping["capabilities"] = sorted(stored_mapping["capabilities"])
+        assert stored_mapping == expected_mapping
+        assert {(e["url"], e.get("sha256")) for e in stored["evidence"]} == {
+            (e["url"], e.get("sha256")) for e in review["evidence"]
+        }
         text = encoded(dataset_profile(merged, row["entry_id"]))
         assert json.dumps(review["reference_notes"]) in text
         assert json.dumps(review["next_step"]) in text

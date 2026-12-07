@@ -30,6 +30,10 @@ def publish(path, target, init_db=False):
         supabase = target == "hosted" and provider_for(engine.url) == "supabase"
         if init_db:
             initialize(engine, supabase=supabase)
+            if engine.dialect.name == "postgresql":
+                from src.warehouse import CatalogWarehouse
+
+                CatalogWarehouse(engine).migrate()
         return persist(engine, report, supabase=supabase)
     except Exception:
         raise RuntimeError(
