@@ -130,7 +130,7 @@ def test_access_and_documentation_reviews_cannot_claim_wrong_revision_or_approva
 
 def test_review_cohort_reports_remaining_unknowns_preserves_scored_evidence_and_renders_notes():
     snapshot = json.loads(
-        gzip.decompress(Path("data/sample/dashboard_snapshot.json.gz").read_bytes())
+        gzip.decompress(Path("tests/fixtures/dashboard_reviewed_2026_12_07.json.gz").read_bytes())
     )
     catalog = snapshot["sections"]["catalog"]["value"]
     before = deepcopy(catalog)

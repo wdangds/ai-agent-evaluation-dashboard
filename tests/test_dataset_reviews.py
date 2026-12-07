@@ -15,7 +15,7 @@ from tests.test_dashboard import encoded
 
 def shipped_snapshot():
     sections = json.loads(
-        gzip.decompress(Path("data/sample/dashboard_snapshot.json.gz").read_bytes())
+        gzip.decompress(Path("tests/fixtures/dashboard_reviewed_2026_12_07.json.gz").read_bytes())
     )["sections"]
     return sections["snapshot"]["value"], sections["catalog"]["value"]
 

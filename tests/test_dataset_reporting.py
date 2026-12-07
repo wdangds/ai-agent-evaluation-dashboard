@@ -16,7 +16,7 @@ from tests.test_dataset_groups import row, snapshot_with
 
 
 def saved():
-    return DatasetReport.from_file("data/sample/dashboard_snapshot.json.gz")
+    return DatasetReport.from_file("tests/fixtures/dashboard_reviewed_2026_12_07.json.gz")
 
 
 def test_all_datasets_and_original_schema_profiles_use_one_report_without_changed_metrics():
@@ -116,7 +116,7 @@ def test_report_task_uses_saved_input_and_redacts_database_errors(tmp_path, monk
     from src.orchestration import profiles
 
     result = profiles.generate_database_report.fn(
-        "none", "data/sample/dashboard_snapshot.json.gz", str(tmp_path)
+        "none", "tests/fixtures/dashboard_reviewed_2026_12_07.json.gz", str(tmp_path)
     )
     assert result["repositories"] == 286
 
@@ -156,7 +156,7 @@ def test_database_export_is_read_only_and_retries_when_publications_change(monke
     from src.dashboard import repository
 
     sections = json.loads(
-        gzip.decompress(Path("data/sample/dashboard_snapshot.json.gz").read_bytes())
+        gzip.decompress(Path("tests/fixtures/dashboard_reviewed_2026_12_07.json.gz").read_bytes())
     )["sections"]
     calls = []
     engine = SimpleNamespace(dispose=lambda: calls.append("disposed"))
@@ -203,7 +203,7 @@ class Block(importlib.abc.MetaPathFinder):
 sys.meta_path.insert(0,Block())
 from src.orchestration import profiles
 if GENERATE:
-    result=profiles.generate_database_report.fn('none','data/sample/dashboard_snapshot.json.gz',DESTINATION)
+    result=profiles.generate_database_report.fn('none','tests/fixtures/dashboard_reviewed_2026_12_07.json.gz',DESTINATION)
     assert result['repositories']==286
 """
     code = (

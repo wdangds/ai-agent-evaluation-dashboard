@@ -49,7 +49,7 @@ def test_exact_five_tabs_landing_page_and_all_callback_ids_exist():
 
 
 def test_saved_real_scores_are_unchanged_and_snapshot_is_not_mutated():
-    with gzip.open("data/sample/dashboard_snapshot.json.gz", "rt") as f:
+    with gzip.open("tests/fixtures/dashboard_reviewed_2026_12_07.json.gz", "rt") as f:
         data = json.load(f)["sections"]["catalog"]["value"]
     before = deepcopy(data)
     analysis = build_analysis(data)

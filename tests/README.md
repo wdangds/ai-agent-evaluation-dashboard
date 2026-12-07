@@ -33,3 +33,5 @@ Hermes extension tests also verify original execution compatibility, preservatio
 `test_performance.py` covers truthful analytical placeholders and populated future-result views: weighted task accuracy, zero scores, complete denominators, Wilson error bars, sample/protocol-separated tied ranks, missing heatmap cells, stale/invalid clicks, metadata details and real Dash selector/graph callbacks. Fixtures are synthetic and local; no example scores are published.
 
 `test_architecture.py` exercises a 12-model, six-source cohort through real sealing, synthetic inference journals, strict collection, idempotent SQL publication, coverage display, dynamic Slurm array sizing and full/pilot union. It also enforces the infrastructure/orchestration import boundary. No GPU, live API or hosted database is used.
+
+Historical review/count and original-score regressions use `tests/fixtures/dashboard_reviewed_2026_12_07.json.gz`. This fixed public evidence fixture preserves their original cohort; the production fallback in `data/sample/dashboard_snapshot.json.gz` can refresh with weekly discoveries and newly imported evaluations.
