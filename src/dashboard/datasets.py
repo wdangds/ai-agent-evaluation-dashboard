@@ -22,6 +22,7 @@ from src.dashboard.components import data_table
 from src.dashboard.data import NAMES, PURPOSES
 from src.dashboard.names import ExperimentNames, names_for
 from src.dashboard.profiles import PREVIEW_LABELS, explorer_units
+from src.dashboard.quality_views import badges, profile_visuals
 from src.dashboard.views import date_text, empty_state, number, source_link, table
 from src.evaluation.execution_bundle import digest
 
@@ -246,6 +247,7 @@ def catalog_layout():
     return html.Article(
         [
             html.P(id="dataset-catalog-count"),
+            html.Div(id="dataset-quality-overview"),
             data_table("dataset-catalog-table", columns),
         ]
     )
@@ -368,110 +370,132 @@ def dataset_profile(snapshot, selected):
     return html.Article(
         [
             html.H2(names.artifact("dataset", row["repository"], row["revision"])),
-            html.P(
+            badges(
                 [
-                    html.Strong("Our data checks: "),
                     row["structure_status"],
-                    " · ",
-                    html.Strong("Scored evaluation: "),
-                    STATUS.get(row.get("evaluation_status"), "Evidence unavailable"),
+                    "Evaluation: "
+                    + STATUS.get(row.get("evaluation_status"), "Evidence unavailable"),
+                    "Purpose: "
+                    + PURPOSES.get(
+                        row.get("purpose"),
+                        REVIEW_PURPOSES.get(review.get("decision"), "Unreviewed"),
+                    ),
+                    dataset_category_text(row),
                 ]
             ),
-            html.H3("What it contains"),
-            html.P(about, className="dataset-description"),
-            html.P(
-                "Purpose: "
-                + PURPOSES.get(
-                    row.get("purpose"),
-                    REVIEW_PURPOSES.get(review.get("decision"), "Unreviewed"),
-                )
-            ),
-            html.P("Capabilities: " + dataset_category_text(row)),
-            html.Div(
+            html.Details(
                 [
-                    html.Div(
-                        [
-                            html.H3("Publisher information"),
-                            table(
-                                ["Field", "Meaning"],
-                                [
-                                    [
-                                        "Languages",
-                                        text_values(row.get("languages_reported"), LANGUAGES),
-                                    ],
-                                    [
-                                        "Task categories",
-                                        text_values(row.get("tasks_reported"), TASKS),
-                                    ],
-                                    [
-                                        "Approximate size",
-                                        text_values(row.get("size_categories_reported"), SIZES),
-                                    ],
-                                    [
-                                        "License declaration",
-                                        text_values(
-                                            row.get("license_reported")
-                                            or (row.get("license_evidence") or {}).get("license")
-                                        ),
-                                    ],
-                                    [
-                                        "Access",
-                                        {
-                                            "public": "Public",
-                                            "gated": "Publisher access approval required",
-                                        }.get(row.get("access"), "Not confirmed"),
-                                    ],
-                                    [
-                                        "Last source update",
-                                        date_text(row.get("source_modified_at")),
-                                    ],
-                                    *review_fields(review),
-                                    ["Detailed capability tags", dataset_capability_text(row)],
-                                    ["Capability mapping", dataset_task_mapping(row)["rationale"]],
-                                    [
-                                        "Measured capabilities",
-                                        ", ".join(
-                                            CAPABILITIES[key]["label"]
-                                            for key in dataset_capabilities(
-                                                row["repository"],
-                                                measurements=coverage,
-                                                revision=row["revision"],
-                                            )
-                                        )
-                                        or "No exact-version protocol-verified scored capability evidence is available.",
-                                    ],
-                                ],
-                            ),
-                        ]
-                    ),
-                    html.Div(
-                        [
-                            html.H3("Data organization"),
-                            table(
-                                ["Configuration", "Split", "Publisher-reported rows"],
-                                [
-                                    [s["configuration"], s["split"], number(s.get("rows"))]
-                                    for s in declared_splits
-                                ],
-                            )
-                            if declared_splits
-                            else html.P(
-                                "Split names and row counts were not reported in the collected metadata."
-                            ),
-                            html.P("Reported columns: " + text_values(row.get("fields_reported")))
-                            if row.get("fields_reported") or not observed_columns(row, profiles)
-                            else html.P(
-                                "Observed columns (profiled files): "
-                                + ", ".join(observed_columns(row, profiles))
-                                + ". These are measured field names, not publisher declarations or schema approval."
-                            ),
-                        ]
-                    ),
-                ],
-                className="dataset-profile-grid",
+                    html.Summary("Description & intended use"),
+                    html.P(about, className="dataset-description"),
+                ]
             ),
             html.H3("What we have checked"),
-            checks,
+            profile_visuals(snapshot, row, profiles),
+            html.Details([html.Summary("Profile checks & exact measurement scopes"), checks]),
+            html.Details(
+                [
+                    html.Summary("Publisher metadata & data organization"),
+                    html.Div(
+                        [
+                            html.Div(
+                                [
+                                    html.H3("Publisher information"),
+                                    table(
+                                        ["Field", "Meaning"],
+                                        [
+                                            [
+                                                "Languages",
+                                                text_values(
+                                                    row.get("languages_reported"), LANGUAGES
+                                                ),
+                                            ],
+                                            [
+                                                "Task categories",
+                                                text_values(row.get("tasks_reported"), TASKS),
+                                            ],
+                                            [
+                                                "Approximate size",
+                                                text_values(
+                                                    row.get("size_categories_reported"), SIZES
+                                                ),
+                                            ],
+                                            [
+                                                "License declaration",
+                                                text_values(
+                                                    row.get("license_reported")
+                                                    or (row.get("license_evidence") or {}).get(
+                                                        "license"
+                                                    )
+                                                ),
+                                            ],
+                                            [
+                                                "Access",
+                                                {
+                                                    "public": "Public",
+                                                    "gated": "Publisher access approval required",
+                                                }.get(row.get("access"), "Not confirmed"),
+                                            ],
+                                            [
+                                                "Last source update",
+                                                date_text(row.get("source_modified_at")),
+                                            ],
+                                            *review_fields(review),
+                                            [
+                                                "Detailed capability tags",
+                                                dataset_capability_text(row),
+                                            ],
+                                            [
+                                                "Capability mapping",
+                                                dataset_task_mapping(row)["rationale"],
+                                            ],
+                                            [
+                                                "Measured capabilities",
+                                                ", ".join(
+                                                    CAPABILITIES[key]["label"]
+                                                    for key in dataset_capabilities(
+                                                        row["repository"],
+                                                        measurements=coverage,
+                                                        revision=row["revision"],
+                                                    )
+                                                )
+                                                or "No exact-version protocol-verified scored capability evidence is available.",
+                                            ],
+                                        ],
+                                    ),
+                                ]
+                            ),
+                            html.Div(
+                                [
+                                    html.H3("Data organization"),
+                                    table(
+                                        ["Configuration", "Split", "Publisher-reported rows"],
+                                        [
+                                            [s["configuration"], s["split"], number(s.get("rows"))]
+                                            for s in declared_splits
+                                        ],
+                                    )
+                                    if declared_splits
+                                    else html.P(
+                                        "Split names and row counts were not reported in the collected metadata."
+                                    ),
+                                    html.P(
+                                        "Reported columns: "
+                                        + text_values(row.get("fields_reported"))
+                                    )
+                                    if row.get("fields_reported")
+                                    or not observed_columns(row, profiles)
+                                    else html.P(
+                                        "Observed columns (profiled files): "
+                                        + ", ".join(observed_columns(row, profiles))
+                                        + ". These are measured field names, not publisher declarations or schema approval."
+                                    ),
+                                ]
+                            ),
+                        ],
+                        className="dataset-profile-grid",
+                    ),
+                ]
+            ),
             html.H3("Evaluation coverage"),
             html.P(
                 f"{row['completed_counterparts']} model {'version has' if row['completed_counterparts'] == 1 else 'versions have'} a complete scored run for this dataset revision."
@@ -491,18 +515,23 @@ def dataset_profile(snapshot, selected):
                 ],
             )
             if coverage
-            else html.P(
-                "No imported scored runs are available for this exact version. Results will appear after UVA jobs finish and their reports are imported."
+            else html.P("Awaiting imported UVA results for this version."),
+            html.Details(
+                [
+                    html.Summary("Source, revision & review evidence"),
+                    source_link(row.get("source_url"), "Open this dataset revision"),
+                    *[
+                        source_link(
+                            e["url"],
+                            "Review source: " + e.get("kind", "source document").replace("_", " "),
+                        )
+                        for e in review.get("evidence", [])
+                    ],
+                    html.P(
+                        ["Revision: ", html.Code(row["revision"])], className="dataset-revision"
+                    ),
+                ]
             ),
-            html.H3("Source & version"),
-            source_link(row.get("source_url"), "Open this dataset revision"),
-            *[
-                source_link(
-                    e["url"], "Review source: " + e.get("kind", "source document").replace("_", " ")
-                )
-                for e in review.get("evidence", [])
-            ],
-            html.P(["Revision: ", html.Code(row["revision"])], className="dataset-revision"),
         ],
         className="panel",
         id="dataset-profile-card",

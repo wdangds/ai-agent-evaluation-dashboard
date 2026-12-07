@@ -10,6 +10,8 @@ from src.dashboard.collections import analyze_collection, evidence_rank
 from src.dashboard.components import stat_strip
 from src.dashboard.data import PURPOSES
 from src.dashboard.names import ExperimentNames, names_for
+from src.dashboard.profiles import explorer_units
+from src.dashboard.quality_views import badges, overview
 from src.dashboard.views import count_text, number, source_link, table
 
 
@@ -55,9 +57,7 @@ def collection_profile(snapshot, group):
     return html.Article(
         [
             html.H2(group["owner"] + " · datasets"),
-            html.P(
-                "Related by publishing account. Shared ownership does not establish the same task, independent examples, or common licensing."
-            ),
+            badges([collection_checks(analysis), "Grouped by publisher"]),
             stat_strip(
                 [
                     ("Member datasets", analysis["repositories"]),
@@ -66,74 +66,92 @@ def collection_profile(snapshot, group):
                     ("Evaluated model versions", analysis["complete_model_versions"]),
                 ]
             ),
-            html.H3("What it contains"),
-            html.P(
-                f"{count_text(analysis['repositories'], 'dataset')} from {group['owner']}. {collection_checks(analysis)}. Select a member profile below to inspect its evidence."
-            ),
-            table(
-                ["Publisher declarations", "Reported values"],
+            html.Details(
                 [
-                    ["Languages", text_values(declarations("languages_reported"), LANGUAGES)],
-                    ["Task categories", text_values(declarations("tasks_reported"), TASKS)],
-                    ["Licenses across members", text_values(declarations("license_reported"))],
-                    [
-                        "Source review",
-                        "; ".join(
-                            f"{label}: {count}" for label, count in sorted(review_counts.items())
-                        ),
-                    ],
-                    [
-                        "Capabilities across members",
-                        "; ".join(
-                            f"{dataset_taxonomy().categories[key]['label']}: {count}"
-                            for key, count in capability_counts.items()
-                        )
-                        or "None established",
-                    ],
-                    [
-                        "Capability mapping",
-                        "; ".join(
-                            f"{state}: {count}" for state, count in sorted(mapping_counts.items())
-                        )
-                        + ". Counts describe member task topics, not measured model capabilities.",
-                    ],
-                ],
+                    html.Summary("Publisher declarations & capability mapping"),
+                    html.P(
+                        "Shared ownership does not establish independent examples, common licensing "
+                        "or measured capabilities."
+                    ),
+                    table(
+                        ["Publisher declarations", "Reported values"],
+                        [
+                            [
+                                "Languages",
+                                text_values(declarations("languages_reported"), LANGUAGES),
+                            ],
+                            ["Task categories", text_values(declarations("tasks_reported"), TASKS)],
+                            [
+                                "Licenses across members",
+                                text_values(declarations("license_reported")),
+                            ],
+                            [
+                                "Source review",
+                                "; ".join(
+                                    f"{label}: {count}"
+                                    for label, count in sorted(review_counts.items())
+                                ),
+                            ],
+                            [
+                                "Capabilities across members",
+                                "; ".join(
+                                    f"{dataset_taxonomy().categories[key]['label']}: {count}"
+                                    for key, count in capability_counts.items()
+                                )
+                                or "None established",
+                            ],
+                            [
+                                "Capability mapping",
+                                "; ".join(
+                                    f"{state}: {count}"
+                                    for state, count in sorted(mapping_counts.items())
+                                )
+                                + ". Counts describe member task topics, not measured model capabilities.",
+                            ],
+                        ],
+                    ),
+                ]
             ),
             html.H3("Aggregate analysis · separated by measurement scope"),
-            html.P(
-                "One evidence-preferred revision per repository. Full scans, samples and partial scans remain separate."
+            overview(
+                snapshot,
+                rows=analysis["representatives"],
+                units=explorer_units(snapshot, group["group_id"]),
             ),
-            table(
+            html.Details(
                 [
-                    "Evidence / scope",
-                    "Purpose",
-                    "Profiles with row counts",
-                    "Physical rows observed",
-                    "Within-profile repeats / eligible inputs",
-                    "Repeat rate",
-                ],
-                [
-                    [
-                        html.Div(
+                    html.Summary("Exact counts by measurement scope"),
+                    table(
+                        [
+                            "Evidence / scope",
+                            "Purpose",
+                            "Profiles with row counts",
+                            "Physical rows observed",
+                            "Within-profile repeats / eligible inputs",
+                            "Repeat rate",
+                        ],
+                        [
                             [
-                                html.Strong(b["kind"]),
-                                html.Span(b["scope"].replace("_", " "), className="cell-subtitle"),
+                                html.Div(
+                                    [
+                                        html.Strong(b["kind"]),
+                                        html.Span(
+                                            b["scope"].replace("_", " "), className="cell-subtitle"
+                                        ),
+                                    ]
+                                ),
+                                PURPOSES.get(b["purpose"], "Unreviewed"),
+                                f"{b['measured_profiles']} / {b['profiles']}",
+                                number(b["rows"]),
+                                f"{number(b['repeated_inputs'])} / {number(b['eligible_inputs'])} ({count_text(b['repeat_profiles'], 'profile')})",
+                                f"{b['repeat_rate']:.1%}"
+                                if b["repeat_rate"] is not None
+                                else "Not measured",
                             ]
-                        ),
-                        PURPOSES.get(b["purpose"], "Unreviewed"),
-                        f"{b['measured_profiles']} / {b['profiles']}",
-                        number(b["rows"]),
-                        f"{number(b['repeated_inputs'])} / {number(b['eligible_inputs'])} ({count_text(b['repeat_profiles'], 'profile')})",
-                        f"{b['repeat_rate']:.1%}"
-                        if b["repeat_rate"] is not None
-                        else "Not measured",
-                    ]
-                    for b in analysis["scopes"]
-                ],
-            ),
-            html.H3("Length & repetition comparisons"),
-            html.P(
-                "Compare member measurements below. Token percentiles retain their own scope and are not averaged."
+                            for b in analysis["scopes"]
+                        ],
+                    ),
+                ]
             ),
             html.Details(
                 [

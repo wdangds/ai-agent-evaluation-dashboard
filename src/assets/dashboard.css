@@ -1,6 +1,17 @@
-/* Layout and typography only. Dash controls retain their standard styling. */
+/* Theme: src/app.py -> DASHBOARD_THEME. Local CSS loads after that stylesheet.
+   Optional customization placeholder: uncomment and edit Bootstrap variables.
+   Plotly charts and Dash controls have their own styling; a Bootstrap theme
+   does not automatically restyle every component.
+
+:root {
+  --bs-body-bg: #f8f9fa;
+  --bs-body-color: #212529;
+  --bs-border-color: #dee2e6;
+  --bs-body-font-family: system-ui, sans-serif;
+}
+*/
 * { box-sizing: border-box; }
-body { margin: 0; background: white; color: #222; font: 15px/1.5 system-ui, sans-serif; }
+body { margin: 0; background: var(--bs-body-bg, white); color: var(--bs-body-color, #222); font: 15px/1.5 var(--bs-body-font-family, system-ui, sans-serif); }
 .main-shell { max-width: 1480px; margin: auto; padding: 20px 28px 48px; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
 h1 { font-size: 1.6rem; margin: 0; }
@@ -27,22 +38,28 @@ section { min-width: 0; }
 .table-scroll { overflow-x: auto; margin: 12px 0 20px; }
 .chart-scroll { overflow-x: auto; min-width: 0; }
 table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #ddd; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--bs-border-color, #ddd); }
 th { font-weight: 600; }
 .dash-table-container p { margin: 0; }
 .cell-subtitle { display: block; font-size: .85rem; }
 .metadata { margin: 0; }
-.metadata > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 8px 0; border-bottom: 1px solid #ddd; }
+.metadata > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--bs-border-color, #ddd); }
 .metadata dd { margin: 0; }
 code, .dataset-revision { overflow-wrap: anywhere; }
 .source-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.quality-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.quality-chart-grid > *, .quality-visuals { min-width: 0; }
+.evidence-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.evidence-badge { display: inline-block; border: 1px solid var(--bs-border-color, #ddd); border-radius: 6px; background: var(--bs-tertiary-bg, #f8f9fa); padding: 5px 10px; font-size: .85rem; }
+.evidence-caption { display: block; color: var(--bs-secondary-color, #555); margin: 8px 0 16px; }
+.evidence-notes { font-size: .9rem; }
 details { margin: 20px 0; }
 summary { cursor: pointer; font-weight: 600; }
 .empty-state { padding: 20px 0; }
 #dataset-profile { scroll-margin-top: 16px; }
 @media (max-width: 1000px) {
  .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
- .two-columns, .detail-grid, .dataset-profile-grid, .catalog-charts { grid-template-columns: 1fr; }
+ .two-columns, .detail-grid, .dataset-profile-grid, .catalog-charts, .quality-chart-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
  .main-shell { padding: 16px 12px 32px; }

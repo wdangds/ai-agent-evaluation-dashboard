@@ -11,6 +11,7 @@ from src.dashboard.collections import selection_ids
 from src.dashboard.datasets import catalog_data, configured_catalog, dataset_profile, merge_snapshot
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
 from src.dashboard.profiles import explorer_units, profile_name
+from src.dashboard.quality_views import overview as quality_overview
 from src.dashboard.views import (
     comparison_figure,
     comparison_table,
@@ -21,6 +22,10 @@ from src.dashboard.views import (
 
 def register_callbacks(app, cache):
     register_performance_callbacks(app)
+
+    @app.callback(Output("dataset-quality-overview", "children"), Input("snapshot", "data"))
+    def render_quality_overview(snapshot):
+        return quality_overview(snapshot or {})
 
     @app.callback(
         Output("pipeline-publication-status", "children"),
