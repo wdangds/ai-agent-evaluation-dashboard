@@ -214,6 +214,10 @@ def test_normalized_catalog_triggers_constraints_and_measurements():
                 assert registered["title_reported"] == "When2Call"
                 assert registered["license_reported"] == "CC-BY-4.0"
                 assert len(registered["splits_reported"]) == 4
+                smollm = next(
+                    r for r in projected if r["repository"] == "HuggingFaceTB/SmolLM2-1.7B-Instruct"
+                )
+                assert smollm["family_mapping_status"] == "supported_declared_lineage"
                 assert (
                     c.scalar(
                         text("SELECT metadata_run_id FROM core.versions WHERE version_id=:id"),

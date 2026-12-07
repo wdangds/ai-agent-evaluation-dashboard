@@ -34,7 +34,11 @@ def reviewed_records(records):
 
     result = enrich_models(records)
     for row in result:
-        if row["kind"] == "dataset":
+        if row["kind"] == "model" and not row.get("family_mapping_status"):
+            row["family_mapping_status"] = (row.get("metadata_review") or {}).get(
+                "family_mapping_status"
+            )
+        elif row["kind"] == "dataset":
             review = dataset_reviews().get(row["repository"], row["revision"])
             for key, value in (review or {}).get("metadata_fill", {}).items():
                 if not row.get(key):
