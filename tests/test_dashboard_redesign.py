@@ -67,6 +67,41 @@ def test_wsgi_entry_point_remains_compatible():
     assert entry_point.server is entry_point.app.server
 
 
+def test_measurement_chart_keeps_zeroes_and_reconciles_missing_values():
+    from src.dashboard.quality_views import availability_figure
+
+    units = [
+        {
+            "metrics": {
+                "rows_seen": 10,
+                "duplicate_initial_input_rows": 0,
+                "distributions": {"initial_input_tokens": {"p95": 0}},
+            }
+        },
+        {"metrics": {"rows_seen": 5}},
+        {"metrics": {}},
+    ]
+    result = availability_figure(units)
+    assert list(next(trace for trace in result.data if trace.name == "Measured").x) == [2, 1, 1]
+    assert [sum(trace.x[i] for trace in result.data) for i in range(3)] == [3, 3, 3]
+
+
+def test_visual_overview_counts_one_version_per_dataset_without_mutation():
+    from src.dashboard.datasets import merge_snapshot
+    from src.dashboard.quality_views import overview
+
+    with gzip.open("data/sample/dashboard_snapshot.json.gz", "rt") as source:
+        sections = json.load(source)["sections"]
+    snapshot = merge_snapshot(sections["snapshot"]["value"], sections["catalog"]["value"])
+    before = deepcopy(snapshot)
+    graphs = [node for node in walk(overview(snapshot)) if node.to_plotly_json()["type"] == "Graph"]
+    audit = graphs[1].figure
+    assert sum(trace.x[0] for trace in audit.data) == len(
+        {row["repository"] for row in snapshot["dataset_records"]}
+    )
+    assert snapshot == before
+
+
 def test_website_has_no_downloads_table_exports_or_image_export_controls():
     from src.dashboard.catalog import catalog_overview
     from src.dashboard.datasets import merge_snapshot

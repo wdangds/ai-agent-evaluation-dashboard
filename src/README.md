@@ -9,6 +9,20 @@ Run package commands with `python -m src.<package>.<module>` from the repository
 root. Root `app.py` is the stable Gunicorn entry point. Obsolete standalone
 wrappers were removed; no package imports them.
 
+## Customize the dashboard theme
+
+`app.py` in this directory defines `DASHBOARD_THEME`. Change that one value to
+`dbc.themes.BOOTSTRAP`, `dbc.themes.FLATLY`,
+`dbc.themes.LUX`, another [available theme](https://www.dash-bootstrap-components.com/docs/themes/),
+or a Bootstrap 5 stylesheet URL. Restart the local app or redeploy Render after
+changing it. The theme stylesheet is loaded from its CDN by the visitor's browser.
+
+`assets/dashboard.css` contains the existing responsive layout and a commented
+placeholder for custom Bootstrap variables. Local CSS loads after the theme.
+This styles the page; Plotly charts, Dash tables and core controls retain their
+own component styles and may need separate changes for a complete dark theme.
+The root Gunicorn entry point stays `app:server`.
+
 | Package / service | Responsibility |
 | --- | --- |
 | `db.Database` | Lazy local/Compose/hosted connection factory; read-only website access; no Prefect dependency |
@@ -24,6 +38,7 @@ wrappers were removed; no package imports them.
 | `orchestration` | Prefect tasks/retries and publication ordering; `profiles.ProfilePipeline` shares preview/full lifecycle |
 | `dashboard.repository` | `DashboardRepository`: lazy, compact read models; no ingestion or GPU work |
 | `dashboard.profiles` / `collections` | Dataset evidence/facts/labels and publisher rollups; presentation in `datasets`, `collection_views`, `views` |
+| `dashboard.quality_views` | Read-only measurement availability, audit coverage and finding charts; detailed metadata stays expandable |
 | `dashboard.analytics` / `capabilities` | Pure, reviewed task semantics, deduplication and comparable score panels |
 | `dashboard.cache` | `SnapshotCache`: shared hourly refresh, bounded queries and real saved-evidence fallback |
 | `dashboard.pages` / `callbacks` / `components` | Five-page layout, interactions and shared tables/charts |

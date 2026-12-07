@@ -4,6 +4,7 @@ import argparse
 import os
 from pathlib import Path
 
+import dash_bootstrap_components as dbc
 from dash import Dash
 
 from src.dashboard.cache import SnapshotCache
@@ -11,9 +12,18 @@ from src.dashboard.callbacks import register_callbacks
 from src.dashboard.pages import layout
 from src.dashboard.repository import DashboardRepository
 
+# Customize the website theme here, then restart the app.
+# Examples: dbc.themes.FLATLY, dbc.themes.LUX, dbc.themes.DARKLY.
+# You can also replace this value with a Bootstrap 5 stylesheet URL.
+DASHBOARD_THEME = dbc.themes.MORPH
+
 
 def create_app(*, engine=None, local_compose=False, hosted=False):
-    app = Dash(__name__, assets_folder=str(Path(__file__).parent / "assets"))
+    app = Dash(
+        __name__,
+        assets_folder=str(Path(__file__).parent / "assets"),
+        external_stylesheets=[DASHBOARD_THEME],
+    )
     app.title = "AI Agent Evaluation Dashboard"
     app.layout = layout
 

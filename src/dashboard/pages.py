@@ -94,12 +94,17 @@ def dataset_layout():
                         ],
                         className="panel-heading",
                     ),
-                    html.P(
-                        "Database-wide overview using one evidence-preferred version per dataset. "
-                        "Each file profile counts separately; full scans and samples retain separate scopes. "
-                        "The filters above apply to the table and details, not this overview."
+                    html.Details(
+                        [
+                            html.Summary("Chart scope & measurement notes"),
+                            html.P(
+                                "Database-wide: one evidence-preferred version per dataset. "
+                                "Each file profile counts separately; samples and full scans remain "
+                                "separate. Table filters do not change this distribution."
+                            ),
+                            html.P(id="distribution-summary", role="status"),
+                        ]
                     ),
-                    html.P(id="distribution-summary", role="status"),
                     html.Div(
                         dcc.Graph(
                             id="comparison-chart",
