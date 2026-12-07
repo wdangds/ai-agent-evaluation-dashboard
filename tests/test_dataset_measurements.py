@@ -92,7 +92,7 @@ def test_token_skip_does_not_infer_length_limit_without_proof():
 
 
 def test_entire_saved_inventory_reconciles_to_completeness_and_investigation():
-    report = DatasetReport.from_file("data/sample/dashboard_snapshot.json.gz")
+    report = DatasetReport.from_file("tests/fixtures/dashboard_reviewed_2026_12_07.json.gz")
     original = deepcopy(report.input)
     missing = report.summary["missing_measurements"]
     total = Counter()
