@@ -1,5 +1,10 @@
 # Code map
 
+`warehouse.py` owns the normalized PostgreSQL business catalog, transactional
+backfill, version-bound review publication and ER generation. `catalog/normalized.py`
+provides its bounded read-only serving projection. Original store
+modules retain immutable pipeline evidence. See [database design](../docs/DATABASE.md).
+
 Run package commands with `python -m src.<package>.<module>` from the repository
 root. Root `app.py` is the stable Gunicorn entry point. Obsolete standalone
 wrappers were removed; no package imports them.

@@ -2,6 +2,14 @@
 
 The platform maintains two related outputs: dataset profiling and model evaluation. Profiling describes a source; it does not approve a benchmark or score a model.
 
+PostgreSQL separates normalized business relationships in `core` from immutable
+pipeline evidence in `public`. Capabilities and licenses use junction tables;
+profile observations have scalar measurements. Database triggers maintain the
+relationships during existing publications. The dashboard reads authoritative
+business metadata from `core`; audit/profile/scoring evidence retains its
+bounded projections. Review-only publications invalidate the shared cache. See the
+[database design and generated ER diagram](DATABASE.md).
+
 ```mermaid
 flowchart TD
     APIs[Hugging Face Hub and benchmark GitHub APIs] --> RAW[Timestamped raw metadata and pinned source files]

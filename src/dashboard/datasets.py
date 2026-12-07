@@ -97,7 +97,7 @@ def identity(repository, revision):
 def configured_catalog(catalog):
     """Keep configured pinned sources visible in both the dashboard and report."""
     catalog = deepcopy(catalog)
-    if catalog.get("state") == "ready":
+    if catalog.get("state") == "ready" and catalog.get("metadata_backend") != "core":
         known = {r["entry_id"] for r in catalog.get("records", [])}
         missing = [
             r for r in curated_entries() if r["kind"] == "dataset" and r["entry_id"] not in known
@@ -154,12 +154,18 @@ def merge_snapshot(snapshot, catalog):
                 "run_id": quality.get("run_id"),
                 "observed_at": quality.get("observed_at"),
             }
-        review = dataset_reviews().get(row["repository"], row["revision"])
+        review = (
+            row.get("documentation_review")
+            if row.get("_metadata_source") == "core"
+            else dataset_reviews().get(row["repository"], row["revision"])
+        )
         if review:
             row["documentation_review"] = review
             if not row.get("purpose") and review.get("purpose"):
                 row["purpose"] = review["purpose"]
-            for field, value in review.get("metadata_fill", {}).items():
+            for field, value in (
+                {} if row.get("_metadata_source") == "core" else review.get("metadata_fill", {})
+            ).items():
                 if not row.get(field):
                     row[field] = deepcopy(value)
         preview = preview_rows.get(row["entry_id"])

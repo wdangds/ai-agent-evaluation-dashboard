@@ -14,6 +14,8 @@ from sqlalchemy.dialects.postgresql import JSONB, JSONPATH
 
 from src.catalog.coverage import annotate, scored_coverage
 from src.catalog.discovery import CONFIG, curated_entries
+from src.catalog.normalized import read_records as read_normalized_records
+from src.catalog.normalized import revision as normalized_revision
 from src.catalog.store import entries, runs
 from src.datasets import preview_store, quality_store
 from src.datasets.profile_store import profiles
@@ -85,7 +87,8 @@ def read_version(engine):
             if table.name in names
         ]
         row = connection.execute(select(*columns)).mappings().one() if columns else {}
-    return digest({"tables": sorted(names), "latest": dict(row)})
+        core_revision = normalized_revision(connection)
+    return digest({"tables": sorted(names), "latest": dict(row), "core": core_revision})
 
 
 def array_length(connection, value):
@@ -251,30 +254,11 @@ def read_catalog(engine):
         ]
         if latest is None:
             return {"state": "empty", "history": history}
-        ranked = (
-            select(
-                entries.c.record,
-                func.min(runs.c.observed_at)
-                .over(partition_by=entries.c.entry_id)
-                .label("first_seen"),
-                runs.c.observed_at.label("last_seen"),
-                func.row_number()
-                .over(partition_by=entries.c.entry_id, order_by=runs.c.run_id.desc())
-                .label("position"),
-            )
-            .join(runs, runs.c.run_id == entries.c.run_id)
-            .where(runs.c.status == "complete")
-            .subquery()
-        )
-        records = [
-            {
-                **r["record"],
-                "first_seen_at": r["first_seen"],
-                "last_seen_at": r["last_seen"],
-                "new_this_refresh": r["first_seen"] == latest["observed_at"],
-            }
-            for r in connection.execute(select(ranked).where(ranked.c.position == 1)).mappings()
-        ]
+        core_revision = normalized_revision(connection)
+        if core_revision:
+            records = read_normalized_records(connection, latest["observed_at"])
+        else:
+            records = read_legacy_records(connection, latest)
         evidence = scored_coverage(connection, json.loads(CONFIG.read_text()))
         profiled = None
         if profiles.name in set(inspect(connection).get_table_names()):
@@ -303,14 +287,46 @@ def read_catalog(engine):
                 quality = quality_store.read_snapshot(connection)
         except Exception:
             quality = {"state": "unavailable", "records": []}
+    records = annotate(records, evidence, profiled)
+    if core_revision:
+        for row in records:
+            row["_metadata_source"] = "core"
     return {
         "state": "ready",
         **dict(latest),
         "history": history,
-        "records": annotate(records, evidence, profiled),
+        "metadata_backend": "core" if core_revision else "legacy",
+        "metadata_revision": core_revision,
+        "records": records,
         "evaluation_evidence_state": "unavailable" if evidence is None else "ready",
         "profile_evidence_state": "unavailable" if profiled is None else "ready",
         "coverage": evidence or [],
         "dataset_previews": previews,
         "dataset_quality": quality,
     }
+
+
+def read_legacy_records(connection, latest):
+    """Compatibility for SQLite checks and installations not yet migrated to core."""
+    ranked = (
+        select(
+            entries.c.record,
+            func.min(runs.c.observed_at).over(partition_by=entries.c.entry_id).label("first_seen"),
+            runs.c.observed_at.label("last_seen"),
+            func.row_number()
+            .over(partition_by=entries.c.entry_id, order_by=runs.c.run_id.desc())
+            .label("position"),
+        )
+        .join(runs, runs.c.run_id == entries.c.run_id)
+        .where(runs.c.status == "complete")
+        .subquery()
+    )
+    return [
+        {
+            **r["record"],
+            "first_seen_at": r["first_seen"],
+            "last_seen_at": r["last_seen"],
+            "new_this_refresh": r["first_seen"] == latest["observed_at"],
+        }
+        for r in connection.execute(select(ranked).where(ranked.c.position == 1)).mappings()
+    ]

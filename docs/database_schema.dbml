@@ -1,142 +1,435 @@
-Project ai_agent_evaluation_dashboard {
+Project agent_evaluation {
   database_type: 'PostgreSQL'
-  Note: 'Hugging Face benchmark discovery, enrichment, and verification database.'
+  Note: 'core: normalized business data; public: immutable pipeline evidence and control.'
 }
 
-Table dataset_profile_migrations {
-  version text [pk]
-  sha256 text [not null, note: 'Checksum of the applied additive profiling migration.']
+Table core.capabilities {
+  capability_id text [pk, not null]
+  category_id text [not null]
+  label text [not null]
+  description text [not null]
 }
 
-Table dataset_profile_runs {
-  run_id text [pk, note: 'Unique UTC profiling attempt ID.']
-  status text [not null, note: 'completed, completed_with_findings or failed.']
-  report json [not null, note: 'Run provenance, API evidence, tokenizer/version bindings, quality findings and artifact directory.']
+Table core.capability_categories {
+  category_id text [pk, not null]
+  label text [not null]
+  description text [not null]
 }
 
-Table dataset_profile_versions {
-  profile_id text [pk, note: 'Hash of source specification, input/gold bytes, profiler and tokenizer.']
-  canonical_id text [not null, note: 'Bundle canonical identity; independent of legacy identity approval.']
-  unit_key text [not null, note: 'Selected dataset category/config/file identity.']
-  profile json [not null, note: 'Stable source binding and computed profile metrics; raw rows remain outside PostgreSQL.']
+Table core.catalog_state {
+  singleton boolean [pk, not null]
+  revision text [not null]
+  published_at "timestamp with time zone" [not null]
 }
 
-Table dataset_profile_run_units {
+Table core.dataset_capabilities {
+  version_id text [not null]
+  capability_id text [not null]
+  indexes {
+    (version_id, capability_id) [pk]
+  }
+}
+
+Table core.dataset_fields {
+  version_id text [not null]
+  field_name text [not null]
+  indexes {
+    (version_id, field_name) [pk]
+  }
+}
+
+Table core.dataset_languages {
+  version_id text [not null]
+  language_code text [not null]
+  indexes {
+    (version_id, language_code) [pk]
+  }
+}
+
+Table core.dataset_profiles {
+  observation_id bigint [pk, not null, increment]
+  version_id text [not null]
+  bundle_profile_id text
+  preview_run_id text
+  unit_key text
+  status text [not null]
+  coverage text [not null]
+  complete_scan boolean
+  reason text
+  rows_scanned bigint
+  input_tokens_p95 "double precision"
+  repeated_input_rows bigint
+  repetition_denominator bigint
+  indexes {
+    bundle_profile_id [unique]
+    (preview_run_id, version_id) [unique]
+  }
+}
+
+Table core.dataset_reviews {
+  version_id text [pk, not null]
+  decision text [not null]
+  mapping_status text [not null]
+  mapping_scope text [not null]
+  rationale text [not null]
+  summary text
+  limitations text
+  next_step text
+  reviewed_on date [not null]
+  review_sha256 text [not null]
+  purpose text
+  use_case text
+  reference_notes text
+}
+
+Table core.dataset_sizes {
+  version_id text [not null]
+  size_category text [not null]
+  indexes {
+    (version_id, size_category) [pk]
+  }
+}
+
+Table core.dataset_splits {
+  version_id text [not null]
+  configuration text [not null]
+  split text [not null]
+  reported_rows bigint
+  indexes {
+    (version_id, configuration, split) [pk]
+  }
+}
+
+Table core.dataset_tasks {
+  version_id text [not null]
+  task_id text [not null]
+  indexes {
+    (version_id, task_id) [pk]
+  }
+}
+
+Table core.licenses {
+  license_id text [pk, not null]
+}
+
+Table core.model_families {
+  family_id text [pk, not null]
+}
+
+Table core.model_parents {
+  version_id text [not null]
+  parent_repository text [not null]
+  indexes {
+    (version_id, parent_repository) [pk]
+  }
+}
+
+Table core.model_versions {
+  version_id text [pk, not null]
+  family_id text
+  family_mapping_status text
+  parameter_count bigint
+  parameter_count_source text
+  review_sha256 text
+}
+
+Table core.profile_sources {
+  source_key text [pk, not null]
+  repository_id bigint [not null]
+}
+
+Table core.repositories {
+  repository_id bigint [pk, not null, increment]
+  kind text [not null]
+  repository text [not null]
+  indexes {
+    (kind, repository) [unique]
+  }
+}
+
+Table core.review_sources {
+  version_id text [not null]
+  source_url text [not null]
+  source_sha256 text
+  indexes {
+    (version_id, source_url) [pk]
+  }
+}
+
+Table core.schema_migrations {
+  version text [pk, not null]
+  sha256 text [not null]
+  applied_at "timestamp with time zone" [not null]
+}
+
+Table core.version_licenses {
+  version_id text [not null]
+  license_id text [not null]
+  indexes {
+    (version_id, license_id) [pk]
+  }
+}
+
+Table core.versions {
+  version_id text [pk, not null]
+  repository_id bigint [not null]
+  revision text [not null]
+  title text
+  description text
+  source_url text
+  access text
+  metadata_run_id text
+  source_modified_at text
+  indexes {
+    (repository_id, revision) [unique]
+  }
+}
+
+Table public.dataset_preview_entries {
+  run_id text [not null]
+  entry_id text [not null]
+  repository text [not null]
+  revision text [not null]
+  record json [not null]
+  indexes {
+    (run_id, entry_id) [pk]
+  }
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+}
+
+Table public.dataset_preview_migrations {
+  version text [pk, not null]
+  sha256 text [not null]
+}
+
+Table public.dataset_preview_runs {
+  run_id text [pk, not null]
+  observed_at text [not null]
+  status text [not null]
+  report json [not null]
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+}
+
+Table public.dataset_profile_migrations {
+  version text [pk, not null]
+  sha256 text [not null]
+}
+
+Table public.dataset_profile_run_units {
   run_id text [not null]
   unit_key text [not null]
   profile_id text [not null]
   indexes {
     (run_id, unit_key) [pk]
   }
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
 }
 
-Ref: dataset_profile_runs.run_id < dataset_profile_run_units.run_id
-Ref: dataset_profile_versions.profile_id < dataset_profile_run_units.profile_id
-
-Table hf_dataset_sources {
-  hf_dataset_id text [pk, note: 'Stable Hugging Face dataset repository identifier, such as owner/dataset.']
-  source_url text [not null, note: 'Canonical URL for the Hugging Face dataset repository.']
-  created_at timestamptz [note: 'Time the repository was created on Hugging Face.']
-  official_hf_benchmark boolean [not null, note: 'Whether Hugging Face marks the dataset as a benchmark.']
-  verification_status text [not null, note: 'Local review state, such as unreviewed, verified, or rejected.']
-
-  Note: 'One stable record per discovered Hugging Face dataset source.'
+Table public.dataset_profile_runs {
+  run_id text [pk, not null]
+  status text [not null]
+  report json [not null]
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
 }
 
-Table tags {
-  tag text [pk, note: 'Unique Hugging Face tag value.']
-
-  Note: 'Deduplicated vocabulary of tags attached to dataset sources.'
+Table public.dataset_profile_versions {
+  profile_id text [pk, not null]
+  canonical_id text [not null]
+  unit_key text [not null]
+  profile json [not null]
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
 }
 
-Table source_tags {
-  hf_dataset_id text [pk, not null, note: 'Dataset source participating in the tag assignment.']
-  tag text [pk, not null, note: 'Tag assigned to the dataset source.']
-
-  Note: 'Junction table implementing the many-to-many relationship between dataset sources and tags. The two columns form a composite primary key.'
+Table public.dataset_quality_runs {
+  run_id text [pk, not null]
+  observed_at text [not null]
+  report_sha256 text [not null]
+  display json [not null]
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
 }
 
-Table source_snapshots {
-  hf_dataset_id text [pk, not null, note: 'Dataset source observed during the collection run.']
-  collected_at timestamptz [pk, not null, note: 'Time this observation was collected.']
-  last_modified timestamptz [note: 'Repository modification time reported by Hugging Face.']
-  sha text [note: 'Repository commit SHA observed during the collection run.']
-  downloads bigint [note: 'Download count reported at collection time.']
-  likes bigint [note: 'Like count reported at collection time.']
-
-  Note: 'Historical observations for each source. Dataset ID and collection time form a composite primary key.'
+Table public.discovery_catalog_entries {
+  run_id text [not null]
+  entry_id text [not null]
+  kind text [not null]
+  repository text [not null]
+  revision text [not null]
+  record json [not null]
+  indexes {
+    (run_id, entry_id) [pk]
+  }
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
 }
 
-Table hf_source_details {
-  hf_dataset_id text [pk, note: 'Dataset source whose latest enriched metadata is stored here.']
-  repo_sha text [note: 'Repository revision from which these details were extracted.']
-  pretty_name text [note: 'Human-readable dataset name from the dataset card.']
-  description text [note: 'Dataset description, truncated for database storage.']
-  license text [note: 'License value reported in the dataset card.']
-  languages jsonb [note: 'Languages declared in the dataset card.']
-  task_categories jsonb [note: 'Task categories declared in the dataset card.']
-  size_categories jsonb [note: 'Dataset size categories declared in the dataset card.']
-  arxiv_ids jsonb [note: 'ArXiv identifiers extracted from repository tags.']
-  card_metadata jsonb [note: 'Complete structured metadata parsed from the dataset card.']
-  card_excerpt text [note: 'Truncated README text used during benchmark review.']
-  readme_status text [note: 'Whether a README was available during enrichment.']
-  enriched_at timestamptz [note: 'Time the enrichment record was produced.']
-
-  Note: 'Optional one-to-one enrichment record for a dataset source. Re-enrichment updates the existing row.'
-}
-
-Table benchmarks {
-  benchmark_key text [pk, note: 'Stable local identifier for a verified benchmark.']
-  name text [not null, note: 'Human-readable benchmark name.']
-  paper_url text [note: 'URL of the benchmark paper, when known.']
-  github_url text [note: 'URL of the benchmark code repository, when known.']
-
-  Note: 'Canonical registry of manually verified benchmarks.'
-}
-
-Table benchmark_sources {
-  hf_dataset_id text [pk, note: 'Verified dataset source. A primary key here limits each source to at most one benchmark.']
-  benchmark_key text [not null, note: 'Canonical benchmark represented by this source.']
-
-  Note: 'Associates each verified Hugging Face source with one benchmark. A benchmark may be represented by many sources.'
-}
-
-// One dataset source can have many historical snapshots; each snapshot belongs to one source.
-Ref: hf_dataset_sources.hf_dataset_id < source_snapshots.hf_dataset_id
-
-// A source has zero or one current detail row; each detail row belongs to exactly one source.
-Ref: hf_dataset_sources.hf_dataset_id - hf_source_details.hf_dataset_id
-
-// These two one-to-many links implement the source-to-tag many-to-many relationship.
-Ref: hf_dataset_sources.hf_dataset_id < source_tags.hf_dataset_id
-Ref: tags.tag < source_tags.tag
-
-// A source has zero or one benchmark assignment; a benchmark can have many assigned sources.
-Ref: hf_dataset_sources.hf_dataset_id - benchmark_sources.hf_dataset_id
-Ref: benchmarks.benchmark_key < benchmark_sources.benchmark_key
-
-
-Table model_pilot_migrations {
-  version text [pk]
+Table public.discovery_catalog_migrations {
+  version text [pk, not null]
   sha256 text [not null]
 }
-Table model_pilot_bundles {
-  bundle_id text [pk, note: 'Content identity; unchanged weekly replay does not add a bundle']
-  imported_at text [not null]
-  report json [not null, note: 'Development evidence only; no benchmark scores']
+
+Table public.discovery_catalog_runs {
+  run_id text [pk, not null]
+  observed_at text [not null]
+  status text [not null]
+  report json [not null]
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
 }
-Table model_pilot_versions {
-  version_id text [pk]
+
+Table public.evaluation_case_results {
+  collection_id text [not null]
+  model_key text [not null]
+  item_id text [not null]
+  category text [not null]
+  state text [not null]
+  assessment json [not null]
+  indexes {
+    (collection_id, model_key, item_id) [pk]
+  }
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+}
+
+Table public.evaluation_collections {
+  collection_id text [pk, not null]
+  freeze_id text [not null]
+  cohort_id text [not null]
+  imported_at text [not null]
+  complete boolean [not null]
+  captured_cases integer [not null]
+  report json [not null]
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+}
+
+Table public.evaluation_model_results {
+  collection_id text [not null]
+  model_key text [not null]
   model_id text [not null]
   revision text [not null]
-  model json [not null]
+  execution_id text [not null]
+  summary json [not null]
+  indexes {
+    (collection_id, model_key) [pk]
+  }
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
 }
-Table model_pilot_bundle_models {
-  bundle_id text [ref: > model_pilot_bundles.bundle_id]
+
+Table public.evaluation_result_migrations {
+  version text [pk, not null]
+  sha256 text [not null]
+}
+
+Table public.evaluation_samples {
+  freeze_id text [pk, not null]
+  definition json [not null]
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+}
+
+Table public.model_pilot_bundle_models {
+  bundle_id text [not null]
   model_key text [not null]
-  version_id text [not null, ref: > model_pilot_versions.version_id]
+  version_id text [not null]
   evidence json [not null]
   indexes {
     (bundle_id, model_key) [pk]
   }
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
 }
+
+Table public.model_pilot_bundles {
+  bundle_id text [pk, not null]
+  imported_at text [not null]
+  report json [not null]
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+}
+
+Table public.model_pilot_migrations {
+  version text [pk, not null]
+  sha256 text [not null]
+}
+
+Table public.model_pilot_versions {
+  version_id text [pk, not null]
+  model_id text [not null]
+  revision text [not null]
+  model json [not null]
+  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+}
+
+TableGroup normalized_catalog {
+  core.capabilities
+  core.capability_categories
+  core.dataset_capabilities
+  core.dataset_fields
+  core.dataset_languages
+  core.dataset_profiles
+  core.dataset_reviews
+  core.dataset_sizes
+  core.dataset_splits
+  core.dataset_tasks
+  core.licenses
+  core.model_families
+  core.model_parents
+  core.model_versions
+  core.profile_sources
+  core.repositories
+  core.review_sources
+  core.version_licenses
+  core.versions
+}
+
+TableGroup pipeline_evidence {
+  public.dataset_preview_entries
+  public.dataset_preview_runs
+  public.dataset_profile_run_units
+  public.dataset_profile_runs
+  public.dataset_profile_versions
+  public.dataset_quality_runs
+  public.discovery_catalog_entries
+  public.discovery_catalog_runs
+  public.evaluation_case_results
+  public.evaluation_collections
+  public.evaluation_model_results
+  public.evaluation_samples
+  public.model_pilot_bundle_models
+  public.model_pilot_bundles
+  public.model_pilot_versions
+}
+
+TableGroup pipeline_control {
+  core.catalog_state
+  core.schema_migrations
+  public.dataset_preview_migrations
+  public.dataset_profile_migrations
+  public.discovery_catalog_migrations
+  public.evaluation_result_migrations
+  public.model_pilot_migrations
+}
+
+Ref: core.capabilities.category_id > core.capability_categories.category_id
+Ref: core.dataset_capabilities.capability_id > core.capabilities.capability_id
+Ref: core.dataset_capabilities.version_id > core.dataset_reviews.version_id
+Ref: core.dataset_fields.version_id > core.versions.version_id
+Ref: core.dataset_languages.version_id > core.versions.version_id
+Ref: core.dataset_profiles.bundle_profile_id > public.dataset_profile_versions.profile_id
+Ref: core.dataset_profiles.(preview_run_id, version_id) > public.dataset_preview_entries.(run_id, entry_id)
+Ref: core.dataset_profiles.version_id > core.versions.version_id
+Ref: core.dataset_reviews.version_id > core.versions.version_id
+Ref: core.dataset_sizes.version_id > core.versions.version_id
+Ref: core.dataset_splits.version_id > core.versions.version_id
+Ref: core.dataset_tasks.version_id > core.versions.version_id
+Ref: core.model_parents.version_id > core.versions.version_id
+Ref: core.model_versions.family_id > core.model_families.family_id
+Ref: core.model_versions.version_id > core.versions.version_id
+Ref: core.profile_sources.repository_id > core.repositories.repository_id
+Ref: core.review_sources.version_id > core.dataset_reviews.version_id
+Ref: core.version_licenses.license_id > core.licenses.license_id
+Ref: core.version_licenses.version_id > core.versions.version_id
+Ref: core.versions.metadata_run_id > public.discovery_catalog_runs.run_id
+Ref: core.versions.repository_id > core.repositories.repository_id
+Ref: public.dataset_preview_entries.run_id > public.dataset_preview_runs.run_id
+Ref: public.dataset_profile_run_units.profile_id > public.dataset_profile_versions.profile_id
+Ref: public.dataset_profile_run_units.run_id > public.dataset_profile_runs.run_id
+Ref: public.discovery_catalog_entries.run_id > public.discovery_catalog_runs.run_id
+Ref: public.evaluation_case_results.(collection_id, model_key) > public.evaluation_model_results.(collection_id, model_key)
+Ref: public.evaluation_collections.freeze_id > public.evaluation_samples.freeze_id
+Ref: public.evaluation_model_results.collection_id > public.evaluation_collections.collection_id
+Ref: public.model_pilot_bundle_models.bundle_id > public.model_pilot_bundles.bundle_id
+Ref: public.model_pilot_bundle_models.version_id > public.model_pilot_versions.version_id
