@@ -23,10 +23,6 @@ from src.dashboard.views import (
 def register_callbacks(app, cache):
     register_performance_callbacks(app)
 
-    @app.callback(Output("dataset-quality-overview", "children"), Input("snapshot", "data"))
-    def render_quality_overview(snapshot):
-        return quality_overview(snapshot or {})
-
     @app.callback(
         Output("pipeline-publication-status", "children"),
         Input("snapshot", "data"),
@@ -113,6 +109,10 @@ def register_callbacks(app, cache):
     def render_snapshot(snapshot):
         data, options, note = catalog_data(snapshot or {})
         return options, data, note
+
+    @app.callback(Output("dataset-quality-overview", "children"), Input("snapshot", "data"))
+    def render_quality_overview(snapshot):
+        return quality_overview(snapshot or {})
 
     @app.callback(
         Output("comparison", "children"),
