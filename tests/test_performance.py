@@ -6,7 +6,7 @@ from sqlalchemy import create_engine, select
 
 from src.catalog.coverage import scored_coverage
 from src.catalog.discovery import entry
-from src.dashboard.analytics import build_analysis, filter_models
+from src.dashboard.analytics import build_analysis, filter_models, select_category
 from src.dashboard.capabilities import BFCL, DECISION, REFERENCE, capability
 from src.dashboard.performance import charts, render
 from src.evaluation.result_store import collections
@@ -189,7 +189,7 @@ def test_real_callback_renders_capabilities_and_navigation():
 
     app = create_app(engine=create_engine("sqlite://"))
     data = snapshot(scored(offset=10))
-    result = post_callback(app, "performance-family", [data, "all", "all", "", None])
+    result = post_callback(app, "performance-family", [data, "all", "all", "", None, "all"])
     assert result["capability-leaderboard"]["data"][0]["tool_selection"] == 50.0
     assert len(result["capability-heatmap"]["figure"]["data"]) == 1
     styles = post_callback(app, "view", ["performance"])
@@ -225,3 +225,165 @@ def test_unavailable_evidence_is_unknown_rather_than_zero_evaluated_models():
     output = render(data)
     assert "N/A" in encoded(output[0])
     assert "unavailable" in output[-1]
+
+
+def test_category_filter_keeps_task_scores_and_counts_in_their_original_scope():
+    analysis = build_analysis(snapshot(scored(offset=10)))
+    before = deepcopy(analysis)
+    calls = select_category(analysis, "function_calling")
+    assert calls["capabilities"] == ["single_call", "tool_selection", "parallel_call"]
+    assert calls["models"][0]["scores"] == {
+        key: analysis["models"][0]["scores"][key] for key in calls["capabilities"]
+    }
+    assert calls["models"][0]["coverage"] == "3 / 3"
+    assert calls["summary"]["records"] == 60
+    decisions = select_category(analysis, "tool_use_decisions")
+    assert decisions["models"][0]["scores"] == {"abstention": 25.0}
+    assert decisions["summary"]["records"] == 40
+    assert analysis == before
+
+
+def test_dataset_category_tags_do_not_create_unmeasured_model_scores():
+    data = snapshot(scored(offset=10))
+    row = next(record for record in data["records"] if record["kind"] == "dataset")
+    row["documentation_review"] = {
+        "repository": row["repository"],
+        "revision": row["revision"],
+        "capability_mapping": {
+            "status": "mapped",
+            "capabilities": ["coding_agent"],
+            "scope": "recorded_tasks",
+        },
+    }
+    output = render(data, category="coding")
+    assert output[2] == []
+    assert not output[3].data
+    assert "No scores available" in output[3].layout.annotations[0].text
+    assert build_analysis(data)["models"][0]["scores"]["single_call"] == 100.0
+
+
+def test_shared_taxonomy_label_drives_profiles_filters_tables_and_charts(monkeypatch):
+    from src.catalog.dataset_metadata import dataset_taxonomy
+    from src.dashboard.capabilities import dataset_category_text
+    from src.dashboard.performance import layout
+    from tests.test_dashboard import encoded
+    from tests.test_dashboard_redesign import walk
+
+    taxonomy = dataset_taxonomy()
+    monkeypatch.setitem(taxonomy.categories["function_calling"], "label", "Shared tool category")
+    data = snapshot(scored(offset=10))
+    row = next(record for record in data["records"] if record["kind"] == "dataset")
+    row["documentation_review"] = {
+        "repository": row["repository"],
+        "revision": row["revision"],
+        "capability_mapping": {
+            "status": "mapped",
+            "capabilities": ["single_call"],
+            "scope": "recorded_tasks",
+        },
+    }
+    assert dataset_category_text(row) == "Shared tool category"
+    control = next(
+        node for node in walk(layout()) if getattr(node, "id", None) == "performance-category"
+    )
+    assert control.options[1] == {"label": "Shared tool category", "value": "function_calling"}
+    assert len(control.options) == len(taxonomy.categories) + 1
+    output = render(data)
+    assert (
+        next(c for c in output[1] if c["id"] == "single_call")["name"][0] == "Shared tool category"
+    )
+    assert "Shared tool category" in encoded(output[3])
+
+
+def test_missing_score_markers_use_the_same_grouped_chart_axis():
+    analysis = build_analysis(
+        snapshot(scored(offset=10), scored(dataset="other/dataset", offset=20))
+    )
+    matrix, _ = charts(analysis["models"], analysis["capabilities"])
+    assert set(matrix.data[1].x) <= set(matrix.data[0].x)
+
+
+def profile_figure(data, kind, identities):
+    from src.dashboard.performance import profile_performance
+    from tests.test_dashboard_redesign import walk
+
+    return next(
+        node.figure
+        for node in walk(profile_performance(data, kind, identities))
+        if node.to_plotly_json()["type"] == "Graph"
+    )
+
+
+def test_profile_plots_keep_exact_versions_genuine_zeroes_and_separate_datasets():
+    a, b = scored(), scored(dataset="other/dataset", offset=10)
+    data = snapshot(a, b)
+    before = deepcopy(data)
+    model = profile_figure(data, "model", {("org/model-a", REV)})
+    assert sorted(value for trace in model.data for value in trace.x) == [0.0, 40.0]
+    dataset = profile_figure(data, "dataset", {("org/dataset-a", REV)})
+    assert list(dataset.data[0].x) == [0.0]
+    other_revision = profile_figure(data, "model", {("org/model-a", "b" * 40)})
+    assert not other_revision.data
+    assert "not been evaluated" in other_revision.layout.annotations[0].text
+    assert data == before
+
+
+def test_profile_empty_states_distinguish_unavailable_and_incomplete_evidence():
+    data = snapshot()
+    blank = profile_figure(data, "dataset", {("org/dataset-a", REV)})
+    assert not blank.data and "not been evaluated" in blank.layout.annotations[0].text
+    data["evaluation_evidence_state"] = "unavailable"
+    unavailable = profile_figure(data, "dataset", {("org/dataset-a", REV)})
+    assert "currently unavailable" in unavailable.layout.annotations[0].text
+    incomplete = scored()
+    incomplete["complete"] = False
+    partial = profile_figure(snapshot(incomplete), "dataset", {("org/dataset-a", REV)})
+    assert not partial.data and "No complete, verified" in partial.layout.annotations[0].text
+
+
+def test_profile_diagnostics_and_multiple_samples_are_preserved_without_averaging():
+    a = scored(offset=10)
+    b = scored(offset=20, freeze="new-sample")
+    figure = profile_figure(snapshot(a, b), "dataset", {("org/dataset-a", REV)})
+    assert len(figure.data) == 2
+    assert sorted(trace.x[0] for trace in figure.data) == [40.0, 70.0]
+    diagnostic = scored(offset=10)
+    diagnostic.update(scorer_id=REFERENCE, captured_cases=60, accuracy=0.5)
+    diagnostic["categories"].remove("irrelevance")
+    diagnostic["category_metrics"].pop("irrelevance")
+    figure = profile_figure(snapshot(diagnostic), "dataset", {("org/dataset-a", REV)})
+    assert "training-reference diagnostic" in figure.data[0].name
+    assert figure.data[0].marker.symbol == "diamond-open"
+    conflict = profile_figure(snapshot(a, scored(offset=5)), "dataset", {("org/dataset-a", REV)})
+    assert not conflict.data
+
+
+def test_model_profile_selection_and_details_work_through_dash_callbacks():
+    from src.app import create_app
+    from tests.test_dashboard import encoded
+
+    data = snapshot(scored())
+    app = create_app(engine=create_engine("sqlite://"))
+    # The catalog and selection callbacks share inputs; identify selection by output.
+    key, callback = next(
+        (key, callback)
+        for key, callback in app.callback_map.items()
+        if "model-profile-select.options" in key
+    )
+    response = app.server.test_client().post(
+        "/_dash-update-component",
+        json={
+            "output": key,
+            "outputs": [output.to_dict() for output in callback["output"]],
+            "inputs": [
+                dict(item, value=value)
+                for item, value in zip(callback["inputs"], [data, "all"], strict=True)
+            ],
+            "state": [dict(callback["state"][0], value=None)],
+            "changedPropIds": ["catalog-snapshot.data"],
+        },
+    )
+    assert response.status_code == 200
+    selected = response.json["response"]["model-profile-select"]["value"]
+    detail = post_callback(app, "model-profile-select", [data, selected])
+    assert "Performance across datasets" in encoded(detail)

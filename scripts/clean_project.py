@@ -26,8 +26,6 @@ def disposable(root):
     paths = [root / name for name in (".pytest_cache", ".ruff_cache", "__pycache__")]
     for name in ("src", "tests", "scripts"):
         paths.extend((root / name).rglob("__pycache__"))
-    # Only the obsolete downloader demonstration; no evaluation model weights.
-    paths.append(root / "model_store/sshleifer/tiny-gpt2")
     return sorted({p for p in paths if p.is_dir() and not p.is_symlink()})
 
 

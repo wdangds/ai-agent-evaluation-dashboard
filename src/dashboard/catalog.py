@@ -3,9 +3,10 @@
 from dash import dcc, html
 
 from src.dashboard.analytics import build_analysis, top_counts
-from src.dashboard.components import data_table, distribution, score_column, stat_strip
+from src.dashboard.components import data_table, distribution, stat_strip
 from src.dashboard.names import names_for
-from src.dashboard.views import date_text, empty_state
+from src.dashboard.performance import profile_performance
+from src.dashboard.views import date_text, empty_state, source_link
 
 STATUS = {
     "evaluated": "Evaluated",
@@ -24,6 +25,73 @@ def parameters(value):
     return str(value)
 
 
+def model_options(snapshot, status="all"):
+    """Use immutable values and readable labels; scored checkpoints appear first."""
+    names = names_for(snapshot)
+    rows = [
+        row
+        for row in snapshot.get("records", [])
+        if row["kind"] == "model" and (status == "all" or row.get("evaluation_status") == status)
+    ]
+    return [
+        {
+            "label": names.artifact("model", row["repository"], row["revision"]),
+            "value": row["entry_id"],
+        }
+        for row in sorted(
+            rows,
+            key=lambda row: (
+                not bool(row.get("completed_counterparts")),
+                names.artifact("model", row["repository"], row["revision"]).casefold(),
+                row["entry_id"],
+            ),
+        )
+    ]
+
+
+def model_profile(snapshot, selected):
+    row = next(
+        (
+            item
+            for item in snapshot.get("records", [])
+            if item["kind"] == "model" and item["entry_id"] == selected
+        ),
+        None,
+    )
+    if row is None:
+        return empty_state("Select a model", "Choose a checkpoint to see its dataset performance.")
+    name = names_for(snapshot).artifact("model", row["repository"], row["revision"])
+    return html.Article(
+        [
+            html.H3(name),
+            html.Div(
+                [
+                    html.Span(value, className="evidence-badge")
+                    for value in (
+                        row.get("family_group") or "Family not established",
+                        parameters(row.get("parameter_count_reported")) + " parameters",
+                        STATUS.get(row.get("evaluation_status"), "Evidence unavailable"),
+                    )
+                ],
+                className="evidence-badges",
+            ),
+            profile_performance(snapshot, "model", {(row["repository"], row["revision"])}),
+            html.Details(
+                [
+                    html.Summary("Source & exact model revision"),
+                    source_link(
+                        row.get("source_url")
+                        or f"https://huggingface.co/{row['repository']}/tree/{row['revision']}",
+                        row["repository"],
+                    ),
+                    html.P(["Revision: ", html.Code(row["revision"])]),
+                ]
+            ),
+        ],
+        className="panel",
+    )
+
+
 def catalog_overview(snapshot, kind="model", status="all"):
     if snapshot.get("state") != "ready":
         return empty_state("Model catalog unavailable", "No published model metadata is available.")
@@ -33,7 +101,6 @@ def catalog_overview(snapshot, kind="model", status="all"):
     analysis = build_analysis(snapshot)
     scored = {r["identity"]: r for r in analysis["models"]}
     data = []
-    tooltips = []
     for row in selected:
         evidence = scored.get((row["repository"], row["revision"]), {})
         license_value = row.get("license_reported") or (row.get("license_evidence") or {}).get(
@@ -43,7 +110,6 @@ def catalog_overview(snapshot, kind="model", status="all"):
             {
                 "name": names.artifact(kind, row["repository"], row["revision"]),
                 "repository": f"[{row['repository']}](https://huggingface.co/{row['repository']}/tree/{row['revision']})",
-                "score": evidence.get("evaluation_score"),
                 "completed": evidence.get("completed_datasets", 0)
                 if snapshot.get("evaluation_evidence_state") == "ready"
                 else None,
@@ -55,54 +121,23 @@ def catalog_overview(snapshot, kind="model", status="all"):
                 "license": ", ".join(license_value)
                 if isinstance(license_value, list)
                 else license_value or "N/A",
-                "review": (
-                    {
-                        "supported_declared_lineage": "Family from declared parents",
-                        "supported_publisher_anchor": "Publisher family",
-                        "supported_family_only": "Source-reviewed family",
-                        "partial_lineage": "Family partly resolved",
-                        "unresolved": "Family unresolved",
-                    }.get(
-                        row.get("family_mapping_status")
-                        or row.get("metadata_review", {}).get("family_mapping_status"),
-                        "Awaiting metadata review",
-                    )
-                    + (" · size unknown" if not row.get("parameter_count_reported") else "")
-                    + (" · license unknown" if not license_value else "")
-                ),
             }
         )
-        review = row.get("metadata_review") or {}
-        fields = review.get("field_reviews") or {}
-        tooltips.append(
-            {
-                "review": {
-                    "value": "\n".join(
-                        ["Metadata reviewed: " + str(review.get("reviewed_on") or "Not recorded")]
-                        + [
-                            "Parameter declaration source: "
-                            + str(
-                                row.get("parameter_count_source")
-                                or review.get("parameter_count_source")
-                                or "Existing recorded declaration"
-                            )
-                        ]
-                        + [key.capitalize() + ": " + item["reason"] for key, item in fields.items()]
-                    ),
-                    "type": "text",
-                }
-            }
+    data.sort(
+        key=lambda row: (
+            row["completed"] is None,
+            -(row["completed"] or 0),
+            row["name"].casefold(),
         )
+    )
     columns = [
         {"name": "Model Name", "id": "name"},
         {"name": "Repository", "id": "repository", "presentation": "markdown"},
-        score_column("Evaluation Score (%)", "score"),
         {"name": "Completed Datasets", "id": "completed", "type": "numeric"},
         {"name": "Model Family", "id": "family"},
         {"name": "Parameters", "id": "parameters"},
         {"name": "Last Observed", "id": "observed"},
         {"name": "License", "id": "license"},
-        {"name": "Metadata review", "id": "review"},
     ]
     evaluated = sum((r["repository"], r["revision"]) in scored for r in candidates)
     evidence_known = snapshot.get("evaluation_evidence_state") == "ready"
@@ -119,8 +154,17 @@ def catalog_overview(snapshot, kind="model", status="all"):
         ]
     )
     profile_table = data_table("model-profile-table", columns, data)
-    profile_table.tooltip_data = tooltips
-    profile_table.tooltip_duration = None
+    profile_table.sort_by = [
+        {"column_id": "completed", "direction": "desc"},
+        {"column_id": "name", "direction": "asc"},
+    ]
+    profile_table.tooltip_header = {
+        "completed": (
+            "Distinct dataset versions with complete, verified results for this exact model "
+            "revision, including benchmark and reference-diagnostic runs. Repeat samples of "
+            "the same dataset version count once. Results from another model revision do not transfer."
+        )
+    }
     return html.Div(
         [
             stat_strip(
@@ -134,10 +178,8 @@ def catalog_overview(snapshot, kind="model", status="all"):
                 ]
             ),
             html.P(
-                "Evaluation score uses the same common benchmark sample as Performance. Last observed records catalog metadata collection, not user access."
-            ),
-            html.P(
-                "Family groups use publisher anchors or declared lineage. Metadata review does not approve tool-use eligibility; unknown sizes and licensing remain pending."
+                "Evaluated checkpoints appear first. Completed datasets counts exact-version "
+                "results, including reference diagnostics. Last observed is the metadata collection date."
             ),
             profile_table,
             html.Div(

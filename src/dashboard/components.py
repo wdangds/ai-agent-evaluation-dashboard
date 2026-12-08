@@ -5,11 +5,12 @@ from dash import dash_table, dcc, html
 from dash.dash_table.Format import Format, Scheme
 
 
-def data_table(identifier, columns, data=(), *, page_size=15):
+def data_table(identifier, columns, data=(), *, page_size=15, merge_duplicate_headers=False):
     return dash_table.DataTable(
         id=identifier,
         data=list(data),
         columns=columns,
+        merge_duplicate_headers=merge_duplicate_headers,
         page_size=page_size,
         page_action="native",
         filter_action="native",

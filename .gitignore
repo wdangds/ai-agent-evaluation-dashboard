@@ -37,3 +37,25 @@ Thumbs.db
 # Hugging Face model weights
 model_store/
 .ruff_cache/
+
+# Local coverage, build and editor artifacts
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+build/
+dist/
+*.egg-info/
+.mypy_cache/
+.pyright/
+.tox/
+.nox/
+.idea/
+*.swp
+*.swo
+*.log
+*.tmp
+*.bak
+
+# Generated long reports; maintained documentation stays small.
+docs/generated/

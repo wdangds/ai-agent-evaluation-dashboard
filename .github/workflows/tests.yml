@@ -1,4 +1,4 @@
-# Offline regression checks only. Weekly ingestion/HPC orchestration is planned.
+# Offline regression checks; weekly CPU services use dataset-profiles.yml.
 # Synthetic fixtures require no credentials, live APIs, or database service.
 
 name: tests

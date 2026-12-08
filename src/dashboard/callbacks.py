@@ -6,7 +6,7 @@ from dash import Input, Output, State, no_update
 from dash.exceptions import PreventUpdate
 
 from src.catalog.model_metadata import enrich_models
-from src.dashboard.catalog import catalog_overview
+from src.dashboard.catalog import catalog_overview, model_options, model_profile
 from src.dashboard.collections import selection_ids
 from src.dashboard.datasets import catalog_data, configured_catalog, dataset_profile, merge_snapshot
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
@@ -99,6 +99,26 @@ def register_callbacks(app, cache):
     )
     def render_catalog(snapshot, status):
         return catalog_overview(snapshot or {}, "model", status)
+
+    @app.callback(
+        Output("model-profile-select", "options"),
+        Output("model-profile-select", "value"),
+        Input("catalog-snapshot", "data"),
+        Input("catalog-status", "value"),
+        State("model-profile-select", "value"),
+    )
+    def select_model(snapshot, status, selected):
+        options = model_options(snapshot or {}, status or "all")
+        ids = {option["value"] for option in options}
+        return options, selected if selected in ids else options[0]["value"] if options else None
+
+    @app.callback(
+        Output("model-profile-detail", "children"),
+        Input("catalog-snapshot", "data"),
+        Input("model-profile-select", "value"),
+    )
+    def render_model_profile(snapshot, selected):
+        return model_profile(snapshot or {}, selected)
 
     @app.callback(
         Output("dataset-filter", "options"),

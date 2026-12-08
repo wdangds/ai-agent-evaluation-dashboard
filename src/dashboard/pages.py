@@ -164,6 +164,8 @@ def layout():
                             )
                         ],
                     ),
+                    control("model-profile-select", "Model checkpoint", [], value=None),
+                    html.Div(id="model-profile-detail"),
                     html.Div(id="catalog-content"),
                 ],
                 id="catalog-page",

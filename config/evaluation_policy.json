@@ -2,7 +2,7 @@
   "policy_id": "agent-tool-eval-v0.1",
   "defined_on": "2026-12-03",
   "status": "accepted_partial_metadata_screen_only",
-  "protocol_document": "docs/EVALUATION_PROTOCOL.md",
+  "protocol_document": "docs/SCORED_EVALUATION.md",
   "model_cohort": {
     "min_total_parameters_inclusive": 500000000,
     "max_total_parameters_inclusive": 8000000000,
@@ -198,6 +198,6 @@
     "selection_seed": 42,
     "selection_requires_frozen_reviewed_pool": true,
     "sample_size_is_statistical_guarantee": false,
-    "protocol_document": "docs/MODEL_COHORT.md"
+    "protocol_document": "docs/SCORED_EVALUATION.md"
   }
 }

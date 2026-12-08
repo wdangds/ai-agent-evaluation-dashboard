@@ -3,6 +3,7 @@
 import math
 from collections import Counter, defaultdict
 
+from src.catalog.dataset_metadata import dataset_taxonomy
 from src.dashboard.capabilities import CAPABILITIES, METRICS, capability
 from src.dashboard.names import names_for
 
@@ -90,7 +91,55 @@ def comparison_panels(edges):
     for values in candidates.values():
         _, panel = max(values, key=lambda p: (len(p[1]), p[1][0]["captured_cases"], p[0]))
         chosen.extend(panel)
-    return chosen
+    # An explicitly reviewed protocol replacement is independent of its scores.
+    # Retain old history; prefer the new track only with at least the same models
+    # and sample coverage for the exact same source revision.
+    superseded = set()
+    for edge in chosen:
+        for old_metric in METRICS[edge["scorer_id"]].get("supersedes", []):
+            newer = [
+                e
+                for e in chosen
+                if e["scorer_id"] == edge["scorer_id"]
+                and (e["dataset_id"], e["dataset_revision"])
+                == (edge["dataset_id"], edge["dataset_revision"])
+            ]
+            older = [
+                e
+                for e in chosen
+                if e["scorer_id"] == old_metric
+                and (e["dataset_id"], e["dataset_revision"])
+                == (edge["dataset_id"], edge["dataset_revision"])
+            ]
+            if (
+                older
+                and {model_identity(e) for e in older} <= {model_identity(e) for e in newer}
+                and min(e["captured_cases"] for e in newer)
+                >= max(e["captured_cases"] for e in older)
+            ):
+                superseded.update((model_identity(e), panel_identity(e)) for e in older)
+    return [e for e in chosen if (model_identity(e), panel_identity(e)) not in superseded]
+
+
+def profile_results(snapshot, kind, identities):
+    """Exact-version profile history, including diagnostics, without cross-run averaging."""
+    if kind not in {"model", "dataset"}:
+        raise ValueError("Unknown profile kind")
+    if snapshot.get("evaluation_evidence_state") != "ready":
+        return {"state": "unavailable", "edges": [], "conflicts": 0, "attempted": False}
+    edges = snapshot.get("dataset_coverage", snapshot.get("coverage", []))
+    relevant = [
+        edge
+        for edge in edges
+        if (edge.get(f"{kind}_id"), edge.get(f"{kind}_revision")) in identities
+    ]
+    selected, conflicts = deduplicate(relevant)
+    return {
+        "state": "ready",
+        "edges": selected,
+        "conflicts": conflicts,
+        "attempted": bool(relevant),
+    }
 
 
 def build_analysis(snapshot):
@@ -193,6 +242,60 @@ def filter_models(analysis, family="all", coverage="all", search="", max_paramet
             or (r["parameters"] is not None and r["parameters"] <= max_parameters * 1e9)
         )
     ]
+
+
+def select_category(analysis, category="all"):
+    """Scope display coverage without pooling scores or promoting dataset metadata."""
+    if category == "all":
+        return analysis
+    taxonomy = dataset_taxonomy()
+    capabilities = [
+        key for key in analysis["capabilities"] if taxonomy.by_capability[key] == category
+    ]
+    models = []
+    for original in analysis["models"] if capabilities else []:
+        scores = {key: original["scores"][key] for key in capabilities}
+        covered = sum(value is not None for value in scores.values())
+        models.append(
+            {
+                **original,
+                "scores": scores,
+                "measurements": {key: original["measurements"][key] for key in capabilities},
+                "covered": covered,
+                "coverage": f"{covered} / {len(capabilities)}",
+                "complete_coverage": covered == len(capabilities),
+            }
+        )
+    selected = [
+        edge
+        for edge in analysis["selected"]
+        if any(capability(edge["scorer_id"], task) in capabilities for task in edge["categories"])
+    ]
+    return {
+        **analysis,
+        "capabilities": capabilities,
+        "models": models,
+        "selected": selected,
+        "bases": sorted(
+            {
+                item["dataset"]
+                for row in models
+                for items in row["measurements"].values()
+                for item in items
+            }
+        ),
+        "summary": {
+            "models": len({model_identity(edge) for edge in selected}),
+            "datasets": len({(edge["dataset_id"], edge["dataset_revision"]) for edge in selected}),
+            "capabilities": len(capabilities),
+            "records": sum(
+                group["expected"]
+                for edge in selected
+                for task, group in edge["category_metrics"].items()
+                if capability(edge["scorer_id"], task) in capabilities
+            ),
+        },
+    }
 
 
 def top_counts(values, limit=8):

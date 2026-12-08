@@ -1,0 +1,50 @@
+{
+  "schema": "agent-experiment-registry-v1",
+  "experiments": [
+    {
+      "id": "experiment-001",
+      "configuration": "config/small_model_evaluation_extension.json",
+      "prepared": "data/processed/evaluation/small-model-extension",
+      "collection_config": "data/processed/evaluation/small-model-extension/collection.json",
+      "panels": [
+        "f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c"
+      ]
+    },
+    {
+      "id": "experiment-002",
+      "configuration": "config/evaluation_suite.json",
+      "prepared": "data/processed/evaluation/five-dataset-suite",
+      "panels": [
+        "262794ffe010a7bccad199bfc53e383800c3c9adc1802e2bb3b583cf42e8566a",
+        "6e3e43f1e9922e6aad5e647c9d72b80574d00c44432f4c5e75a2cb852bebca60",
+        "759ac950369c2992537f56b9da9535ac1cb3079bdab9de28d0648f270740e0eb",
+        "a77c8fdcaf7620c9a80b841d98ea5b54923c80228f6da5f3be1efed00fefc225",
+        "b34c3ba38f5ea6a5b356ea9bc558bf566404fa3f224628b319c8ec6041275ae4"
+      ]
+    },
+    {
+      "id": "experiment-003",
+      "configuration": "config/evaluation_full_suite.json",
+      "prepared": "data/processed/evaluation/full-dataset-suite",
+      "reuse": "experiment-002",
+      "panels": [
+        "a0a6e844c6a0ed54d121587b37e99ac63932fadc46e688270abf64f4d2b809a1",
+        "b5cd63622cd18db36d38f803c88975d20eeefa7f5f9756565e24afdbed26a271",
+        "c1c728f15e04ebfad7b80a618b0efa7456cbc3800c6e9ff17ca359ca08a3cff5",
+        "da8945ccccacd8e8237f20f5ace167ce73d3294e48a02f215b0949f783e624d8",
+        "fd4dfe9754f6f85e12efc5418a413e362dc10d86b460d470d6edf7c79e06e3e1"
+      ]
+    },
+    {
+      "id": "experiment-004",
+      "configuration": "config/evaluation_diversity.json",
+      "prepared": "data/processed/evaluation/diversity",
+      "reuse": "experiment-003",
+      "panels": [
+        "10566aabbc4954db3e6385c07bc724f45defb0abba4fdee2e043a2a963719aa9",
+        "8ead38e87746931c14db8bdf59ed1d2ebcbdc622ec8374befb7fa1ac2ec915d2",
+        "f49da0b2e7a6c1e9006a32203395ff5e9f1283f911db69b699ca2c942d7829d9"
+      ]
+    }
+  ]
+}

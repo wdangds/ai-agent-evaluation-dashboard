@@ -6,8 +6,8 @@ from functools import lru_cache
 
 from src.config import PROJECT_ROOT
 
-# Shared task vocabulary. Catalog mappings describe content; only the five
-# scorer-bound keys below can appear in the existing performance comparisons.
+# Shared task vocabulary. Catalog mappings describe content; only the
+# scorer-bound keys below can appear in performance comparisons.
 CAPABILITY_DEFINITIONS = {
     "single_call": {
         "label": "Single Function Calling",
@@ -76,6 +76,8 @@ SCORED_CAPABILITIES = (
     "parallel_call",
     "abstention",
     "response_choice",
+    "agent_planning",
+    "structured_output",
 )
 
 
