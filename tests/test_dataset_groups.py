@@ -209,17 +209,11 @@ def test_actual_callback_selects_collection_and_retains_exact_member_rows():
     )
     selected = publisher_collections(snapshot)[0]["group_id"]
     app = create_app()
-    assert (
-        post_callback(app, "dataset-catalog-table", [{"row": 0, "row_id": selected}], [snapshot])[
-            "dataset-filter"
-        ]["value"]
-        == selected
-    )
-    comparison = post_callback(
-        app, "dataset-filter", [snapshot, selected, "all", "all", "rows", "duplicates"], [None]
-    )
+    comparison = post_callback(app, "dataset-filter", [snapshot, selected], [None])
     assert len(comparison["profile-choice"]["options"]) == 2
-    assert sum(sum(t["y"]) for t in comparison["comparison-chart"]["figure"]["data"]) == 2
+    assert {o["value"] for o in comparison["profile-choice"]["options"]} == {
+        r["entry_id"] for r in snapshot["dataset_records"]
+    }
     units = explorer_units(snapshot, selected)
     assert {u["member_repository"] for u in units} == {"Team/a", "Team/b"}
     assert "Aggregate analysis" in encoded(dataset_profile(snapshot, selected))
@@ -251,3 +245,44 @@ def test_every_saved_collection_is_complete_and_renders_offline():
             for metric in ("rows", "duplicates", "tokens"):
                 comparison_figure(analysis["units"], metric).to_json()
     assert snapshot == original
+
+
+def test_dataset_selection_limits_measurements_and_resets_cross_publisher_selection():
+    snapshot = snapshot_with(row("Team/a", rows=100), row("Team/b"), row("Other/c", rows=200))
+    groups = publisher_collections(snapshot)
+    team = next(g for g in groups if g["owner"] == "Team")
+    other = next(g for g in groups if g["owner"] == "Other")
+    app = create_app()
+    first = post_callback(app, "dataset-filter", [snapshot, team["group_id"]], [None])
+    options = first["profile-choice"]["options"]
+    assert {o["value"] for o in options} == {r["entry_id"] for r in team["members"]}
+    selected = options[1]["value"]
+    exact = post_callback(app, "dataset-filter", [snapshot, selected], [options[0]["value"]])
+    assert exact["profile-choice"]["options"] == [options[1]]
+    assert exact["profile-choice"]["value"] == selected
+    # Even an unmeasured member has a selectable profile with explicit missing measurements.
+    details = post_callback(app, "profile-choice", [snapshot, selected])
+    assert "measurements pending" in encoded(details)
+    table = exact["dataset-selected-summary"]["children"]["props"]["children"]
+    assert table["props"]["id"] == "dataset-profile-summary"
+    body = table["props"]["children"][1]
+    assert body["type"] == "Tbody" and body["props"]["children"]["type"] == "Tr"
+    moved = post_callback(app, "dataset-filter", [snapshot, other["group_id"]], [selected])
+    assert len(moved["profile-choice"]["options"]) == 1
+    assert moved["profile-choice"]["value"] == other["members"][0]["entry_id"]
+
+
+def test_hierarchical_options_indent_children_below_their_publisher():
+    snapshot = snapshot_with(row("Team/a"), row("Team/b"), row("Other/c"))
+    _, options, _ = catalog_data(snapshot)
+    current = None
+    expected = {
+        g["group_id"]: {r["entry_id"] for r in g["members"]}
+        for g in publisher_collections(snapshot)
+    }
+    for option in options[1:]:
+        if option["value"].startswith("publisher:"):
+            current = option["value"]
+        else:
+            assert option["value"] in expected[current]
+            assert option["label"].startswith("\u00a0\u00a0\u00a0↳ ")

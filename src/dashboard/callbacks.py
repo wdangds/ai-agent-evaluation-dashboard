@@ -3,20 +3,24 @@
 from datetime import UTC, datetime
 
 from dash import Input, Output, State, no_update
-from dash.exceptions import PreventUpdate
 
 from src.catalog.model_metadata import enrich_models
 from src.dashboard.catalog import catalog_charts, model_options, model_profile
-from src.dashboard.collections import selection_ids
-from src.dashboard.datasets import catalog_data, configured_catalog, dataset_profile, merge_snapshot
+from src.dashboard.datasets import (
+    catalog_data,
+    configured_catalog,
+    dataset_profile,
+    measurement_options,
+    merge_snapshot,
+    selected_summary,
+)
 from src.dashboard.performance import register_callbacks as register_performance_callbacks
-from src.dashboard.profiles import explorer_units, profile_name
+from src.dashboard.profiles import explorer_units
 from src.dashboard.quality_views import overview as quality_overview
 from src.dashboard.views import (
     comparison_figure,
-    comparison_table,
+    dataset_measurements,
     date_text,
-    profile_details,
 )
 
 
@@ -45,23 +49,6 @@ def register_callbacks(app, cache):
             + outcomes
             + "These timestamps describe published evidence, not live job state."
         )
-
-    app.clientside_callback(
-        """function(content, selected, previous) {
-            if (selected && selected !== 'all' && selected !== previous) {
-                requestAnimationFrame(function() {
-                    const card = document.getElementById('dataset-profile');
-                    if (card) card.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'});
-                });
-            }
-            return selected || null;
-        }""",
-        Output("dataset-profile-focus", "data"),
-        Input("dataset-profile", "children"),
-        State("dataset-filter", "value"),
-        State("dataset-profile-focus", "data"),
-        prevent_initial_call=True,
-    )
 
     @app.callback(
         Output("snapshot", "data"),
@@ -118,84 +105,51 @@ def register_callbacks(app, cache):
 
     @app.callback(
         Output("dataset-filter", "options"),
-        Output("dataset-catalog-table", "data"),
+        Output("dataset-filter", "value"),
         Output("dataset-catalog-count", "children"),
         Input("snapshot", "data"),
+        State("dataset-filter", "value"),
     )
-    def render_snapshot(snapshot):
-        data, options, note = catalog_data(snapshot or {})
-        return options, data, note
+    def render_snapshot(snapshot, selected):
+        _data, options, note = catalog_data(snapshot or {})
+        ids = {option["value"] for option in options}
+        return options, selected if selected in ids else "all", note
 
     @app.callback(Output("dataset-quality-overview", "children"), Input("snapshot", "data"))
     def render_quality_overview(snapshot):
         return quality_overview(snapshot or {})
 
     @app.callback(
-        Output("comparison", "children"),
         Output("comparison-chart", "figure"),
         Output("comparison-chart", "style"),
-        Output("profile-choice", "options"),
-        Output("profile-choice", "value"),
-        Output("matching-count", "children"),
         Output("distribution-summary", "children"),
         Input("snapshot", "data"),
-        Input("dataset-filter", "value"),
-        Input("purpose-filter", "value"),
-        Input("status-filter", "value"),
-        Input("sort", "value"),
         Input("chart-metric", "value"),
+    )
+    def render_distribution(snapshot, metric):
+        figure = comparison_figure(explorer_units(snapshot or {}), metric)
+        return figure, {"height": figure.layout.height}, figure.layout.meta["description"]
+
+    @app.callback(
+        Output("dataset-selected-summary", "children"),
+        Output("dataset-profile", "children"),
+        Output("profile-choice", "options"),
+        Output("profile-choice", "value"),
+        Input("snapshot", "data"),
+        Input("dataset-filter", "value"),
         State("profile-choice", "value"),
     )
-    def render_comparison(snapshot, dataset, purpose, status, sort, metric, selected):
-        units = explorer_units(snapshot or {}, dataset, purpose, status, sort)
-        options = [
-            {
-                "label": f"{profile_name(unit)} · {unit['spec'].get('category', unit['unit_key']).replace('_', ' ')}",
-                "value": unit["unit_key"],
-            }
-            for unit in units
-        ]
-        keys = {unit["unit_key"] for unit in units}
-        choice = selected if selected in keys else units[0]["unit_key"] if units else None
-        files = len(units)
-        datasets = len({unit.get("member_repository", unit["canonical_id"]) for unit in units})
-        count = f"{files} profiles · {datasets} datasets matching the table filters"
-        figure = comparison_figure(explorer_units(snapshot or {}), metric)
+    def select_dataset(snapshot, selected, previous):
+        snapshot = snapshot or {}
+        options = measurement_options(snapshot, selected)
+        ids = {option["value"] for option in options}
+        choice = previous if previous in ids else options[0]["value"] if options else None
         return (
-            comparison_table(units),
-            figure,
-            {"height": figure.layout.height},
+            selected_summary(snapshot, selected),
+            dataset_profile(snapshot, selected),
             options,
             choice,
-            count,
-            figure.layout.meta["description"],
         )
-
-    @app.callback(
-        Output("dataset-filter", "value"),
-        Input("dataset-catalog-table", "active_cell"),
-        State("snapshot", "data"),
-        prevent_initial_call=True,
-    )
-    def select_dataset(cell, snapshot):
-        selected = (cell or {}).get("row_id")
-        if selected not in selection_ids(snapshot or {}):
-            raise PreventUpdate
-        return selected
-
-    @app.callback(
-        Output("dataset-profile", "children"),
-        Output("file-evidence", "style"),
-        Input("dataset-filter", "value"),
-        Input("snapshot", "data"),
-    )
-    def render_dataset_profile(selected, snapshot):
-        snapshot = snapshot or {}
-        return dataset_profile(snapshot, selected), {
-            "display": "block"
-            if selected == "all" or selected in selection_ids(snapshot)
-            else "none"
-        }
 
     @app.callback(
         Output("profile-details", "children"),
@@ -203,7 +157,7 @@ def register_callbacks(app, cache):
         Input("profile-choice", "value"),
     )
     def render_profile(snapshot, choice):
-        return profile_details(snapshot or {}, choice)
+        return dataset_measurements(snapshot or {}, choice)
 
     @app.callback(
         *[

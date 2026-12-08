@@ -18,7 +18,6 @@ from src.dashboard.capabilities import (
 from src.dashboard.catalog import STATUS
 from src.dashboard.collection_views import collection_profile
 from src.dashboard.collections import find_collection, publisher_collections, representatives
-from src.dashboard.components import data_table
 from src.dashboard.data import NAMES, PURPOSES
 from src.dashboard.names import ExperimentNames, names_for
 from src.dashboard.performance import profile_performance
@@ -232,37 +231,18 @@ def merge_snapshot(snapshot, catalog):
     return result
 
 
-def catalog_layout():
-    columns = [
-        {"name": label, "id": key}
-        for label, key in (
-            ("Dataset", "name"),
-            ("Publisher", "publisher"),
-            ("Data Checks", "structure"),
-            ("Capabilities", "capabilities"),
-            ("Rows Observed", "rows"),
-            ("Evaluated Models", "completed"),
-            ("Last Source Update", "updated"),
-            ("License", "license"),
-        )
-    ]
-    columns.insert(2, {"name": "Source", "id": "source", "presentation": "markdown"})
-    return html.Article(
-        [
-            html.P(id="dataset-catalog-count"),
-            html.Div(id="dataset-quality-overview"),
-            data_table("dataset-catalog-table", columns),
-        ]
-    )
-
-
 def catalog_data(snapshot):
     names = names_for(snapshot)
     groups = publisher_collections(snapshot)
-    options = [{"label": "All Datasets", "value": "all"}]
+    options = [{"label": "Choose a publisher or dataset", "value": "all"}]
     data = []
     for group in groups:
-        options.append({"label": group["owner"] + " (publisher)", "value": group["group_id"]})
+        options.append(
+            {
+                "label": f"{group['owner']} · {group['provider']} (publisher)",
+                "value": group["group_id"],
+            }
+        )
         for row in representatives(group):
             profiles = explorer_units(snapshot, row["entry_id"])
             # Physical scanned records in this version, not a claim of unique examples.
@@ -291,7 +271,8 @@ def catalog_data(snapshot):
             )
         options.extend(
             {
-                "label": names.artifact("dataset", r["repository"], r["revision"]),
+                "label": "\u00a0\u00a0\u00a0↳ "
+                + names.artifact("dataset", r["repository"], r["revision"]),
                 "value": r["entry_id"],
             }
             for r in group["members"]
@@ -300,6 +281,78 @@ def catalog_data(snapshot):
     if snapshot.get("catalog_state") != "ready":
         note += " · discovery metadata unavailable"
     return data, options, note
+
+
+def measurement_options(snapshot, selected):
+    """Publisher choices use one evidence-preferred revision per member repository."""
+    group = find_collection(snapshot, selected)
+    rows = (
+        representatives(group)
+        if group
+        else [r for r in snapshot.get("dataset_records", []) if r["entry_id"] == selected]
+    )
+    names = names_for(snapshot)
+    return [
+        {
+            "label": names.artifact("dataset", row["repository"], row["revision"]),
+            "value": row["entry_id"],
+        }
+        for row in rows
+    ]
+
+
+def selected_summary(snapshot, selected):
+    """A single metadata row for the chosen publisher or exact dataset version."""
+    group = find_collection(snapshot, selected)
+    rows = (
+        representatives(group)
+        if group
+        else [r for r in snapshot.get("dataset_records", []) if r["entry_id"] == selected]
+    )
+    if not rows:
+        return None
+    units = explorer_units(snapshot, selected)
+    counts = [u["metrics"].get("rows_seen") for u in units]
+    observed = sum(counts) if counts and all(n is not None for n in counts) else None
+    if group:
+        fields = [
+            ("Publisher", group["owner"]),
+            ("Source", group["provider"]),
+            ("Datasets", len(rows)),
+            ("Profiles", len(units)),
+            ("Rows scanned across profiles", number(observed)),
+        ]
+    else:
+        row = rows[0]
+        fields = [
+            (
+                "Dataset",
+                names_for(snapshot).artifact("dataset", row["repository"], row["revision"]),
+            ),
+            ("Publisher", row["repository"].removeprefix("github:").split("/")[0]),
+            ("Repository", source_link(row.get("source_url"), row["repository"])),
+            ("Data checks", row.get("structure_status") or "Not reviewed"),
+            ("Capabilities", dataset_category_text(row)),
+            ("Rows scanned", number(observed)),
+            ("Evaluated models", number(row.get("completed_counterparts"))),
+            (
+                "License",
+                text_values(
+                    row.get("license_reported")
+                    or (row.get("license_evidence") or {}).get("license")
+                ),
+            ),
+        ]
+    return html.Div(
+        html.Table(
+            [
+                html.Thead(html.Tr([html.Th(label, scope="col") for label, _ in fields])),
+                html.Tbody(html.Tr([html.Td(value) for _, value in fields])),
+            ],
+            id="dataset-profile-summary",
+        ),
+        className="table-scroll",
+    )
 
 
 def text_values(value, mapping=None):
@@ -334,7 +387,7 @@ def dataset_profile(snapshot, selected):
     if row is None:
         return empty_state(
             "Dataset profiles",
-            "Choose a dataset version above or click a catalog row to see its overview, publisher metadata, data checks and evaluation coverage.",
+            "Choose a publisher or dataset above to see its metadata, data checks and evaluation coverage.",
         )
     units = [u for u in snapshot.get("units", []) if u.get("catalog_entry_id") == selected]
     coverage = [

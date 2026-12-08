@@ -167,20 +167,16 @@ def test_dash_endpoints_refresh_filter_and_details(database):
     snapshot = post_callback(app, "poll", [0, 0])["snapshot"]["data"]
     rendered = post_callback(app, "snapshot", [snapshot])
     assert len(rendered["dataset-filter"]["options"]) == 5
-    # Target the comparison callback via its unique dataset-filter input.
-    comparison = post_callback(
-        app, "dataset-filter", [snapshot, "toolace", "all", "all", "rows", "tokens"], ["a"]
+    selected = next(
+        r["entry_id"] for r in snapshot["dataset_records"] if r["repository"] == "Team-ACE/ToolACE"
     )
-    assert comparison["profile-choice"]["value"] == "b"
-    assert comparison["comparison-chart"]["style"]["height"] > 0
-    assert "1 profile" in comparison["matching-count"]["children"]
-    # The profile callback has a unique profile-choice input.
-    detail = post_callback(app, "profile-choice", [snapshot, "b"])
+    comparison = post_callback(app, "dataset-filter", [snapshot, selected], ["a"])
+    assert comparison["profile-choice"]["value"] == selected
+    chart = post_callback(app, "chart-metric", [snapshot, "tokens"])
+    assert chart["comparison-chart"]["style"]["height"] > 0
+    detail = post_callback(app, "profile-choice", [snapshot, selected])
     assert "Assistant-response presence" in json.dumps(detail)
     assert "Training collection" not in json.dumps(detail)
-    styles = post_callback(app, "view", ["pipeline"])
-    assert styles["pipeline-page"]["style"]["display"] == "block"
-    assert styles["datasets-page"]["style"]["display"] == "none"
 
 
 def test_browser_payload_is_not_mutated_by_filtering(database):

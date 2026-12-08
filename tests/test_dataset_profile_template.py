@@ -11,7 +11,7 @@ from src.app import create_app
 from src.dashboard.data import summary
 from src.dashboard.datasets import dataset_profile, merge_snapshot
 from src.dashboard.profiles import discovery_profile, explorer_units
-from src.dashboard.views import comparison_figure, comparison_table, profile_details
+from src.dashboard.views import comparison_figure, dataset_measurements, profile_details
 from src.datasets.preview_metrics import profile_rows
 from tests.test_dashboard import encoded, post_callback
 from tests.test_dataset_explorer import snapshots
@@ -112,15 +112,13 @@ def test_metadata_only_and_new_revision_have_pending_profiles_not_inherited_meas
 def test_real_dash_callbacks_select_generic_evidence():
     snapshot, selected = discovered("sample_profiled", complete=False)
     app = create_app()
-    result = post_callback(
-        app, "dataset-filter", [snapshot, selected, "all", "all", "rows", "rows"], ["simple"]
-    )
+    result = post_callback(app, "dataset-filter", [snapshot, selected], ["simple"])
     key = result["profile-choice"]["value"]
-    assert key == "discovery:" + selected
-    figure = result["comparison-chart"]["figure"]
+    assert key == selected
+    figure = post_callback(app, "chart-metric", [snapshot, "rows"])["comparison-chart"]["figure"]
     assert figure["layout"]["meta"]["profiles"] == len(explorer_units(snapshot))
     sample = next(t for t in figure["data"] if t["name"] == "Nonrandom content sample")
-    assert dict(zip(sample["x"], sample["y"]))[">0–<10"] == 1
+    assert sample["x"] == [3] and sample["y"] == [100]
     text = encoded(post_callback(app, "profile-choice", [snapshot, key]))
     assert "Measured distributions" in text and "Nonrandom content sample" in text
 
@@ -139,7 +137,7 @@ def test_every_shipped_dataset_renders_offline_in_the_shared_template():
             assert all(
                 h in text for h in ("Provenance", "Reference coverage", "Measured distributions")
             )
-        encoded(comparison_table(units))
+        encoded(dataset_measurements(snapshot, row["entry_id"]))
         for metric in ("rows", "tokens", "duplicates"):
             comparison_figure(units, metric).to_json()
     assert summary(snapshot) == before

@@ -50,7 +50,7 @@ def test_every_publisher_including_single_dataset_uses_identical_collection_sect
         r["value"] for r in options
     }
     assert len(options) == 1 + len(groups) + len(snapshot["dataset_records"])
-    assert options[0]["label"] == "All Datasets"
+    assert options[0]["label"] == "Choose a publisher or dataset"
 
 
 def test_all_profiles_share_sections_without_losing_stored_evidence():
@@ -76,20 +76,13 @@ def test_all_catalog_callback_includes_more_than_the_legacy_bundle():
         r["repository"] for r in snapshot["dataset_records"]
     }
     app = create_app()
-    result = post_callback(
-        app, "dataset-filter", [snapshot, "all", "all", "all", "rows", "tokens"], [None]
-    )
-    assert len(result["profile-choice"]["options"]) == len(profiles)
+    result = post_callback(app, "chart-metric", [snapshot, "tokens"])
     figure = result["comparison-chart"]["figure"]
     measured = sum(comparison_value(p, "tokens") is not None for p in profiles)
     assert sum(sum(trace["y"]) for trace in figure["data"]) == measured
     assert figure["layout"]["meta"]["profiles"] == len(profiles)
-    assert len(result["comparison"]["children"]["props"]["data"]) == len(profiles)
-    assert result["comparison"]["children"]["props"]["page_size"] == 15
-    assert result["comparison"]["children"]["props"]["export_format"] == "none"
     assert all(
-        trace["marker"]["color"] in {"#222", "#666", "#999", "#ccc"}
-        for trace in result["comparison-chart"]["figure"]["data"]
+        trace["marker"]["color"] in {"#222", "#666", "#999", "#ccc"} for trace in figure["data"]
     )
 
 
@@ -102,26 +95,22 @@ def test_distribution_counts_every_measurement_after_unmeasured_prefix():
     assert dict(zip(figure.data[0].x, figure.data[0].y))["10–<100"] == 25
 
 
-def test_overview_ignores_table_filters_and_does_not_count_historical_versions():
+def test_overview_is_database_wide_and_does_not_count_historical_versions():
     snapshot = saved()
     original = deepcopy(snapshot)
     app = create_app()
-    all_data = post_callback(
-        app, "dataset-filter", [snapshot, "all", "all", "all", "rows", "rows"], [None]
-    )
+    overview = post_callback(app, "chart-metric", [snapshot, "rows"])
     selected = snapshot["dataset_records"][0]["entry_id"]
-    filtered = post_callback(
-        app,
-        "dataset-filter",
-        [snapshot, selected, "training", "error", "duplicates", "rows"],
-        [None],
+    detail = post_callback(app, "dataset-filter", [snapshot, selected], [None])
+    # Selecting a dataset only updates its detail; chart dependencies exclude the selectors.
+    assert "comparison-chart" not in detail
+    config = next(
+        c for c in app.callback_map.values() if any(i["id"] == "chart-metric" for i in c["inputs"])
     )
-    assert all_data["comparison-chart"] == filtered["comparison-chart"]
-    assert all_data["distribution-summary"] == filtered["distribution-summary"]
-    meta = all_data["comparison-chart"]["figure"]["layout"]["meta"]
+    assert {i["id"] for i in config["inputs"]} == {"snapshot", "chart-metric"}
+    meta = overview["comparison-chart"]["figure"]["layout"]["meta"]
     assert meta["datasets"] == len({r["repository"] for r in snapshot["dataset_records"]})
     assert meta["datasets"] < len(snapshot["dataset_records"])
-    assert "No matching profiles" in encoded(filtered["comparison"])
     assert snapshot == original
 
 

@@ -1,5 +1,6 @@
 """Presentation components built from stored measurements, never invented scores."""
 
+from bisect import bisect_right
 from datetime import UTC, datetime
 from math import floor, log10
 from urllib.parse import urlparse
@@ -13,6 +14,7 @@ from src.dashboard.profiles import (
     REASONS,
     TYPE_LABELS,
     duplicate_denominator,
+    explorer_units,
     find_profile,
     profile_facts,
     profile_name,
@@ -80,58 +82,6 @@ def empty_state(title, text):
     return html.Div([html.H3(title), html.P(text)], className="empty-state")
 
 
-def comparison_table(units):
-    from src.dashboard.components import data_table, score_column
-
-    if not units:
-        return empty_state(
-            "No matching profiles", "Change the dataset, purpose, or check-status filters."
-        )
-    columns = [
-        {"name": label, "id": key}
-        for label, key in (
-            ("Dataset / profile", "name"),
-            ("Measurement scope", "scope"),
-            ("Purpose", "purpose"),
-            ("Data checks", "status"),
-        )
-    ]
-    columns += [
-        {"name": label, "id": key, "type": "numeric"}
-        for label, key in (
-            ("Rows", "rows"),
-            ("Invalid rows", "invalid"),
-            ("Repeated inputs", "inputs"),
-            ("Repeated records", "records"),
-        )
-    ]
-    columns += [
-        score_column("Reference presence (%)", "references"),
-        score_column("Input tokens · p95", "tokens"),
-    ]
-    data = []
-    for unit in units:
-        metrics = unit["metrics"]
-        coverage = metrics.get("reference_coverage")
-        data.append(
-            {
-                "name": profile_name(unit),
-                "scope": unit["spec"].get("category", unit["unit_key"]).replace("_", " "),
-                "purpose": PURPOSES.get(unit.get("purpose"), "Unreviewed"),
-                "status": label(unit.get("status")),
-                "rows": metrics.get("rows_seen"),
-                "invalid": metrics.get("invalid_rows"),
-                "inputs": metrics.get("duplicate_initial_input_rows"),
-                "records": metrics.get("duplicate_record_rows"),
-                "references": None if coverage is None else 100 * coverage,
-                "tokens": metrics.get("distributions", {})
-                .get("initial_input_tokens", {})
-                .get("p95"),
-            }
-        )
-    return data_table("profile-comparison-table", columns, data)
-
-
 def comparison_value(unit, metric):
     metrics = unit["metrics"]
     if metric == "tokens":
@@ -146,7 +96,7 @@ def comparison_value(unit, metric):
 
 
 def comparison_figure(units, metric):
-    """Count all measured profiles in ranges, retaining distinct measurement scopes.
+    """Show measured distributions, retaining distinct measurement scopes.
 
     Callers supply one evidence-preferred version per repository. File profiles
     remain separate observations: quantiles and duplicate rates are never pooled.
@@ -159,6 +109,37 @@ def comparison_figure(units, metric):
         figure.add_annotation(
             text="Available profiles did not measure this metric", showarrow=False
         )
+    elif metric == "rows":
+        scopes = {}
+        for unit, value in measured:
+            scope = unit.get("coverage") or "Scope not recorded"
+            if scope == "complete_selected_file":
+                scope = "Selected complete files"
+            scopes.setdefault(scope, []).append((value, profile_name(unit)))
+        for index, (scope, observations) in enumerate(sorted(scopes.items())):
+            observations.sort()
+            total = len(observations)
+            values = [value for value, _ in observations]
+            ranks = [bisect_right(values, value) for value in values]
+            figure.add_scatter(
+                name=scope,
+                x=values,
+                y=[100 * rank / total for rank in ranks],
+                customdata=[
+                    [name, rank, total] for (_, name), rank in zip(observations, ranks, strict=True)
+                ],
+                mode="lines+markers",
+                line={
+                    "shape": "hv",
+                    "color": ["#2563eb", "#0d9488", "#ea580c", "#7c3aed"][index % 4],
+                },
+                marker={"size": 5},
+                hovertemplate=(
+                    "%{customdata[0]}<br>%{x:,} rows scanned"
+                    "<br>%{customdata[1]:,} of %{customdata[2]:,} profiles at or below this value"
+                    "<extra>%{fullData.name}</extra>"
+                ),
+            )
     else:
         if metric == "duplicates":
             ranges = ["0%", ">0–<5%"] + [f"{i}–<{i + 5}%" for i in range(5, 95, 5)]
@@ -194,12 +175,12 @@ def comparison_figure(units, metric):
                 )
             )
     titles = {
-        "rows": "Rows scanned per profile · ranges grow by powers of ten",
+        "rows": "Rows scanned per profile",
         "tokens": "Initial-input tokens per profile · p95 · ranges grow by powers of ten",
         "duplicates": "Repeated initial inputs / eligible inputs per profile (%)",
     }
     explanations = {
-        "rows": "Scanned rows describe the profiled files or sample, not necessarily the entire upstream dataset.",
+        "rows": "The cumulative curve shows the share of measured profiles at or below each row count within each scan scope. Scanned rows describe the profiled files or sample, not necessarily the entire upstream dataset.",
         "tokens": "Each observation is a profile’s p95 input length, not pooled token lengths. Tokenizers may differ.",
         "duplicates": "Each observation is a within-profile repeated-input rate. Profiles with no eligible inputs are excluded.",
     }
@@ -227,15 +208,54 @@ def comparison_figure(units, metric):
         font={"family": "system-ui, sans-serif", "size": 13},
         height=480,
         margin=dict(l=55, r=25, t=20, b=120),
-        xaxis=dict(title=titles.get(metric, titles["rows"]), type="category", tickangle=-25),
+        xaxis=dict(
+            title=titles.get(metric, titles["rows"]),
+            type="linear" if metric == "rows" else "category",
+            tickangle=0 if metric == "rows" else -25,
+            rangemode="tozero" if metric == "rows" else "normal",
+            tickformat=",~s" if metric == "rows" else None,
+        ),
         yaxis=dict(
-            title="Number of profiles", rangemode="tozero", dtick=1 if len(measured) < 10 else None
+            title="Profiles at or below row count (%)"
+            if metric == "rows"
+            else "Number of profiles",
+            rangemode="tozero",
+            range=[0, 105] if metric == "rows" else None,
+            dtick=None if metric == "rows" else 1 if len(measured) < 10 else None,
         ),
         barmode="stack",
         bargap=0.15,
         legend=dict(orientation="h", y=-0.35, x=0),
     )
     return figure
+
+
+def dataset_measurements(snapshot, selected):
+    """All file measurements for one exact dataset, without pooling their metrics."""
+    if not selected:
+        return empty_state(
+            "Choose a dataset", "Select a publisher or dataset above to inspect measurements."
+        )
+    units = explorer_units(snapshot, selected)
+    if not units:
+        return empty_state(
+            "Measurements unavailable",
+            "No profile measurements are available for this dataset version.",
+        )
+    if len(units) == 1:
+        return profile_details(snapshot, units[0]["unit_key"])
+    return html.Div(
+        [
+            html.Details(
+                [
+                    html.Summary(unit["spec"].get("category", unit["unit_key"]).replace("_", " ")),
+                    profile_details(snapshot, unit["unit_key"]),
+                ],
+                open=index == 0,
+            )
+            for index, unit in enumerate(units)
+        ]
+    )
 
 
 def profile_details(snapshot, unit_key):

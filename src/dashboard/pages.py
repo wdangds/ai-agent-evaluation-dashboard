@@ -3,7 +3,6 @@
 from dash import dcc, html
 
 from src.dashboard.components import control
-from src.dashboard.datasets import catalog_layout
 from src.dashboard.documentation import about, pipeline_methodology
 from src.dashboard.performance import layout as performance_layout
 
@@ -19,65 +18,9 @@ PAGES = (
 def dataset_layout():
     return html.Div(
         [
-            html.H2("Dataset Profiles"),
-            catalog_layout(),
+            html.Div(id="dataset-quality-overview"),
             html.Div(
                 [
-                    control(
-                        "dataset-filter",
-                        "Dataset or publisher",
-                        [{"label": "All Datasets", "value": "all"}],
-                    ),
-                    control(
-                        "purpose-filter",
-                        "Purpose",
-                        [
-                            {"label": "All purposes", "value": "all"},
-                            {"label": "Evaluation", "value": "evaluation"},
-                            {"label": "Training", "value": "training"},
-                        ],
-                    ),
-                    control(
-                        "status-filter",
-                        "Data checks",
-                        [
-                            {"label": label, "value": value}
-                            for value, label in (
-                                ("all", "All statuses"),
-                                ("validated", "Structure validated"),
-                                ("needs_review", "Needs review"),
-                                ("full_profiled", "Full manifest profiled"),
-                                ("full_profiled_with_findings", "Full scan with findings"),
-                                ("sample_profiled", "Sample profiled"),
-                                ("schema_preview", "File metadata only"),
-                                ("metadata_only", "Metadata only"),
-                                ("deferred", "Deferred"),
-                                ("error", "Failed attempt"),
-                            )
-                        ],
-                    ),
-                    control(
-                        "sort",
-                        "Sort profiles",
-                        [
-                            {"label": label, "value": value}
-                            for value, label in (
-                                ("dataset", "Dataset name"),
-                                ("rows", "Rows scanned"),
-                                ("duplicates", "Repeated inputs"),
-                            )
-                        ],
-                        "dataset",
-                    ),
-                ],
-                className="filter-grid",
-            ),
-            html.Div(id="dataset-profile"),
-            html.Div(
-                [
-                    html.H3("Profile comparison"),
-                    html.P(id="matching-count"),
-                    html.Div(id="comparison"),
                     html.Div(
                         [
                             html.H3("Dataset metric distributions"),
@@ -94,17 +37,6 @@ def dataset_layout():
                         ],
                         className="panel-heading",
                     ),
-                    html.Details(
-                        [
-                            html.Summary("Chart scope & measurement notes"),
-                            html.P(
-                                "Database-wide: one evidence-preferred version per dataset. "
-                                "Each file profile counts separately; samples and full scans remain "
-                                "separate. Table filters do not change this distribution."
-                            ),
-                            html.P(id="distribution-summary", role="status"),
-                        ]
-                    ),
                     html.Div(
                         dcc.Graph(
                             id="comparison-chart",
@@ -114,13 +46,34 @@ def dataset_layout():
                     ),
                     html.Details(
                         [
-                            html.Summary("Profile measurements and source information"),
-                            control("profile-choice", "Profile", [], None),
-                            html.Div(id="profile-details"),
+                            html.Summary("Chart scope & measurement notes"),
+                            html.P(
+                                "Database-wide: one evidence-preferred version per dataset. "
+                                "Each file profile counts separately; samples and full scans remain "
+                                "separate. Dataset selections do not change this distribution."
+                            ),
+                            html.P(id="distribution-summary", role="status"),
                         ]
                     ),
+                ]
+            ),
+            html.H2("Dataset Profiles"),
+            control(
+                "dataset-filter",
+                "Publisher or dataset",
+                [{"label": "Choose a publisher or dataset", "value": "all"}],
+            ),
+            html.P(id="dataset-catalog-count"),
+            html.Div(id="dataset-selected-summary"),
+            html.Div(id="dataset-profile"),
+            html.Details(
+                [
+                    html.Summary("Profile measurements and source information"),
+                    control("profile-choice", "Dataset measurements", [], None),
+                    html.Div(id="profile-details"),
                 ],
                 id="file-evidence",
+                open=True,
             ),
         ]
     )
@@ -132,7 +85,6 @@ def layout():
             dcc.Store(id="snapshot"),
             dcc.Store(id="catalog-snapshot"),
             dcc.Store(id="delivery-version"),
-            dcc.Store(id="dataset-profile-focus"),
             dcc.Interval(id="poll", interval=900_000, n_intervals=0),
             html.Header(
                 [

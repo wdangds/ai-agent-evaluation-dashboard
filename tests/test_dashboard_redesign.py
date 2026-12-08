@@ -124,9 +124,7 @@ def test_visual_overview_counts_one_version_per_dataset_without_mutation():
 
 def test_website_has_no_downloads_table_exports_or_image_export_controls():
     from src.dashboard.catalog import catalog_charts, model_profile
-    from src.dashboard.datasets import merge_snapshot
-    from src.dashboard.profiles import explorer_units
-    from src.dashboard.views import comparison_table
+    from src.dashboard.datasets import merge_snapshot, selected_summary
 
     with gzip.open("data/sample/dashboard_snapshot.json.gz", "rt") as source:
         sections = json.load(source)["sections"]
@@ -142,7 +140,7 @@ def test_website_has_no_downloads_table_exports_or_image_export_controls():
                     next(row["entry_id"] for row in catalog["records"] if row["kind"] == "model"),
                 ),
                 catalog_charts(catalog),
-                comparison_table(explorer_units(snapshot)),
+                selected_summary(snapshot, snapshot["dataset_records"][0]["entry_id"]),
             ]
         )
     )
@@ -182,3 +180,42 @@ def test_compact_sql_reader_preserves_conflicting_repeated_scores():
     assert len(evidence) == 2
     assert {row["accuracy"] for row in evidence} == {0.0, 1.0}
     engine.dispose()
+
+
+def test_dataset_overview_precedes_selection_without_catalog_tables():
+    from src.dashboard.pages import dataset_layout
+
+    page = dataset_layout()
+    assert page.children[0].id == "dataset-quality-overview"
+    nodes = list(walk(page))
+    ids = [getattr(n, "id", None) for n in nodes]
+    assert (
+        ids.index("comparison-chart")
+        < ids.index("dataset-filter")
+        < ids.index("dataset-selected-summary")
+    )
+    assert ids.index("dataset-profile") < ids.index("profile-choice")
+    assert not {
+        "dataset-catalog-table",
+        "profile-comparison-table",
+        "purpose-filter",
+        "status-filter",
+        "sort",
+    } & set(ids)
+
+
+def test_row_distribution_uses_numeric_values_and_keeps_scan_scopes_separate():
+    from src.dashboard.views import comparison_figure
+    from tests.test_dashboard import unit
+
+    profiles = [unit(str(i), "data", rows) for i, rows in enumerate([0, 10, 10, None])]
+    sample = unit("sample", "other", 1000)
+    sample["coverage"] = "Nonrandom content sample"
+    chart = comparison_figure([*profiles, sample], "rows")
+    full = next(t for t in chart.data if t.name == "Selected complete files")
+    assert chart.layout.xaxis.type == "linear" and all(t.type == "scatter" for t in chart.data)
+    assert list(full.x) == [0, 10, 10]
+    assert list(full.y) == [100 / 3, 100, 100]
+    assert list(next(t for t in chart.data if t.name == "Nonrandom content sample").x) == [1000]
+    assert chart.layout.meta["measured_profiles"] == 4
+    assert chart.layout.meta["missing_profiles"] == 1

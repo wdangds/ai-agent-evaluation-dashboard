@@ -112,38 +112,13 @@ def test_catalog_failure_keeps_file_profiles_and_missing_score_evidence_explicit
     assert "0 model versions" not in text
 
 
-def test_profile_click_uses_stable_row_id_after_client_sort_or_filter():
+def test_dropdown_uses_exact_dataset_identity_for_profile_and_measurements():
     merged = merge_snapshot(*snapshots())
     app = create_app()
     selected = merged["dataset_records"][-1]["entry_id"]
-    response = post_callback(
-        app, "dataset-catalog-table", [{"row": 0, "column": 1, "row_id": selected}], [merged]
-    )
-    assert response["dataset-filter"]["value"] == selected
-    key, config = next(
-        (k, v)
-        for k, v in app.callback_map.items()
-        if any(
-            o.component_id == "dataset-profile"
-            for o in (v["output"] if isinstance(v["output"], list) else [v["output"]])
-        )
-    )
-    response = app.server.test_client().post(
-        "/_dash-update-component",
-        json={
-            "output": key,
-            "outputs": [o.to_dict() for o in config["output"]],
-            "inputs": [
-                dict(spec, value=value)
-                for spec, value in zip(config["inputs"], [selected, merged], strict=True)
-            ],
-            "state": [],
-            "changedPropIds": ["dataset-filter.value"],
-        },
-    )
-    assert response.status_code == 200
-    result = response.get_json()["response"]
-    assert result["file-evidence"]["style"]["display"] == "block"
+    result = post_callback(app, "dataset-filter", [merged, selected], [None])
+    assert result["profile-choice"]["value"] == selected
+    assert [o["value"] for o in result["profile-choice"]["options"]] == [selected]
     assert "Metadata only" in json.dumps(result["dataset-profile"])
 
 
