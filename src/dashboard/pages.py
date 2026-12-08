@@ -44,17 +44,6 @@ def dataset_layout():
                         ),
                         className="chart-scroll",
                     ),
-                    html.Details(
-                        [
-                            html.Summary("Chart scope & measurement notes"),
-                            html.P(
-                                "Database-wide: one evidence-preferred version per dataset. "
-                                "Each file profile counts separately; samples and full scans remain "
-                                "separate. Dataset selections do not change this distribution."
-                            ),
-                            html.P(id="distribution-summary", role="status"),
-                        ]
-                    ),
                 ]
             ),
             html.H2("Dataset Profiles"),

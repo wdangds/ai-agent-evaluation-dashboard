@@ -110,7 +110,7 @@ def audit_figure(rows):
         Counter(labels.get(audit.get("audit_status"), "Not measured") for audit in values)
         for _, values in scopes
     ]
-    result = figure("Audit coverage · completion is not a quality pass", "Datasets", "")
+    result = figure("Audit coverage", "Datasets", "")
     for name, color in (
         ("Scope completed", "#147d92"),
         ("Scope partly completed", "#d99b28"),
@@ -183,9 +183,7 @@ def applicability_figure(rows):
 
 
 def findings_overview(rows):
-    result = figure(
-        "Findings & limitations · categories can overlap", "Datasets with recorded occurrences", ""
-    )
+    result = figure("Findings & limitations", "Datasets with recorded occurrences", "")
     counts = Counter()
     audited = 0
     for row in rows:
@@ -255,7 +253,8 @@ def check_details(audit):
             html.Small(
                 "Counts cover inspected files only. Checked can include findings. Older reports may lack check denominators; these stay unavailable. Non-tool references do not require tool-call validation."
             ),
-        ]
+        ],
+        open=True,
     )
 
 
@@ -275,20 +274,6 @@ def overview(snapshot, *, rows=None, units=None):
             html.Div(
                 [chart(findings_overview(rows)), chart(applicability_figure(rows))],
                 className="quality-chart-grid",
-            ),
-            html.Details(
-                [
-                    html.Summary("Scope & interpretation"),
-                    html.P(
-                        "One evidence-preferred version per dataset. Measurement bars count file "
-                        "profiles; audit bars count datasets. Samples and full scans retain their "
-                        "recorded scope. A completed audit does not establish correct answers or "
-                        "independent examples. Unsupported checks describe limitations, not defective data. "
-                        "Not applicable refers only to scanned rows; unknown applicability stays unavailable. "
-                        "Missing values are not zero."
-                    ),
-                ],
-                className="evidence-notes",
             ),
         ]
     )

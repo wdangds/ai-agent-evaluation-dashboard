@@ -111,7 +111,8 @@ def collection_profile(snapshot, group):
                             ],
                         ],
                     ),
-                ]
+                ],
+                open=True,
             ),
             html.H3("Aggregate analysis · separated by measurement scope"),
             overview(
@@ -152,7 +153,8 @@ def collection_profile(snapshot, group):
                             for b in analysis["scopes"]
                         ],
                     ),
-                ]
+                ],
+                open=True,
             ),
             html.Details(
                 [
@@ -183,7 +185,8 @@ def collection_profile(snapshot, group):
                             for r in members
                         ],
                     ),
-                ]
+                ],
+                open=True,
             ),
             html.H3("Evaluation coverage"),
             profile_performance(
@@ -218,7 +221,8 @@ def collection_profile(snapshot, group):
                     else html.P(
                         "No exact-version scored runs are available for this collection. Unknown evidence is not a zero score."
                     ),
-                ]
+                ],
+                open=True,
             ),
         ],
         className="panel",

@@ -62,7 +62,6 @@ def pipeline_methodology():
         [
             html.H2("Pipeline & Methodology"),
             architecture(),
-            html.P("Arrows show architecture, not measured data volumes."),
             html.H3("Data engineering pipeline"),
             table(
                 ["Stage", "Implemented behavior"],

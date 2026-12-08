@@ -244,7 +244,8 @@ def test_unavailable_evidence_is_unknown_rather_than_zero_evaluated_models():
     data["evaluation_evidence_state"] = "unavailable"
     output = render(data)
     assert "N/A" in encoded(output[0])
-    assert "unavailable" in output[-1]
+    assert output[2] == []
+    assert not output[3].data and not output[4].data
 
 
 def test_category_filter_keeps_task_scores_and_counts_in_their_original_scope():

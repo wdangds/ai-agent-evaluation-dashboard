@@ -271,9 +271,9 @@ def dataset_measurements(snapshot, selected):
                     html.Summary(unit["spec"].get("category", unit["unit_key"]).replace("_", " ")),
                     profile_details(snapshot, unit["unit_key"]),
                 ],
-                open=index == 0,
+                open=True,
             )
-            for index, unit in enumerate(units)
+            for unit in units
         ]
     )
 

@@ -76,12 +76,6 @@ def layout():
                 ],
                 className="filter-grid performance-filters",
             ),
-            html.Details(
-                [
-                    html.Summary("Score definitions & comparability"),
-                    html.P(id="performance-basis"),
-                ]
-            ),
             data_table("capability-leaderboard", [], merge_duplicate_headers=True),
             html.Div(
                 [graph("capability-heatmap"), graph("capability-comparison")],
@@ -293,19 +287,7 @@ def render(snapshot, family="all", coverage="all", search="", size=None, categor
             )
         ]
     )
-    basis = "Score basis: " + (", ".join(scoped["bases"]) or "no completed benchmark evaluations")
-    basis += ". Accuracy (%); N/A means unavailable or incomparable. Scores use a common frozen sample per source."
-    basis += " Category labels follow the shared dataset taxonomy. Metadata tags do not assign model scores; coverage counts measured task types in the selected category, not every catalog tag."
-    if category != "all":
-        group = dataset_taxonomy().categories.get(category)
-        basis += " Selected category: " + (group["label"] if group else "Unknown category") + "."
-    if snapshot.get("evaluation_evidence_state") != "ready":
-        basis = "Scored evidence is unavailable; no model scores or coverage are inferred."
-    if len(rows) > 30:
-        basis += f" Charts show 30 of {len(rows)} matching models; the table retains all."
-    if analysis["conflicts"]:
-        basis += f" {analysis['conflicts']} conflicting repeated measurements withheld."
-    return summary, columns, data, *charts(rows, caps, category=category), basis
+    return summary, columns, data, *charts(rows, caps, category=category)
 
 
 def register_callbacks(app):
@@ -350,7 +332,6 @@ def register_callbacks(app):
         Output("capability-leaderboard", "data"),
         Output("capability-heatmap", "figure"),
         Output("capability-comparison", "figure"),
-        Output("performance-basis", "children"),
         Input("catalog-snapshot", "data"),
         Input("performance-family", "value"),
         Input("performance-coverage", "value"),

@@ -132,7 +132,8 @@ def model_profile(snapshot, selected):
                         row["repository"],
                     ),
                     html.P(["Revision: ", html.Code(row["revision"])]),
-                ]
+                ],
+                open=True,
             ),
             profile_performance(snapshot, "model", {(row["repository"], row["revision"])}),
         ],

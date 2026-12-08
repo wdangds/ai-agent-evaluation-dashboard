@@ -444,11 +444,14 @@ def dataset_profile(snapshot, selected):
                 [
                     html.Summary("Description & intended use"),
                     html.P(about, className="dataset-description"),
-                ]
+                ],
+                open=True,
             ),
             html.H3("What we have checked"),
             profile_visuals(snapshot, row, profiles),
-            html.Details([html.Summary("Profile checks & exact measurement scopes"), checks]),
+            html.Details(
+                [html.Summary("Profile checks & exact measurement scopes"), checks], open=True
+            ),
             html.Details(
                 [
                     html.Summary("Publisher metadata & data organization"),
@@ -551,7 +554,8 @@ def dataset_profile(snapshot, selected):
                         ],
                         className="dataset-profile-grid",
                     ),
-                ]
+                ],
+                open=True,
             ),
             html.H3("Evaluation coverage"),
             profile_performance(snapshot, "dataset", {(row["repository"], row["revision"])}),
@@ -579,7 +583,8 @@ def dataset_profile(snapshot, selected):
                     )
                     if coverage
                     else html.P("Awaiting imported UVA results for this version."),
-                ]
+                ],
+                open=True,
             ),
             html.Details(
                 [
@@ -595,7 +600,8 @@ def dataset_profile(snapshot, selected):
                     html.P(
                         ["Revision: ", html.Code(row["revision"])], className="dataset-revision"
                     ),
-                ]
+                ],
+                open=True,
             ),
         ],
         className="panel",

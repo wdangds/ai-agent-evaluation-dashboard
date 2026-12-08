@@ -122,13 +122,12 @@ def register_callbacks(app, cache):
     @app.callback(
         Output("comparison-chart", "figure"),
         Output("comparison-chart", "style"),
-        Output("distribution-summary", "children"),
         Input("snapshot", "data"),
         Input("chart-metric", "value"),
     )
     def render_distribution(snapshot, metric):
         figure = comparison_figure(explorer_units(snapshot or {}), metric)
-        return figure, {"height": figure.layout.height}, figure.layout.meta["description"]
+        return figure, {"height": figure.layout.height}
 
     @app.callback(
         Output("dataset-selected-summary", "children"),
