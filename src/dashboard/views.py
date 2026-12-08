@@ -360,13 +360,16 @@ def profile_details(snapshot, unit_key):
                 ],
                 [
                     "Quality interpretation",
-                    "These checks assess supported formats and argument structure. Correct answers and dataset independence still require review.",
+                    "Audit completion measures file coverage, not a quality pass. Unsupported checks describe limitations. Correct answers and dataset independence still require review.",
                 ],
             ]
         )
+        from src.datasets.measurements import audit_finding_groups
+
         findings.extend(
-            ["Quality check · " + key.replace("_", " "), number(value)]
-            for key, value in audit.get("issues", {}).items()
+            [group + " · " + key.replace("_", " "), number(value)]
+            for group, values in audit_finding_groups(audit).items()
+            for key, value in values.items()
         )
         if audit.get("unavailable_reasons"):
             findings.append(

@@ -188,7 +188,7 @@ def database_report_flow(target="hosted", snapshot_path=None, output=None):
     return generate_database_report(target, snapshot_path, output)
 
 
-@task(name="audit-dataset-quality", timeout_seconds=4200, **TASK_OPTIONS)
+@task(name="audit-dataset-quality", timeout_seconds=6300, **TASK_OPTIONS)
 def audit_quality(snapshot_path, profiles_path, policy_path, output, offline):
     from src.datasets.quality import CONFIG as QUALITY_CONFIG
     from src.datasets.quality import OUTPUT as QUALITY_OUTPUT
@@ -234,7 +234,7 @@ def publish_quality(report_path, target, init_db=False):
         engine.dispose()
 
 
-@flow(name="agent-dataset-quality", persist_result=False, log_prints=False, timeout_seconds=4500)
+@flow(name="agent-dataset-quality", persist_result=False, log_prints=False, timeout_seconds=6600)
 def quality_flow(
     target="none",
     snapshot_path=None,

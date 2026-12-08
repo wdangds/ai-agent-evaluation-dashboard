@@ -9,7 +9,14 @@ from dash import dcc, html
 from src.dashboard.collections import publisher_collections, representatives
 from src.dashboard.components import figure, stat_strip
 from src.dashboard.profiles import explorer_units, profile_facts
-from src.datasets.measurements import MEASUREMENTS, measurement_availability
+from src.datasets.measurements import (
+    AUDIT_CHECK_LABELS,
+    AUDIT_STATES,
+    MEASUREMENTS,
+    audit_checks,
+    audit_finding_groups,
+    measurement_availability,
+)
 
 COLORS = {"Measured": "#147d92", "Unavailable": "#adb5bd"}
 REASONS = {
@@ -90,15 +97,19 @@ def availability_figure(units):
 
 
 def audit_figure(rows):
-    labels = {"complete": "Complete", "partial": "Partial", "unmeasured": "Not measured"}
+    labels = {
+        "complete": "Scope completed",
+        "partial": "Scope partly completed",
+        "not_measured": "Not measured",
+    }
     counts = Counter(
         labels.get((row.get("quality_audit") or {}).get("audit_status"), "Not measured")
         for row in rows
     )
-    result = figure("Dataset quality audit coverage", "Datasets", "")
+    result = figure("Audit coverage · completion is not a quality pass", "Datasets", "")
     for name, color in (
-        ("Complete", "#147d92"),
-        ("Partial", "#d99b28"),
+        ("Scope completed", "#147d92"),
+        ("Scope partly completed", "#d99b28"),
         ("Not measured", "#adb5bd"),
     ):
         result.add_bar(
@@ -121,6 +132,123 @@ def audit_figure(rows):
     return result
 
 
+AUDIT_COLORS = {
+    "checked": "#147d92",
+    "partial": "#d99b28",
+    "unavailable": "#8676a5",
+    "not_applicable": "#c6dce5",
+    "not_measured": "#adb5bd",
+}
+FINDING_COLORS = {
+    "Data findings": "#d99b28",
+    "Repeated records": "#3b82a0",
+    "Unsupported checks": "#8676a5",
+    "Resource limits": "#adb5bd",
+}
+
+
+def applicability_figure(rows):
+    result = figure("Check applicability & coverage", "Datasets", "")
+    counts = {key: Counter() for key in AUDIT_CHECK_LABELS}
+    for row in rows:
+        for key, check in audit_checks(row.get("quality_audit") or {}).items():
+            counts[key][check["status"]] += 1
+    for status, name in AUDIT_STATES.items():
+        result.add_bar(
+            name=name,
+            x=[counts[key][status] for key in AUDIT_CHECK_LABELS],
+            y=list(AUDIT_CHECK_LABELS.values()),
+            orientation="h",
+            marker_color=AUDIT_COLORS[status],
+            hovertemplate="%{y}<br>%{x:,} datasets<extra>%{fullData.name}</extra>",
+        )
+    result.update_layout(
+        barmode="stack",
+        height=360,
+        margin=dict(l=145, r=15, t=50, b=110),
+        legend=dict(orientation="h", y=-0.3),
+        yaxis_autorange="reversed",
+    )
+    return result
+
+
+def findings_overview(rows):
+    result = figure(
+        "Findings & limitations · categories can overlap", "Datasets with recorded occurrences", ""
+    )
+    counts = Counter()
+    audited = 0
+    for row in rows:
+        audit = row.get("quality_audit") or {}
+        groups = audit_finding_groups(audit)
+        if audit.get("audited_files", 0):
+            audited += 1
+            counts.update(name for name, values in groups.items() if values)
+        if (
+            any(
+                "limit" in reason or "budget" in reason
+                for reason in audit.get("unavailable_reasons", {})
+            )
+            and not groups["Resource limits"]
+        ):
+            counts["Resource limits"] += 1
+    for name, color in FINDING_COLORS.items():
+        result.add_bar(
+            x=[counts[name]],
+            y=[name],
+            marker_color=color,
+            orientation="h",
+            showlegend=False,
+            hovertemplate="%{y}<br>%{x:,} datasets<extra></extra>",
+        )
+    if not audited:
+        result.add_annotation(
+            text="Data findings unavailable until files are audited", showarrow=False
+        )
+    result.update_layout(
+        height=330, margin=dict(l=150, r=15, t=55, b=65), yaxis_autorange="reversed"
+    )
+    return result
+
+
+def check_details(audit):
+    from src.dashboard.views import table
+
+    checks = list(audit_checks(audit).values())
+    reasons = audit.get("unavailable_reasons") or {}
+    return html.Details(
+        [
+            html.Summary("Check applicability and inspected-row counts"),
+            table(
+                ["Check", "Coverage", "Eligible rows", "Checked rows", "Rows with findings"],
+                [
+                    [
+                        check["label"],
+                        AUDIT_STATES[check["status"]],
+                        *[
+                            "N/A" if check[key] is None else f"{check[key]:,}"
+                            for key in ("eligible_rows", "checked_rows", "finding_rows")
+                        ],
+                    ]
+                    for check in checks
+                ],
+            ),
+            html.P(
+                "Unfinished files: "
+                + "; ".join(
+                    f"{reason.replace('_', ' ')} ({count:,} files)"
+                    for reason, count in reasons.items()
+                )
+            )
+            if reasons
+            else None,
+            html.Small(
+                "Counts cover inspected files only. Checked can include findings. Older reports may lack check denominators; these stay unavailable. Non-tool references do not require tool-call validation."
+            ),
+        ]
+    )
+
+
 def overview(snapshot, *, rows=None, units=None):
     rows = (
         rows
@@ -134,6 +262,10 @@ def overview(snapshot, *, rows=None, units=None):
                 [chart(availability_figure(units)), chart(audit_figure(rows))],
                 className="quality-chart-grid",
             ),
+            html.Div(
+                [chart(findings_overview(rows)), chart(applicability_figure(rows))],
+                className="quality-chart-grid",
+            ),
             html.Details(
                 [
                     html.Summary("Scope & interpretation"),
@@ -141,7 +273,9 @@ def overview(snapshot, *, rows=None, units=None):
                         "One evidence-preferred version per dataset. Measurement bars count file "
                         "profiles; audit bars count datasets. Samples and full scans retain their "
                         "recorded scope. A completed audit does not establish correct answers or "
-                        "independent examples. Missing values are not zero."
+                        "independent examples. Unsupported checks describe limitations, not defective data. "
+                        "Not applicable refers only to scanned rows; unknown applicability stays unavailable. "
+                        "Missing values are not zero."
                     ),
                 ],
                 className="evidence-notes",
@@ -240,19 +374,29 @@ def file_coverage(audit):
 
 
 def findings_figure(audit):
-    items = sorted((audit.get("issues") or {}).items(), key=lambda p: (-p[1], p[0]))[:8]
-    result = figure("Quality findings · up to 8 largest counts", "Recorded occurrences", "")
+    items = [
+        (group, key, value)
+        for group, values in audit_finding_groups(audit).items()
+        for key, value in values.items()
+    ]
+    items = sorted(items, key=lambda item: (-item[2], item[1]))[:8]
+    result = figure("Findings & limitations · up to 8 largest counts", "Recorded occurrences", "")
     if items:
         result.add_bar(
-            x=[count for _, count in items],
-            y=["<br>".join(wrap(key.replace("_", " "), 25)) for key, _ in items],
-            customdata=[key.replace("_", " ") for key, _ in items],
+            x=[count for _, _, count in items],
+            y=["<br>".join(wrap(key.replace("_", " "), 25)) for _, key, _ in items],
+            customdata=[[group, key.replace("_", " ")] for group, key, _ in items],
             orientation="h",
-            marker_color="#d99b28",
-            hovertemplate="%{customdata}<br>%{x:,}<extra></extra>",
+            marker_color=[FINDING_COLORS[group] for group, _, _ in items],
+            hovertemplate="%{customdata[0]}<br>%{customdata[1]}<br>%{x:,} occurrences<extra></extra>",
         )
     else:
-        result.add_annotation(text="No findings recorded in the audited scope", showarrow=False)
+        result.add_annotation(
+            text="No findings recorded in the inspected scope"
+            if audit.get("audited_files", 0)
+            else "Findings unavailable until files are audited",
+            showarrow=False,
+        )
     result.update_layout(
         height=max(230, 100 + 35 * len(items)),
         margin=dict(l=170, r=20, t=50, b=65),
@@ -269,14 +413,16 @@ def profile_visuals(snapshot, row, units):
             [
                 badges(
                     [
-                        "Quality audit: "
+                        "Audit coverage: "
                         + audit.get("audit_status", "not measured").replace("_", " ")
+                        + " · recorded files"
                     ]
                 ),
                 html.Div(
                     [chart(file_coverage(audit)), chart(findings_figure(audit))],
                     className="quality-chart-grid",
                 ),
+                check_details(audit),
                 stat_strip(
                     [
                         (
@@ -294,12 +440,12 @@ def profile_visuals(snapshot, row, units):
                     ]
                 ),
                 html.Small(
-                    "Match groups can overlap. Findings can include unsupported formats; "
-                    "they are not counts of wrong answers. Overlap does not prove leakage.",
+                    "Data findings, repeated records, unsupported checks and resource limits are separate. "
+                    "Occurrences can overlap and do not count wrong answers. Overlap does not prove leakage.",
                     className="evidence-caption",
                 ),
             ]
         )
     else:
-        contents.append(badges(["Quality audit: not published for this version"]))
+        contents.append(badges(["Audit coverage: not published for this version"]))
     return html.Div(contents, className="quality-visuals")

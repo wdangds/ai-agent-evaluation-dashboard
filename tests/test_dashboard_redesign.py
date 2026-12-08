@@ -220,3 +220,35 @@ def test_row_distribution_uses_numeric_values_and_keeps_scan_scopes_separate():
     assert list(next(t for t in chart.data if t.name == "Nonrandom content sample").x) == [1000]
     assert chart.layout.meta["measured_profiles"] == 4
     assert chart.layout.meta["missing_profiles"] == 1
+
+
+def test_audit_applicability_counts_reconcile_and_findings_stay_distinct():
+    from src.dashboard.quality_views import applicability_figure, audit_figure, findings_overview
+
+    rows = [
+        {
+            "quality_audit": {
+                "audit_status": "complete",
+                "audited_files": 1,
+                "counts": {"rows": 5},
+                "issues": {"reference_arguments_fail_schema": 1},
+            }
+        },
+        {
+            "quality_audit": {
+                "audit_status": "complete",
+                "audited_files": 1,
+                "counts": {"rows": 5},
+                "issues": {"schema_reference_unsupported": 2},
+            }
+        },
+        {},
+    ]
+    before = deepcopy(rows)
+    chart = applicability_figure(rows)
+    assert [sum(t.x[i] for t in chart.data) for i in range(5)] == [3] * 5
+    findings = findings_overview(rows)
+    counts = {trace.y[0]: trace.x[0] for trace in findings.data}
+    assert counts["Data findings"] == counts["Unsupported checks"] == 1
+    assert audit_figure(rows).data[0].x[0] == 2  # Completed audits can include findings.
+    assert rows == before

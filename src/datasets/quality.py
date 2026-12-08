@@ -49,7 +49,19 @@ def signature(policy):
     return digest(
         {
             "formats": digest(adapter_definitions()),
-            "policy": policy,
+            # Capacity changes must not discard completed immutable file transactions.
+            "policy": {
+                key: value
+                for key, value in policy.items()
+                if key
+                not in {
+                    "max_bytes_per_file",
+                    "max_bytes_per_run",
+                    "max_seconds_per_run",
+                    "max_seconds_per_file",
+                    "max_index_bytes",
+                }
+            },
             "versions": {
                 name: importlib.metadata.version(name)
                 for name in ("jsonschema", "ijson", "pyarrow")
@@ -94,6 +106,8 @@ class QualityIndex:
             PRAGMA journal_mode=WAL;
             PRAGMA cache_size=-32768;
             CREATE TABLE IF NOT EXISTS contents (hash TEXT PRIMARY KEY, result TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS records (
+                content TEXT, hash TEXT, PRIMARY KEY(content,hash)) WITHOUT ROWID;
             CREATE TABLE IF NOT EXISTS requests (hash TEXT PRIMARY KEY, shingles BLOB);
             CREATE TABLE IF NOT EXISTS features (feature BLOB, hash TEXT, PRIMARY KEY(feature,hash)) WITHOUT ROWID;
             CREATE TABLE IF NOT EXISTS inputs (
@@ -172,7 +186,7 @@ class QualityIndex:
         cached = self.cached(content)
         if cached:
             return cached
-        metrics = QualityMetrics(self, content)
+        metrics = QualityMetrics(self, content, policy["max_record_bytes"])
         try:
             self.db.execute("BEGIN")
             extra = scan_quality_file(path, source_path, metrics, policy, deadline)
@@ -196,10 +210,34 @@ class QualityIndex:
 
 
 class QualityMetrics:
-    def __init__(self, index, content):
+    def __init__(self, index, content, max_record_bytes):
         self.index, self.content = index, content
+        self.max_record_bytes = max_record_bytes
         self.rows = self.errors = 0
-        self.counts, self.issues = Counter(), Counter()
+        # Explicit zeroes distinguish supported checks with no findings from old/unmeasured evidence.
+        self.counts = Counter(
+            dict.fromkeys(
+                (
+                    "rows",
+                    "unique_record_rows",
+                    "duplicate_record_rows",
+                    "non_object_rows",
+                    "conversation_present_rows",
+                    "conversation_inspected_rows",
+                    "conversation_findings_rows",
+                    "conversation_unavailable_rows",
+                    "tool_definition_present_rows",
+                    "tool_schema_checked_rows",
+                    "tool_schema_unavailable_rows",
+                    "tool_schema_findings_rows",
+                    "call_reference_present_rows",
+                    "call_reference_fully_checked_rows",
+                    "reference_with_structural_findings_rows",
+                ),
+                0,
+            )
+        )
+        self.issues = Counter()
         self.split = ""
 
     def add(self, row):
@@ -211,6 +249,16 @@ class QualityMetrics:
             )
             if used > self.index.policy["max_index_bytes"]:
                 raise PreviewLimit("quality_index_size_limit")
+        # Match the full profiler's passive JSON conversion for Parquet dates/bytes/decimals.
+        encoded = json.dumps(row, default=str, ensure_ascii=False)
+        if len(encoded.encode()) > self.max_record_bytes:
+            raise PreviewLimit("record_size_limit")
+        row = json.loads(encoded)
+        # Whole-record equality is independent of whether an agent request can be recognized.
+        inserted = self.index.db.execute(
+            "INSERT OR IGNORE INTO records VALUES (?,?)", (self.content, fingerprint(row))
+        ).rowcount
+        self.counts["unique_record_rows" if inserted else "duplicate_record_rows"] += 1
         initial, context, counts, issues = inspect_row(row)
         self.counts.update(counts)
         self.issues.update(issues)
@@ -456,13 +504,14 @@ class QualityAudit:
                 file["audit_status"] = "complete"
                 continue
             reason = None
-            if decision not in self.policy["content_review_decisions"]:
-                reason = (
-                    "access_restriction"
-                    if decision == "access_deferred"
-                    else "task_checks_not_applicable"
-                )
-            elif row.get("access") == "gated":
+            # Basic data checks are useful even when a source is outside evaluation scope.
+            # Access review and source access constraints remain independent of task suitability.
+            if (
+                decision == "access_deferred"
+                or row.get("access") in {"gated", "private"}
+                or row.get("private") is True
+                or row.get("gated") not in (False, None)
+            ):
                 reason = "access_restriction"
             elif time.monotonic() >= deadline:
                 reason = "run_time_limit"
@@ -680,6 +729,10 @@ class QualityAudit:
                     else {profile.get("reason") or "profile_manifest_unavailable": 1},
                 }
             )
+        from src.datasets.measurements import audit_checks
+
+        for dataset in datasets:
+            dataset["checks"] = audit_checks(dataset)
         return {
             "schema": "agent-dataset-quality-v1",
             "run_id": datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ"),
@@ -732,6 +785,7 @@ class QualityAudit:
                 "Split labels retain their evidence: embedded JSON/row labels are observed; filenames are inferred; a lone publisher split is a declaration. Configuration mixtures are not independently validated.",
                 "Near candidates use bottom-k hashed word shingles and exact Jaccard verification. Candidate retrieval is approximate; short/oversized inputs and capped candidates remain explicit. Paraphrases, translations and semantic duplication are not measured.",
                 "Mirror groups prove identical recorded file bytes, not common authorship, equivalent licenses, or identical complete repositories. Same-repository version history is separate from cross-repository overlap.",
+                "Audit completion describes file coverage, not a quality pass. Basic checks do not require model-evaluation eligibility; tool checks apply only to recognized tool representations. Record duplicate counts use normalized whole-row equality within each file and are not pooled across alternate exports.",
                 "Only full-file transactions enter overlap sets. Interrupted files roll back; completed immutable contents are reused. No raw prompts, references or tool arguments are published.",
             ],
         }

@@ -67,6 +67,10 @@ gh workflow run dataset-profiles.yml \
 | Mirror / exact / near overlap | Matching file bytes, normalized requests, or similar requests; these are different claims |
 | Missing measurement | Unknown, unsupported, inaccessible, unattempted or limited; never silently zero |
 
+Audit coverage, findings and check applicability are separate dashboard views. **Scope completed** means all recorded audit files were inspected, including files with findings; it is not a quality pass. Basic parsing, record-shape and normalized whole-record duplicate checks run independently of evaluation eligibility. Task checks require recognized conversation/tool/reference representations. Natural-language answers do not need tool-call validation. Unsupported representations and resource limits stay separate from detected data problems; older missing counters stay unavailable.
+
+Quality scans allow 2 GiB per file, 16 GiB of downloads per run, 20 minutes per file and 90 minutes per run, with a 4 GiB disk-index bound. Completed files resume when capacity budgets increase; changes to check logic or near-match policy create a fresh checkpoint namespace. New counters require a new audit; old published reports and model scores stay immutable. Gated/private sources and unresolved access reviews are still deferred.
+
 Dataset versions and file profiles are different units. Do not sum repeat scans, pool file p95 values, or treat training-reference data as held-out benchmarks. Near-duplicate checks are lexical and bounded, not proof of semantic equivalence or complete contamination detection.
 
 All sources use shared provider, schema, storage and reporting paths. The original reviewed profiles retain their checks through configured message schemas and answer joins. Supported GitHub subtrees and Hugging Face repositories both use automatic manifests for full scans. New declarations do not retroactively alter old profiles or scores. Capabilities/categories come from `config/dataset_taxonomy.json`; metadata classification does not grant evaluation approval.

@@ -181,3 +181,132 @@ def missing_summary(profiles):
         dict(metric=k, category=c, code=code, profiles=n, explanation=e, action=a)
         for (k, c, code, e, a), n in sorted(counts.items())
     ]
+
+
+AUDIT_CHECK_LABELS = {
+    "records": "Record structure",
+    "duplicates": "Record duplicates",
+    "conversations": "Conversation structure",
+    "tools": "Tool schemas",
+    "references": "Tool-call references",
+}
+AUDIT_STATES = {
+    "checked": "Checked",
+    "partial": "Partly checked",
+    "unavailable": "Unsupported / unavailable",
+    "not_applicable": "Not applicable in scanned rows",
+    "not_measured": "Not measured",
+}
+# Known incompatibilities are coverage limitations, not proof of defective source data.
+UNSUPPORTED_FINDINGS = {
+    "unknown_message_role",
+    "schema_reference_unsupported",
+    "parameter_schema_dialect_unsupported",
+    "schema_draft_unsupported",
+    "unsupported_tools_container",
+    "unsupported_chat_structure",
+    "unsupported_user_content",
+}
+
+
+def audit_checks(audit):
+    """Describe per-check applicability without treating old missing counters as zero.
+
+    Checked means the check ran, including when it detected a problem. Eligibility
+    and denominators describe only inspected files, never unscanned source rows.
+    """
+    counts = audit.get("counts") or {}
+    total = counts.get("rows")
+    tools_checked = counts.get("tool_schema_checked_rows")
+    if tools_checked is not None:
+        tools_checked = max(0, tools_checked - counts.get("tool_schema_unavailable_rows", 0))
+    conversations_checked = counts.get("conversation_inspected_rows")
+    if conversations_checked is not None:
+        conversations_checked = max(
+            0, conversations_checked - counts.get("conversation_unavailable_rows", 0)
+        )
+    references_present = counts.get("call_reference_present_rows")
+    if (
+        references_present == 0
+        and counts.get("reference_format_unsupported_rows", 0)
+        and counts.get("tool_definition_present_rows", 0)
+    ):
+        # Unparsed answers alongside tools may be native calls or valid direct replies.
+        # Their applicability is unknown until a compatible adapter establishes it.
+        references_present = None
+    values = {
+        "records": (total, total, counts.get("non_object_rows")),
+        "duplicates": (
+            total,
+            total if "duplicate_record_rows" in counts else None,
+            counts.get("duplicate_record_rows"),
+        ),
+        "conversations": (
+            counts.get("conversation_present_rows"),
+            conversations_checked,
+            counts.get("conversation_findings_rows"),
+        ),
+        "tools": (
+            counts.get("tool_definition_present_rows", 0) if total else None,
+            tools_checked,
+            counts.get("tool_schema_findings_rows"),
+        ),
+        "references": (
+            references_present,
+            counts.get("call_reference_fully_checked_rows"),
+            counts.get("reference_with_structural_findings_rows"),
+        ),
+    }
+    checks = {}
+    for key, (eligible, checked, findings) in values.items():
+        status = (
+            "not_measured"
+            if not total
+            else "unavailable"
+            if eligible is None
+            else "not_applicable"
+            if eligible == 0
+            else "unavailable"
+            if not checked
+            else "partial"
+            if checked < eligible
+            else "checked"
+        )
+        checks[key] = {
+            "label": AUDIT_CHECK_LABELS[key],
+            "status": status,
+            "eligible_rows": eligible,
+            "checked_rows": checked,
+            "finding_rows": findings,
+        }
+    return checks
+
+
+def audit_finding_groups(audit):
+    """Keep data findings, repetition, unsupported checks and resource limits distinct.
+
+    Counts are occurrences and may overlap; they are not a dataset quality score.
+    """
+    groups = {
+        "Data findings": {},
+        "Repeated records": {},
+        "Unsupported checks": {},
+        "Resource limits": {},
+    }
+    for key, value in (audit.get("issues") or {}).items():
+        group = (
+            "Unsupported checks"
+            if key in UNSUPPORTED_FINDINGS or "unsupported" in key
+            else "Resource limits"
+            if "limit" in key
+            else "Data findings"
+        )
+        if value:
+            groups[group][key] = value
+    counts = audit.get("counts") or {}
+    for key in ("non_object_rows", "parse_errors"):
+        if counts.get(key):
+            groups["Data findings"][key] = counts[key]
+    if counts.get("duplicate_record_rows"):
+        groups["Repeated records"]["duplicate_record_rows"] = counts["duplicate_record_rows"]
+    return groups

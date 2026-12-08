@@ -194,7 +194,7 @@ jobs:
     if: ${{ !cancelled() && inputs.report_only != true }}
     needs: [dataset-previews]
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -126,3 +126,23 @@ def test_entire_saved_inventory_reconciles_to_completeness_and_investigation():
     assert b"Why measurements are unavailable" in files["DATASET_PROFILE_REPORT.md"]
     assert files["missing_measurements.csv"] and files["scan_attempts.csv"]
     assert report.input == original
+
+
+def test_audit_coverage_never_turns_missing_denominators_into_passes_or_nonapplicability():
+    from src.datasets.measurements import audit_checks
+
+    legacy = {"audit_status": "complete", "counts": {"rows": 100, "tool_schema_checked_rows": 50}}
+    checks = audit_checks(legacy)
+    assert checks["duplicates"]["status"] == "unavailable"
+    assert checks["references"]["eligible_rows"] is None
+    assert checks["references"]["status"] == "unavailable"
+    current = {
+        "counts": {
+            "rows": 20,
+            "tool_definition_present_rows": 20,
+            "call_reference_present_rows": 0,
+            "reference_format_unsupported_rows": 20,
+        }
+    }
+    assert audit_checks(current)["references"]["status"] == "unavailable"
+    assert all(c["status"] == "not_measured" for c in audit_checks({}).values())

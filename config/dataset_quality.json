@@ -1,9 +1,9 @@
 {
   "pipeline_id": "agent-dataset-quality-v1",
-  "max_bytes_per_file": 536870912,
-  "max_bytes_per_run": 8589934592,
-  "max_seconds_per_run": 3600,
-  "max_seconds_per_file": 600,
+  "max_bytes_per_file": 2147483648,
+  "max_bytes_per_run": 17179869184,
+  "max_seconds_per_run": 5400,
+  "max_seconds_per_file": 1200,
   "max_index_bytes": 4294967296,
   "near_shingle_words": 5,
   "near_signature_features": 8,
@@ -11,6 +11,7 @@
   "max_shingles_per_request": 8192,
   "max_near_candidates_per_request": 256,
   "max_near_pairs": 1000000,
-  "content_review_decisions": ["candidate", "training_reference", "existing_review", "needs_documentation"],
-  "scope": "Whole supported files at catalog revisions, with explicit resource/access/format deferrals. All retained profile hashes participate in byte-mirror checks. Request equality excludes system/tool context; context equality additionally requires the normalized request and recorded tool representation to match. Near matches are lexical candidates, not semantic equivalence or contamination proof."
+  "scope": "Whole supported files at catalog revisions, with explicit resource/access/format deferrals. All retained profile hashes participate in byte-mirror checks. Request equality excludes system/tool context; context equality additionally requires the normalized request and recorded tool representation to match. Near matches are lexical candidates, not semantic equivalence or contamination proof.",
+  "general_checks_scope": "All accessible supported files, independent of model-evaluation eligibility. Access-deferred, gated and private sources remain excluded.",
+  "task_checks_scope": "Conversation, tool-schema and reference checks apply to recognized representations in inspected rows. Unsupported checks remain distinct from data findings."
 }

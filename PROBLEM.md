@@ -32,6 +32,8 @@ This is the project incident log, consolidated on **7 December 2026**. “Fixed�
 
 ## Data quality and interpretation
 
+Audit coverage was easy to misread as a quality pass. General checks also skipped sources outside the model-task review scope, and quality scanning had stricter file/time budgets than full profiling. We separated coverage, findings and check applicability, added general whole-record duplicate checks across accessible supported sources, and raised bounded scan budgets. Unsupported schemas and non-tool references remain distinct from incorrect data. **A completed audit can contain findings; a deferred audit does not prove poor data.** Updated counters appear only after a new scan/publication.
+
 | Problem | What we found and changed | Lesson / status |
 | --- | --- | --- |
 | Early dataset profiling covered only the reviewed bundle or samples | Added catalog-wide full-file scanning, checkpoint reuse, explicit exclusions/deferrals and one database-wide reporting path, including the original three sources. | **Pipeline expanded; coverage remains explicit.** “Full” is bounded by declared files, adapters, access and resources. A sample must never be labeled full. |

@@ -111,6 +111,14 @@ def tool_definitions(value, issues):
     value = parsed(value)
     if value is None:
         return None
+    # Accept explicit single-function and named list wrappers without inventing schemas.
+    if isinstance(value, dict):
+        if "name" in value or value.get("type") == "function":
+            value = [value]
+        elif isinstance(value.get("tools"), list):
+            value = value["tools"]
+        elif isinstance(value.get("functions"), list):
+            value = value["functions"]
     if not isinstance(value, list):
         issues["unsupported_tools_container"] += 1
         return None
@@ -182,11 +190,15 @@ def inspect_row(row):
             messages, tools_value = normalized["messages"], normalized["tools"]
         except ValueError:
             issues["unsupported_chat_structure"] += 1
+            counts["conversation_present_rows"] += 1
+            counts["conversation_unavailable_rows"] += 1
     if tools_value is None and isinstance(row.get("system"), str):
         extracted = embedded_tools(row["system"])
         tools_value = extracted if extracted else None
     initial, references = [], []
     if messages is not None:
+        counts["conversation_present_rows"] += 1
+        counts["conversation_inspected_rows"] += 1
         if not isinstance(messages, list) or not all(isinstance(m, dict) for m in messages):
             issues["invalid_messages_container"] += 1
         else:
@@ -239,12 +251,30 @@ def inspect_row(row):
                             initial.append(message["content"])
                     if initial:
                         break
+    if issues["invalid_messages_container"]:
+        counts["conversation_findings_rows"] += 1
+    if any(issues[k] for k in ("unknown_message_role", "unsupported_user_content")):
+        counts["conversation_unavailable_rows"] += 1
     tools = tool_definitions(tools_value, issues)
     if tools_value is not None:
         counts["tool_definition_present_rows"] += 1
+    if any(
+        issues[k]
+        for k in (
+            "invalid_tool_definition",
+            "duplicate_tool_name",
+            "missing_parameter_schema",
+            "invalid_parameter_schema",
+        )
+    ):
+        counts["tool_schema_findings_rows"] += 1
     if tools is not None:
         counts["tool_schema_checked_rows"] += 1
-        if any(validator is None for validator, _ in tools.values()):
+        if any(
+            validator is None
+            and reason not in {"invalid_parameter_schema", "missing_parameter_schema"}
+            for validator, reason in tools.values()
+        ):
             counts["tool_schema_unavailable_rows"] += 1
     for field in (
         "expected_tool_calls",
@@ -266,22 +296,26 @@ def inspect_row(row):
     calls = [call for group in parsed_calls if group is not None for call in group]
     if any(group is not None for group in parsed_calls):
         counts["call_reference_parseable_rows"] += 1
-    elif references:
+    if any(group is None for group in parsed_calls):
         counts["reference_format_unsupported_rows"] += 1
+    if calls:
+        counts["call_reference_present_rows"] += 1
     if calls and tools is not None:
         counts["call_reference_checked_rows"] += 1
         invalid = False
+        unavailable = any(group is None for group in parsed_calls)
         for call in calls:
             if call["name"] not in tools:
                 issues["reference_tool_not_offered"] += 1
                 invalid = True
                 continue
             arguments = parsed(call["arguments"])
-            validator, unavailable = tools[call["name"]]
+            validator, _schema_reason = tools[call["name"]]
             if not isinstance(arguments, dict):
                 issues["reference_arguments_not_object"] += 1
                 invalid = True
             elif validator is None:
+                unavailable = True
                 counts["reference_argument_check_unavailable_calls"] += 1
             else:
                 counts["reference_argument_checked_calls"] += 1
@@ -290,6 +324,8 @@ def inspect_row(row):
                     invalid = True
         if invalid:
             counts["reference_with_structural_findings_rows"] += 1
+        if not unavailable:
+            counts["call_reference_fully_checked_rows"] += 1
     if not initial:
         counts["input_unrecognized_rows"] += 1
         return None, None, counts, issues

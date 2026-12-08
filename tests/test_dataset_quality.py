@@ -89,7 +89,7 @@ def test_late_parse_failure_rolls_back_inputs_and_near_index(tmp_path):
     try:
         with pytest.raises(ijson.JSONError):
             index.scan(path, "data.json", "content", parser_policy(), time.monotonic() + 30)
-        for table in ("inputs", "requests", "features", "near_pairs", "contents"):
+        for table in ("records", "inputs", "requests", "features", "near_pairs", "contents"):
             assert index.db.execute("SELECT count(*) FROM " + table).fetchone()[0] == 0
     finally:
         index.close()
@@ -380,3 +380,151 @@ def test_newly_observed_pinned_file_receipts_avoid_repeated_downloads(tmp_path, 
         assert len(calls) == 2
     finally:
         second.index.close()
+
+
+def test_general_checks_include_outside_scope_sources_and_keep_access_reviews(tmp_path):
+    snapshot, profiles, cache = audit_inputs(tmp_path)
+    audit = QualityAudit(snapshot, profiles, document(CONFIG), tmp_path / "audit")
+    audit.reviews = {row["entry_id"]: {"decision": "out_of_scope"} for row in snapshot["records"]}
+    try:
+        report = document(audit.run(local=[cache], offline=True))
+        assert all(row["audit_status"] == "complete" for row in report["datasets"])
+        for row in report["datasets"]:
+            assert row["checks"]["duplicates"]["checked_rows"] == 3
+            assert row["checks"]["duplicates"]["finding_rows"] == 1
+            assert row["checks"]["tools"]["status"] == "not_applicable"
+            assert row["checks"]["references"]["status"] == "not_applicable"
+    finally:
+        audit.index.close()
+    restricted = QualityAudit(snapshot, profiles, document(CONFIG), tmp_path / "restricted")
+    restricted.reviews = {
+        row["entry_id"]: {"decision": "access_deferred"} for row in snapshot["records"]
+    }
+    try:
+        report = document(restricted.run(local=[cache], offline=True))
+        assert all(row["audit_status"] == "not_measured" for row in report["datasets"])
+        assert all(
+            row["unavailable_reasons"] == {"access_restriction": 1} for row in report["datasets"]
+        )
+    finally:
+        restricted.index.close()
+
+
+def test_non_agent_records_are_checked_and_raw_values_are_not_retained(tmp_path):
+    from src.datasets.measurements import audit_checks
+
+    path = tmp_path / "data.json"
+    path.write_text(json.dumps([{"score": 17}, {"score": 17}, {"score": 23}]))
+    index = QualityIndex(tmp_path / "index.sqlite", document(CONFIG))
+    try:
+        result = index.scan(path, "data.json", "non-agent", parser_policy(), time.monotonic() + 30)
+        assert result["counts"]["duplicate_record_rows"] == 1
+        assert result["counts"]["input_unrecognized_rows"] == 3
+        checks = audit_checks(result)
+        assert checks["records"]["status"] == checks["duplicates"]["status"] == "checked"
+        assert checks["tools"]["status"] == checks["references"]["status"] == "not_applicable"
+        assert index.db.execute("SELECT count(*) FROM records").fetchone()[0] == 2
+        assert index.db.execute("SELECT count(*) FROM inputs").fetchone()[0] == 0
+    finally:
+        index.close()
+
+
+def test_capacity_increases_reuse_completed_content_but_method_changes_do_not(
+    tmp_path, monkeypatch
+):
+    from src.datasets.quality import signature
+
+    snapshot, profiles, cache = audit_inputs(tmp_path)
+    policy = document(CONFIG)
+    audit = QualityAudit(snapshot, profiles, policy, tmp_path / "audit")
+    try:
+        first = document(audit.run(local=[cache], offline=True))
+    finally:
+        audit.index.close()
+    larger = {
+        **policy,
+        "max_bytes_per_run": policy["max_bytes_per_run"] * 2,
+        "max_seconds_per_run": policy["max_seconds_per_run"] * 2,
+    }
+    assert signature(larger) == signature(policy)
+    assert signature({**policy, "near_jaccard_threshold": 0.9}) != signature(policy)
+
+    def no_scan(*args, **kwargs):
+        raise AssertionError("Completed files must not be rescanned after a capacity increase")
+
+    monkeypatch.setattr(QualityIndex, "scan", no_scan)
+    replay = QualityAudit(snapshot, profiles, larger, tmp_path / "audit")
+    try:
+        second = document(replay.run(offline=True))
+        assert second["summary"] == first["summary"]
+        assert second["requested_content_bytes"] == 0
+    finally:
+        replay.index.close()
+
+
+def test_tool_wrappers_and_unavailable_calls_do_not_hide_later_or_earlier_limits():
+    from src.datasets.measurements import audit_checks, audit_finding_groups
+
+    single = {
+        "query": "Add one",
+        "tools": tool(),
+        "calls": [{"name": "add", "arguments": {"a": 1}}],
+    }
+    assert inspect_row(single)[2]["call_reference_fully_checked_rows"] == 1
+    single["tools"] = {"functions": [tool()]}
+    assert inspect_row(single)[2]["call_reference_fully_checked_rows"] == 1
+    remote = {"name": "remote", "parameters": {"$ref": "https://invalid.example/schema"}}
+    _, _, counts, issues = inspect_row(
+        {
+            "query": "Two tools",
+            "tools": [remote, tool()],
+            "calls": [{"name": "remote", "arguments": {}}, {"name": "add", "arguments": {"a": 1}}],
+        }
+    )
+    checks = audit_checks({"counts": counts, "issues": issues})
+    assert checks["tools"]["status"] == checks["references"]["status"] == "unavailable"
+    groups = audit_finding_groups({"counts": counts, "issues": issues})
+    assert groups["Unsupported checks"]["schema_reference_unsupported"] == 1
+    assert not groups["Data findings"]
+    bad = {**single, "calls": [{"name": "add", "arguments": {"a": "one"}}]}
+    _, _, counts, issues = inspect_row(bad)
+    check = audit_checks({"counts": counts})["references"]
+    assert check["status"] == "checked" and check["finding_rows"] == 1
+    assert (
+        audit_finding_groups({"issues": issues})["Data findings"]["reference_arguments_fail_schema"]
+        == 1
+    )
+
+
+def test_parquet_native_values_support_general_record_checks(tmp_path):
+    from datetime import date
+
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    path = tmp_path / "data.parquet"
+    pq.write_table(pa.Table.from_pylist([{"date": date(2026, 12, 8), "bytes": b"data"}] * 2), path)
+    index = QualityIndex(tmp_path / "index.sqlite", document(CONFIG))
+    try:
+        result = index.scan(path, "data.parquet", "typed", parser_policy(), time.monotonic() + 30)
+        assert result["rows_scanned"] == 2
+        assert result["counts"]["duplicate_record_rows"] == 1
+    finally:
+        index.close()
+
+
+def test_mixed_reference_formats_remain_partial_even_if_one_call_parses():
+    from src.datasets.measurements import audit_checks
+
+    _, _, counts, issues = inspect_row(
+        {
+            "query": "Add one",
+            "tools": [tool()],
+            "calls": [{"name": "add", "arguments": {"a": 1}}],
+            "answer": "add(a=1)",
+        }
+    )
+    assert counts["reference_argument_checked_calls"] == 1
+    assert counts["reference_format_unsupported_rows"] == 1
+    assert not issues
+    assert audit_checks({"counts": counts})["references"]["status"] == "unavailable"
