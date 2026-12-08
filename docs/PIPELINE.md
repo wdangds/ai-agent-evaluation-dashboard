@@ -17,7 +17,7 @@ flowchart LR
 
 ## Weekly CPU refresh
 
-`.github/workflows/dataset-profiles.yml` runs each Monday at **07:17 UTC**. GitHub provides the schedule; Prefect records stages, retries and outcomes. Do not add a second schedule for the same work.
+`.github/workflows/dataset-profiles.yml` runs each Sunday at **8:17 p.m. America/New_York (Eastern time)**, automatically following daylight saving time. The 17-minute offset avoids the busier start of the hour for GitHub scheduled jobs. GitHub provides the schedule; Prefect records stages, retries and outcomes. Do not add a second schedule for the same work.
 
 The workflow refreshes discovery, the reviewed profiling bundle, model smoke evidence, supported full-file profiles, broader quality checks and the database-wide report. It does not submit UVA jobs or download every model's weights.
 
