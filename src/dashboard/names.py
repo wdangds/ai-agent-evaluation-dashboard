@@ -5,6 +5,7 @@ from collections import defaultdict
 from functools import lru_cache
 
 from src.config import PROJECT_ROOT
+from src.datasets.sources import DatasetBundle
 
 DATASET_NAMES = {
     row["repository"]: row.get("display_name", row["name"])
@@ -16,7 +17,7 @@ DATASET_NAMES = {
 def canonical_dataset_names():
     return {
         row["canonical_id"]: row.get("display_name", row["canonical_id"])
-        for row in json.loads((PROJECT_ROOT / "config/dataset_bundle.json").read_text())["sources"]
+        for row in DatasetBundle.load().sources
     }
 
 

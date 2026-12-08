@@ -38,6 +38,8 @@ python -m src.app --local-compose
 
 Open [localhost:8050](http://localhost:8050). Keep `.env` files, raw datasets, model weights, answer keys and UVA returns out of Git. Never edit a frozen experiment to tidy its filenames.
 
+The profiling entry point is `python -m src.datasets.pipeline --scope catalog --target hosted`. Use `--scope reviewed --offline` only for cached reviewed-file checks. Dataset membership comes from the retained discovery catalog; `config/dataset_bundle.json` holds the selection policy and optional reviewed source overrides.
+
 Configuration lives in `config/`, implementation in `src/`, UVA scripts in `scripts/hpc/`, and checks in `tests/`. Generated reports and private experiment artifacts live in ignored `data/processed/` and `data/raw/`.
 
 Codex assisted with development and documentation. No project code license has been selected; upstream model, dataset and checker licenses still apply.

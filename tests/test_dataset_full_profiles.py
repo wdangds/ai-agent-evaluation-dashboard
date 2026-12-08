@@ -394,3 +394,102 @@ def test_shared_resolver_pacing_and_429_backoff_before_retry(tmp_path):
             gate=gate,
         )
     assert len(calls) == 2
+
+
+def test_dynamic_bundle_includes_weekly_additions_and_keeps_reviews_revision_bound():
+    from src.datasets.sources import DatasetBundle
+
+    bundle = DatasetBundle.load()
+    original = deepcopy(bundle.data)
+    pinned = bundle.sources[0]
+    rows = [entry("dataset", pinned["repository"], pinned["revision"], origin="test")]
+    snapshot = {"state": "ready", "run_id": "week-one", "records": rows}
+    first = bundle.resolve(snapshot)
+    assert first["datasets"][0]["reviewed_units"] == pinned["units"]
+    newer = entry("dataset", pinned["repository"], "b" * 40, origin="test")
+    added = entry(
+        "dataset", "NewPublisher/new-weekly-dataset", "c" * 40, origin="test", access="gated"
+    )
+    second = bundle.resolve({**snapshot, "run_id": "week-two", "records": [*rows, newer, added]})
+    assert set(second["expected_entry_ids"]) == {r["entry_id"] for r in [*rows, newer, added]}
+    by_id = {r["entry_id"]: r for r in second["datasets"]}
+    assert by_id[newer["entry_id"]]["reviewed_units"] == []
+    assert by_id[added["entry_id"]]["source"]["repository"] == added["repository"]
+    assert by_id[added["entry_id"]]["access"] == "gated"
+    assert first["configuration_sha256"] == second["configuration_sha256"]
+    assert snapshot["records"] == rows and bundle.data == original
+
+
+def test_catalog_cli_offline_replays_full_inventory_without_requests_or_pointer_changes(
+    monkeypatch, tmp_path, capsys
+):
+    from src.datasets import pipeline
+
+    row, api = fake_source(monkeypatch, tmp_path, {"train.jsonl": b'{"query":"a"}\n'})
+    real_scan = full_profiles.full_dataset
+    monkeypatch.setattr(full_profiles, "full_dataset", lambda *a, **k: real_scan(*a, **k, api=api))
+    output = tmp_path / "runs"
+    path = full_profiles.run(
+        {"state": "ready", "run_id": "catalog", "records": [row]}, output=output, use_tokens=False
+    )
+    resolved = json.loads((path.parent / "resolved_bundle.json").read_text())
+    report = json.loads(path.read_text())
+    assert report["resolved_bundle_sha256"] == digest(resolved)
+    assert resolved["expected_entry_ids"] == report["expected_entry_ids"]
+    pointer = output / "latest_complete.json"
+    saved_pointer = json.dumps({"run_id": report["run_id"], "report_path": str(path)})
+    pointer.write_text(saved_pointer)
+    before = path.read_bytes()
+
+    def no_requests(*args, **kwargs):
+        raise AssertionError("Offline catalog replay must not request sources or rescan files")
+
+    import requests
+
+    monkeypatch.setattr(requests.sessions.Session, "request", no_requests)
+    monkeypatch.setattr(full_profiles, "full_dataset", no_requests)
+    monkeypatch.setattr(
+        pipeline, "invoke_flow", lambda operation, **options: operation.fn(**options)
+    )
+    monkeypatch.setattr("sys.argv", ["pipeline", "--offline", "--output-dir", str(output)])
+    pipeline.main()
+    assert pointer.read_text() == saved_pointer and path.read_bytes() == before
+    rendered = capsys.readouterr().out
+    assert "replaying saved full-profile evidence" in rendered
+    assert '"saved_report_replay": true' in rendered
+
+
+def test_catalog_offline_missing_report_does_not_fall_back_to_three_sources(
+    monkeypatch, tmp_path, capsys
+):
+    from src.datasets import pipeline
+
+    monkeypatch.setattr("sys.argv", ["pipeline", "--offline", "--output-dir", str(tmp_path)])
+    monkeypatch.setattr(
+        pipeline, "run_bundle", lambda *a, **k: pytest.fail("Must not silently use reviewed files")
+    )
+    with pytest.raises(SystemExit) as error:
+        pipeline.main()
+    assert error.value.code == 2
+    assert "Offline catalog mode needs a saved full-profile report" in capsys.readouterr().err
+
+
+def test_catalog_cli_dispatches_to_existing_full_flow(monkeypatch, tmp_path):
+    from src.datasets import pipeline
+
+    calls = []
+    monkeypatch.setattr(
+        pipeline,
+        "invoke_flow",
+        lambda operation, **options: (
+            calls.append((operation, options)) or {"counts": {}, "publication": "not_requested"}
+        ),
+    )
+    monkeypatch.setattr(
+        "sys.argv", ["pipeline", "--snapshot", str(tmp_path / "input.json"), "--skip-tokens"]
+    )
+    pipeline.main()
+    operation, options = calls[0]
+    assert operation.name == "agent-dataset-full-profiles"
+    assert options["target"] == "none" and options["use_tokens"] is False
+    assert options["snapshot_path"] == str(tmp_path / "input.json")

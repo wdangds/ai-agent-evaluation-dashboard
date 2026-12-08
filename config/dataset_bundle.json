@@ -1,14 +1,21 @@
 {
   "bundle_id": "agent-dataset-profile-v0.1",
   "defined_on": "2026-12-03",
-  "scope": "Configured revision-pinned source files with reviewed schemas and reference policies; metadata-only sources retain explicit access/review reasons. Training data is not relabeled as held-out evaluation data.",
+  "default_scope": "catalog",
+  "catalog": {
+    "selection": "all_retained_dataset_versions",
+    "membership": "Frozen from the retained discovery catalog on every run; newly discovered weekly versions are included automatically.",
+    "profiling_policy": "config/dataset_full_profiles.json",
+    "resolved_manifest": "resolved_bundle.json in each full-profile run"
+  },
+  "scope": "Catalog-wide automatic profiling by default. Source overrides add reviewed schemas, selected-file checks and reference policies; they do not restrict catalog membership or approve new versions for evaluation.",
   "tokenizer": {
     "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
     "revision": "31b70e2e869a7173562077fd711b654946d38674",
     "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/resolve/31b70e2e869a7173562077fd711b654946d38674/tokenizer.json",
     "measurement": "Initial input plus tools, no model chat template or special tokens."
   },
-  "sources": [
+  "source_overrides": [
     {
       "source_key": "bfcl_github_v4",
       "canonical_id": "bfcl",

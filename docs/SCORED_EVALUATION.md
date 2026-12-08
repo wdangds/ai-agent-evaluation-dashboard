@@ -66,6 +66,14 @@ The control detects the extracted frozen layout and delegates to the original ve
 
 Waves are scheduling units, not dataset samples. Current bounded runners default to at most 100 tasks per wave and one concurrent task per array; each task handles a model/chunk. Repeat the same track command only after its previous wave stops. Require no pending or exhausted work before claiming complete coverage.
 
+For the existing TaskBench upload's JSON-key-order failure, use the separate
+`taskbench-recovery` resource folder and `recover_taskbench.sh submit` for subsequent
+TaskBench waves. Its CPU check validates one input per domain for every model; each
+GPU worker still checks every input against the original frozen prompt/token hashes.
+It uses the existing planner, journals and collector without replacing frozen files.
+Other tracks keep their usual controls. New preparations render the persisted shared
+descriptions, preventing this mismatch.
+
 The selected account is `uvads-graduate-orientation`, QoS `class`; queue waits and actual limits are controlled by UVA. Monitor from its terminal:
 
 ```bash

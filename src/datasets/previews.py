@@ -86,10 +86,10 @@ def source_rows(snapshot):
     return sorted(rows, key=lambda r: (r["repository"], r["revision"]))
 
 
-def tokenizer_for_preview():
+def tokenizer_for_preview(spec=None):
     from tokenizers import Tokenizer
 
-    spec = json.loads((PROJECT_ROOT / "config/dataset_bundle.json").read_text())["tokenizer"]
+    spec = spec or json.loads((PROJECT_ROOT / "config/dataset_bundle.json").read_text())["tokenizer"]
     path, artifact = ArtifactCache(PROJECT_ROOT / "data/raw/dataset_profiles/cache").get(
         spec["url"], max_bytes=16 * 1024**2
     )

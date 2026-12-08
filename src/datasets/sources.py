@@ -1,11 +1,12 @@
 """Dataset identities and passive provider access, independent of benchmark names."""
 
+import gzip
 import json
 import os
 import re
 from dataclasses import dataclass, field
 from fnmatch import fnmatch
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from types import SimpleNamespace
 from urllib.parse import quote, urlparse
 
@@ -14,6 +15,116 @@ import requests
 from src.config import PROJECT_ROOT
 
 BUNDLE = PROJECT_ROOT / "config/dataset_bundle.json"
+
+
+@dataclass(frozen=True)
+class DatasetBundle:
+    """Dynamic catalog membership plus optional, separately reviewed source overrides.
+
+    Legacy source lists remain readable for frozen experiments and custom bundles.
+    New discovery rows never need to be copied into the checked-in configuration.
+    """
+
+    data: dict
+
+    @classmethod
+    def load(cls, path=BUNDLE):
+        path = Path(path)
+        raw = path.read_bytes()
+        return cls(json.loads(gzip.decompress(raw) if path.suffix == ".gz" else raw))
+
+    @property
+    def sources(self):
+        if "source_overrides" in self.data and "sources" in self.data:
+            raise ValueError("Use source_overrides or legacy sources, not both")
+        return self.data.get("source_overrides", self.data.get("sources", []))
+
+    @property
+    def default_scope(self):
+        value = self.data.get("default_scope", "reviewed")
+        if value not in {"catalog", "reviewed"}:
+            raise ValueError("Unknown dataset bundle scope")
+        return value
+
+    @property
+    def full_policy(self):
+        return PROJECT_ROOT / self.data.get("catalog", {}).get(
+            "profiling_policy", "config/dataset_full_profiles.json"
+        )
+
+    def reviewed(self):
+        """The legacy reviewed-file runner sees only explicit file/answer declarations."""
+        return {
+            **{key: value for key, value in self.data.items() if key != "source_overrides"},
+            "sources": self.sources,
+        }
+
+    def source_for(self, row):
+        if (row.get("source") or {}).get("provider"):
+            return DatasetSource.from_config(row)
+        for value in self.sources:
+            source = DatasetSource.from_config(value)
+            if source.repository == row["repository"]:
+                return source
+        return DatasetSource.from_config(row)
+
+    def resolve(self, snapshot):
+        """Freeze every retained dataset version; reviews never approve sibling revisions."""
+        from src.datasets.previews import source_rows
+        from src.evaluation.execution_bundle import digest
+
+        if (
+            self.data.get("catalog", {}).get("selection", "all_retained_dataset_versions")
+            != "all_retained_dataset_versions"
+        ):
+            raise ValueError("Unsupported catalog selection")
+        if "sections" in snapshot:
+            section = snapshot["sections"]["catalog"]
+            snapshot = section.get("value", section)
+        elif "datasets" in snapshot and "catalog_run_id" in snapshot:
+            snapshot = {
+                "state": "ready",
+                "run_id": snapshot["catalog_run_id"],
+                "records": snapshot["datasets"],
+            }
+        datasets = []
+        for row in source_rows(snapshot):
+            try:
+                source = self.source_for(row)
+            except ValueError:
+                datasets.append(
+                    {
+                        **row,
+                        "source_resolution_error": "unsupported_source_definition",
+                        "reviewed_units": [],
+                    }
+                )
+                continue
+            reviewed = next(
+                (
+                    override
+                    for override in self.sources
+                    if DatasetSource.from_config(override).repository == row["repository"]
+                    and override["revision"] == row["revision"]
+                ),
+                None,
+            )
+            datasets.append(
+                {
+                    **row,
+                    "source": source.definition(),
+                    "reviewed_units": (reviewed or {}).get("units", []),
+                }
+            )
+        return {
+            "schema": "resolved-dataset-bundle-v1",
+            "bundle_id": self.data["bundle_id"],
+            "configuration_sha256": digest(self.data),
+            "catalog_run_id": snapshot["run_id"],
+            "selection": "all_retained_dataset_versions",
+            "expected_entry_ids": sorted(row["entry_id"] for row in datasets),
+            "datasets": datasets,
+        }
 
 
 @dataclass(frozen=True)
@@ -86,13 +197,7 @@ class DatasetSource:
 
     @classmethod
     def for_record(cls, row):
-        if (row.get("source") or {}).get("provider"):
-            return cls.from_config(row)
-        for value in json.loads(BUNDLE.read_text())["sources"]:
-            source = cls.from_config(value)
-            if source.repository == row["repository"]:
-                return source
-        return cls.from_config(row)
+        return DatasetBundle.load().source_for(row)
 
     def definition(self):
         return {

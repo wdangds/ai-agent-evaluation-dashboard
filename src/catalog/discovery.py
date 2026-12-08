@@ -8,7 +8,7 @@ import requests
 
 from src.catalog.dataset_metadata import dataset_metadata
 from src.config import PROJECT_ROOT
-from src.datasets.sources import DatasetSource
+from src.datasets.sources import DatasetBundle, DatasetSource
 from src.evaluation.execution_bundle import digest
 
 CONFIG = PROJECT_ROOT / "config/catalog_refresh.json"
@@ -86,7 +86,7 @@ def curated_entries():
     """Pinned engineering selections remain visible even when outside bounded search results."""
     models = json.loads((PROJECT_ROOT / "config/model_exploration.json").read_text())["models"]
     preflight = json.loads((PROJECT_ROOT / "config/pilot_preflight.json").read_text())["models"]
-    sources = json.loads((PROJECT_ROOT / "config/dataset_bundle.json").read_text())["sources"]
+    sources = DatasetBundle.load().sources
     rows = []
     for model in models + preflight:
         rows.append(

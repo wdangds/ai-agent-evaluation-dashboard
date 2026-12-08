@@ -25,9 +25,9 @@ Install `requirements-pipeline.txt`. From the repository root:
 
 ```bash
 python -m src.orchestration.catalog_flow --target hosted
-python -m src.orchestration.dataset_flow --target hosted
+python -m src.datasets.pipeline --scope reviewed --target hosted
 python -m src.orchestration.model_flow --target hosted
-python -m src.orchestration.profiles full --target hosted
+python -m src.datasets.pipeline --scope catalog --target hosted
 python -m src.orchestration.profiles report --target hosted
 ```
 
@@ -38,7 +38,25 @@ python -m src.orchestration.profiles quality \
   --profiles PATH_TO_FULL_PROFILE_RUN/report.json --target hosted
 ```
 
-For any configured reviewed source bundle, `python -m src.datasets.pipeline --bundle PATH.json --offline` replays hash-checked cached files without source requests. Omit `--offline` for downloads and omit `--bundle` to use the project registry. Caching applies to every declared artifact, including optional answer files. The Prefect flows also support saved-report replay; use their `--help` before a targeted retry. A replay should not launch unrelated scans.
+`src.datasets.pipeline` is the main profiling entry point. `config/dataset_bundle.json` declares **catalog** as its default scope: each run freezes every retained dataset version from discovery, including future weekly additions. Its `source_overrides` contain optional reviewed provider/schema/file/reference declarations; that list does not limit catalog membership. Each full run writes `resolved_bundle.json` with the expanded inventory and configuration hash. Reviewed file policies attach only to their exact pinned versions; discovery never approves scoring.
+
+```bash
+# All retained datasets: automatic full supported-file scans and database publication.
+python -m src.datasets.pipeline --scope catalog --target hosted
+
+# Profile a saved catalog snapshot/input.json locally, with no database publication.
+python -m src.datasets.pipeline --scope catalog --snapshot PATH/input.json --target none
+
+# Replay a full catalog report without source requests or rescanning.
+python -m src.datasets.pipeline --scope catalog --offline --report PATH/report.json --target none
+
+# Recompute the optional reviewed selected-file checks from cached raw files.
+python -m src.datasets.pipeline --scope reviewed --offline
+```
+
+Catalog offline mode uses `--report` or the local full-profile `latest_complete.json` pointer and replays its frozen inventory; it cannot discover new upstream versions or recompute files that are not retained. If no saved catalog report is available, it stops with instructions rather than silently falling back to three datasets. Replay preserves the previous latest-complete pointer. Reviewed offline mode requires cached metadata, license evidence, selected files and optional answer files. Omit `--offline` to permit source requests. Catalog access/resource/format deferrals remain explicit outcomes.
+
+The older `src.orchestration.dataset_flow` (reviewed files) and `src.orchestration.profiles full` commands remain compatible, but the weekly workflow uses the explicit scopes above. Custom legacy bundles with a `sources` list remain readable; they default to reviewed scope. Frozen experiments and their source/answer identities are unchanged.
 
 ## Credentials and manual runs
 

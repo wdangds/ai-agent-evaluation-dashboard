@@ -141,6 +141,11 @@ def test_weekly_report_runs_after_profiling_and_report_only_skips_source_jobs():
     assert "!cancelled()" in jobs["dataset-report"]["if"]
     for key in ["profile-bundle", "model-evidence", "discovery-catalog", "dataset-previews"]:
         assert "inputs.report_only != true" in jobs[key]["if"]
+    for job, scope in (("profile-bundle", "reviewed"), ("dataset-previews", "catalog")):
+        assert any(
+            f"src.datasets.pipeline --scope {scope}" in step.get("run", "")
+            for step in jobs[job]["steps"]
+        )
     steps = jobs["dataset-report"]["steps"]
     assert any(
         "src.orchestration.profiles report --target hosted" in s.get("run", "") for s in steps

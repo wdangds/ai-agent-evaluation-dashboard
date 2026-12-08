@@ -52,7 +52,7 @@ jobs:
           if [[ -n "${DATASET_DATABASE_URL:-}" ]]; then
             pipeline_target=hosted
           fi
-          python -m src.orchestration.dataset_flow --workers 2 --target "$pipeline_target"
+          python -m src.datasets.pipeline --scope reviewed --workers 2 --target "$pipeline_target"
       - name: Preserve reports, failed-source evidence and row indices
         if: always()
         uses: actions/upload-artifact@v4
@@ -171,7 +171,7 @@ jobs:
           fi
           if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
           if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
-          python -m src.orchestration.profiles full --target hosted
+          python -m src.datasets.pipeline --scope catalog --target hosted
       - name: Keep completed immutable checkpoints even after a publication failure
         if: always()
         uses: actions/cache/save@v4

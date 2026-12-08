@@ -1,8 +1,9 @@
-"""Catalog-wide bounded dataset previews: frozen inventory -> CPU diagnostics -> verified DB."""
+"""Catalog profiling, quality audits and reports over frozen inventories and verified evidence."""
 
 import argparse
 import json
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Callable
 
@@ -80,7 +81,8 @@ class ProfilePipeline:
             or (init_db and target == "none")
         ):
             raise ValueError("Choose a database source or a saved input snapshot")
-        if report_path is None:
+        replay = report_path is not None
+        if not replay:
             snapshot, cached = freeze_catalog(target, snapshot_path)
             report_path = self.scanner(snapshot, policy_path, output, cached)
         report = json.loads(Path(report_path).read_text())
@@ -91,21 +93,32 @@ class ProfilePipeline:
             if target != "none"
             else {"publication": "not_requested"}
         )
-        atomic_json(
-            Path(output) / "latest_complete.json",
-            {"run_id": report["run_id"], "report_path": str(Path(report_path).resolve())},
-        )
-        return {"run_id": report["run_id"], "counts": report["counts"], **publication}
+        if not replay:
+            atomic_json(
+                Path(output) / "latest_complete.json",
+                {"run_id": report["run_id"], "report_path": str(Path(report_path).resolve())},
+            )
+        return {
+            "run_id": report["run_id"],
+            "counts": report["counts"],
+            "saved_report_replay": replay,
+            **publication,
+        }
 
 
 @task(name="scan-all-supported-dataset-files", timeout_seconds=9300, **TASK_OPTIONS)
-def scan_catalog(snapshot, policy_path, output, cached):
+def scan_catalog(snapshot, policy_path, output, cached, bundle_path=None, use_tokens=True):
     from src.datasets import full_profiles
 
     with paced_requests():
         return str(
             full_profiles.run(
-                snapshot, policy_path=Path(policy_path), output=Path(output), cached=cached
+                snapshot,
+                policy_path=Path(policy_path),
+                output=Path(output),
+                cached=cached,
+                bundle_path=bundle_path or full_profiles.BUNDLE,
+                use_tokens=use_tokens,
             )
         )
 
@@ -143,15 +156,23 @@ def full_profile_flow(
     policy_path=None,
     output=None,
     report_path=None,
+    bundle_path=None,
+    use_tokens=True,
+    init_db=False,
 ):
     from src.datasets import full_profiles
+    from src.datasets.sources import DatasetBundle
 
-    return ProfilePipeline(scan_catalog).run(
+    return ProfilePipeline(
+        partial(scan_catalog, bundle_path=bundle_path, use_tokens=use_tokens)
+    ).run(
         target=target,
         snapshot_path=snapshot_path,
-        policy_path=policy_path or str(full_profiles.CONFIG),
+        policy_path=policy_path
+        or str(DatasetBundle.load(bundle_path or full_profiles.BUNDLE).full_policy),
         output=output or str(full_profiles.OUTPUT),
         report_path=report_path,
+        init_db=init_db,
     )
 
 

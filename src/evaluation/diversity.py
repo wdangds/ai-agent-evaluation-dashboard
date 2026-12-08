@@ -513,6 +513,10 @@ class Preparation:
             )
             directory = self.root / "tracks" / key
             directory.mkdir(parents=True)
+            # Render the persisted representation: atomic_json sorts nested keys,
+            # and tool-description key order becomes text inside plan prompts.
+            atomic_json(directory / "shared.json", shared)
+            shared = read_json(directory / "shared.json")
             if len({r["id"] for r in items}) != len(items):
                 raise ValueError("Duplicate source IDs")
             measurements = {m: [] for m in keys}
@@ -548,7 +552,6 @@ class Preparation:
             (directory / "items.jsonl").write_text(
                 "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in kept)
             )
-            atomic_json(directory / "shared.json", shared)
             selected_gold = [answer_map[r["id"]] for r in kept]
             local_gold = self.output / "answers" / key / "gold.jsonl"
             local_gold.parent.mkdir(parents=True, exist_ok=True)

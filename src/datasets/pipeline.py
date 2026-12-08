@@ -1,6 +1,8 @@
-"""Run a pinned dataset bundle: API evidence -> cached files -> validation/profile -> reports/DB.
+"""Profile datasets with an explicit catalog or reviewed-file scope.
 
-No model inference, tool execution or held-out sample selection occurs here.
+Catalog is the project default and resolves every retained dataset version at run
+start. Reviewed scope reuses configured schema/reference checks. Offline catalog
+mode replays sealed reports; offline reviewed mode rescans cached source files.
 """
 
 import argparse
@@ -23,12 +25,13 @@ from src.datasets.profiling import (
     profile_file,
     reference_spec,
 )
-from src.datasets.sources import DatasetSource
+from src.datasets.sources import DatasetBundle, DatasetSource
 
 DEFAULT_BUNDLE = PROJECT_ROOT / "config/dataset_bundle.json"
 
 
 def validate_bundle(bundle):
+    bundle = DatasetBundle(bundle).reviewed()
     seen_sources, seen_units = set(), set()
     for source in bundle["sources"]:
         if source.get("repository"):
@@ -185,12 +188,13 @@ def write_reports(report, directory):
 
 
 def run_bundle(bundle_path, cache_dir, output_dir, *, offline=False, workers=2, skip_tokens=False):
-    bundle = json.loads(Path(bundle_path).read_text())
+    """Reviewed-file engine; catalog scope dispatches to the shared full-profile flow."""
+    bundle = DatasetBundle.load(bundle_path).reviewed()
     validate_bundle(bundle)
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     directory = Path(output_dir) / run_id
     directory.mkdir(parents=True, exist_ok=False)
-    (directory / "bundle.json").write_text(json.dumps(bundle, indent=2) + "\n")
+    (directory / "bundle.json").write_bytes(Path(bundle_path).read_bytes())
     snapshot = directory / "profiler_source"
     snapshot.mkdir()
     for name in ("pipeline.py", "profiling.py", "artifacts.py", "profile_store.py", "sources.py"):
@@ -422,18 +426,128 @@ def run_bundle(bundle_path, cache_dir, output_dir, *, offline=False, workers=2, 
     return report, directory
 
 
+def invoke_flow(operation, **options):
+    """Use the existing Prefect lifecycle, keeping its local state inside the project."""
+    from prefect.settings import PREFECT_HOME, PREFECT_SERVER_ANALYTICS_ENABLED, temporary_settings
+
+    with temporary_settings(
+        {
+            PREFECT_HOME: PROJECT_ROOT / "data/processed/prefect",
+            PREFECT_SERVER_ANALYTICS_ENABLED: False,
+        }
+    ):
+        return operation(**options)
+
+
+def catalog_command(args, parser):
+    """Catalog mode always uses the shared full-file scanner or a sealed-report replay."""
+    from src.datasets import full_profiles, preview_store
+    from src.orchestration.profiles import full_profile_flow
+
+    if args.load_db:
+        parser.error("Catalog publication uses --target local-compose/hosted, not --load-db")
+    if args.workers is not None:
+        parser.error(
+            "--workers applies to reviewed files; catalog workers are configured in dataset_full_profiles.json"
+        )
+    output = args.output_dir or full_profiles.OUTPUT
+    report = args.load_report
+    if args.offline and report is None:
+        pointer = output / "latest_complete.json"
+        if not pointer.is_file():
+            parser.error(
+                "Offline catalog mode needs a saved full-profile report: use --report PATH, or --scope reviewed --offline for cached reviewed files. No sources were requested."
+            )
+        report = Path(json.loads(pointer.read_text())["report_path"])
+    if args.snapshot and report:
+        parser.error("Choose --snapshot to scan a catalog or --report to replay its frozen results")
+    if report:
+        if not report.is_file():
+            parser.error("Saved full-profile report does not exist")
+        saved = json.loads(report.read_text())
+        preview_store.validate(saved)
+        if saved.get("policy", {}).get("profiling_mode") != "full":
+            parser.error(
+                "Catalog replay requires a full-profile report, not a sample or reviewed-file report"
+            )
+    target = args.target or "none"
+    if target == "none" and not args.snapshot and not report:
+        parser.error(
+            "Catalog mode needs --snapshot PATH or --target local-compose/hosted. Use --scope reviewed for configured selected files."
+        )
+    if args.init_db and target == "none":
+        parser.error("--init-db requires --target local-compose/hosted")
+    print(
+        "Scope: catalog · "
+        + (
+            "replaying saved full-profile evidence; no source requests"
+            if report
+            else "all retained dataset versions; full supported-file scans"
+        ),
+        flush=True,
+    )
+    result = invoke_flow(
+        full_profile_flow,
+        target=target,
+        snapshot_path=str(args.snapshot) if args.snapshot else None,
+        bundle_path=str(args.bundle),
+        policy_path=str(args.policy) if args.policy else None,
+        output=str(output),
+        report_path=str(report) if report else None,
+        use_tokens=not args.skip_tokens,
+        init_db=args.init_db,
+    )
+    print(json.dumps({"scope": "catalog", **result}, indent=2))
+    if args.strict and any(
+        key != "full_profiled" and count for key, count in result["counts"].items()
+    ):
+        raise SystemExit(2)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bundle", type=Path, default=DEFAULT_BUNDLE)
+    parser.add_argument(
+        "--bundle",
+        type=Path,
+        default=DEFAULT_BUNDLE,
+        help="Dynamic catalog registry and optional reviewed source overrides",
+    )
+    parser.add_argument(
+        "--scope",
+        choices=("catalog", "reviewed"),
+        help="Defaults to the bundle's declared scope (catalog for the project registry)",
+    )
+    parser.add_argument(
+        "--target",
+        choices=("none", "local-compose", "hosted"),
+        help="Publish through the existing Prefect flow; catalog mode also reads its inventory from this database",
+    )
+    parser.add_argument(
+        "--snapshot",
+        type=Path,
+        help="Frozen catalog snapshot or full-profile input.json for catalog scope",
+    )
+    parser.add_argument("--policy", type=Path, help="Full-file scan policy for catalog scope")
     parser.add_argument(
         "--cache-dir", type=Path, default=PROJECT_ROOT / "data/raw/dataset_profiles/cache"
     )
     parser.add_argument(
-        "--output-dir", type=Path, default=PROJECT_ROOT / "data/processed/dataset_profiles"
+        "--output-dir",
+        "--output",
+        type=Path,
+        help="Run outputs; defaults to the selected scope’s directory",
     )
-    parser.add_argument("--offline", action="store_true")
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="No source requests: replay a saved catalog report, or rescan cached reviewed files",
+    )
     parser.add_argument("--skip-tokens", action="store_true")
-    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument(
+        "--workers",
+        type=int,
+        help="Reviewed-file workers (default 2); catalog uses its scan policy",
+    )
     parser.add_argument(
         "--strict",
         action="store_true",
@@ -447,10 +561,45 @@ def main():
     )
     parser.add_argument(
         "--load-report",
+        "--report",
         type=Path,
-        help="Replay a saved report into the DB without extracting again",
+        help="Replay a saved report for the selected scope without requesting source data",
     )
     args = parser.parse_args()
+    args.scope = args.scope or DatasetBundle.load(args.bundle).default_scope
+    if args.scope == "catalog":
+        try:
+            catalog_command(args, parser)
+        except Exception as error:
+            parser.exit(
+                1,
+                f"Catalog profiling failed ({type(error).__name__}); previous evidence retained. No private connection details were printed.\n",
+            )
+        return
+    if args.snapshot or args.policy:
+        parser.error("--snapshot and --policy belong to catalog scope")
+    args.output_dir = args.output_dir or PROJECT_ROOT / "data/processed/dataset_profiles"
+    args.workers = args.workers if args.workers is not None else 2
+    print("Scope: reviewed · configured source files and schema/reference checks", flush=True)
+    if args.target is not None:
+        if args.load_db:
+            parser.error("Use --target or legacy --load-db, not both")
+        from src.orchestration.dataset_flow import dataset_bundle_flow
+
+        result = invoke_flow(
+            dataset_bundle_flow,
+            bundle_path=str(args.bundle),
+            cache_dir=str(args.cache_dir),
+            output_dir=str(args.output_dir),
+            target=args.target,
+            offline=args.offline,
+            workers=args.workers,
+            skip_tokens=args.skip_tokens,
+            init_db=args.init_db,
+            report_path=str(args.load_report) if args.load_report else None,
+        )
+        print(json.dumps({"scope": "reviewed", **result}, indent=2))
+        return
     if not 1 <= args.workers <= 8:
         parser.error("--workers must be 1..8")
     if (args.init_db or args.load_report) and not args.load_db:

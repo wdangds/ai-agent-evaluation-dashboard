@@ -13,6 +13,7 @@ from pathlib import Path, PurePosixPath
 from src.config import PROJECT_ROOT
 from src.datasets.artifacts import ArtifactCache
 from src.datasets.profiling import iter_rows
+from src.datasets.sources import DatasetBundle
 from src.evaluation.execution_bundle import read_json, read_rows, sha256
 from src.evaluation.prepare import source_pool
 from src.evaluation.suite_datasets import candidate
@@ -185,7 +186,9 @@ class DatasetSources:
         kind = access.get("kind")
         cache = ArtifactCache(self.root / "data/raw/dataset_profiles/cache", offline=True)
         if kind == "reviewed_bundle":
-            bundle = read_json(self.root / access.get("bundle", "config/dataset_bundle.json"))
+            bundle = DatasetBundle.load(
+                self.root / access.get("bundle", "config/dataset_bundle.json")
+            ).reviewed()
             source = next(s for s in bundle["sources"] if s["source_key"] == access["source_key"])
             if source["revision"] != spec["revision"]:
                 raise ValueError("Reviewed source revision differs from evaluation configuration")

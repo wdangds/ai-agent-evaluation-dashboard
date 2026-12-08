@@ -15,6 +15,7 @@ from pathlib import Path
 from src.config import PROJECT_ROOT
 from src.datasets.artifacts import ArtifactCache
 from src.datasets.profiling import iter_rows
+from src.datasets.sources import DatasetBundle
 from src.evaluation.adapter import ADAPTER_ID
 from src.evaluation.bfcl_scorer import SCORER_ID, upstream_provenance
 from src.evaluation.frozen_bundle import json_lines, json_text, verify_frozen, write_frozen
@@ -76,7 +77,7 @@ def read_protocol(path):
         raise ValueError("This protocol requires exactly two pinned selected models")
     if any(not re.fullmatch(r"[0-9a-f]{40}", m["revision"]) for m in models):
         raise ValueError("Model revisions must be immutable")
-    bundle = json.loads((PROJECT_ROOT / protocol["dataset_bundle"]).read_text())
+    bundle = DatasetBundle.load(PROJECT_ROOT / protocol["dataset_bundle"]).reviewed()
     source = next(s for s in bundle["sources"] if s["source_key"] == protocol["source_key"])
     if (
         source["revision"] != protocol["upstream_evaluator_revision"]

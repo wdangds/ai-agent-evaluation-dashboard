@@ -1,4 +1,4 @@
-"""Prefect bundle flow: validate -> extract/profile -> persist/verify -> publish pointer.
+"""Prefect reviewed-file bundle flow: validate -> extract/profile -> persist/verify -> publish pointer.
 
 GitHub Actions supplies the weekly clock. Prefect supplies task state and retries;
 there is no second schedule or continuously running worker to maintain.
@@ -181,6 +181,10 @@ def main():
         "--report", type=Path, help="Replay one saved report without extracting again"
     )
     args = parser.parse_args()
+    print(
+        "Scope: reviewed · configured source files; catalog profiling uses src.datasets.pipeline --scope catalog",
+        flush=True,
+    )
     try:
         with temporary_settings(
             {

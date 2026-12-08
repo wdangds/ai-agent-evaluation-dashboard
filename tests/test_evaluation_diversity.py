@@ -17,6 +17,42 @@ from src.evaluation.result_store import initialize, persist
 from tests.test_performance import scored
 
 
+def test_taskbench_recovery_restores_only_hash_bound_source_order(tmp_path):
+    from types import SimpleNamespace
+
+    from scripts.hpc.taskbench_recovery import restored_shared
+
+    path = tmp_path / "data_test/tool_desc.json"
+    path.parent.mkdir()
+    original = [{"id": "search", "desc": "Search", "parameters": {"query": "text"}}]
+    path.write_text(json.dumps({"nodes": original}))
+    source = {
+        "repository": "publisher/benchmark",
+        "revision": "pinned",
+        "evidence": {
+            "units": [
+                {
+                    "url": "https://huggingface.co/datasets/publisher/benchmark/resolve/pinned/data_test/tool_desc.json",
+                    "sha256": sha256(path),
+                }
+            ]
+        },
+    }
+    experiment = SimpleNamespace(manifest={"tracks": {"taskbench": {"source": source}}})
+    stored = json.loads(json.dumps({"test": original}, sort_keys=True))
+    result = restored_shared(experiment, tmp_path, stored)
+    assert result == stored
+    assert list(result["test"][0]) == ["id", "desc", "parameters"]
+    assert diversity.messages(
+        {"mode": "plan", "domain": "test", "request": "Search"}, result
+    ) != diversity.messages({"mode": "plan", "domain": "test", "request": "Search"}, stored)
+    with pytest.raises(ValueError, match="change tool values"):
+        restored_shared(experiment, tmp_path, {"test": []})
+    path.write_text("{}")
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        restored_shared(experiment, tmp_path, stored)
+
+
 @pytest.mark.parametrize("text", ['{"a":1,"a":2}', '{"a":NaN}', '{"a":1e999}'])
 def test_json_rejects_ambiguous_or_nonfinite_values(text):
     with pytest.raises(ValueError):

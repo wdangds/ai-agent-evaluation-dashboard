@@ -16,9 +16,9 @@ from src.config import PROJECT_ROOT
 from src.datasets.full_io import DownloadGate, download, scan_file
 from src.datasets.full_metrics import FullMetrics
 from src.datasets.preview_io import Budget, PreviewLimit, file_extension
-from src.datasets.previews import source_rows, tokenizer_for_preview
+from src.datasets.previews import tokenizer_for_preview
 from src.datasets.profiling import adapter_definitions
-from src.datasets.sources import DatasetSource
+from src.datasets.sources import BUNDLE, DatasetBundle, DatasetSource
 from src.evaluation.checkpoints import atomic_json
 from src.evaluation.execution_bundle import digest, sha256
 
@@ -248,16 +248,25 @@ def full_dataset(
     return result
 
 
-def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, cached=None, use_tokens=True):
-    policy = json.loads(Path(policy_path).read_text())
+def run(
+    snapshot, *, policy_path=None, output=OUTPUT, cached=None, use_tokens=True, bundle_path=BUNDLE
+):
+    bundle = DatasetBundle.load(bundle_path)
+    policy = json.loads(Path(policy_path or bundle.full_policy).read_text())
     validate_policy(policy)
     policy = {**policy, "profiling_mode": "full"}
-    rows = source_rows(snapshot)
+    resolved = bundle.resolve(snapshot)
+    rows = resolved["datasets"]
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     directory = Path(output) / run_id
     directory.mkdir(parents=True, exist_ok=False)
-    atomic_json(directory / "input.json", {"catalog_run_id": snapshot["run_id"], "datasets": rows})
-    tokenizer, token_evidence = tokenizer_for_preview() if use_tokens else (None, None)
+    atomic_json(
+        directory / "input.json", {"catalog_run_id": resolved["catalog_run_id"], "datasets": rows}
+    )
+    atomic_json(directory / "resolved_bundle.json", resolved)
+    tokenizer, token_evidence = (
+        tokenizer_for_preview(bundle.data["tokenizer"]) if use_tokens else (None, None)
+    )
     signature = digest({"code": code_hash(), "policy": policy, "tokenizer": token_evidence})
     checkpoints = Path(output) / "checkpoints" / signature
     checkpoints.mkdir(parents=True, exist_ok=True)
@@ -278,6 +287,18 @@ def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, cached=None, use_tokens=
         for row in sorted(
             rows, key=lambda r: (r.get("profile_status") != "profiled", r["entry_id"])
         ):
+            if row.get("source_resolution_error"):
+                results.append(
+                    {
+                        **{key: row[key] for key in ("entry_id", "repository", "revision")},
+                        "status": "deferred",
+                        "reason": row["source_resolution_error"],
+                        "coverage": "full_manifest_attempt",
+                        "complete_scan": False,
+                        "files": [],
+                    }
+                )
+                continue
             checkpoint = checkpoints / (row["entry_id"] + ".json")
             old = cache.get(row["entry_id"])
             if checkpoint.exists():
@@ -333,8 +354,10 @@ def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, cached=None, use_tokens=
         "run_id": run_id,
         "observed_at": datetime.now(UTC).isoformat(),
         "status": "complete",
-        "catalog_run_id": snapshot["run_id"],
+        "catalog_run_id": resolved["catalog_run_id"],
         "input_sha256": digest(rows),
+        "bundle_sha256": resolved["configuration_sha256"],
+        "resolved_bundle_sha256": digest(resolved),
         "expected_entry_ids": sorted(r["entry_id"] for r in rows),
         "policy": policy,
         "policy_sha256": digest(policy),
