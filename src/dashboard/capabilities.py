@@ -35,10 +35,26 @@ TASK_MAP = {
         for name in ("direct", "tool_call", "request_for_info", "cannot_answer")
     },
 }
+for _scorer, _definition in json.loads(
+    (PROJECT_ROOT / "config/evaluation_diversity.json").read_text()
+)["metrics"].items():
+    METRICS[_scorer] = {k: v for k, v in _definition.items() if k != "tasks"}
+    TASK_MAP[_scorer] = _definition["tasks"]
 
 
 def capability(scorer, task):
     return TASK_MAP.get(scorer, {}).get(task)
+
+
+def capability_category(key):
+    """Parent category shared by catalog tags, profiles and scored task displays."""
+    taxonomy = dataset_taxonomy()
+    return taxonomy.categories[taxonomy.by_capability[key]]
+
+
+def capability_label(key, *, grouped=False):
+    label = CAPABILITY_DEFINITIONS[key]["label"]
+    return f"{capability_category(key)['label']} / {label}" if grouped else label
 
 
 @lru_cache(maxsize=1)

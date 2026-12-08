@@ -1,6 +1,10 @@
 """Readable display names, independent of immutable artifact and experiment identities."""
 
+import json
 from collections import defaultdict
+from functools import lru_cache
+
+from src.config import PROJECT_ROOT
 
 DATASET_NAMES = {
     "github:ShishirPatil/gorilla/bfcl-v4": "BFCL V4",
@@ -63,6 +67,19 @@ def names_for(snapshot):
     return DisplayNames(records.values())
 
 
+@lru_cache(maxsize=1)
+def experiment_aliases():
+    """Display-only names; frozen IDs still own scoring and comparison semantics."""
+    path = PROJECT_ROOT / "config/experiments.json"
+    if not path.is_file():
+        return {}
+    return {
+        panel: row["id"].replace("experiment-", "Experiment ")
+        for row in json.loads(path.read_text())["experiments"]
+        for panel in row.get("panels", [])
+    }
+
+
 class ExperimentNames:
     def __init__(self, edges):
         experiments = defaultdict(set)
@@ -73,10 +90,13 @@ class ExperimentNames:
         self.experiments = {key: sorted(values) for key, values in experiments.items()}
 
     def suffix(self, row):
+        alias = experiment_aliases().get(row["freeze_id"])
+        if alias:
+            return " · " + alias
         experiments = self.experiments.get((row["dataset_id"], row["dataset_revision"]), [])
         key = (row["freeze_id"], row["protocol_id"])
         return (
-            f" · evaluation {experiments.index(key) + 1}"
+            f" · unregistered experiment {experiments.index(key) + 1}"
             if len(experiments) > 1 and key in experiments
             else ""
         )

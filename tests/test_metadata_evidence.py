@@ -145,5 +145,5 @@ def test_review_cohort_reports_remaining_unknowns_preserves_scored_evidence_and_
     assert report["datasets"]["decisions"]["needs_documentation"] == 13
     assert report["datasets"]["access_clarification"] == dict(gated=15, anonymous_unavailable=7)
     text = encoded(catalog_overview(enriched))
-    assert "tooltip_data" in text and "licenses" not in report["models"]
-    assert "No license declaration" in text
+    assert "Metadata review" not in text and "licenses" not in report["models"]
+    assert catalog == before

@@ -297,7 +297,7 @@ def main():
         help="Summarize current reviews without network requests",
     )
     parser.add_argument(
-        "--publish-report", action="store_true", help="Write the generated repository review report"
+        "--publish-report", action="store_true", help="Write the review report to docs/generated/"
     )
     args = parser.parse_args()
     raw = args.snapshot.read_bytes()
@@ -309,7 +309,9 @@ def main():
             json.dumps(report, ensure_ascii=True, indent=2) + "\n"
         )
         if args.publish_report:
-            Path("docs/METADATA_REVIEW_REPORT.md").write_text(report_markdown(report))
+            generated = Path("docs/generated")
+            generated.mkdir(parents=True, exist_ok=True)
+            (generated / "METADATA_REVIEW_REPORT.md").write_text(report_markdown(report))
         print(json.dumps({"models": report["models"], "datasets": report["datasets"]}, indent=2))
         return
     records = enrich_models(snapshot["sections"]["catalog"]["value"]["records"])

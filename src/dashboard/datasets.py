@@ -9,7 +9,7 @@ from src.catalog.discovery import curated_entries
 from src.catalog.reviews import DECISIONS, dataset_reviews
 from src.catalog.reviews import PURPOSES as REVIEW_PURPOSES
 from src.dashboard.capabilities import (
-    CAPABILITIES,
+    capability_label,
     dataset_capabilities,
     dataset_capability_text,
     dataset_category_text,
@@ -21,6 +21,7 @@ from src.dashboard.collections import find_collection, publisher_collections, re
 from src.dashboard.components import data_table
 from src.dashboard.data import NAMES, PURPOSES
 from src.dashboard.names import ExperimentNames, names_for
+from src.dashboard.performance import profile_performance
 from src.dashboard.profiles import PREVIEW_LABELS, explorer_units
 from src.dashboard.quality_views import badges, profile_visuals
 from src.dashboard.views import date_text, empty_state, number, source_link, table
@@ -213,6 +214,7 @@ def merge_snapshot(snapshot, catalog):
         ),
     )
     result["dataset_coverage"] = catalog.get("coverage", [])
+    result["evaluation_evidence_state"] = catalog.get("evaluation_evidence_state", "unavailable")
     result["dataset_quality"] = quality
     result["catalog_state"] = catalog.get("state", "unavailable")
     result["catalog_observed_at"] = catalog.get("observed_at")
@@ -449,9 +451,9 @@ def dataset_profile(snapshot, selected):
                                                 dataset_task_mapping(row)["rationale"],
                                             ],
                                             [
-                                                "Measured capabilities",
+                                                "Measured task types",
                                                 ", ".join(
-                                                    CAPABILITIES[key]["label"]
+                                                    capability_label(key, grouped=True)
                                                     for key in dataset_capabilities(
                                                         row["repository"],
                                                         measurements=coverage,
@@ -497,25 +499,33 @@ def dataset_profile(snapshot, selected):
                 ]
             ),
             html.H3("Evaluation coverage"),
-            html.P(
-                f"{row['completed_counterparts']} model {'version has' if row['completed_counterparts'] == 1 else 'versions have'} a complete scored run for this dataset revision."
-                if row.get("completed_counterparts") is not None
-                else "Scored evaluation evidence is unavailable; the completed model count is unknown."
-            ),
-            table(
-                ["Model", "Run coverage", "Accuracy on frozen sample"],
+            profile_performance(snapshot, "dataset", {(row["repository"], row["revision"])}),
+            html.Details(
                 [
-                    [
-                        names.artifact("model", r["model_id"], r["model_revision"])
-                        + experiments.suffix(r),
-                        "Complete" if r["complete"] else "Partial",
-                        f"{r['accuracy']:.1%}" if r.get("accuracy") is not None else "Pending",
-                    ]
-                    for r in coverage
-                ],
-            )
-            if coverage
-            else html.P("Awaiting imported UVA results for this version."),
+                    html.Summary("Imported run details"),
+                    html.P(
+                        f"{row['completed_counterparts']} model {'version has' if row['completed_counterparts'] == 1 else 'versions have'} a complete scored run for this dataset revision."
+                        if row.get("completed_counterparts") is not None
+                        else "Scored evaluation evidence is unavailable; the completed model count is unknown."
+                    ),
+                    table(
+                        ["Model", "Run coverage", "Accuracy on frozen sample"],
+                        [
+                            [
+                                names.artifact("model", r["model_id"], r["model_revision"])
+                                + experiments.suffix(r),
+                                "Complete" if r["complete"] else "Partial",
+                                f"{r['accuracy']:.1%}"
+                                if r.get("accuracy") is not None
+                                else "Pending",
+                            ]
+                            for r in coverage
+                        ],
+                    )
+                    if coverage
+                    else html.P("Awaiting imported UVA results for this version."),
+                ]
+            ),
             html.Details(
                 [
                     html.Summary("Source, revision & review evidence"),

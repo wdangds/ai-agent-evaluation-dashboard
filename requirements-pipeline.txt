@@ -1,6 +1,4 @@
-# CPU pipeline tools, including legacy metadata ingestion and full profiling.
+# CPU catalog, profiling and orchestration tools.
 # GPU preparation/inference retains its separate, frozen environment.
 -r requirements.txt
 -r requirements-previews.txt
-pandas==3.0.5
-pandera==0.33.1

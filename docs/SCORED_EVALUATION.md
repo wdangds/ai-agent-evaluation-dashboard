@@ -1,156 +1,111 @@
-# Scored two-model pilot
+# Experiments: one workflow for every run
 
-This stage runs the already frozen 200-item sample against SmolLM2 and Granite:
-400 generations in total, with 50 items in each of four categories. It evaluates
-released checkpoints; it does not train models. Hermes remains deferred because
-of queue access. Two checkpoints support a pipeline demonstration and a limited
-paired comparison, not conclusions about model families or agents generally.
+An **experiment** specifies models, datasets/tasks, input scope, generation settings and scoring rules. Those are properties, not different experiment types. Use neutral IDs such as `experiment-001`; the workflow stays the same as coverage grows.
 
-The existing weekly Prefect/GitHub workflow still updates dataset profiles and
-development evidence only. GPU jobs are submitted manually to UVA. No scores are
-published to Supabase or the dashboard by this stage.
+## Existing experiments
 
-## Prepare the private transfer archive on your Mac
+| ID | Models | Scope |
+| --- | ---: | --- |
+| `experiment-001` | 10 | One shared 200-input BFCL comparison |
+| `experiment-002` | 10 | Five sources, 500 eligible inputs per source |
+| `experiment-003` | 10 | Remaining eligible records in those sources, reusing experiment-002 |
+| `experiment-004` | 14 | Three additional task protocols; four additional models on existing comparisons |
 
-CPU preparation must have completed first; see [EVALUATION_PREPARATION.md](EVALUATION_PREPARATION.md).
-From the project root, use the directory printed by `latest_prepared.json`:
+`config/experiments.json` maps these names to the existing frozen workspaces. Original internal schemas, filenames and checksums stay intact so running jobs and returned results remain verifiable. Model bridges retain the original comparison's display name; they do not become a duplicate scientific sample.
 
-```bash
-.venv/bin/python -m src.evaluation.execution_bundle \
-  --frozen data/processed/evaluation/f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c \
-  --output data/processed/evaluation/scored-pilot-upload.tar.gz
-```
+The dashboard uses these same aliases. Scores still distinguish source revision, frozen inputs and protocol; renaming does not merge results. Unregistered comparisons are labeled explicitly rather than assigned a misleading registered ID.
 
-The archive includes checksummed code, pinned tokenizer files and frozen prompts.
-It excludes `gold.jsonl`, credentials, model weights and the full dataset cache.
-Keep it private: benchmark questions/prompts are not committed to GitHub. Its
-execution ID binds the inference code and inputs; any code change requires a new
-archive and execution ID. Do not overwrite a running bundle with another version.
-
-## Validate and submit from UVA Open OnDemand
-
-Upload `scored-pilot-upload.tar.gz` and its `.sha256` file to your UVA home folder.
-In **Clusters → HPC Shell Access**, run:
+## Inspect and prepare locally
 
 ```bash
-cd "$HOME"
-sha256sum -c scored-pilot-upload.tar.gz.sha256
-mkdir -p "$HOME/agent-evaluation-upload"
-tar -xzf "$HOME/scored-pilot-upload.tar.gz" -C "$HOME/agent-evaluation-upload"
-cd "$HOME/agent-evaluation-upload/agent-scored-evaluation"
-bash scripts/hpc/setup_evaluation.sh
+python -m src.evaluation.experiment list
+python -m src.evaluation.experiment show experiment-004
 ```
 
-Stop if setup fails. It reuses `/scratch/$USER/agent-dashboard-preflight/venv`
-inside the site container, verifies the observed library versions, hashes the
-actual SIF image and replays both tokenizers over all frozen prompts. It does not
-download weights or request a GPU. The image filename alone is not an immutable
-version; `runtime_gate.json` captures its actual SHA-256. A changed image/version
-requires investigation, not an automatic package upgrade or dtype fallback.
-
-If setup ends with `cpu_runtime_validated`, test and submit the bundle:
+To prepare a new experiment, supply a reviewed configuration and a new ID in the pinned CPU preparation environment:
 
 ```bash
-bash scripts/hpc/submit_evaluation.sh --test-only
-bash scripts/hpc/submit_evaluation.sh
+.venv-evaluation/bin/python -m src.evaluation.experiment prepare experiment-005 \
+  --config PATH_TO_REVIEWED_CONFIGURATION.json
 ```
 
-The second command submits one Slurm array with two tasks, one per model, with
-**one active task at a time**. Each requests the confirmed
-`uvads-graduate-orientation` allocation, class QoS, one A6000, four CPUs, 32 GB RAM
-and two hours. A successful `--test-only` validates scheduling syntax; it does
-not run inference or promise a start time. Pending jobs are normal on the shared
-cluster. Do not submit duplicate arrays while the first is still pending/running.
+The configuration owns model revisions, datasets, tasks and sample/context rules. The shared entry point selects the compatible versioned implementation. If the configuration reuses an earlier input/result workspace, register that workspace and use `--reuse experiment-NNN` where required. `--online` is available for the implementation that explicitly supports online source preparation.
 
-The submission prints an array job ID and records it in `logs/submissions.tsv`:
+New artifacts go under `data/processed/experiments/experiment-NNN/`, with an `experiment-NNN-upload.tar.gz` alias and matching checksum. No GPU jobs or database writes occur during preparation. Reusing an existing ID/output is rejected. Existing artifacts are never relocated or rewritten.
+
+## Upload and run on UVA
+
+Generate the same control interface for any registered experiment:
+
+```bash
+python -m src.evaluation.experiment hpc-script experiment-004
+```
+
+This prints the neutral archive/checksum and a `controls/` directory containing `experiment.sh` and `path_recovery.sh`. The archive is linked without repacking or duplicating its bytes. Upload the two archive files and both control scripts to a directory such as `$HOME/experiments/experiment-004` on UVA.
+
+From that directory:
+
+```bash
+sha256sum -c experiment-004-upload.tar.gz.sha256
+tar -xzf experiment-004-upload.tar.gz
+bash experiment.sh --root "$PWD" setup
+bash experiment.sh --root "$PWD" submit smoke --test-only
+bash experiment.sh --root "$PWD" submit smoke
+```
+
+`smoke` applies to experiment-004's required fourteen-model GPU gate. Its scored tracks are `when2call_likelihood`, `structured_rag` and `taskbench`, followed as capacity permits by the six configured `bridge_*` tracks. Other experiments accept their configured dataset/model keys. Inspect `show` first; smoke correctness is never model admission evidence.
+
+After the required smoke checks pass, the submission interface is always:
+
+```bash
+bash experiment.sh --root "$PWD" submit TRACK --test-only
+bash experiment.sh --root "$PWD" submit TRACK
+```
+
+The control detects the extracted frozen layout and delegates to the original verified scripts. For experiment-003 it automatically uses stable-path recovery. Keep the controls at their uploaded location while submitted jobs are active. If an experiment is already uploaded/running elsewhere, generate the controls locally and upload only those two scripts; point `--root` at the existing upload instead of extracting another copy or submitting duplicates.
+
+Waves are scheduling units, not dataset samples. Current bounded runners default to at most 100 tasks per wave and one concurrent task per array; each task handles a model/chunk. Repeat the same track command only after its previous wave stops. Require no pending or exhausted work before claiming complete coverage.
+
+The selected account is `uvads-graduate-orientation`, QoS `class`; queue waits and actual limits are controlled by UVA. Monitor from its terminal:
 
 ```bash
 squeue -u "$USER"
-# Replace JOB_ID with the ID printed by submission:
-sacct -j JOB_ID --format=JobID,State,ExitCode,Elapsed,MaxRSS
-ls logs
+sacct -j ARRAY_ID --format=JobID,State,ExitCode,Elapsed,MaxRSS
 ```
 
-Logs use `logs/evaluation-ARRAYID_TASKID.out` and `.err`. Results live under
-`/scratch/$USER/agent-dashboard-evaluation/EXECUTION_ID/MODEL_KEY/`; get the ID with
-`cat EXECUTION_ID`. Scratch retention follows UVA policy; export completed runs.
+## Return, collect and publish
 
-## What the runner enforces
-
-- Both models see the same ordered IDs and frozen prompted interface, with each
-  publisher's official chat template. Gold is absent during generation.
-- The Hub revision, configuration, tokenizer hashes, template, token IDs, actual
-  parameter count, BF16 dtype and A6000 GPU are checked. Weight files are loaded
-  only from safetensors at the pinned commit, then hashed and recorded.
-- Greedy generation uses batch size one, seed 42 per item, 512 new tokens, eager
-  attention and native EOS IDs. No generated function is executed. There is no
-  parser repair, answer-guided prompting or retry of incorrect outputs.
-- Each item has a 120-second decoding deadline checked between generation
-  iterations. This can overrun an iteration and cannot preempt a stalled CUDA
-  kernel. A hard-killed in-flight item is recorded as an infrastructure interruption
-  on resume. The job also reserves time to checkpoint before its wall limit.
-- Atomic, checksummed journals save each outcome immediately. An exclusive writer
-  lock prevents simultaneous jobs from updating the same model. Captured outputs,
-  including malformed JSON, truncations and timeouts, are never regenerated.
-- Infrastructure failures abort the worker. Resubmission permits at most three
-  attempts per item across all jobs (two additional retries). Exhausted items
-  require investigation. A different runtime binding cannot mix into an old run.
-- A finished model exits 0. A deliberate wall-budget/signal pause exits 3 and is
-  resumable, even though Slurm labels it failed. Other failures also preserve
-  prior cases. Inspect the logs before resubmitting.
-
-After the prior array has stopped, rerun the same submission command to resume.
-Completed models return without loading weights. To resume only one model:
+After the relevant writers stop:
 
 ```bash
-bash scripts/hpc/submit_evaluation.sh granite33
+bash experiment.sh --root "$PWD" export
 ```
 
-Timings exclude queue wait, model loading, weight verification and tokenization.
-The first generation of every worker is flagged; there is no separate warmup.
-Shared-cluster timing and BF16 hardware effects limit performance comparisons.
-Greedy settings and seeds do not promise bitwise reproducibility across software
-or hardware changes.
-
-## Export and score locally
-
-When both tasks have stopped, run on UVA:
+Download the printed return folder, including all archives, checksums and inventory, into a private local directory such as `data/raw/experiments/experiment-004/`. Keep internal return filenames unchanged.
 
 ```bash
-bash scripts/hpc/export_evaluation.sh
+python -m src.evaluation.experiment collect experiment-004 \
+  --returns data/raw/experiments/experiment-004
 ```
 
-Download the printed results archive and checksum through Open OnDemand. On the
-Mac, verify the archive with `shasum -a 256` against the supplied digest, then
-extract into the ignored `data/raw/evaluation_results/` directory. Also extract
-the original upload archive locally so the scorer can verify its execution:
+Use `--track KEY` to collect one track. For experiment-003, also provide `--reuse-returns PATH_TO_EXPERIMENT_002_RETURNS`; its frozen reuse relationship is checked by the underlying collector. For experiment-001, the return directory must contain all three original execution archives.
+
+Collectors retain the existing integrity gates and produce the same `data/processed/scored_results/COLLECTION_ID/bundle.json` shape. Review a validated complete bundle, then:
 
 ```bash
-mkdir -p data/raw/evaluation_results data/processed/evaluation/upload
-# Replace RESULTS.tar.gz with your downloaded results archive:
-tar -xzf RESULTS.tar.gz -C data/raw/evaluation_results
-tar -xzf data/processed/evaluation/scored-pilot-upload.tar.gz \
-  -C data/processed/evaluation/upload
-.venv/bin/python -m src.evaluation.score_results \
-  --frozen data/processed/evaluation/f729a1acbda4c568b53bf805450a3aeb06ac79c2f3077c944d1495f633caf69c \
-  --execution-root data/processed/evaluation/upload/agent-scored-evaluation \
-  --results data/raw/evaluation_results \
-  --output data/processed/evaluation/scores
+python -m src.evaluation.experiment publish \
+  --bundle data/processed/scored_results/COLLECTION_ID/bundle.json --target hosted
 ```
 
-The scorer validates checksums, identities, prompt bindings and coverage before
-using the frozen local gold. It uses the already validated pinned BFCL AST
-matcher with the project's strict JSON/abstention rule. Timeout and truncation
-outcomes count as failures. Infrastructure failures/unseen items keep coverage
-incomplete; the overall accuracy is withheld until all 200 outcomes exist.
-Per-category rates use the fixed denominator 50 and are withheld until that
-category is complete. Wilson intervals are descriptive and assume independent
-items; they do not account for contamination or shared templates. These are
-project subset results, not official BFCL leaderboard scores.
+Publication uses the existing Prefect flow. Render must also have any required metric-reader code deployed. Publishing database scores does not deploy application code or automatically submit another job.
 
-The next stage, after real results pass these checks, is versioned database
-ingestion and dashboard score/coverage views. Never substitute synthetic test
-outputs or development smoke checks for these benchmark results.
+## Interpretation rules
 
-References: [Transformers generation](https://huggingface.co/docs/transformers/main_classes/text_generation),
-[Slurm arrays](https://slurm.schedmd.com/job_array.html).
+- Pin models, data, templates, runtime and scorer; use matching inputs/settings across compared models. Preserve gold locally. Size bounds are study choices, not UVA policy.
+- “Full” covers declared eligible source files/tasks, not every upstream row. Coverage reports record exclusions. Glaive, ToolACE and APIGen reference-call results remain diagnostics.
+- Wrong, malformed and truncated outputs are final outcomes. Retry bounded infrastructure interruptions only. Exit 3 can be a resumable pause; Slurm COMPLETED alone does not establish full coverage or correctness.
+- Response likelihood, generated-choice accuracy, JSON conformance and plan-graph match are different measurements. The latter two do not establish semantic answer truth or real-world tool success.
+- The When2Call likelihood protocol is a separate exploratory follow-up: 25% four-choice random and 35.46% majority-class baselines; no direct-answer gold cases. Preserve earlier scores and inspect class diagnostics.
+- Missing or conflicting results stay unavailable. Do not pool incompatible protocols, overlapping samples, related families or training diagnostics into an invented overall ranking.
+
+See [PROBLEM.md](../PROBLEM.md) for failures and lessons. The original workspaces and archived documentation remain available for historical reproduction; new operators need only this workflow.

@@ -1,0 +1,115 @@
+{
+  "experiment_id": "full-diversity-v1",
+  "baseline_config": "config/evaluation_full_suite.json",
+  "baseline_prepared": "data/processed/evaluation/full-dataset-suite",
+  "chunk_size": 100,
+  "context_tokens": 8192,
+  "seed": 42,
+  "new_models": [
+    {
+      "key": "qwen3_4b_2507",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "parameters": 4022468096,
+      "family_group": "Qwen",
+      "license": "apache-2.0",
+      "template_kwargs": {}
+    },
+    {
+      "key": "phi4_mini",
+      "model_id": "microsoft/Phi-4-mini-instruct",
+      "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "parameters": 3836021760,
+      "family_group": "Phi",
+      "license": "mit",
+      "template_kwargs": {}
+    },
+    {
+      "key": "xlam2_3b",
+      "model_id": "Salesforce/xLAM-2-3b-fc-r",
+      "revision": "be83286f6a1a82c8bd4bfb751190271f58693f30",
+      "parameters": 3085938688,
+      "family_group": "Qwen",
+      "license": "cc-by-nc-4.0",
+      "template_kwargs": {}
+    },
+    {
+      "key": "lfm25_12b",
+      "model_id": "LiquidAI/LFM2.5-1.2B-Instruct",
+      "revision": "b9d816ab510f9a28dca37cb182e9da8b0226e13c",
+      "parameters": 1170340608,
+      "family_group": "LFM",
+      "license": "other",
+      "license_name": "LFM Open License v1.0",
+      "template_kwargs": {}
+    }
+  ],
+  "new_sources": {
+    "taskbench": {
+      "repository": "microsoft/Taskbench",
+      "revision": "d12764a8fa650f49f50507a02c3e707c71c67621",
+      "license": "mit",
+      "domains": [
+        "huggingface",
+        "dailylifeapis",
+        "multimedia"
+      ],
+      "purpose": "evaluation",
+      "scorer_id": "taskbench-plan-graph-exact-v1"
+    },
+    "structured_rag": {
+      "repository": "weaviate/WikiQuestions",
+      "revision": "24f423cae899820ebf7c0c1433399b5eaad030f9",
+      "license": "mit",
+      "purpose": "evaluation",
+      "scorer_id": "wikiquestions-json-schema-v1",
+      "file": "WikiQuestions.json"
+    },
+    "when2call_likelihood": {
+      "repository": "nvidia/When2Call",
+      "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+      "license": "CC-BY-4.0",
+      "purpose": "evaluation",
+      "scorer_id": "when2call-answer-likelihood-char-v1",
+      "file": "test/when2call_test_mcq.jsonl",
+      "local_path": "data/raw/evaluation_suite_sources/when2call.jsonl",
+      "local_metadata": "data/raw/evaluation_suite_sources/when2call-metadata.json"
+    }
+  },
+  "terms_review": "Noncommercial academic research only; retain publisher attribution and pinned license files. xLAM and APIGen are CC-BY-NC-4.0. Liquid uses LFM Open License v1.0, not Apache/MIT. No raw data, answers or model weights are published by these scripts.",
+  "interpretation": "Full declared eligible scopes, never a first-N sample. Planning is exact tool-node/dependency-graph matching without execution. StructuredRAG adaptation measures schema conformance, not answer quality. When2Call scores full candidate answers with character-normalized conditional likelihood using each model's frozen chat template: publisher-inspired, not an exact reproduction of every publisher-specific prompt. Keep separate from generated-JSON MCQ scores. Models and related data are not independent populations; xLAM training overlap with APIGen must be disclosed. No claim that the new models will outperform existing ones.",
+  "metrics": {
+    "taskbench-plan-graph-exact-v1": {
+      "label": "Exact tool dependency graph accuracy (no execution)",
+      "purpose": "evaluation",
+      "tasks": {
+        "planning_single": "agent_planning",
+        "planning_chain": "agent_planning",
+        "planning_dag": "agent_planning"
+      }
+    },
+    "wikiquestions-json-schema-v1": {
+      "label": "JSON schema conformance (not answer correctness)",
+      "purpose": "evaluation",
+      "tasks": {
+        "answer": "structured_output",
+        "context_score": "structured_output",
+        "answerable": "structured_output",
+        "paraphrases": "structured_output",
+        "answer_confidence": "structured_output",
+        "answers_confidence": "structured_output",
+        "ragas": "structured_output"
+      }
+    },
+    "when2call-answer-likelihood-char-v1": {
+      "label": "Response selection by character-normalized answer likelihood",
+      "purpose": "evaluation",
+      "tasks": {
+        "response_selection": "response_choice"
+      },
+      "supersedes": [
+        "when2call-mcq-generated-json-v1"
+      ]
+    }
+  }
+}

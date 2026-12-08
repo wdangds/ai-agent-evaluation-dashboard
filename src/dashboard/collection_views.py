@@ -10,6 +10,7 @@ from src.dashboard.collections import analyze_collection, evidence_rank
 from src.dashboard.components import stat_strip
 from src.dashboard.data import PURPOSES
 from src.dashboard.names import ExperimentNames, names_for
+from src.dashboard.performance import profile_performance
 from src.dashboard.profiles import explorer_units
 from src.dashboard.quality_views import badges, overview
 from src.dashboard.views import count_text, number, source_link, table
@@ -185,27 +186,39 @@ def collection_profile(snapshot, group):
                 ]
             ),
             html.H3("Evaluation coverage"),
-            table(
+            profile_performance(
+                snapshot,
+                "dataset",
+                {(row["repository"], row["revision"]) for row in group["members"]},
+            ),
+            html.Details(
                 [
-                    "Dataset",
-                    "Model",
-                    "Run coverage",
-                    "Accuracy on frozen sample",
-                ],
-                [
-                    [
-                        names.artifact("dataset", r["dataset_id"], r["dataset_revision"])
-                        + experiments.suffix(r),
-                        names.artifact("model", r["model_id"], r["model_revision"]),
-                        "Complete" if r["complete"] else "Partial",
-                        f"{r['accuracy']:.1%}" if r.get("accuracy") is not None else "Pending",
-                    ]
-                    for r in analysis["coverage"]
-                ],
-            )
-            if analysis["coverage"]
-            else html.P(
-                "No exact-version scored runs are available for this collection. Unknown evidence is not a zero score."
+                    html.Summary("Imported run details"),
+                    table(
+                        [
+                            "Dataset",
+                            "Model",
+                            "Run coverage",
+                            "Accuracy on frozen sample",
+                        ],
+                        [
+                            [
+                                names.artifact("dataset", r["dataset_id"], r["dataset_revision"])
+                                + experiments.suffix(r),
+                                names.artifact("model", r["model_id"], r["model_revision"]),
+                                "Complete" if r["complete"] else "Partial",
+                                f"{r['accuracy']:.1%}"
+                                if r.get("accuracy") is not None
+                                else "Pending",
+                            ]
+                            for r in analysis["coverage"]
+                        ],
+                    )
+                    if analysis["coverage"]
+                    else html.P(
+                        "No exact-version scored runs are available for this collection. Unknown evidence is not a zero score."
+                    ),
+                ]
             ),
         ],
         className="panel",

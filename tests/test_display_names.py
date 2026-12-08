@@ -47,13 +47,11 @@ def test_profiles_keep_revision_only_in_source_information_and_catalog_has_metad
     assert {c["id"] for c in main_table.columns} == {
         "name",
         "repository",
-        "score",
         "completed",
         "family",
         "parameters",
         "observed",
         "license",
-        "review",
     }
     assert all(REV not in r["name"] for r in main_table.data)
     assert all("/tree/" + REV in r["repository"] for r in main_table.data)
@@ -64,3 +62,45 @@ def test_profiles_keep_revision_only_in_source_information_and_catalog_has_metad
         "Refresh history",
     ):
         assert removed not in encoded(view)
+
+
+def test_imported_bfcl_models_are_visible_before_unevaluated_catalog_entries():
+    import gzip
+    import json
+    from pathlib import Path
+
+    from tests.test_dashboard_redesign import walk
+
+    data = json.loads(gzip.decompress(Path("data/sample/dashboard_snapshot.json.gz").read_bytes()))
+    catalog = data["sections"]["catalog"]["value"]
+    table = next(
+        n
+        for n in walk(catalog_overview(catalog))
+        if getattr(n, "id", None) == "model-profile-table"
+    )
+    completed = [r for r in table.data if r["completed"]]
+    assert completed and table.data[: len(completed)] == completed
+    smollm = next(
+        r for r in table.data if r["repository"].startswith("[HuggingFaceTB/SmolLM2-1.7B-Instruct]")
+    )
+    assert smollm["completed"] >= 1
+    assert table.sort_by[0] == {"column_id": "completed", "direction": "desc"}
+    assert not {"score", "review"} & {c["id"] for c in table.columns}
+    assert not any("score" in r or "review" in r for r in table.data)
+
+
+def test_model_dataset_counts_do_not_duplicate_samples_or_transfer_to_other_revisions():
+    from src.catalog.discovery import entry
+    from tests.test_dashboard_redesign import walk
+
+    data = snapshot(scored(offset=10), scored(offset=20, freeze="another-sample"))
+    data["records"].append(entry("model", "org/model-a", "b" * 40, origin="test"))
+    table = next(
+        n for n in walk(catalog_overview(data)) if getattr(n, "id", None) == "model-profile-table"
+    )
+    assert [r["completed"] for r in table.data] == [1, 0]
+    data["evaluation_evidence_state"] = "unavailable"
+    table = next(
+        n for n in walk(catalog_overview(data)) if getattr(n, "id", None) == "model-profile-table"
+    )
+    assert all(r["completed"] is None for r in table.data)

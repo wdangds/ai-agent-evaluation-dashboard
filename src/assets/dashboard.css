@@ -28,6 +28,7 @@ section { min-width: 0; }
 .summary-strip dt { font-size: .9rem; }
 .summary-strip dd { margin: 3px 0 0; font-size: 1.65rem; font-weight: 600; }
 .filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.performance-filters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .filter-field { min-width: 0; }
 .filter-field label { display: block; margin-bottom: 6px; }
 .filter-field input { width: 100%; min-height: 36px; }

@@ -472,8 +472,10 @@ class DatasetReport:
         for name, content in files.items():
             (directory / name).write_bytes(content)
         if publish_docs:
+            generated = Path("docs/generated")
+            generated.mkdir(parents=True, exist_ok=True)
             for name in ("DATASET_PROFILE_REPORT.md", "DATASET_PROFILES.md"):
-                (Path("docs") / name).write_bytes(files[name])
+                (generated / name).write_bytes(files[name])
         atomic_json(
             Path(output) / "latest_complete.json",
             {"run_id": run_id, "directory": run_id, "input_sha256": self.summary["input_sha256"]},
@@ -501,7 +503,9 @@ def main():
     )
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument(
-        "--publish-docs", action="store_true", help="Regenerate both checked-in Markdown reports"
+        "--publish-docs",
+        action="store_true",
+        help="Copy Markdown reports to ignored docs/generated/",
     )
     args = parser.parse_args()
     try:

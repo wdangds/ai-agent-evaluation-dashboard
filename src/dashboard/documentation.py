@@ -7,7 +7,7 @@ import plotly.graph_objects as go
 from dash import dcc, html
 
 from src.config import PROJECT_ROOT
-from src.dashboard.capabilities import CAPABILITIES, METRICS, TASK_MAP
+from src.dashboard.capabilities import METRICS, TASK_MAP, capability_category, capability_label
 from src.dashboard.components import figure
 from src.dashboard.views import source_link, table
 
@@ -49,7 +49,12 @@ def architecture():
 
 def pipeline_methodology():
     mapping = [
-        [METRICS[scorer]["label"], task.replace("_", " "), CAPABILITIES[cap]["label"]]
+        [
+            METRICS[scorer]["label"],
+            task.replace("_", " "),
+            capability_category(cap)["label"],
+            capability_label(cap),
+        ]
         for scorer, tasks in TASK_MAP.items()
         for task, cap in tasks.items()
     ]
@@ -129,9 +134,11 @@ def pipeline_methodology():
                 "All reported accuracy measures range from 0 to 100%; higher values indicate more correct responses under that protocol."
             ),
             html.H3("Capability mapping"),
-            table(["Measure", "Original task", "Capability"], mapping),
+            table(
+                ["Measure", "Original task", "Capability category", "Measured task type"], mapping
+            ),
             html.P(
-                "Only capabilities with complete imported benchmark measurements appear on Performance. Response Selection is mapped for When2Call and appears when its results are imported. No independent argument-generation, sequential-execution or end-to-end task-success score is available."
+                "Performance and dataset profiles share the same category taxonomy. All categories are selectable; only protocol-verified scored tasks receive values. Dataset tags describe content and never assign scores to a model. Detailed call and decision metrics stay separate within their parent category."
             ),
             html.H3("Scores and aggregation"),
             dcc.Markdown(
@@ -141,7 +148,7 @@ def pipeline_methodology():
             html.Ul(
                 [
                     html.Li(
-                        "Each capability uses passed / expected counts from a complete frozen task group. Several disjoint response-choice labels within the same sample are combined by summing their counts. This weights examples equally, rather than averaging unequal task percentages."
+                        "Each measured task type uses passed / expected counts from a complete frozen task group. Several disjoint response-choice labels within the same sample are combined by summing their counts. This weights examples equally, rather than averaging unequal task percentages. Parent categories group these task types without creating a new score."
                     ),
                     html.Li(
                         "Repeated identical model/revision/sample/protocol results count once. Disagreeing repeats are withheld. For each source and metric, choose the frozen comparison panel with the most evaluated models, then the largest sample; ties use a deterministic identity, never the scores."
@@ -153,10 +160,10 @@ def pipeline_methodology():
                         "Capabilities measured by incompatible metrics or multiple unreviewed source populations are not pooled. Training-reference diagnostics remain in dataset profiles rather than being treated as independent held-out benchmarks. No cross-benchmark overall score is reported."
                     ),
                     html.Li(
-                        "Model Profiles shows a source-specific evaluation score only while one common benchmark sample defines that score. It is that sample’s passed / expected accuracy, not a universal model rating. When no single basis exists, it is N/A."
+                        "Model Profiles lists complete dataset-version counts for each exact checkpoint, including reference diagnostics, and shows evaluated checkpoints first. Dataset performance plots retain separate samples and protocols; there is no universal model rating."
                     ),
                     html.Li(
-                        "Missing or incomplete evaluations remain unavailable, not zero. Zero is a valid measured accuracy. Capability coverage is the number of available capability scores / capabilities currently measured by the platform. Timeouts, malformed outputs and truncated responses remain failed quality outcomes; infrastructure failures remain missing."
+                        "Missing or incomplete evaluations remain unavailable, not zero. Zero is a valid measured accuracy. Task score coverage counts available scores / measured task types in the selected category, or across all categories when unfiltered. Timeouts, malformed outputs and truncated responses remain failed quality outcomes; infrastructure failures remain missing."
                     ),
                 ]
             ),

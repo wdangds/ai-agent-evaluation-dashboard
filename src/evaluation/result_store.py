@@ -80,6 +80,18 @@ RLS = PROJECT_ROOT / "migrations/006_supabase_scored_results_rls.sql"
 TABLES = (migrations, samples, collections, models, cases)
 
 
+def registered_scorers():
+    import json
+
+    extension = json.loads((PROJECT_ROOT / "config/evaluation_diversity.json").read_text())
+    return {
+        "bfcl-python-ast-strict-json-abstention-v1",
+        "training-reference-call-multiset-v1",
+        "when2call-mcq-generated-json-v1",
+        *extension["metrics"],
+    }
+
+
 def initialize(engine, *, supabase=False):
     with engine.begin() as connection:
         for statement in SCHEMA.read_text().split(";"):
@@ -159,12 +171,7 @@ def validate(bundle):
                 sample["design"] == "five-dataset-ten-checkpoint-v1"
                 and sum(expected_counts.values()) != 500
             )
-            or report["scorer_id"]
-            not in {
-                "bfcl-python-ast-strict-json-abstention-v1",
-                "training-reference-call-multiset-v1",
-                "when2call-mcq-generated-json-v1",
-            }
+            or report["scorer_id"] not in registered_scorers()
         ):
             raise ValueError("Unexpected suite sample design")
     else:
