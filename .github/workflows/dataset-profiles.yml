@@ -8,9 +8,7 @@ on:
         type: boolean
         default: false
   schedule:
-    # Sunday evening; avoid GitHub's busier start-of-hour scheduling window.
-    - cron: '17 20 * * 0'
-      timezone: 'America/New_York'
+    - cron: '17 7 * * 1'
 
 permissions:
   contents: read
