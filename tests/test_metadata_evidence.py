@@ -14,7 +14,7 @@ from src.catalog.metadata_evidence import MetadataEvidence, review_report
 from src.catalog.model_metadata import enrich_models
 from src.catalog.reviews import DatasetReviews, dataset_reviews
 from src.dashboard.analytics import build_analysis
-from src.dashboard.catalog import catalog_overview
+from src.dashboard.catalog import model_profile
 from src.models.discovery import model_to_dict
 from tests.test_dashboard import encoded
 
@@ -144,6 +144,10 @@ def test_review_cohort_reports_remaining_unknowns_preserves_scored_evidence_and_
     assert report["datasets"]["capabilities_pending"] == 10
     assert report["datasets"]["decisions"]["needs_documentation"] == 13
     assert report["datasets"]["access_clarification"] == dict(gated=15, anonymous_unavailable=7)
-    text = encoded(catalog_overview(enriched))
+    text = encoded(
+        model_profile(
+            enriched, next(row["entry_id"] for row in enriched["records"] if row["kind"] == "model")
+        )
+    )
     assert "Metadata review" not in text and "licenses" not in report["models"]
     assert catalog == before

@@ -149,6 +149,7 @@ def layout():
             html.Section(performance_layout(), id="performance-page"),
             html.Section(
                 [
+                    html.Div(id="model-overview-charts"),
                     html.H2("Model Profiles"),
                     control(
                         "catalog-status",
@@ -166,7 +167,6 @@ def layout():
                     ),
                     control("model-profile-select", "Model checkpoint", [], value=None),
                     html.Div(id="model-profile-detail"),
-                    html.Div(id="catalog-content"),
                 ],
                 id="catalog-page",
                 style={"display": "none"},

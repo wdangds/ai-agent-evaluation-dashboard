@@ -37,13 +37,33 @@ def test_exact_five_tabs_landing_page_and_all_callback_ids_exist():
         "perf-model",
         "perf-dataset",
     } & set(ids)
+    from src.dashboard.performance import profile_performance
+
+    dynamic_ids = [
+        n.id for n in walk(profile_performance({}, "model", set())) if getattr(n, "id", None)
+    ]
+
+    def known_id(identifier):
+        if isinstance(identifier, str) and identifier.startswith("{"):
+            identifier = json.loads(identifier)
+        if isinstance(identifier, dict):
+            return any(
+                identifier.keys() == actual.keys() and identifier["type"] == actual["type"]
+                for actual in dynamic_ids
+            )
+        return identifier in ids
+
     for callback in app.callback_map.values():
         for component in callback["inputs"] + callback["state"]:
-            assert component["id"] in ids
+            assert known_id(component["id"])
         outputs = (
             callback["output"] if isinstance(callback["output"], list) else [callback["output"]]
         )
-        assert all(o.component_id in ids for o in outputs)
+        assert all(known_id(o.component_id) for o in outputs)
+    page = next(node for node in nodes if getattr(node, "id", None) == "catalog-page")
+    assert page.children[0].id == "model-overview-charts"
+    assert page.children[1].children == "Model Profiles"
+    assert page.children[-1].id == "model-profile-detail"
     for path in ("/", "/_dash-layout", "/_dash-dependencies", "/assets/dashboard.css", "/healthz"):
         assert app.server.test_client().get(path).status_code == 200
 
@@ -103,7 +123,7 @@ def test_visual_overview_counts_one_version_per_dataset_without_mutation():
 
 
 def test_website_has_no_downloads_table_exports_or_image_export_controls():
-    from src.dashboard.catalog import catalog_overview
+    from src.dashboard.catalog import catalog_charts, model_profile
     from src.dashboard.datasets import merge_snapshot
     from src.dashboard.profiles import explorer_units
     from src.dashboard.views import comparison_table
@@ -114,7 +134,17 @@ def test_website_has_no_downloads_table_exports_or_image_export_controls():
     snapshot = merge_snapshot(sections["snapshot"]["value"], catalog)
     app = create_app()
     nodes = list(
-        walk([app.layout(), catalog_overview(catalog), comparison_table(explorer_units(snapshot))])
+        walk(
+            [
+                app.layout(),
+                model_profile(
+                    catalog,
+                    next(row["entry_id"] for row in catalog["records"] if row["kind"] == "model"),
+                ),
+                catalog_charts(catalog),
+                comparison_table(explorer_units(snapshot)),
+            ]
+        )
     )
     for node in nodes:
         kind = node.to_plotly_json()["type"]

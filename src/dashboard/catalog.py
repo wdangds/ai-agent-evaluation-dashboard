@@ -1,9 +1,15 @@
 """Model metadata and evaluation coverage; no execution or discovery-history panels."""
 
+import json
+import math
+from collections import Counter
+from functools import lru_cache
+
 from dash import dcc, html
 
+from src.config import PROJECT_ROOT
 from src.dashboard.analytics import build_analysis, top_counts
-from src.dashboard.components import data_table, distribution, stat_strip
+from src.dashboard.components import pie_distribution
 from src.dashboard.names import names_for
 from src.dashboard.performance import profile_performance
 from src.dashboard.views import date_text, empty_state, source_link
@@ -23,6 +29,47 @@ def parameters(value):
         if value >= scale:
             return f"{value / scale:.3g}{suffix}"
     return str(value)
+
+
+@lru_cache(maxsize=1)
+def parameter_bands():
+    return json.loads((PROJECT_ROOT / "config/evaluation_policy.json").read_text())["pilot"][
+        "model_size_strata_parameters"
+    ]
+
+
+def parameter_distribution(rows):
+    bands = parameter_bands()
+    labels = [
+        f"<{band['max_exclusive'] / 1e9:g}B"
+        if index == 0
+        else f"{band['min_inclusive'] / 1e9:g}–{'<' if 'max_exclusive' in band else ''}{band.get('max_exclusive', band.get('max_inclusive')) / 1e9:g}B"
+        for index, band in enumerate(bands)
+    ]
+    upper = bands[-1]["max_inclusive"]
+    larger = f">{upper / 1e9:g}B"
+    counts = Counter()
+    for row in rows:
+        value = row.get("parameter_count_reported")
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+            or value <= 0
+        ):
+            counts["N/A"] += 1
+            continue
+        for index, (label, band) in enumerate(zip(labels, bands, strict=True)):
+            if (index == 0 or value >= band["min_inclusive"]) and (
+                value < band["max_exclusive"]
+                if "max_exclusive" in band
+                else value <= band["max_inclusive"]
+            ):
+                counts[label] += 1
+                break
+        else:
+            counts[larger] += 1
+    return [(label, counts[label]) for label in [*labels, larger, "N/A"]]
 
 
 def model_options(snapshot, status="all"):
@@ -64,6 +111,7 @@ def model_profile(snapshot, selected):
     return html.Article(
         [
             html.H3(name),
+            model_summary(snapshot, row),
             html.Div(
                 [
                     html.Span(value, className="evidence-badge")
@@ -75,7 +123,6 @@ def model_profile(snapshot, selected):
                 ],
                 className="evidence-badges",
             ),
-            profile_performance(snapshot, "model", {(row["repository"], row["revision"])}),
             html.Details(
                 [
                     html.Summary("Source & exact model revision"),
@@ -87,62 +134,68 @@ def model_profile(snapshot, selected):
                     html.P(["Revision: ", html.Code(row["revision"])]),
                 ]
             ),
+            profile_performance(snapshot, "model", {(row["repository"], row["revision"])}),
         ],
         className="panel",
     )
 
 
-def catalog_overview(snapshot, kind="model", status="all"):
-    if snapshot.get("state") != "ready":
-        return empty_state("Model catalog unavailable", "No published model metadata is available.")
-    candidates = [r for r in snapshot.get("records", []) if r["kind"] == kind]
-    selected = [r for r in candidates if status == "all" or r.get("evaluation_status") == status]
-    names = names_for(snapshot)
-    analysis = build_analysis(snapshot)
-    scored = {r["identity"]: r for r in analysis["models"]}
-    data = []
-    for row in selected:
-        evidence = scored.get((row["repository"], row["revision"]), {})
-        license_value = row.get("license_reported") or (row.get("license_evidence") or {}).get(
-            "license"
-        )
-        data.append(
-            {
-                "name": names.artifact(kind, row["repository"], row["revision"]),
-                "repository": f"[{row['repository']}](https://huggingface.co/{row['repository']}/tree/{row['revision']})",
-                "completed": evidence.get("completed_datasets", 0)
-                if snapshot.get("evaluation_evidence_state") == "ready"
-                else None,
-                "family": row.get("family_group") or "N/A",
-                "parameters": parameters(row.get("parameter_count_reported")),
-                "observed": date_text(row.get("last_seen_at"))
-                if row.get("last_seen_at")
-                else "N/A",
-                "license": ", ".join(license_value)
-                if isinstance(license_value, list)
-                else license_value or "N/A",
-            }
-        )
-    data.sort(
-        key=lambda row: (
-            row["completed"] is None,
-            -(row["completed"] or 0),
-            row["name"].casefold(),
-        )
+def model_summary(snapshot, row):
+    """One compact metadata row for the selected exact checkpoint."""
+    evidence = next(
+        (
+            result
+            for result in build_analysis(snapshot)["models"]
+            if result["identity"] == (row["repository"], row["revision"])
+        ),
+        {},
     )
-    columns = [
-        {"name": "Model Name", "id": "name"},
-        {"name": "Repository", "id": "repository", "presentation": "markdown"},
-        {"name": "Completed Datasets", "id": "completed", "type": "numeric"},
-        {"name": "Model Family", "id": "family"},
-        {"name": "Parameters", "id": "parameters"},
-        {"name": "Last Observed", "id": "observed"},
-        {"name": "License", "id": "license"},
+    completed = (
+        evidence.get("completed_datasets", 0)
+        if snapshot.get("evaluation_evidence_state") == "ready"
+        else None
+    )
+    license_value = row.get("license_reported") or (row.get("license_evidence") or {}).get(
+        "license"
+    )
+    fields = [
+        ("Model Name", names_for(snapshot).artifact("model", row["repository"], row["revision"])),
+        (
+            "Repository",
+            source_link(
+                row.get("source_url")
+                or f"https://huggingface.co/{row['repository']}/tree/{row['revision']}",
+                row["repository"],
+            ),
+        ),
+        ("Completed Datasets", completed if completed is not None else "N/A"),
+        ("Model Family", row.get("family_group") or "N/A"),
+        ("Parameters", parameters(row.get("parameter_count_reported"))),
+        ("Last Observed", date_text(row["last_seen_at"]) if row.get("last_seen_at") else "N/A"),
+        (
+            "License",
+            ", ".join(license_value) if isinstance(license_value, list) else license_value or "N/A",
+        ),
     ]
-    evaluated = sum((r["repository"], r["revision"]) in scored for r in candidates)
-    evidence_known = snapshot.get("evaluation_evidence_state") == "ready"
-    families = top_counts([r.get("family_group") for r in candidates])
-    sizes = top_counts([parameters(r.get("parameter_count_reported")) for r in candidates])
+    return html.Div(
+        html.Table(
+            [
+                html.Thead(html.Tr([html.Th(label, scope="col") for label, _ in fields])),
+                html.Tbody(html.Tr([html.Td(value) for _, value in fields])),
+            ],
+            id="model-profile-summary",
+        ),
+        className="table-scroll",
+    )
+
+
+def catalog_charts(snapshot):
+    """Catalog-wide metadata overview, independent of the coverage filter."""
+    if snapshot.get("state") != "ready":
+        return None
+    candidates = [r for r in snapshot.get("records", []) if r["kind"] == "model"]
+    families = top_counts([r.get("family_group") for r in candidates], limit=6)
+    sizes = parameter_distribution(candidates)
     licenses = top_counts(
         [
             (
@@ -151,53 +204,31 @@ def catalog_overview(snapshot, kind="model", status="all"):
                 else r.get("license_reported")
             )
             for r in candidates
-        ]
+        ],
+        limit=6,
     )
-    profile_table = data_table("model-profile-table", columns, data)
-    profile_table.sort_by = [
-        {"column_id": "completed", "direction": "desc"},
-        {"column_id": "name", "direction": "asc"},
-    ]
-    profile_table.tooltip_header = {
-        "completed": (
-            "Distinct dataset versions with complete, verified results for this exact model "
-            "revision, including benchmark and reference-diagnostic runs. Repeat samples of "
-            "the same dataset version count once. Results from another model revision do not transfer."
-        )
-    }
     return html.Div(
         [
-            stat_strip(
-                [
-                    ("Catalog checkpoints", len(candidates)),
-                    ("Evaluated checkpoints", evaluated if evidence_known else None),
-                    (
-                        "Unevaluated checkpoints",
-                        len(candidates) - evaluated if evidence_known else None,
-                    ),
-                ]
-            ),
-            html.P(
-                "Evaluated checkpoints appear first. Completed datasets counts exact-version "
-                "results, including reference diagnostics. Last observed is the metadata collection date."
-            ),
-            profile_table,
             html.Div(
                 [
                     dcc.Graph(
-                        figure=distribution(families, "Model families", "Family"),
+                        figure=pie_distribution(families, "Model families"),
                         config={"displayModeBar": False},
                     ),
                     dcc.Graph(
-                        figure=distribution(sizes, "Parameter sizes", "Parameters"),
+                        figure=pie_distribution(sizes, "Parameter sizes"),
                         config={"displayModeBar": False},
                     ),
                     dcc.Graph(
-                        figure=distribution(licenses, "Model licenses", "License"),
+                        figure=pie_distribution(licenses, "Model licenses"),
                         config={"displayModeBar": False},
                     ),
                 ],
                 className="catalog-charts",
+            ),
+            html.Small(
+                "Charts count model versions. N/A means no usable metadata. Smaller family/license groups are combined as Other.",
+                className="evidence-caption",
             ),
         ]
     )

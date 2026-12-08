@@ -2,11 +2,11 @@
 
 import re
 from collections import defaultdict
-from html import escape
+from html import escape, unescape
 from textwrap import shorten, wrap
 
 import plotly.graph_objects as go
-from dash import Input, Output, dcc, html
+from dash import MATCH, Input, Output, dcc, html
 
 from src.catalog.dataset_metadata import dataset_taxonomy
 from src.dashboard.analytics import (
@@ -19,6 +19,7 @@ from src.dashboard.analytics import (
 from src.dashboard.capabilities import METRICS, capability, capability_category, capability_label
 from src.dashboard.components import control, data_table, figure, graph, score_column, stat_strip
 from src.dashboard.names import ExperimentNames, names_for
+from src.evaluation.execution_bundle import digest
 
 
 def layout():
@@ -308,6 +309,34 @@ def render(snapshot, family="all", coverage="all", search="", size=None, categor
 
 
 def register_callbacks(app):
+    @app.callback(
+        Output(
+            {"type": "profile-performance-detail", "subject": MATCH, "identity": MATCH}, "children"
+        ),
+        Input(
+            {"type": "profile-performance-chart", "subject": MATCH, "identity": MATCH}, "clickData"
+        ),
+        prevent_initial_call=True,
+    )
+    def inspect_point(click):
+        points = (click or {}).get("points", [])
+        detail = points[0].get("customdata") if points else None
+        if not isinstance(detail, (list, tuple)) or len(detail) != 8:
+            return None
+        dataset, model, metric, expected, passed, purpose, categories, experiment = detail
+        return html.Div(
+            [
+                html.Strong(f"{unescape(dataset)} · {unescape(model)}"),
+                html.P(f"{points[0]['x']:.1f}% accuracy · {passed:,}/{expected:,} correct"),
+                html.Small(
+                    " · ".join(
+                        unescape(value) for value in (metric, purpose, categories, experiment)
+                    )
+                ),
+            ],
+            className="empty-state",
+        )
+
     @app.callback(Output("performance-family", "options"), Input("catalog-snapshot", "data"))
     def families(snapshot):
         analysis = build_analysis(snapshot or {})
@@ -415,11 +444,12 @@ def profile_performance(snapshot, kind, identities):
         showticklabels=bool(evidence["edges"]),
     )
     plot_height = max(185, 32 * len({label for trace in result.data for label in trace.y}))
-    bottom = 65 + max(45, 30 * len(grouped))
+    bottom = 60
     result.update_layout(
         height=55 + plot_height + bottom,
         margin=dict(l=175 if evidence["edges"] else 65, r=30, t=55, b=bottom),
-        legend=dict(orientation="h", y=-60 / plot_height, yanchor="top"),
+        showlegend=False,
+        clickmode="event+select",
     )
     if not evidence["edges"]:
         subject = "dataset" if kind == "dataset" else "model"
@@ -433,15 +463,21 @@ def profile_performance(snapshot, kind, identities):
         result.add_annotation(
             text=message, x=0.5, y=0.5, xref="paper", yref="paper", showarrow=False
         )
-    caption = "Each point is a separate frozen sample and metric; scores are not averaged across datasets or runs."
+    caption = "Click a point for details. Each point is a separate frozen sample and metric; scores are not averaged across datasets or runs."
     if evidence["conflicts"]:
         caption += f" {evidence['conflicts']} conflicting repeated measurements withheld."
+    identity = {"subject": kind, "identity": digest(sorted(identities))}
     return html.Div(
         [
-            dcc.Graph(figure=result, config={"displayModeBar": False, "responsive": True}),
+            dcc.Graph(
+                id={"type": "profile-performance-chart", **identity},
+                figure=result,
+                config={"displayModeBar": False, "responsive": True},
+            ),
             html.Small(caption, className="evidence-caption")
             if evidence["edges"] or evidence["conflicts"]
             else None,
+            html.Div(id={"type": "profile-performance-detail", **identity}, role="status"),
         ],
         className="profile-performance",
     )

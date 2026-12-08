@@ -339,6 +339,7 @@ def test_profile_plots_keep_exact_versions_genuine_zeroes_and_separate_datasets(
     data = snapshot(a, b)
     before = deepcopy(data)
     model = profile_figure(data, "model", {("org/model-a", REV)})
+    assert model.layout.showlegend is False
     assert sorted(value for trace in model.data for value in trace.x) == [0.0, 40.0]
     dataset = profile_figure(data, "dataset", {("org/dataset-a", REV)})
     assert list(dataset.data[0].x) == [0.0]
@@ -346,6 +347,55 @@ def test_profile_plots_keep_exact_versions_genuine_zeroes_and_separate_datasets(
     assert not other_revision.data
     assert "not been evaluated" in other_revision.layout.annotations[0].text
     assert data == before
+
+
+def test_profile_point_click_shows_persistent_details_through_dash_callback():
+    import json
+
+    from src.app import create_app
+    from src.dashboard.catalog import model_profile
+    from src.dashboard.performance import profile_performance
+    from tests.test_dashboard import encoded
+    from tests.test_dashboard_redesign import walk
+
+    data = snapshot(scored(offset=10))
+    app = create_app(engine=create_engine("sqlite://"))
+    graph = next(
+        node
+        for node in walk(profile_performance(data, "model", {("org/model-a", REV)}))
+        if node.to_plotly_json()["type"] == "Graph"
+    )
+    key = next(key for key in app.callback_map if '"type":"profile-performance-detail"' in key)
+    target = {**graph.id, "type": "profile-performance-detail"}
+    source = json.dumps(graph.id, sort_keys=True, separators=(",", ":"))
+    response = app.server.test_client().post(
+        "/_dash-update-component",
+        json={
+            "output": key,
+            "outputs": {"id": target, "property": "children"},
+            "inputs": [
+                {
+                    "id": source,
+                    "property": "clickData",
+                    "value": {
+                        "points": [
+                            {
+                                "x": graph.figure.data[0].x[0],
+                                "customdata": graph.figure.data[0].customdata[0],
+                            }
+                        ]
+                    },
+                }
+            ],
+            "state": [],
+            "changedPropIds": [source + ".clickData"],
+        },
+    )
+    assert response.status_code == 200
+    assert "40.0% accuracy" in encoded(response.json)
+    assert "dataset-a" in encoded(response.json) and "model-a" in encoded(response.json)
+    selected = next(row["entry_id"] for row in data["records"] if row["kind"] == "model")
+    assert model_profile(data, selected).children[-1].className == "profile-performance"
 
 
 def test_profile_empty_states_distinguish_unavailable_and_incomplete_evidence():

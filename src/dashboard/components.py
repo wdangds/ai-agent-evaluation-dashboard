@@ -75,12 +75,48 @@ def graph(identifier):
     )
 
 
-def distribution(values, title, x_title):
-    result = figure(title, x_title, "Models")
-    if values:
-        result.add_bar(x=[v[0] for v in values], y=[v[1] for v in values])
-    else:
+def pie_distribution(values, title):
+    """Compact categorical shares with full labels and counts available on hover."""
+    result = figure(title)
+    if not any(count for _, count in values):
         result.add_annotation(text="No recorded metadata", showarrow=False)
+    else:
+        palette = ["#2563eb", "#0d9488", "#ea580c", "#7c3aed", "#db2777", "#ca8a04"]
+        labels = [label if len(label) <= 24 else label[:21] + "…" for label, _ in values]
+        labels = ["Other groups" if label == "Other" else label for label in labels]
+        for index, label in enumerate(labels.copy()):
+            if labels.count(label) > 1:
+                labels[index] = f"{label} ({index + 1})"
+        result.add_pie(
+            labels=labels,
+            values=[count for _, count in values],
+            customdata=[label for label, _ in values],
+            sort=False,
+            textinfo="percent",
+            textposition="inside",
+            insidetextorientation="horizontal",
+            marker={
+                "colors": [
+                    "#9ca3af"
+                    if label == "N/A"
+                    else "#cbd5e1"
+                    if label == "Other"
+                    else palette[index % len(palette)]
+                    for index, (label, _) in enumerate(values)
+                ],
+                "line": {"color": "white", "width": 2},
+            },
+            hovertemplate="%{customdata}<br>%{value:,} checkpoints · %{percent}<extra></extra>",
+        )
+    result.update_layout(
+        height=440,
+        title={"text": title, "x": 0.02, "font": {"size": 17}},
+        margin={"l": 15, "r": 15, "t": 55, "b": 115},
+        uniformtext={"minsize": 12, "mode": "hide"},
+        legend={"orientation": "h", "x": 0, "y": -0.08, "yanchor": "top", "font": {"size": 11}},
+    )
+    result.update_xaxes(visible=False)
+    result.update_yaxes(visible=False)
     return result
 
 
