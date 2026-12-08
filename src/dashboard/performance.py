@@ -1,7 +1,9 @@
 """Unified capability comparison. All scientific calculations live in analytics.py."""
 
+import re
 from collections import defaultdict
 from html import escape
+from textwrap import shorten, wrap
 
 import plotly.graph_objects as go
 from dash import Input, Output, dcc, html
@@ -82,15 +84,31 @@ def layout():
             data_table("capability-leaderboard", [], merge_duplicate_headers=True),
             html.Div(
                 [graph("capability-heatmap"), graph("capability-comparison")],
-                className="two-columns",
+                className="performance-charts",
             ),
         ]
     )
 
 
+def _chart_model_labels(rows):
+    """Compact presentation labels; unique positions and full names survive shortening."""
+    labels = []
+    for row in rows:
+        label = re.sub(r"(?i)[-_](instruct|chat)(?= ·|$)", "", row["name"])
+        label = shorten(label.replace("-", " "), width=28, placeholder="…")
+        labels.append(label)
+    counts = defaultdict(int)
+    totals = {label: labels.count(label) for label in labels}
+    for index, label in enumerate(labels):
+        counts[label] += 1
+        if totals[label] > 1:
+            labels[index] = f"{label} ({counts[label]})"
+    return labels
+
+
 def charts(rows, capabilities, *, category="all"):
-    matrix = figure("Measured tasks by capability category", "", "Model")
-    compare = figure("Task score comparison", "Accuracy (%)", "Model")
+    matrix = figure("Accuracy by task")
+    compare = figure("Model comparison", "Accuracy (%)")
     if not rows or not capabilities:
         for chart in (matrix, compare):
             chart.add_annotation(
@@ -104,7 +122,28 @@ def charts(rows, capabilities, *, category="all"):
         return matrix, compare
     # Sorting is presentation-only; the reference cohorts were chosen before user filters.
     visible = sorted(rows, key=lambda r: (-r["covered"], r["name"]))[:30]
-    labels = [f"{capability_category(c)['label']}<br>{capability_label(c)}" for c in capabilities]
+    model_labels = _chart_model_labels(visible)
+    # Tick text can be compact while categorical positions retain exact, distinct names.
+    model_names = [r["name"] for r in visible]
+    labels = [capability_label(c) for c in capabilities]
+    height = max(460, 160 + max(34, 10 * len(capabilities)) * len(visible))
+    for chart in (matrix, compare):
+        chart.update_layout(
+            height=height,
+            title={"x": 0, "xanchor": "left", "font": {"size": 18}},
+            margin={"l": 200, "r": 90, "t": 65, "b": 90},
+            hoverlabel={"align": "left"},
+        )
+        chart.update_yaxes(
+            tickmode="array",
+            tickvals=model_names,
+            ticktext=model_labels,
+            categoryorder="array",
+            categoryarray=model_names,
+            autorange="reversed",
+            automargin=True,
+            tickfont={"size": 12},
+        )
     text = []
     for row in visible:
         details = []
@@ -121,9 +160,15 @@ def charts(rows, capabilities, *, category="all"):
     matrix.add_trace(
         go.Heatmap(
             x=labels,
-            y=[r["name"] for r in visible],
+            y=model_names,
             z=[[r["scores"][c] for c in capabilities] for r in visible],
-            customdata=text,
+            customdata=[
+                [
+                    f"{escape(capability_category(c)['label'])}<br>{detail}"
+                    for c, detail in zip(capabilities, details, strict=True)
+                ]
+                for details in text
+            ],
             text=[
                 [
                     f"{r['scores'][c]:.1f}" if r["scores"][c] is not None else ""
@@ -134,9 +179,11 @@ def charts(rows, capabilities, *, category="all"):
             texttemplate="%{text}",
             zmin=0,
             zmax=100,
-            colorscale="Greys",
+            colorscale="Blues",
+            xgap=3,
+            ygap=3,
             hoverongaps=False,
-            colorbar={"title": "Accuracy %"},
+            colorbar={"title": {"text": "%", "side": "top"}, "thickness": 12, "len": 0.8},
             hovertemplate="%{y}<br>%{x}<br>%{z:.1f}%<br>%{customdata}<extra></extra>",
         )
     )
@@ -155,23 +202,59 @@ def charts(rows, capabilities, *, category="all"):
             hoverinfo="skip",
             showlegend=False,
         )
-    matrix.update_yaxes(autorange="reversed", automargin=True)
-    for cap in capabilities:
+    colors = [
+        "#2563eb",
+        "#d97706",
+        "#059669",
+        "#9333ea",
+        "#dc2626",
+        "#0891b2",
+        "#4f46e5",
+        "#be185d",
+    ]
+    symbols = ["circle", "diamond", "square", "triangle-up", "cross", "x", "star", "triangle-down"]
+    for index, cap in enumerate(capabilities):
         compare.add_scatter(
             x=[r["scores"][cap] for r in visible],
-            y=[r["name"] for r in visible],
+            y=model_names,
             name=capability_label(cap),
-            legendgroup=capability_category(cap)["id"],
-            legendgrouptitle_text=capability_category(cap)["label"],
+            marker={
+                "size": 10,
+                "color": colors[index % len(colors)],
+                "symbol": symbols[index % len(symbols)],
+                "line": {"width": 1, "color": "white"},
+            },
             mode="markers",
+            orientation="h",
+            cliponaxis=False,
             hovertemplate="%{y}<br>%{x:.1f}%<extra>%{fullData.name}</extra>",
         )
-    compare.update_xaxes(range=[0, 100])
-    compare.update_yaxes(autorange="reversed", automargin=True)
-    compare.update_layout(
-        legend={"orientation": "h", "y": 1.3, "x": 0}, margin={"l": 160, "r": 25, "t": 110, "b": 60}
+    compare.update_xaxes(
+        range=[0, 100], dtick=20, ticksuffix="%", showgrid=True, gridcolor="#e5e7eb", zeroline=False
     )
-    matrix.update_xaxes(tickangle=-25, automargin=True)
+    compare.update_yaxes(showgrid=True, gridcolor="#f1f5f9")
+    compare.update_layout(
+        scattermode="group",
+        scattergap=0.25,
+        legend={
+            "orientation": "v",
+            "y": 1,
+            "yanchor": "top",
+            "x": 1.03,
+            "xanchor": "left",
+            "title": {"text": "Task"},
+            "font": {"size": 12},
+        },
+        margin={"l": 200, "r": 230, "t": 65, "b": 60},
+    )
+    matrix.update_xaxes(
+        tickmode="array",
+        tickvals=labels,
+        ticktext=["<br>".join(wrap(label, width=18)) for label in labels],
+        tickangle=0,
+        automargin=True,
+        tickfont={"size": 12},
+    )
     return matrix, compare
 
 

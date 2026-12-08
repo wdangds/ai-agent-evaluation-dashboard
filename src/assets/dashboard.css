@@ -33,6 +33,9 @@ section { min-width: 0; }
 .filter-field label { display: block; margin-bottom: 6px; }
 .filter-field input { width: 100%; min-height: 36px; }
 .two-columns, .detail-grid, .dataset-profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.performance-charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.performance-charts > .chart-scroll { border: 1px solid var(--bs-border-color, #ddd); border-radius: 8px; padding: 12px; }
+.performance-charts .dash-graph { min-width: 800px; }
 .catalog-charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .panel-heading, .detail-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 20px 0 12px; }
 .panel-heading .filter-field { min-width: 240px; }

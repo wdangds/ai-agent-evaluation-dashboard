@@ -163,6 +163,26 @@ def test_empty_charts_have_no_fake_scores_and_real_figures_use_fixed_score_scale
     assert "0.0" not in str(render(snapshot())[2])
 
 
+def test_compact_chart_ticks_keep_distinct_models_full_hover_names_and_scores():
+    data = snapshot(
+        scored("org/Very-Long-Model-Family-1.5B-Instruct", offset=10),
+        scored("org/Very-Long-Model-Family-1.5B-Chat", offset=5),
+    )
+    analysis = build_analysis(data)
+    original = deepcopy(analysis)
+    matrix, comparison = charts(analysis["models"], analysis["capabilities"])
+    ticks = matrix.layout.yaxis
+    assert len(set(ticks.ticktext)) == 2
+    assert all(len(label) <= 32 for label in ticks.ticktext)
+    assert set(ticks.tickvals) == {r["name"] for r in analysis["models"]}
+    assert set(matrix.data[0].y) == set(ticks.tickvals)
+    assert matrix.layout.xaxis.tickangle == 0
+    assert comparison.layout.legend.x > 1
+    assert comparison.layout.scattermode == "group"
+    assert all(trace.orientation == "h" for trace in comparison.data)
+    assert analysis == original
+
+
 def test_database_projection_keeps_protocol_identity_without_transferring_full_report():
     engine = create_engine("sqlite://")
     imported(engine, complete=True, collection_id="complete")
