@@ -4,6 +4,7 @@
   "max_bytes_per_run": 17179869184,
   "max_seconds_per_run": 5400,
   "max_seconds_per_file": 1200,
+  "max_seconds_per_dataset": 120,
   "max_index_bytes": 4294967296,
   "near_shingle_words": 5,
   "near_signature_features": 8,

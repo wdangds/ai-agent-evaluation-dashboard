@@ -102,10 +102,14 @@ def audit_figure(rows):
         "partial": "Scope partly completed",
         "not_measured": "Not measured",
     }
-    counts = Counter(
-        labels.get((row.get("quality_audit") or {}).get("audit_status"), "Not measured")
-        for row in rows
-    )
+    audits = [row.get("quality_audit") or {} for row in rows]
+    scopes = [("Latest audit", audits)]
+    if any(audit.get("prior_audit") for audit in audits):
+        scopes.append(("Earlier scopes", [audit.get("prior_audit") or {} for audit in audits]))
+    counts = [
+        Counter(labels.get(audit.get("audit_status"), "Not measured") for audit in values)
+        for _, values in scopes
+    ]
     result = figure("Audit coverage · completion is not a quality pass", "Datasets", "")
     for name, color in (
         ("Scope completed", "#147d92"),
@@ -114,20 +118,26 @@ def audit_figure(rows):
     ):
         result.add_bar(
             name=name,
-            x=[counts[name]],
-            y=["Quality audit"],
+            x=[count[name] for count in counts],
+            y=[scope for scope, _ in scopes],
             orientation="h",
             marker_color=color,
-            text=[counts[name]],
+            text=[count[name] for count in counts],
             textposition="auto",
-            hovertemplate="%{x:,} datasets<extra>%{fullData.name}</extra>",
+            customdata=[
+                "Coverage under the latest audit method"
+                if scope == "Latest audit"
+                else "Best earlier recorded scope; method and file scope may differ"
+                for scope, _ in scopes
+            ],
+            hovertemplate="%{y}<br>%{x:,} datasets<br>%{customdata}<extra>%{fullData.name}</extra>",
         )
     result.update_layout(
         barmode="stack",
-        height=260,
+        height=320 if len(scopes) > 1 else 260,
         margin=dict(l=100, r=15, t=50, b=90),
         legend=dict(orientation="h", y=-0.45),
-        meta={"datasets": len(rows)},
+        meta={"datasets": len(rows), "scope_statuses": [dict(count) for count in counts]},
     )
     return result
 
@@ -409,15 +419,22 @@ def profile_visuals(snapshot, row, units):
     audit = row.get("quality_audit") or {}
     contents = [chart(measurements_figure(snapshot, units))]
     if audit:
+        prior = audit.get("prior_audit")
+        coverage_badges = [
+            "Latest audit: " + audit.get("audit_status", "not measured").replace("_", " ")
+        ]
+        if prior:
+            coverage_badges.append(
+                "Earlier scope: "
+                + prior["audit_status"].replace("_", " ")
+                + f" · {prior['audited_files']:,}/{prior['manifest_files']:,} files"
+                + " · "
+                + (prior.get("observed_at") or prior["run_id"])[:10]
+                + " · method may differ"
+            )
         contents.extend(
             [
-                badges(
-                    [
-                        "Audit coverage: "
-                        + audit.get("audit_status", "not measured").replace("_", " ")
-                        + " · recorded files"
-                    ]
-                ),
+                badges(coverage_badges),
                 html.Div(
                     [chart(file_coverage(audit)), chart(findings_figure(audit))],
                     className="quality-chart-grid",

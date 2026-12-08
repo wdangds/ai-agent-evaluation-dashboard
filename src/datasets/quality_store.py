@@ -128,6 +128,7 @@ def compact(report):
         "observed_at": report["observed_at"],
         "report_sha256": report["report_sha256"],
         "input_sha256": report["input_sha256"],
+        "method_signature": report.get("signature"),
         "summary": {**report["summary"], "matching_supported_manifest_groups": len(inventories)},
         "limitations": report["limitations"],
         "records": datasets,
@@ -157,14 +158,81 @@ def initialize(engine, *, supabase=False):
                 raise ValueError("Quality table requires RLS without browser policies")
 
 
+def retain_prior_coverage(display, previous):
+    """Keep one dated historical scope per exact version, never merge checks or scores."""
+    candidates = defaultdict(list)
+    for saved in previous:
+        for row in saved.get("records", []):
+            if row.get("prior_audit"):
+                candidates[row["entry_id"]].append(row["prior_audit"])
+            if row.get("audited_files", 0):
+                candidates[row["entry_id"]].append(
+                    {
+                        **{
+                            key: row.get(key)
+                            for key in (
+                                "audit_status",
+                                "audited_files",
+                                "manifest_files",
+                                "complete_supported_manifest_audit",
+                            )
+                        },
+                        "run_id": saved["run_id"],
+                        "observed_at": saved["observed_at"],
+                        "method_signature": saved.get("method_signature"),
+                    }
+                )
+    for row in display["records"]:
+        choices = candidates.get(row["entry_id"], [])
+        if choices:
+            row["prior_audit"] = max(
+                choices,
+                key=lambda value: (
+                    value.get("audit_status") == "complete",
+                    value.get("audited_files", 0) / max(value.get("manifest_files") or 0, 1),
+                    value.get("observed_at") or "",
+                ),
+            )
+    if candidates:
+        display["summary"]["prior_scope_statuses"] = dict(
+            Counter(
+                row.get("prior_audit", {}).get("audit_status", "not_measured")
+                for row in display["records"]
+            )
+        )
+    return display
+
+
 def persist(engine, report):
     display = compact(report)
     with engine.begin() as connection:
         old = connection.execute(
             select(runs.c.report_sha256, runs.c.display).where(runs.c.run_id == report["run_id"])
         ).first()
-        if old and (old[0] != report["report_sha256"] or old[1] != display):
-            raise ValueError("Refusing to replace a quality publication")
+        if old:
+            if old[0] != report["report_sha256"]:
+                raise ValueError("Refusing to replace a quality publication")
+            # The immutable report hash already proves idempotence. Historical
+            # context belongs to its original publication, not to a later replay.
+            return {
+                "publication": "verified",
+                "run_id": report["run_id"],
+                "stored_dataset_versions": len(old[1]["records"]),
+            }
+        # Bounded history is read only during publication, never per page view.
+        # Project records rather than transferring full reports/overlap inventories.
+        previous = connection.execute(
+            select(
+                runs.c.run_id,
+                runs.c.observed_at,
+                runs.c.display["method_signature"].label("method_signature"),
+                runs.c.display["records"].label("records"),
+            )
+            .where(runs.c.run_id < report["run_id"])
+            .order_by(runs.c.run_id.desc())
+            .limit(2)
+        ).mappings()
+        retain_prior_coverage(display, previous)
         connection.execute(
             insert_for(engine, runs)
             .values(

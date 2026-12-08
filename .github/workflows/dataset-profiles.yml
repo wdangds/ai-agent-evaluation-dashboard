@@ -7,11 +7,16 @@ on:
         description: Generate the database-wide report from published aggregates without rescanning sources
         type: boolean
         default: false
+      audit_only:
+        description: Resume the CPU quality audit from the latest saved full profiles; skip discovery and profiling
+        type: boolean
+        default: false
   schedule:
     - cron: '17 7 * * 1'
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: dataset-profiles
@@ -19,7 +24,7 @@ concurrency:
 
 jobs:
   profile-bundle:
-    if: ${{ inputs.report_only != true }}
+    if: ${{ inputs.report_only != true && inputs.audit_only != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -63,7 +68,7 @@ jobs:
           retention-days: 30
 
   model-evidence:
-    if: ${{ inputs.report_only != true }}
+    if: ${{ inputs.report_only != true && inputs.audit_only != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -97,7 +102,7 @@ jobs:
           retention-days: 30
 
   discovery-catalog:
-    if: ${{ inputs.report_only != true }}
+    if: ${{ inputs.report_only != true && inputs.audit_only != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -138,9 +143,30 @@ jobs:
     needs: [discovery-catalog, profile-bundle]
     runs-on: ubuntu-latest
     timeout-minutes: 175
+    outputs:
+      profiles_run: ${{ inputs.audit_only == true && steps.reuse.outputs.run_id || github.run_id }}
+      profiles_artifact: ${{ inputs.audit_only == true && steps.reuse.outputs.name || format('dataset-full-profiles-{0}', github.run_id) }}
     steps:
       - uses: actions/checkout@v4
+      - name: Reuse the latest full-profile artifact for an audit-only continuation
+        id: reuse
+        if: ${{ inputs.audit_only == true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          source=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq '[.artifacts[] | select(.expired == false and (.name | startswith("dataset-full-profiles-")))] | first | if . == null then "" else [.workflow_run.id, .name] | @tsv end')
+          if [[ -z "$source" ]]; then
+            echo 'No retained full-profile artifact found. Run normal dataset profiles first.' >&2
+            exit 1
+          fi
+          IFS=$'\t' read -r source_run source_name <<< "$source"
+          echo "run_id=$source_run" >> "$GITHUB_OUTPUT"
+          echo "name=$source_name" >> "$GITHUB_OUTPUT"
+          echo "Reusing full profiles from run $source_run; the audit retains their exact catalog revisions."
       - uses: actions/setup-python@v5
+        if: ${{ inputs.audit_only != true }}
         with:
           python-version: '3.12'
           cache: pip
@@ -149,13 +175,16 @@ jobs:
             requirements-orchestration.txt
             requirements-profiling.txt
       - run: pip install -r requirements-previews.txt
+        if: ${{ inputs.audit_only != true }}
       - uses: actions/cache/restore@v4
+        if: ${{ inputs.audit_only != true }}
         with:
           path: data/processed/dataset_full_profiles/checkpoints
           key: dataset-full-profiles-${{ runner.os }}-${{ hashFiles('config/dataset_full_profiles.json', 'src/datasets/full_*.py', 'src/datasets/preview_metrics.py') }}-${{ github.run_id }}
           restore-keys: |
             dataset-full-profiles-${{ runner.os }}-${{ hashFiles('config/dataset_full_profiles.json', 'src/datasets/full_*.py', 'src/datasets/preview_metrics.py') }}-
       - name: Profile every supported data file and publish full coverage or explicit deferrals
+        if: ${{ inputs.audit_only != true }}
         env:
           DATASET_DATABASE_URL: ${{ secrets.DATASET_DATABASE_URL }}
           PREFECT_API_URL: ${{ secrets.PREFECT_API_URL }}
@@ -173,13 +202,13 @@ jobs:
           if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
           python -m src.datasets.pipeline --scope catalog --target hosted
       - name: Keep completed immutable checkpoints even after a publication failure
-        if: always()
+        if: ${{ always() && inputs.audit_only != true }}
         uses: actions/cache/save@v4
         with:
           path: data/processed/dataset_full_profiles/checkpoints
           key: dataset-full-profiles-${{ runner.os }}-${{ hashFiles('config/dataset_full_profiles.json', 'src/datasets/full_*.py', 'src/datasets/preview_metrics.py') }}-${{ github.run_id }}
       - name: Preserve full profiling inventory, diagnostics and failure reasons
-        if: always()
+        if: ${{ always() && inputs.audit_only != true }}
         uses: actions/upload-artifact@v4
         with:
           name: dataset-full-profiles-${{ github.run_id }}
@@ -205,7 +234,9 @@ jobs:
       - run: pip install -r requirements-previews.txt
       - uses: actions/download-artifact@v4
         with:
-          name: dataset-full-profiles-${{ github.run_id }}
+          name: ${{ needs.dataset-previews.outputs.profiles_artifact }}
+          run-id: ${{ needs.dataset-previews.outputs.profiles_run }}
+          github-token: ${{ github.token }}
           path: data/processed/quality_profile_input
       - uses: actions/cache/restore@v4
         with:

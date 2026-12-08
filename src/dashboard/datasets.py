@@ -155,6 +155,7 @@ def merge_snapshot(snapshot, catalog):
                 **audit,
                 "run_id": quality.get("run_id"),
                 "observed_at": quality.get("observed_at"),
+                "method_signature": quality.get("method_signature"),
             }
         review = (
             row.get("documentation_review")

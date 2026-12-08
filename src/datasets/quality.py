@@ -11,7 +11,7 @@ import json
 import sqlite3
 import tempfile
 import time
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -59,6 +59,7 @@ def signature(policy):
                     "max_bytes_per_run",
                     "max_seconds_per_run",
                     "max_seconds_per_file",
+                    "max_seconds_per_dataset",
                     "max_index_bytes",
                 }
             },
@@ -434,6 +435,7 @@ class QualityAudit:
         checkpoint.mkdir(parents=True, exist_ok=True)
         self.index = QualityIndex(checkpoint / "index.sqlite", policy)
         self.receipt_path = checkpoint / "file_receipts.json"
+        self.last_attempted = {}
         if self.receipt_path.exists():
             receipt = document(self.receipt_path)
             if receipt.get("signature") != signature(policy) or receipt.get("sha256") != digest(
@@ -442,6 +444,7 @@ class QualityAudit:
                 self.index.close()
                 raise ValueError("Quality file-receipt identity mismatch")
             previous = {(f["entry_id"], f["path"]): f for f in receipt["files"]}
+            self.last_attempted = receipt.get("last_attempted", {})
             for file in self.files:
                 old = previous.get((file["entry_id"], file["path"]))
                 if old and old["url"] == file["url"] and old["size_bytes"] == file["size_bytes"]:
@@ -475,6 +478,35 @@ class QualityAudit:
                     found[content] = path
         return found
 
+    def pending_files(self, available):
+        """One pending file per dataset per round; older/unvisited datasets go first."""
+        pending = defaultdict(list)
+        for file in self.files:
+            if file.get("sha256") and self.index.cached(analysis_key(file)):
+                file["audit_status"] = "complete"
+            else:
+                pending[file["entry_id"]].append(file)
+        queues = []
+        for entry in sorted(
+            pending, key=lambda key: (self.last_attempted.get(key, 0), len(pending[key]), key)
+        ):
+            files = sorted(
+                pending[entry],
+                key=lambda f: (
+                    f.get("sha256") not in available,
+                    f.get("size_bytes") is None,
+                    f.get("size_bytes") or 0,
+                    f["path"],
+                ),
+            )
+            queues.append(deque(files))
+        active = deque(queues)
+        while active:
+            queue = active.popleft()
+            yield queue.popleft()
+            if queue:
+                active.append(queue)
+
     def run(self, *, local=(), offline=False):
         started = time.monotonic()
         deadline = started + self.policy["max_seconds_per_run"]
@@ -486,17 +518,10 @@ class QualityAudit:
         available = self.local_files(local)
         by_entry = {r["entry_id"]: r for r in self.rows}
         attempted = {}
-        # Small files first accelerates incremental coverage; every file is read to EOF.
-        ordered = sorted(
-            self.files,
-            key=lambda f: (
-                f.get("sha256") not in available,
-                f.get("size_bytes") or 0,
-                f["entry_id"],
-                f["path"],
-            ),
-        )
-        for file in ordered:
+        spent = Counter()
+        dataset_seconds = self.policy.get("max_seconds_per_dataset", 120)
+        # The scheduler changes work order, never a file's checks or full-file requirement.
+        for file in self.pending_files(available):
             row = by_entry[file["entry_id"]]
             decision = self.reviews.get(file["entry_id"], {}).get("decision", "needs_documentation")
             content = file.get("sha256")
@@ -515,6 +540,8 @@ class QualityAudit:
                 reason = "access_restriction"
             elif time.monotonic() >= deadline:
                 reason = "run_time_limit"
+            elif spent[file["entry_id"]] >= dataset_seconds:
+                reason = "dataset_time_limit"
             elif (file.get("size_bytes") or 0) > self.policy["max_bytes_per_file"]:
                 reason = "file_size_limit"
             elif content and content in attempted:
@@ -522,9 +549,14 @@ class QualityAudit:
             if reason:
                 file.update(audit_status="deferred", audit_reason=reason)
                 continue
+            file_started = time.monotonic()
+            self.last_attempted[file["entry_id"]] = time.time_ns()
             try:
+                # The dataset allowance is checked between files. A large file
+                # keeps its established limit so it can eventually finish in full.
                 file_deadline = min(
-                    deadline, time.monotonic() + self.policy["max_seconds_per_file"]
+                    deadline,
+                    file_started + self.policy["max_seconds_per_file"],
                 )
                 with tempfile.TemporaryDirectory(prefix="dataset-quality-") as temporary:
                     path = available.get(content)
@@ -566,6 +598,8 @@ class QualityAudit:
                 if content:
                     attempted[content] = reason
                 print(f"Quality: {row['repository']} / {file['path']}: {reason}", flush=True)
+            finally:
+                spent[file["entry_id"]] += time.monotonic() - file_started
         # Propagate content-addressed results to every byte-identical file/version.
         for file in self.files:
             if file.get("sha256") and self.index.cached(analysis_key(file)):
@@ -573,6 +607,7 @@ class QualityAudit:
                 file.pop("audit_reason", None)
         receipts = {
             "signature": signature(self.policy),
+            "last_attempted": self.last_attempted,
             "files": [
                 {k: f[k] for k in ("entry_id", "path", "url", "size_bytes", "sha256")}
                 for f in self.files
@@ -847,11 +882,13 @@ class QualityAudit:
 
 def run(snapshot, profiles, *, policy_path=CONFIG, output=OUTPUT, local=(), offline=False):
     policy = document(policy_path)
+    policy.setdefault("max_seconds_per_dataset", 120)
     for key in (
         "max_bytes_per_file",
         "max_bytes_per_run",
         "max_seconds_per_run",
         "max_seconds_per_file",
+        "max_seconds_per_dataset",
         "max_index_bytes",
         "near_shingle_words",
         "near_signature_features",

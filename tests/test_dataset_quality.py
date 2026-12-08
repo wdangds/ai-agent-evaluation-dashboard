@@ -304,6 +304,16 @@ def test_weekly_quality_flow_and_saved_publication_do_not_require_gpu_or_rescan(
     assert job["needs"] == ["dataset-previews"]
     assert "dataset-quality" in workflow["jobs"]["dataset-report"]["needs"]
     assert "report_only" in job["if"]
+    for name in ("profile-bundle", "model-evidence", "discovery-catalog"):
+        assert "inputs.audit_only != true" in workflow["jobs"][name]["if"]
+    profiles_job = workflow["jobs"]["dataset-previews"]
+    assert "steps.reuse.outputs.run_id" in profiles_job["outputs"]["profiles_run"]
+    download = next(
+        step
+        for step in job["steps"]
+        if step.get("uses", "").startswith("actions/download-artifact")
+    )
+    assert download["with"]["run-id"] == "${{ needs.dataset-previews.outputs.profiles_run }}"
     command = next(
         s["run"]
         for s in job["steps"]
@@ -445,6 +455,7 @@ def test_capacity_increases_reuse_completed_content_but_method_changes_do_not(
         **policy,
         "max_bytes_per_run": policy["max_bytes_per_run"] * 2,
         "max_seconds_per_run": policy["max_seconds_per_run"] * 2,
+        "max_seconds_per_dataset": policy["max_seconds_per_dataset"] * 2,
     }
     assert signature(larger) == signature(policy)
     assert signature({**policy, "near_jaccard_threshold": 0.9}) != signature(policy)
@@ -460,6 +471,138 @@ def test_capacity_increases_reuse_completed_content_but_method_changes_do_not(
         assert second["requested_content_bytes"] == 0
     finally:
         replay.index.close()
+
+
+def test_scheduler_shares_turns_and_prioritizes_unvisited_datasets(tmp_path):
+    snapshot, profiles, _ = audit_inputs(tmp_path)
+    audit = QualityAudit(snapshot, profiles, document(CONFIG), tmp_path / "audit")
+    first, second = audit.files
+    audit.files = [
+        *[{**first, "path": f"part-{i}.json"} for i in range(20)],
+        second,
+    ]
+    try:
+        pending = list(audit.pending_files({}))
+        # A twenty-file repository cannot consume its entire queue first.
+        assert {row["entry_id"] for row in pending[:2]} == {first["entry_id"], second["entry_id"]}
+        assert pending[0]["entry_id"] == second["entry_id"]
+        audit.last_attempted[second["entry_id"]] = 1
+        assert next(audit.pending_files({}))["entry_id"] == first["entry_id"]
+    finally:
+        audit.index.close()
+
+
+def test_dataset_time_allowance_defers_large_queues_and_persists_visit_order(tmp_path, monkeypatch):
+    from src.datasets import quality
+
+    snapshot, profiles, cache = audit_inputs(tmp_path)
+    policy = {**document(CONFIG), "max_seconds_per_dataset": 3}
+    output = tmp_path / "audit"
+    audit = QualityAudit(snapshot, profiles, policy, output)
+    first, second = audit.files
+    files = []
+    for i in range(3):
+        path = cache / f"part-{i}.bin"
+        path.write_text(json.dumps([{"query": f"Request {i}"}]))
+        files.append(
+            {
+                **first,
+                "path": f"part-{i}.json",
+                "sha256": sha256(path),
+                "size_bytes": path.stat().st_size,
+            }
+        )
+    audit.files = [*files, second]
+    clock = [0]
+    scan = QualityIndex.scan
+
+    def timed_scan(*args, **kwargs):
+        result = scan(*args, **kwargs)
+        clock[0] += 3
+        return result
+
+    monkeypatch.setattr(quality.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(QualityIndex, "scan", timed_scan)
+    try:
+        report = document(audit.run(local=[cache], offline=True))
+        rows = {row["entry_id"]: row for row in report["datasets"]}
+        assert rows[second["entry_id"]]["audit_status"] == "complete"
+        assert rows[first["entry_id"]]["audited_files"] == 1
+        assert rows[first["entry_id"]]["unavailable_reasons"] == {"dataset_time_limit": 2}
+    finally:
+        audit.index.close()
+    resumed = QualityAudit(snapshot, profiles, policy, output)
+    try:
+        assert set(resumed.last_attempted) == {first["entry_id"], second["entry_id"]}
+    finally:
+        resumed.index.close()
+
+
+def test_historical_scope_survives_a_new_incomplete_method_without_revision_transfer(tmp_path):
+    from sqlalchemy import create_engine, select
+
+    from src.dashboard.quality_views import audit_figure
+    from src.datasets import quality_store
+
+    snapshot, profiles, cache = audit_inputs(tmp_path)
+    audit = QualityAudit(snapshot, profiles, document(CONFIG), tmp_path / "audit")
+    try:
+        first = document(audit.run(local=[cache], offline=True))
+    finally:
+        audit.index.close()
+    second = deepcopy(first)
+    second.update(run_id=first["run_id"] + "z", signature="new-method")
+    for row in second["datasets"]:
+        row.update(
+            audit_status="not_measured",
+            audited_files=0,
+            counts={},
+            issues={},
+            checks={},
+            complete_supported_manifest_audit=False,
+        )
+    newer = second["datasets"][1]
+    old_id = newer["entry_id"]
+    newer["revision"] = "b" * 40
+    newer["entry_id"] = digest(
+        {"kind": "dataset", **{key: newer[key] for key in ("repository", "revision")}}
+    )
+    for file in second["files"]:
+        if file["entry_id"] == old_id:
+            file["entry_id"] = newer["entry_id"]
+    for key in (
+        "byte_mirrors",
+        "exact_overlaps",
+        "near_overlaps",
+        "split_overlaps",
+        "near_split_overlaps",
+    ):
+        second[key] = []
+    second["summary"].update(audited_files=0, dataset_statuses={"not_measured": 2})
+    second["report_sha256"] = digest({k: v for k, v in second.items() if k != "report_sha256"})
+    engine = create_engine("sqlite://")
+    quality_store.initialize(engine)
+    quality_store.persist(engine, first)
+    quality_store.persist(engine, second)
+    quality_store.persist(engine, second)
+    with engine.connect() as connection:
+        display = quality_store.read_snapshot(connection)
+        original = connection.scalar(
+            select(quality_store.runs.c.display).where(
+                quality_store.runs.c.run_id == first["run_id"]
+            )
+        )
+    rows = display["records"]
+    assert all(row["audit_status"] == "not_measured" for row in rows)
+    assert rows[0]["prior_audit"]["audit_status"] == "complete"
+    assert rows[0]["prior_audit"]["method_signature"] == first["signature"]
+    assert rows[0]["prior_audit"]["run_id"] == first["run_id"]
+    assert "prior_audit" not in rows[1]
+    assert all("prior_audit" not in row for row in original["records"])
+    assert display["summary"]["prior_scope_statuses"] == {"complete": 1, "not_measured": 1}
+    plot = audit_figure([{"quality_audit": row} for row in rows])
+    assert list(plot.data[0].y) == ["Latest audit", "Earlier scopes"]
+    assert list(plot.data[0].x) == [0, 1]
 
 
 def test_tool_wrappers_and_unavailable_calls_do_not_hide_later_or_earlier_limits():

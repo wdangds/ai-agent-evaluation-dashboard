@@ -21,6 +21,11 @@ flowchart LR
 
 The workflow refreshes discovery, the reviewed profiling bundle, model smoke evidence, supported full-file profiles, broader quality checks and the database-wide report. It does not submit UVA jobs or download every model's weights.
 
+For an audit continuation, manually run **dataset profiles** with `audit_only=true`
+and `report_only=false`. It reuses the latest retained full-profile artifact and
+quality checkpoints, skipping discovery and source profiling. If that artifact has
+expired, run the normal workflow first. `report_only=true` only refreshes the report.
+
 Install `requirements-pipeline.txt`. From the repository root:
 
 ```bash
@@ -87,7 +92,12 @@ gh workflow run dataset-profiles.yml \
 
 Audit coverage, findings and check applicability are separate dashboard views. **Scope completed** means all recorded audit files were inspected, including files with findings; it is not a quality pass. Basic parsing, record-shape and normalized whole-record duplicate checks run independently of evaluation eligibility. Task checks require recognized conversation/tool/reference representations. Natural-language answers do not need tool-call validation. Unsupported representations and resource limits stay separate from detected data problems; older missing counters stay unavailable.
 
-Quality scans allow 2 GiB per file, 16 GiB of downloads per run, 20 minutes per file and 90 minutes per run, with a 4 GiB disk-index bound. Completed files resume when capacity budgets increase; changes to check logic or near-match policy create a fresh checkpoint namespace. New counters require a new audit; old published reports and model scores stay immutable. Gated/private sources and unresolved access reviews are still deferred.
+Quality scans allow 2 GiB per file, 16 GiB of downloads per run and 90 minutes per run, with a 4 GiB disk-index bound. Pending datasets take one file per round, with a soft two-minute allowance per dataset per run, checked between files. A file already started keeps its 20-minute file limit so large files can finish. Previously unvisited datasets take priority on continuation. Interrupted files roll back and retry whole; completed files resume. Scheduling/capacity changes reuse the same checkpoints; changes to check logic or near-match policy create a fresh namespace. Gated/private sources and unresolved access reviews stay deferred.
+
+The coverage chart separates the latest audit from the best earlier recorded scope
+for each exact dataset version. Earlier scopes retain their date and method when
+known; their findings are never pooled with current-method results. The bounded
+history is assembled once during publication, with no extra dashboard history query.
 
 Dataset versions and file profiles are different units. Do not sum repeat scans, pool file p95 values, or treat training-reference data as held-out benchmarks. Near-duplicate checks are lexical and bounded, not proof of semantic equivalence or complete contamination detection.
 
