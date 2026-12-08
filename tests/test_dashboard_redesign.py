@@ -213,9 +213,10 @@ def test_row_distribution_uses_numeric_values_and_keeps_scan_scopes_separate():
     sample["coverage"] = "Nonrandom content sample"
     chart = comparison_figure([*profiles, sample], "rows")
     full = next(t for t in chart.data if t.name == "Selected complete files")
-    assert chart.layout.xaxis.type == "linear" and all(t.type == "scatter" for t in chart.data)
-    assert list(full.x) == [0, 10, 10]
-    assert list(full.y) == [100 / 3, 100, 100]
+    assert chart.layout.xaxis.type == "log" and all(t.type == "scatter" for t in chart.data)
+    assert list(full.x) == [10, 10]
+    assert list(full.y) == [100, 100]
+    assert "Zero-row profiles: 1" in chart.layout.annotations[0].text
     assert list(next(t for t in chart.data if t.name == "Nonrandom content sample").x) == [1000]
     assert chart.layout.meta["measured_profiles"] == 4
     assert chart.layout.meta["missing_profiles"] == 1

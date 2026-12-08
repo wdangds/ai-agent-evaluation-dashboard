@@ -121,13 +121,18 @@ def comparison_figure(units, metric):
             total = len(observations)
             values = [value for value, _ in observations]
             ranks = [bisect_right(values, value) for value in values]
+            positive = [
+                (value, name, rank)
+                for (value, name), rank in zip(observations, ranks, strict=True)
+                if value > 0
+            ]
+            if not positive:
+                continue
             figure.add_scatter(
                 name=scope,
-                x=values,
-                y=[100 * rank / total for rank in ranks],
-                customdata=[
-                    [name, rank, total] for (_, name), rank in zip(observations, ranks, strict=True)
-                ],
+                x=[value for value, _, _ in positive],
+                y=[100 * rank / total for _, _, rank in positive],
+                customdata=[[name, rank, total] for _, name, rank in positive],
                 mode="lines+markers",
                 line={
                     "shape": "hv",
@@ -139,6 +144,21 @@ def comparison_figure(units, metric):
                     "<br>%{customdata[1]:,} of %{customdata[2]:,} profiles at or below this value"
                     "<extra>%{fullData.name}</extra>"
                 ),
+            )
+        zero_count = sum(value == 0 for _, value in measured)
+        if zero_count:
+            figure.add_annotation(
+                text=f"Zero-row profiles: {zero_count:,} · included in percentages; omitted from the log axis.",
+                x=0,
+                y=1.08,
+                xref="paper",
+                yref="paper",
+                xanchor="left",
+                showarrow=False,
+            )
+        if not figure.data:
+            figure.add_annotation(
+                text="No positive row counts to plot on a log scale", showarrow=False
             )
     else:
         if metric == "duplicates":
@@ -175,7 +195,7 @@ def comparison_figure(units, metric):
                 )
             )
     titles = {
-        "rows": "Rows scanned per profile",
+        "rows": "Rows scanned per profile · log scale",
         "tokens": "Initial-input tokens per profile · p95 · ranges grow by powers of ten",
         "duplicates": "Repeated initial inputs / eligible inputs per profile (%)",
     }
@@ -207,12 +227,12 @@ def comparison_figure(units, metric):
         template="none",
         font={"family": "system-ui, sans-serif", "size": 13},
         height=480,
-        margin=dict(l=55, r=25, t=20, b=120),
+        margin=dict(l=55, r=25, t=45 if metric == "rows" else 20, b=120),
         xaxis=dict(
             title=titles.get(metric, titles["rows"]),
-            type="linear" if metric == "rows" else "category",
+            type="log" if metric == "rows" else "category",
             tickangle=0 if metric == "rows" else -25,
-            rangemode="tozero" if metric == "rows" else "normal",
+            rangemode="normal",
             tickformat=",~s" if metric == "rows" else None,
         ),
         yaxis=dict(
