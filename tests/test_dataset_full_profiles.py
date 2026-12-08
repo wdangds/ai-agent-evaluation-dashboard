@@ -449,7 +449,8 @@ def test_catalog_cli_offline_replays_full_inventory_without_requests_or_pointer_
     monkeypatch.setattr(requests.sessions.Session, "request", no_requests)
     monkeypatch.setattr(full_profiles, "full_dataset", no_requests)
     monkeypatch.setattr(
-        pipeline, "invoke_flow", lambda operation, **options: operation.fn(**options)
+        "src.orchestration.dataset_flow.invoke_flow",
+        lambda operation, **options: operation.fn(**options),
     )
     monkeypatch.setattr("sys.argv", ["pipeline", "--offline", "--output-dir", str(output)])
     pipeline.main()
@@ -479,8 +480,7 @@ def test_catalog_cli_dispatches_to_existing_full_flow(monkeypatch, tmp_path):
 
     calls = []
     monkeypatch.setattr(
-        pipeline,
-        "invoke_flow",
+        "src.orchestration.dataset_flow.invoke_flow",
         lambda operation, **options: (
             calls.append((operation, options)) or {"counts": {}, "publication": "not_requested"}
         ),

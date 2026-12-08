@@ -89,7 +89,9 @@ def source_rows(snapshot):
 def tokenizer_for_preview(spec=None):
     from tokenizers import Tokenizer
 
-    spec = spec or json.loads((PROJECT_ROOT / "config/dataset_bundle.json").read_text())["tokenizer"]
+    spec = (
+        spec or json.loads((PROJECT_ROOT / "config/dataset_bundle.json").read_text())["tokenizer"]
+    )
     path, artifact = ArtifactCache(PROJECT_ROOT / "data/raw/dataset_profiles/cache").get(
         spec["url"], max_bytes=16 * 1024**2
     )

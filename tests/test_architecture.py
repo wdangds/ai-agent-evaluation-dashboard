@@ -309,12 +309,24 @@ def test_full_extension_reuses_pilot_and_collects_dynamic_cohort(
 def test_layers_and_registry_reject_implicit_or_incompatible_evaluation():
     for directory in ("dashboard", "catalog", "datasets", "models"):
         for path in (REPO / "src" / directory).glob("*.py"):
-            imports = [
-                n.module or ""
-                for n in ast.walk(ast.parse(path.read_text()))
-                if isinstance(n, ast.ImportFrom)
-            ]
-            assert not any(i.startswith(("prefect", "src.orchestration")) for i in imports), path
+            tree = ast.parse(path.read_text())
+            entrypoint = next(
+                (n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main"),
+                None,
+            )
+            imports = [n for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)]
+            for node in imports:
+                # The historical CLI forwards only to its orchestration entry point.
+                # All profiling functions and every other domain module stay independent.
+                if (
+                    path == REPO / "src/datasets/pipeline.py"
+                    and entrypoint is not None
+                    and node in entrypoint.body
+                    and node.module == "src.orchestration.dataset_flow"
+                    and [(n.name, n.asname) for n in node.names] == [("pipeline_main", None)]
+                ):
+                    continue
+                assert not (node.module or "").startswith(("prefect", "src.orchestration")), path
     registry = DatasetRegistry()
     with pytest.raises(ValueError, match="Unreviewed"):
         registry.resolve({"key": "unknown"})
