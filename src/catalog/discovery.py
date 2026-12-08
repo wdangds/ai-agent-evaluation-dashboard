@@ -1,7 +1,6 @@
 """Bounded public metadata refresh. Model weights and dataset contents stay on approved paths."""
 
 import json
-import os
 import re
 from datetime import UTC, datetime
 
@@ -9,6 +8,7 @@ import requests
 
 from src.catalog.dataset_metadata import dataset_metadata
 from src.config import PROJECT_ROOT
+from src.datasets.sources import DatasetSource
 from src.evaluation.execution_bundle import digest
 
 CONFIG = PROJECT_ROOT / "config/catalog_refresh.json"
@@ -109,12 +109,9 @@ def curated_entries():
             )
         )
     for source in sources:
-        repository = source["metadata_url"].split("/api/datasets/")[-1].split("/revision/")[0]
-        if source["source_key"] == "bfcl_github_v4":
-            repository = "github:ShishirPatil/gorilla/bfcl-v4"
-            url = f"https://github.com/ShishirPatil/gorilla/tree/{source['revision']}/berkeley-function-call-leaderboard/bfcl_eval/data"
-        else:
-            url = f"https://huggingface.co/datasets/{repository}/tree/{source['revision']}"
+        location = DatasetSource.from_config(source)
+        repository = location.repository
+        url = location.web_url(source["revision"])
         rows.append(
             entry(
                 "dataset",
@@ -124,6 +121,7 @@ def curated_entries():
                 source_url=url,
                 canonical_id=source["canonical_id"],
                 profile_source_key=source["source_key"],
+                source=location.definition(),
                 review_status="profiling_selected" if source["units"] else "metadata_only",
                 scope=source.get(
                     "metadata_only_reason", f"Selected for {source['purpose']} profiling."
@@ -145,11 +143,13 @@ def curated_entries():
             key = ("dataset", source["repository"], source["revision"])
             if key in existing:
                 continue
+            location = DatasetSource.for_record(source)
             rows.append(
                 entry(
                     *key,
                     origin="evaluation_registry",
-                    source_url=f"https://huggingface.co/datasets/{source['repository']}/tree/{source['revision']}",
+                    source_url=location.web_url(source["revision"]),
+                    source=location.definition(),
                     purpose="evaluation" if source["purpose"] == "evaluation" else "training",
                     license_reported=source.get("license"),
                     review_status="evaluation_configured",
@@ -225,23 +225,18 @@ def collect(config_path=CONFIG, *, api=None, get=None):
     for kind, repository in sorted({(r["kind"], r["repository"]) for r in pins}):
         try:
             if repository.startswith("github:"):
-                headers = {"Accept": "application/vnd.github+json"}
-                if token := os.getenv("GITHUB_TOKEN"):
-                    headers["Authorization"] = f"Bearer {token}"
-                response = get(
-                    "https://api.github.com/repos/ShishirPatil/gorilla/commits/main",
-                    timeout=30,
-                    headers=headers,
+                location = DatasetSource.for_record(
+                    next(r for r in pins if r["repository"] == repository)
                 )
-                response.raise_for_status()
-                head = response.json()["sha"]
+                head = location.head(get=get)
                 add(
                     entry(
                         "dataset",
                         repository,
                         head,
                         origin="weekly_head",
-                        source_url=f"https://github.com/ShishirPatil/gorilla/tree/{head}/berkeley-function-call-leaderboard/bfcl_eval/data",
+                        source_url=location.web_url(head),
+                        source=location.definition(),
                         review_status="needs_review",
                         scope="Current upstream revision; selected profiling/evaluation pins remain unchanged.",
                     )

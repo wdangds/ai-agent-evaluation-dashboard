@@ -268,14 +268,15 @@ def read_catalog(engine):
                 if r.get("profile_source_key")
             }
             profiled = {
-                (sources[key], sha)
-                for key, sha in connection.execute(
+                (repository or sources.get(key), sha)
+                for key, repository, sha in connection.execute(
                     select(
                         profiles.c.profile["spec"]["source_key"].as_string(),
+                        profiles.c.profile["spec"]["repository"].as_string(),
                         profiles.c.profile["spec"]["revision"].as_string(),
                     )
                 )
-                if key in sources
+                if repository or key in sources
             }
         try:
             with connection.begin_nested():

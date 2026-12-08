@@ -35,6 +35,8 @@ Immutable JSON reports remain as evidence. This does not mean every archived doc
 
 Migrations 013/014 install normalized catalog synchronization and metadata serving. Ordinary ingestion updates related core records in the same transaction. The dashboard reads core metadata and bounded profile/score evidence; a review-only publication invalidates its cache.
 
+New reviewed profiles carry an explicit repository identity. Ingestion registers that version/source binding before the existing normalization trigger runs; custom bundles need no new table or dataset-specific migration. Source keys cannot be reassigned to another repository. Historical profiles without the explicit identity retain their configured source-key mapping.
+
 ## Safe operations
 
 ```bash

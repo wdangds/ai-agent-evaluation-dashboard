@@ -177,14 +177,48 @@ def register_sources(connection):
         sync_details(connection, [(row, None)])
         if not row.get("profile_source_key"):
             continue
-        connection.execute(
-            text(
-                "INSERT INTO core.profile_sources "
-                "SELECT :key,repository_id FROM core.repositories WHERE kind='dataset' AND repository=:repo "
-                "ON CONFLICT(source_key) DO UPDATE SET repository_id=EXCLUDED.repository_id"
-            ),
-            dict(key=row["profile_source_key"], repo=row["repository"]),
-        )
+        bind_profile_source(connection, row["profile_source_key"], row["repository"])
+
+
+def bind_profile_source(connection, key, repository):
+    """A source key is stable across revisions; it cannot be reassigned to another dataset."""
+    bound = connection.scalar(
+        text(
+            "INSERT INTO core.profile_sources "
+            "SELECT :key,repository_id FROM core.repositories WHERE kind='dataset' AND repository=:repo "
+            "ON CONFLICT(source_key) DO UPDATE SET repository_id=EXCLUDED.repository_id "
+            "WHERE profile_sources.repository_id=EXCLUDED.repository_id RETURNING repository_id"
+        ),
+        dict(key=key, repo=repository),
+    )
+    if bound is None:
+        raise ValueError("Profile source key is missing or already bound to another repository")
+
+
+def register_profile_spec(connection, spec):
+    """Register an explicit custom-bundle identity before the existing normalization trigger."""
+    if not spec.get("repository"):
+        return  # Historical reports use the configured source-key registration.
+    from src.datasets.sources import DatasetSource
+    from src.evaluation.execution_bundle import digest
+
+    identity = dict(kind="dataset", repository=spec["repository"], revision=spec["revision"])
+    source = DatasetSource.for_record(spec)
+    payload = {
+        **identity,
+        "source_url": source.web_url(spec["revision"]),
+        "license_reported": spec.get("license"),
+    }
+    connection.execute(
+        text("SELECT core.upsert_version(:id,'dataset',:repo,:sha,CAST(:payload AS jsonb),NULL)"),
+        dict(
+            id=digest(identity),
+            repo=spec["repository"],
+            sha=spec["revision"],
+            payload=json.dumps(payload),
+        ),
+    )
+    bind_profile_source(connection, spec["source_key"], spec["repository"])
 
 
 def publish_registered(connection, row):

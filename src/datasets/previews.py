@@ -10,13 +10,15 @@ from datetime import UTC, datetime
 from itertools import islice
 from pathlib import Path, PurePosixPath
 
-from huggingface_hub import HfApi, RepoFile, hf_hub_url
+from huggingface_hub import HfApi, RepoFile
 
 from src.catalog.discovery import revision
 from src.config import PROJECT_ROOT
 from src.datasets.artifacts import ArtifactCache
 from src.datasets.preview_io import Budget, PreviewLimit, RangeFile, file_extension, read_file
 from src.datasets.preview_metrics import profile_rows
+from src.datasets.profiling import adapter_definitions
+from src.datasets.sources import DatasetSource
 from src.evaluation.checkpoints import atomic_json
 from src.evaluation.execution_bundle import digest, sha256
 
@@ -27,8 +29,17 @@ OUTPUT = PROJECT_ROOT / "data/processed/dataset_previews"
 def code_hash():
     return digest(
         {
-            name: sha256(Path(__file__).with_name(name))
-            for name in ("previews.py", "preview_io.py", "preview_metrics.py")
+            "formats": digest(adapter_definitions()),
+            **{
+                name: sha256(Path(__file__).with_name(name))
+                for name in (
+                    "previews.py",
+                    "preview_io.py",
+                    "preview_metrics.py",
+                    "sources.py",
+                    "profiling.py",
+                )
+            },
         }
     )
 
@@ -85,7 +96,7 @@ def tokenizer_for_preview():
     return Tokenizer.from_file(str(path)), {"spec": spec, "sha256": artifact["sha256"]}
 
 
-def preview_dataset(row, policy, budget, *, tokenizer=None, api=None):
+def preview_dataset(row, policy, budget, *, tokenizer=None, api=None, get=None):
     identity = {key: row[key] for key in ("entry_id", "repository", "revision")}
     result = {
         **identity,
@@ -102,11 +113,6 @@ def preview_dataset(row, policy, budget, *, tokenizer=None, api=None):
             "status": "existing_full_profile",
             "reason": "Retained exact-version full-file evidence; not downloaded again.",
         }
-    if row["repository"].startswith("github:"):
-        return {
-            **result,
-            "reason": "GitHub source requires a reviewed content manifest; no generic HF mapping is assumed.",
-        }
     if row.get("access") == "gated":
         return {
             **result,
@@ -115,12 +121,9 @@ def preview_dataset(row, policy, budget, *, tokenizer=None, api=None):
     api = api or HfApi(token=False)
     deadline = time.monotonic() + 120
     try:
-        info = api.dataset_info(
-            row["repository"],
-            revision=row["revision"],
-            timeout=30,
-            expand=["sha", "private", "gated"],
-        )
+        source = DatasetSource.for_record(row)
+        result["source_sha256"] = digest(source.definition())
+        info = source.info(row["revision"], api=api, get=get)
         if info.sha != row["revision"]:
             raise ValueError("Metadata revision mismatch")
         if getattr(info, "private", None) is not False or getattr(info, "gated", None) is not False:
@@ -130,13 +133,7 @@ def preview_dataset(row, policy, budget, *, tokenizer=None, api=None):
             }
         tree = list(
             islice(
-                api.list_repo_tree(
-                    row["repository"],
-                    repo_type="dataset",
-                    revision=row["revision"],
-                    recursive=True,
-                    token=False,
-                ),
+                source.tree(row["revision"], api=api, get=get),
                 policy["max_tree_entries"] + 1,
             )
         )
@@ -145,6 +142,7 @@ def preview_dataset(row, policy, budget, *, tokenizer=None, api=None):
             f
             for f in tree[: policy["max_tree_entries"]]
             if isinstance(f, RepoFile)
+            and source.includes(f.path)
             and file_extension(f.path) in policy["supported_extensions"]
             and PurePosixPath(f.path).name.lower()
             not in {
@@ -175,9 +173,7 @@ def preview_dataset(row, policy, budget, *, tokenizer=None, api=None):
         for file in files[: policy["max_files_per_dataset"]]:
             if len(rows) >= policy["max_rows_per_dataset"] or time.monotonic() > deadline:
                 break
-            url = hf_hub_url(
-                row["repository"], file.path, repo_type="dataset", revision=row["revision"]
-            )
+            url = source.file_url(row["revision"], file.path)
             evidence = {
                 "path": file.path,
                 "url": url,
@@ -227,7 +223,9 @@ def preview_dataset(row, policy, budget, *, tokenizer=None, api=None):
                 **result,
                 "reason": "No rows obtained within access, parser and resource limits; inspect file outcomes.",
             }
-        metrics = profile_rows(rows, parse_errors=errors, tokenizer=tokenizer)
+        metrics = profile_rows(
+            rows, parse_errors=errors, tokenizer=tokenizer, adapter=source.schema
+        )
         result.update(
             status="sample_profiled",
             reason="Bounded content sample profiled; not a full scan or benchmark approval.",
@@ -274,6 +272,7 @@ def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, use_tokens=True, cached=
                 old
                 and old["status"] == "sample_profiled"
                 and (cached or {}).get("tokenizer") == token_evidence
+                and old.get("source_sha256") == digest(DatasetSource.for_record(row).definition())
             ):
                 results.append({**old, "reused_from_run": cached["run_id"]})
             else:

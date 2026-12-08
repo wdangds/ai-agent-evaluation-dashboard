@@ -38,7 +38,7 @@ python -m src.orchestration.profiles quality \
   --profiles PATH_TO_FULL_PROFILE_RUN/report.json --target hosted
 ```
 
-For the original reviewed source bundle, `python -m src.datasets.pipeline --offline` replays hash-checked cached files without source requests. The Prefect flows also support saved-report replay; use their `--help` before a targeted retry. A replay should not launch unrelated scans.
+For any configured reviewed source bundle, `python -m src.datasets.pipeline --bundle PATH.json --offline` replays hash-checked cached files without source requests. Omit `--offline` for downloads and omit `--bundle` to use the project registry. Caching applies to every declared artifact, including optional answer files. The Prefect flows also support saved-report replay; use their `--help` before a targeted retry. A replay should not launch unrelated scans.
 
 ## Credentials and manual runs
 
@@ -69,7 +69,7 @@ gh workflow run dataset-profiles.yml \
 
 Dataset versions and file profiles are different units. Do not sum repeat scans, pool file p95 values, or treat training-reference data as held-out benchmarks. Near-duplicate checks are lexical and bounded, not proof of semantic equivalence or complete contamination detection.
 
-The original BFCL, Glaive and ToolACE profiles use the same reporting path as newer sources. Their richer reviewed checks remain intact. Capabilities/categories come from `config/dataset_taxonomy.json`; metadata classification does not grant evaluation approval.
+All sources use shared provider, schema, storage and reporting paths. The original reviewed profiles retain their checks through configured message schemas and answer joins. Supported GitHub subtrees and Hugging Face repositories both use automatic manifests for full scans. New declarations do not retroactively alter old profiles or scores. Capabilities/categories come from `config/dataset_taxonomy.json`; metadata classification does not grant evaluation approval.
 
 ## Outputs and recovery
 

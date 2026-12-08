@@ -126,7 +126,7 @@ def merge_snapshot(snapshot, catalog):
     for unit in result.get("units", []):
         source = unit["spec"].get("source_key")
         pin = pins.get(source, {})
-        repository = pin.get("repository", source)
+        repository = unit["spec"].get("repository") or pin.get("repository", source)
         revision = unit["spec"].get("revision")
         key = identity(repository, revision)
         unit["catalog_entry_id"] = key
@@ -138,6 +138,7 @@ def merge_snapshot(snapshot, catalog):
                 "repository": repository,
                 "revision": revision,
                 "canonical_id": unit["canonical_id"],
+                "source": unit["spec"].get("source"),
                 "evaluation_status": "unknown",
                 "completed_counterparts": None,
             }

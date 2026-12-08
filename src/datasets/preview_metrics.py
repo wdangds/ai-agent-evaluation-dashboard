@@ -3,7 +3,7 @@
 import json
 from collections import Counter
 
-from src.datasets.profiling import distribution, fingerprint
+from src.datasets.profiling import distribution, fingerprint, normalize_row
 
 
 def parsed(value):
@@ -15,7 +15,13 @@ def parsed(value):
     return value
 
 
-def initial_input(row):
+def initial_input(row, adapter=None):
+    if adapter is not None:
+        try:
+            item = normalize_row(row, adapter)
+        except ValueError:
+            return None, None
+        return {"messages": item["initial"], "tools": item["tools"]}, "declared_schema"
     messages = parsed(row.get("messages", row.get("conversations")))
     tools = parsed(row.get("tools", row.get("functions")))
     if isinstance(messages, list) and all(isinstance(m, dict) for m in messages):
@@ -34,7 +40,7 @@ def initial_input(row):
     return None, None
 
 
-def profile_rows(rows, *, parse_errors=0, tokenizer=None):
+def profile_rows(rows, *, parse_errors=0, tokenizer=None, adapter=None):
     objects = [row for row in rows if isinstance(row, dict)]
     columns = sorted({str(key) for row in objects for key in row})[:100]
     column_stats = []
@@ -55,7 +61,7 @@ def profile_rows(rows, *, parse_errors=0, tokenizer=None):
     for row in objects:
         safe = json.loads(json.dumps(row, default=str, ensure_ascii=False))
         full_hashes.append(fingerprint(safe))
-        value, shape = initial_input(safe)
+        value, shape = initial_input(safe, adapter)
         if value is None:
             continue
         recognized[shape] += 1

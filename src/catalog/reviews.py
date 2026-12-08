@@ -16,6 +16,7 @@ from pathlib import Path
 
 from src.catalog.dataset_metadata import CAPABILITY_DEFINITIONS
 from src.config import PROJECT_ROOT
+from src.datasets.sources import DatasetSource
 from src.evaluation.execution_bundle import digest
 
 REVIEW_PATH = PROJECT_ROOT / "config/dataset_reviews.json"
@@ -179,12 +180,8 @@ class ReviewEvidence:
             repository, revision = row["repository"], row["revision"]
             if not re.fullmatch(r"[0-9a-f]{40}", revision):
                 raise ValueError("Evidence requires an immutable revision")
-            if repository == "github:ShishirPatil/gorilla/bfcl-v4":
-                url = f"https://raw.githubusercontent.com/ShishirPatil/gorilla/{revision}/berkeley-function-call-leaderboard/README.md"
-            elif re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
-                url = f"https://huggingface.co/datasets/{repository}/raw/{revision}/README.md"
-            else:
-                raise ValueError("Unsupported dataset identity")
+            source = DatasetSource.for_record(row)
+            url = source.file_url(revision, source.documentation_path, raw=True)
             destination = self.output / (row["entry_id"] + ".md")
             saved = self.output / (row["entry_id"] + ".json")
             if saved.exists():

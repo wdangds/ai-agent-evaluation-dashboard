@@ -16,6 +16,12 @@ Start with [the main README](../README.md). The public app reads stored evidence
 
 Resource/workflow lifecycles use service classes. Parsing, scoring and analytical transforms stay functions where practical. Use `python -m src.evaluation.experiment` for every experiment. `config/experiments.json` owns neutral aliases; frozen workspaces keep their original identities. Add a new dataset through configuration plus a reviewed format adapter/scorer when needed.
 
+Dataset handling has three declarations: `config/dataset_bundle.json` owns repository/provider, pinned revision, content scope, permissions and selected files; `config/dataset_formats.json` owns reusable message/tool schemas; `config/dashboard_sources.json` owns readable labels and reviewed scoring bindings. `DatasetSource` in `src/datasets/sources.py` serves discovery, documentation, previews, full scans and quality inventories for GitHub and Hugging Face. A new source using an existing representation needs configuration, not a benchmark-name branch.
+
+For a reviewed unit, `adapter` accepts a registered schema key or an inline schema mapping. `reference_file` optionally declares `url`, `format` (`jsonl` or `json_array`), `id_field`, `value_field`, `value_type` and checksum. It joins answers by the schema's native ID. Omit it for inline assistant references. Legacy `gold_url`, adapter aliases and stored reports remain readable so old evaluations are reproducible. A new file representation or scoring rule still needs reviewed parser/scorer code; metadata does not establish correct answers.
+
+Source definitions may declare `path`, `documentation_path`, `head_ref`, `exclude_paths` and `schema`. The same declared input schema feeds selected-file, preview and full-scan length/duplicate measurements. Without one, general field recognition remains explicitly diagnostic. Cache reuse binds the source definition and format configuration; changing either cannot silently reuse incompatible measurements. GitHub scans reject truncated trees and record excluded answer files separately. Current branch observations never move evaluation pins.
+
 `config/` owns reviewed sources, model cohorts, lineage evidence and capability taxonomy. An upstream revision change needs review before it changes a frozen evaluation. Related checkpoints are not independent model families.
 
 ## Customize appearance

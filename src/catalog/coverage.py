@@ -162,7 +162,7 @@ def profile_versions(connection):
     found = set()
     for profile in connection.execute(select(profiles.c.profile)).scalars():
         spec = profile["spec"]
-        repository = sources.get(spec.get("source_key"))
+        repository = spec.get("repository") or sources.get(spec.get("source_key"))
         if repository:
             found.add((repository, spec.get("revision")))
     return found

@@ -5,16 +5,12 @@ from functools import lru_cache
 
 from sqlalchemy import select
 
+from src.dashboard.names import canonical_dataset_names
 from src.datasets.profile_store import links, profiles, runs
 from src.db import Database
 
 COMPLETE = ("completed", "completed_with_findings")
-NAMES = {
-    "bfcl": "BFCL",
-    "toolace": "ToolACE",
-    "glaive": "Glaive v2",
-    "xlam": "xLAM / APIGen",
-}
+NAMES = canonical_dataset_names()
 PURPOSES = {
     "evaluation": "Evaluation candidate",
     "training": "Training",

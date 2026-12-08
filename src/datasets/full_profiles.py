@@ -10,13 +10,15 @@ from datetime import UTC, datetime
 from itertools import islice
 from pathlib import Path, PurePosixPath
 
-from huggingface_hub import HfApi, RepoFile, hf_hub_url
+from huggingface_hub import HfApi, RepoFile
 
 from src.config import PROJECT_ROOT
 from src.datasets.full_io import DownloadGate, download, scan_file
 from src.datasets.full_metrics import FullMetrics
 from src.datasets.preview_io import Budget, PreviewLimit, file_extension
 from src.datasets.previews import source_rows, tokenizer_for_preview
+from src.datasets.profiling import adapter_definitions
+from src.datasets.sources import DatasetSource
 from src.evaluation.checkpoints import atomic_json
 from src.evaluation.execution_bundle import digest, sha256
 
@@ -28,8 +30,18 @@ COMPLETE = {"full_profiled", "full_profiled_with_findings"}
 def code_hash():
     return digest(
         {
-            name: sha256(Path(__file__).with_name(name))
-            for name in ("full_profiles.py", "full_io.py", "full_metrics.py", "preview_metrics.py")
+            "formats": digest(adapter_definitions()),
+            **{
+                name: sha256(Path(__file__).with_name(name))
+                for name in (
+                    "full_profiles.py",
+                    "full_io.py",
+                    "full_metrics.py",
+                    "preview_metrics.py",
+                    "sources.py",
+                    "profiling.py",
+                )
+            },
         }
     )
 
@@ -60,14 +72,16 @@ def validate_policy(policy):
         raise ValueError("Unsupported executable or passive format")
 
 
-def select_manifest(tree, policy):
+def select_manifest(tree, policy, source=None):
     selected, excluded, unsupported = [], [], []
     for item in tree:
         if not isinstance(item, RepoFile):
             continue
         path = PurePosixPath(item.path)
-        if path.name.lower() in policy["excluded_basenames"] or any(
-            part.lower() in policy["excluded_directories"] for part in path.parts[:-1]
+        if (
+            (source and not source.includes(item.path))
+            or path.name.lower() in policy["excluded_basenames"]
+            or any(part.lower() in policy["excluded_directories"] for part in path.parts[:-1])
         ):
             excluded.append(item.path)
         elif file_extension(item.path) in policy["supported_extensions"]:
@@ -87,7 +101,16 @@ def select_manifest(tree, policy):
 
 
 def full_dataset(
-    row, policy, budget, *, tokenizer=None, api=None, run_deadline=None, workspace=None, gate=None
+    row,
+    policy,
+    budget,
+    *,
+    tokenizer=None,
+    api=None,
+    get=None,
+    run_deadline=None,
+    workspace=None,
+    gate=None,
 ):
     result = {
         **{k: row[k] for k in ("entry_id", "repository", "revision")},
@@ -99,11 +122,6 @@ def full_dataset(
         "license_reported": row.get("license_reported"),
         "eligibility": "Unapproved; source terms, task suitability and reference semantics require review.",
     }
-    if row["repository"].startswith("github:"):
-        result["reason"] = (
-            "GitHub source retains reviewed selected-file profiling; repository-wide passive manifest is unavailable."
-        )
-        return result
     if row.get("access") == "gated" or row.get("gated") not in (False, None):
         result["reason"] = "Gated source; anonymous full scan unavailable."
         return result
@@ -115,12 +133,9 @@ def full_dataset(
         if time.monotonic() >= deadline:
             raise PreviewLimit("run_time_limit")
         api = api or HfApi(token=False)
-        info = api.dataset_info(
-            row["repository"],
-            revision=row["revision"],
-            timeout=30,
-            expand=["sha", "private", "gated"],
-        )
+        source = DatasetSource.for_record(row)
+        result["source_sha256"] = digest(source.definition())
+        info = source.info(row["revision"], api=api, get=get)
         if info.sha != row["revision"]:
             raise ValueError("Pinned revision mismatch")
         if info.private is not False or info.gated is not False:
@@ -130,15 +145,13 @@ def full_dataset(
             return result
         tree = list(
             islice(
-                api.list_repo_tree(
-                    row["repository"], repo_type="dataset", revision=row["revision"], recursive=True
-                ),
+                source.tree(row["revision"], api=api, get=get),
                 policy["max_tree_entries"] + 1,
             )
         )
         if len(tree) > policy["max_tree_entries"]:
             raise PreviewLimit("repository_tree_limit")
-        manifest, excluded, unsupported = select_manifest(tree, policy)
+        manifest, excluded, unsupported = select_manifest(tree, policy, source)
         result.update(
             manifest=manifest,
             manifest_sha256=digest(manifest),
@@ -159,7 +172,9 @@ def full_dataset(
             directory = Path(temporary)
             state_directory = Path(workspace) if workspace else directory
             state_directory.mkdir(parents=True, exist_ok=True)
-            metrics = FullMetrics(state_directory / "counts.sqlite", policy, tokenizer)
+            metrics = FullMetrics(
+                state_directory / "counts.sqlite", policy, tokenizer, adapter=source.schema
+            )
             result["files"] = metrics.resume(result["manifest_sha256"])
             completed = {f["path"] for f in result["files"]}
             result["resumed_file_count"] = len(completed)
@@ -169,12 +184,7 @@ def full_dataset(
                         continue
                     evidence = {
                         **file,
-                        "url": hf_hub_url(
-                            row["repository"],
-                            file["path"],
-                            repo_type="dataset",
-                            revision=row["revision"],
-                        ),
+                        "url": source.file_url(row["revision"], file["path"]),
                         "status": "pending",
                         "entire_file_scanned": False,
                     }
@@ -276,7 +286,13 @@ def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, cached=None, use_tokens=
                     sealed.get("record")
                 ):
                     old = sealed["record"]
-            if old and old["status"] in COMPLETE and old.get("complete_scan"):
+            source_hash = digest(DatasetSource.for_record(row).definition())
+            if (
+                old
+                and old["status"] in COMPLETE
+                and old.get("complete_scan")
+                and old.get("source_sha256") == source_hash
+            ):
                 results.append(
                     {**old, "reused_from_run": (cached or {}).get("run_id", "local-checkpoint")}
                 )
@@ -289,7 +305,7 @@ def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, cached=None, use_tokens=
                         budget,
                         tokenizer=tokenizer,
                         run_deadline=deadline,
-                        workspace=workspaces / row["entry_id"],
+                        workspace=workspaces / (row["entry_id"] + "-" + source_hash),
                         gate=gate,
                     )
                 ] = row
@@ -304,7 +320,10 @@ def run(snapshot, *, policy_path=CONFIG, output=OUTPUT, cached=None, use_tokens=
                 )
                 import shutil
 
-                shutil.rmtree(workspaces / value["entry_id"], ignore_errors=True)
+                shutil.rmtree(
+                    workspaces / (value["entry_id"] + "-" + value["source_sha256"]),
+                    ignore_errors=True,
+                )
             print(
                 f"{value['repository']}@{value['revision'][:8]}: {value['status']} ({value.get('metrics', {}).get('rows_scanned', 0):,} rows)",
                 flush=True,

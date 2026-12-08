@@ -161,6 +161,59 @@ def test_offline_replay_and_cache_tampering(tmp_path, monkeypatch):
         ArtifactCache(cache, offline=True).get(url)
 
 
+def test_new_schema_and_answer_file_flow_through_storage_and_dashboard_without_source_rules(
+    tmp_path, monkeypatch
+):
+    from src.catalog.coverage import profile_versions
+    from src.dashboard.datasets import merge_snapshot
+
+    path, cache, bundle = seeded_bundle(tmp_path)
+    source = bundle["sources"][0]
+    source["repository"] = "another/publisher-dataset"
+    unit = source["units"][0]
+    unit["adapter"] = {
+        "id_field": "case",
+        "require_id": True,
+        "messages_field": "turns",
+        "messages_format": "list",
+        "role_field": "actor",
+        "content_field": "text",
+        "role_mapping": {"human": "user"},
+        "tools_field": "apis",
+        "tools_format": "optional_list",
+        "reference_mode": "external",
+    }
+    unit["reference_kind"] = "external_reference"
+    unit["reference_file"] = {
+        "url": f"https://example.test/{source['revision']}/answers.json",
+        "format": "json_array",
+        "id_field": "question_id",
+        "value_field": "answer",
+        "value_type": "string",
+    }
+    cache_seed(
+        cache,
+        unit["url"],
+        b'{"case":"one","turns":[{"actor":"human","text":"Add two and three."}]}\n',
+    )
+    cache_seed(cache, unit["reference_file"]["url"], [{"question_id": "one", "answer": "5"}])
+    path.write_text(json.dumps(bundle))
+    monkeypatch.setattr(
+        "requests.Session.get", lambda *a, **k: pytest.fail("offline replay made a request")
+    )
+    report, _ = run_bundle(path, cache, tmp_path / "output", offline=True, skip_tokens=True)
+    assert report["status"] == "completed"
+    assert report["units"][0]["metrics"]["reference_coverage"] == 1
+    engine = create_engine("sqlite://")
+    initialize(engine)
+    persist(engine, report)
+    with engine.connect() as connection:
+        assert (source["repository"], source["revision"]) in profile_versions(connection)
+    joined = merge_snapshot({"units": report["units"]}, {"state": "ready", "records": []})
+    assert joined["dataset_records"][0]["repository"] == source["repository"]
+    engine.dispose()
+
+
 def test_failed_unit_preserves_successful_profiles_and_report(tmp_path):
     path, cache, bundle = seeded_bundle(tmp_path)
     broken = {

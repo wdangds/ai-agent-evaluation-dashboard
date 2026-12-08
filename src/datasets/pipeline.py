@@ -15,7 +15,15 @@ from pathlib import Path
 
 from src.config import PROJECT_ROOT
 from src.datasets.artifacts import ArtifactCache, digest_file
-from src.datasets.profiling import fingerprint, load_gold, profile_file
+from src.datasets.profiling import (
+    adapter_definitions,
+    adapter_spec,
+    fingerprint,
+    load_references,
+    profile_file,
+    reference_spec,
+)
+from src.datasets.sources import DatasetSource
 
 DEFAULT_BUNDLE = PROJECT_ROOT / "config/dataset_bundle.json"
 
@@ -23,6 +31,8 @@ DEFAULT_BUNDLE = PROJECT_ROOT / "config/dataset_bundle.json"
 def validate_bundle(bundle):
     seen_sources, seen_units = set(), set()
     for source in bundle["sources"]:
+        if source.get("repository"):
+            DatasetSource.from_config(source)
         if source["source_key"] in seen_sources:
             raise ValueError("Duplicate source key")
         seen_sources.add(source["source_key"])
@@ -50,18 +60,19 @@ def validate_bundle(bundle):
             seen_units.add(key)
             if source["revision"] not in unit["url"]:
                 raise ValueError("Input URL is not revision-pinned")
-            if unit.get("gold_url") and source["revision"] not in unit["gold_url"]:
+            references = reference_spec(unit)
+            if references and source["revision"] not in references["url"]:
                 raise ValueError("Gold URL is not revision-pinned")
-            if unit["adapter"] not in ("bfcl", "toolace", "glaive"):
-                raise ValueError("Unimplemented adapter")
+            adapter_spec(unit["adapter"])
     if not seen_units:
         raise ValueError("Bundle contains no content units")
 
 
 def code_hash():
     digest = hashlib.sha256()
-    for name in ("pipeline.py", "profiling.py", "artifacts.py"):
+    for name in ("pipeline.py", "profiling.py", "artifacts.py", "sources.py"):
         digest.update((Path(__file__).parent / name).read_bytes())
+    digest.update(json.dumps(adapter_definitions(), sort_keys=True).encode())
     return digest.hexdigest()
 
 
@@ -182,8 +193,11 @@ def run_bundle(bundle_path, cache_dir, output_dir, *, offline=False, workers=2, 
     (directory / "bundle.json").write_text(json.dumps(bundle, indent=2) + "\n")
     snapshot = directory / "profiler_source"
     snapshot.mkdir()
-    for name in ("pipeline.py", "profiling.py", "artifacts.py", "profile_store.py"):
+    for name in ("pipeline.py", "profiling.py", "artifacts.py", "profile_store.py", "sources.py"):
         (snapshot / name).write_bytes((Path(__file__).parent / name).read_bytes())
+    (snapshot / "dataset_formats.json").write_text(
+        json.dumps(adapter_definitions(), indent=2) + "\n"
+    )
     source_evidence = directory / "source_evidence"
     source_evidence.mkdir()
     cache = ArtifactCache(cache_dir, offline=offline)
@@ -210,14 +224,14 @@ def run_bundle(bundle_path, cache_dir, output_dir, *, offline=False, workers=2, 
             "Initial input = canonical JSON of messages before the first assistant response plus parsed tool definitions, excluding system prose. Token lengths use the pinned tokenizer without special/chat-template tokens; they do not establish model context fit.",
             "Conversation characters = system text plus every parsed message's content, including reference responses. Glaive roles are recovered heuristically from transcript markers.",
             "Input duplicates/overlap hash NFC text with collapsed whitespace, sorted object keys and preserved list order; exact initial-input equality is not proof of training contamination. Record duplicates use the full source row except its id.",
-            "Reference coverage denominator = structurally valid rows. BFCL uses joined gold IDs or the explicit no-call category rule; training datasets use assistant-response presence, not verified gold semantics.",
+            "Reference coverage denominator = structurally valid rows. References use a configured answer-file ID join, an explicit no-call rule, or assistant-response presence. Presence does not verify answer correctness.",
             "Schema validation checks container/message/tool structure and required-argument definitions. It does not execute functions, check tool availability or establish official benchmark pass rates.",
-            "Native IDs are retained for BFCL; training files use revision-bound source-row positions. Unknown statistics are null, never inferred zero.",
+            "Native IDs are retained when declared by the schema; other records use revision-bound source-row positions. Unknown statistics are null, never inferred zero.",
         ],
         "limitations": [
             "Only manifest-selected files are profiled; the broader discovery catalog remains unreviewed.",
             "Languages and dataset purposes are publisher labels; no language detector or near-duplicate search is applied.",
-            "Dataset code and generated tools are never executed. Official BFCL scoring, model-training exposure and semantic gold validation remain separate work.",
+            "Dataset code and generated tools are never executed. Benchmark-specific scoring, model-training exposure and semantic answer validation remain separate work.",
             "Metadata-only and gated sources are counted separately from successfully profiled canonical datasets.",
         ],
     }
@@ -308,11 +322,14 @@ def run_bundle(bundle_path, cache_dir, output_dir, *, offline=False, workers=2, 
         }
         try:
             print(f"Profile: {unit['unit_key']}", flush=True)
-            path, input_artifact = local_cache.get(unit["url"])
+            path, input_artifact = local_cache.get(unit["url"], expected=unit.get("sha256"))
             gold, gold_artifact = None, None
-            if unit.get("gold_url"):
-                gold_path, gold_artifact = local_cache.get(unit["gold_url"])
-                gold = load_gold(gold_path)
+            references = reference_spec(unit)
+            if references:
+                gold_path, gold_artifact = local_cache.get(
+                    references["url"], expected=references.get("sha256")
+                )
+                gold = load_references(gold_path, references)
             stats, hashes = profile_file(
                 path, unit, directory / unit["unit_key"], tokenizer=tokenizer, gold=gold
             )
@@ -320,6 +337,14 @@ def run_bundle(bundle_path, cache_dir, output_dir, *, offline=False, workers=2, 
                 **unit,
                 "source_key": source["source_key"],
                 "revision": source["revision"],
+                **(
+                    {
+                        "repository": DatasetSource.from_config(source).repository,
+                        "source": DatasetSource.from_config(source).definition(),
+                    }
+                    if source.get("repository")
+                    else {}
+                ),
                 "license": source["license_evidence"]["license"],
                 "languages_reported": source.get("languages_reported"),
             }

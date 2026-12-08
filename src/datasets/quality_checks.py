@@ -178,7 +178,7 @@ def inspect_row(row):
     tools_value = next((row[k] for k in ("tools", "functions", "function") if k in row), None)
     if isinstance(row.get("chat"), str) and isinstance(row.get("system"), str):
         try:
-            normalized = normalize_row(row, "glaive")
+            normalized = normalize_row(row, "role_transcript")
             messages, tools_value = normalized["messages"], normalized["tools"]
         except ValueError:
             issues["unsupported_chat_structure"] += 1

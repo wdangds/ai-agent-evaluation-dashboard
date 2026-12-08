@@ -67,9 +67,10 @@ def initialize(engine):
 def persist(engine, report):
     """One transaction; same report/profile replay cannot duplicate data."""
     with engine.begin() as connection:
-        from src.warehouse import available, register_sources
+        from src.warehouse import available, register_profile_spec, register_sources
 
-        if available(connection):
+        normalized = available(connection)
+        if normalized:
             register_sources(connection)
         version = connection.scalar(
             select(migrations.c.sha256).where(migrations.c.version == "001")
@@ -87,6 +88,8 @@ def persist(engine, report):
         for unit in report["units"]:
             if "profile_id" not in unit:
                 continue
+            if normalized:
+                register_profile_spec(connection, unit["spec"])
             previous = connection.scalar(
                 select(profiles.c.profile).where(profiles.c.profile_id == unit["profile_id"])
             )

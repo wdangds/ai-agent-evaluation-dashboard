@@ -13,7 +13,8 @@
       "multiple",
       "parallel",
       "irrelevance"
-    ]
+    ],
+    "display_name": "BFCL V4"
   },
   {
     "name": "Glaive function calling v2",
@@ -27,7 +28,8 @@
     "categories": [
       "simple_python",
       "multiple"
-    ]
+    ],
+    "display_name": "Glaive Function Calling v2"
   },
   {
     "name": "ToolACE",
@@ -42,7 +44,8 @@
       "simple_python",
       "multiple",
       "parallel"
-    ]
+    ],
+    "display_name": "ToolACE"
   },
   {
     "name": "APIGen-MT",
@@ -55,7 +58,8 @@
     "scorer_id": "training-reference-call-multiset-v1",
     "categories": [
       "multiple"
-    ]
+    ],
+    "display_name": "APIGen-MT 5K"
   },
   {
     "name": "When2Call",
@@ -71,6 +75,7 @@
       "decision_tool_call",
       "decision_request_for_info",
       "decision_cannot_answer"
-    ]
+    ],
+    "display_name": "When2Call"
   }
 ]

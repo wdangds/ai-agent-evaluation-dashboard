@@ -6,6 +6,9 @@ import math
 import re
 import unicodedata
 from collections import Counter
+from functools import lru_cache
+
+from src.config import PROJECT_ROOT
 
 
 def canonical(value):
@@ -129,53 +132,101 @@ def embedded_tools(text):
     return tools
 
 
+@lru_cache(maxsize=1)
+def adapter_definitions():
+    return json.loads((PROJECT_ROOT / "config/dataset_formats.json").read_text())
+
+
+def adapter_spec(adapter):
+    if isinstance(adapter, dict):
+        spec = adapter
+    else:
+        registry = adapter_definitions()
+        key = registry["aliases"].get(adapter, adapter)
+        spec = registry["formats"].get(key)
+    if not isinstance(spec, dict):
+        raise ValueError(f"Unknown adapter: {adapter}")
+    if spec.get("messages_format") not in {"list", "nested", "transcript"}:
+        raise ValueError("Unsupported message representation")
+    if spec.get("tools_format") not in {"list", "optional_list", "embedded_system_json"}:
+        raise ValueError("Unsupported tool representation")
+    if spec.get("reference_mode") not in {"external", "assistant_presence"}:
+        raise ValueError("Unsupported reference mode")
+    fields = ["messages_field"]
+    if spec["tools_format"] in {"list", "optional_list"}:
+        fields.append("tools_field")
+    if spec["tools_format"] == "embedded_system_json" or spec.get("require_system"):
+        fields.append("system_field")
+    if any(not isinstance(spec.get(key), str) or not spec[key] for key in fields):
+        raise ValueError("Schema field mappings must name source columns")
+    if spec["messages_format"] == "transcript":
+        if (
+            not isinstance(spec.get("transcript_pattern"), str)
+            or re.compile(spec["transcript_pattern"]).groups != 1
+        ):
+            raise ValueError("Transcript pattern must capture one role")
+        if not isinstance(spec.get("role_mapping"), dict):
+            raise ValueError("Transcript schema requires a role mapping")
+    return spec
+
+
 def normalize_row(row, adapter):
+    """Interpret a declared schema, never infer benchmark semantics from its name."""
+    spec = adapter_spec(adapter)
     if not isinstance(row, dict):
         raise ValueError("row_not_object")
-    if adapter == "bfcl":
-        identifier = row.get("id")
-        if not isinstance(identifier, str) or not identifier:
-            raise ValueError("missing_native_id")
-        question, tools = row.get("question"), row.get("function")
-        if not isinstance(question, list) or not isinstance(tools, list):
-            raise ValueError("missing_question_or_functions")
-        messages = []
-        for turn in question:
-            if not isinstance(turn, list):
+    identifier = row.get(spec.get("id_field"))
+    if identifier is not None and (not isinstance(identifier, str) or not identifier):
+        raise ValueError("invalid_native_id")
+    if spec.get("require_id") and not identifier:
+        raise ValueError("missing_native_id")
+    system = row.get(spec.get("system_field"), "")
+    if not isinstance(system, str) or (
+        spec.get("require_system") and spec["system_field"] not in row
+    ):
+        raise ValueError("missing_or_invalid_system")
+    messages = row.get(spec["messages_field"])
+    if spec["messages_format"] == "transcript":
+        if not isinstance(messages, str):
+            raise ValueError("missing_or_invalid_transcript")
+        parts = re.split(spec["transcript_pattern"], messages)
+        messages = [
+            {"role": spec["role_mapping"].get(parts[i], parts[i]), "content": parts[i + 1]}
+            for i in range(1, len(parts) - 1, 2)
+        ]
+    else:
+        if not isinstance(messages, list):
+            raise ValueError("missing_messages")
+        if spec["messages_format"] == "nested":
+            if not all(isinstance(turn, list) for turn in messages):
                 raise ValueError("invalid_question_turn")
-            messages.extend(turn)
-        system, reference = "", False
-    elif adapter == "toolace":
-        system, messages = row.get("system"), row.get("conversations")
-        if not isinstance(system, str) or not isinstance(messages, list):
-            raise ValueError("missing_system_or_conversations")
+            messages = [item for turn in messages for item in turn]
         if not all(isinstance(item, dict) for item in messages):
             raise ValueError("invalid_message")
         messages = [
-            {"role": item.get("from"), "content": item.get("value")}
-            for item in messages
-            if isinstance(item, dict)
-        ]
-        tools, identifier = embedded_tools(system), None
-        reference = any(item["role"] == "assistant" and item["content"] for item in messages)
-    elif adapter == "glaive":
-        system, chat = row.get("system"), row.get("chat")
-        if not isinstance(system, str) or not isinstance(chat, str):
-            raise ValueError("missing_system_or_chat")
-        parts = re.split(r"(?:^|\n\s*\n)(USER|ASSISTANT|FUNCTION RESPONSE):\s*", chat)
-        messages = [
             {
-                "role": {"USER": "user", "ASSISTANT": "assistant", "FUNCTION RESPONSE": "tool"}[
-                    parts[i]
-                ],
-                "content": parts[i + 1],
+                "role": spec.get("role_mapping", {}).get(
+                    item.get(spec.get("role_field", "role")),
+                    item.get(spec.get("role_field", "role")),
+                ),
+                "content": item.get(spec.get("content_field", "content")),
             }
-            for i in range(1, len(parts) - 1, 2)
+            for item in messages
         ]
-        tools, identifier = embedded_tools(system), None
-        reference = any(item["role"] == "assistant" and item["content"] for item in messages)
-    else:
-        raise ValueError(f"Unknown adapter: {adapter}")
+    tools = (
+        embedded_tools(system)
+        if spec["tools_format"] == "embedded_system_json"
+        else row.get(
+            spec.get("tools_field"), [] if spec["tools_format"] == "optional_list" else None
+        )
+    )
+    if not isinstance(tools, list):
+        raise ValueError("missing_or_invalid_tools")
+    # OpenAI-style function wrappers are a representation, not a dataset identity.
+    tools = [tool.get("function", tool) if isinstance(tool, dict) else tool for tool in tools]
+    reference = spec["reference_mode"] == "assistant_presence" and any(
+        item.get("role") == "assistant" and item.get("content") for item in messages
+    )
     if any(
         not isinstance(item, dict)
         or not isinstance(item.get("content"), str)
@@ -248,6 +299,7 @@ def profile_file(path, unit, output, tokenizer=None, gold=None):
                 continue
             counts["valid_rows"] += 1
             identifier = item["id"] or f"row:{position}"
+            counts["native_id_rows"] += int(item["id"] is not None)
             if identifier in ids:
                 counts["duplicate_id_rows"] += 1
                 issue(position, "duplicate_id")
@@ -333,7 +385,11 @@ def profile_file(path, unit, output, tokenizer=None, gold=None):
             "distributions": {key: distribution(value) for key, value in lengths.items()},
             "top_level_field_types": dict(sorted(schema.items())),
             "issues": dict(sorted(issue_counts.items())),
-            "id_kind": "native" if unit["adapter"] == "bfcl" else "source_row_position",
+            "id_kind": "native"
+            if counts["native_id_rows"] == valid
+            else "mixed"
+            if counts["native_id_rows"]
+            else "source_row_position",
         }
     )
     if counts["rows_seen"] != valid + counts["invalid_rows"]:
@@ -343,18 +399,46 @@ def profile_file(path, unit, output, tokenizer=None, gold=None):
     return stats, inputs
 
 
-def load_gold(path):
+def reference_spec(unit):
+    """Reference-file joins are explicit; inline answers require no extra artifact."""
+    if unit.get("reference_file"):
+        return unit["reference_file"]
+    return (
+        {"url": unit["gold_url"], **unit.get("reference_schema", {})}
+        if unit.get("gold_url")
+        else None
+    )
+
+
+def load_references(path, spec=None):
+    spec = spec or {}
+    id_field = spec.get("id_field", "id")
+    value_field = spec.get("value_field", "ground_truth")
+    value_type = {
+        "list": list,
+        "string": str,
+        "object": dict,
+        "number": (int, float),
+        "boolean": bool,
+    }.get(spec.get("value_type", "list"))
+    if value_type is None:
+        raise ValueError("Unsupported reference value type")
     gold = {}
-    for _, row, error in iter_rows(path, "jsonl"):
+    for _, row, error in iter_rows(path, spec.get("format", "jsonl")):
         if (
             error
             or not isinstance(row, dict)
-            or not isinstance(row.get("id"), str)
-            or not isinstance(row.get("ground_truth"), list)
-            or not row["ground_truth"]
+            or not isinstance(row.get(id_field), str)
+            or not isinstance(row.get(value_field), value_type)
+            or (spec.get("require_nonempty", True) and not row[value_field])
         ):
             raise ValueError("Invalid gold row")
-        if row["id"] in gold:
+        if row[id_field] in gold:
             raise ValueError("Duplicate gold ID")
-        gold[row["id"]] = row["ground_truth"]
+        gold[row[id_field]] = row[value_field]
     return gold
+
+
+def load_gold(path):
+    """Compatibility for historical evaluation callers; new profiling declares joins."""
+    return load_references(path)

@@ -37,6 +37,7 @@ def read_records(connection, publication):
             coalesce(e.record->>'purpose',d.purpose) AS purpose,
             e.record->'origins' AS origins,e.record->>'review_status' AS review_status,
             e.record->>'scope' AS scope,e.record->'reason_codes' AS reason_codes,
+            e.record->'source' AS source,
             e.record->'downloads' AS downloads,e.record->'likes' AS likes,
             o.first_seen_at,o.last_seen_at,o.first_seen_at=:observed_at AS new_this_refresh
         FROM core.versions v JOIN core.repositories r USING(repository_id)

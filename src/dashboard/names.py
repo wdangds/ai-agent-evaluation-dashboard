@@ -7,12 +7,17 @@ from functools import lru_cache
 from src.config import PROJECT_ROOT
 
 DATASET_NAMES = {
-    "github:ShishirPatil/gorilla/bfcl-v4": "BFCL V4",
-    "glaiveai/glaive-function-calling-v2": "Glaive Function Calling v2",
-    "Team-ACE/ToolACE": "ToolACE",
-    "Salesforce/APIGen-MT-5k": "APIGen-MT 5K",
-    "nvidia/When2Call": "When2Call",
+    row["repository"]: row.get("display_name", row["name"])
+    for row in json.loads((PROJECT_ROOT / "config/dashboard_sources.json").read_text())
+    if row.get("repository")
 }
+
+
+def canonical_dataset_names():
+    return {
+        row["canonical_id"]: row.get("display_name", row["canonical_id"])
+        for row in json.loads((PROJECT_ROOT / "config/dataset_bundle.json").read_text())["sources"]
+    }
 
 
 class DisplayNames:

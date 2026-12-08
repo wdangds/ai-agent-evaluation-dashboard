@@ -1,0 +1,30 @@
+{
+  "aliases": {"bfcl": "nested_messages", "toolace": "role_value_messages", "glaive": "role_transcript"},
+  "formats": {
+    "nested_messages": {
+      "id_field": "id", "require_id": true,
+      "messages_field": "question", "messages_format": "nested",
+      "tools_field": "function", "tools_format": "list",
+      "reference_mode": "external"
+    },
+    "role_value_messages": {
+      "system_field": "system", "require_system": true,
+      "messages_field": "conversations", "messages_format": "list",
+      "role_field": "from", "content_field": "value",
+      "tools_format": "embedded_system_json", "reference_mode": "assistant_presence"
+    },
+    "role_transcript": {
+      "system_field": "system", "require_system": true,
+      "messages_field": "chat", "messages_format": "transcript",
+      "transcript_pattern": "(?:^|\\n\\s*\\n)(USER|ASSISTANT|FUNCTION RESPONSE):\\s*",
+      "role_mapping": {"USER": "user", "ASSISTANT": "assistant", "FUNCTION RESPONSE": "tool"},
+      "tools_format": "embedded_system_json", "reference_mode": "assistant_presence"
+    },
+    "messages": {
+      "id_field": "id", "system_field": "system",
+      "messages_field": "messages", "messages_format": "list",
+      "tools_field": "tools", "tools_format": "optional_list",
+      "reference_mode": "assistant_presence"
+    }
+  }
+}

@@ -291,6 +291,7 @@ def test_sample_reuse_requires_identical_source_code_policy_and_tokenizer(tmp_pa
         "status": "sample_profiled",
         "profile_id": "test",
         "metrics": {"sample_rows": 1},
+        "source_sha256": digest(previews.DatasetSource.for_record(source).definition()),
     }
     old = {
         "run_id": "old",

@@ -17,14 +17,14 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 import ijson
-from huggingface_hub import hf_hub_url
 from requests import HTTPError
 
 from src.config import PROJECT_ROOT
 from src.datasets.full_io import DownloadGate, LimitedReader, download, scan_file
 from src.datasets.preview_io import Budget, PreviewLimit, file_extension
-from src.datasets.profiling import fingerprint
+from src.datasets.profiling import adapter_definitions, fingerprint
 from src.datasets.quality_checks import SPLITS, file_split, inspect_row, shingles, split_label
+from src.datasets.sources import DatasetSource
 from src.evaluation.checkpoints import atomic_json, exclusive
 from src.evaluation.execution_bundle import digest, sha256
 
@@ -48,6 +48,7 @@ def sections(snapshot):
 def signature(policy):
     return digest(
         {
+            "formats": digest(adapter_definitions()),
             "policy": policy,
             "versions": {
                 name: importlib.metadata.version(name)
@@ -342,12 +343,8 @@ class QualityAudit:
                         "split": split,
                         "split_evidence": evidence,
                         "sha256": outcome.get("sha256"),
-                        "url": hf_hub_url(
-                            row["repository"],
-                            spec["path"],
-                            repo_type="dataset",
-                            revision=row["revision"],
-                        ),
+                        "url": outcome.get("url")
+                        or DatasetSource.for_record(row).file_url(row["revision"], spec["path"]),
                         "scope": "supported_file_manifest",
                         "inventory_complete": profile.get("tree_complete") is True,
                     }

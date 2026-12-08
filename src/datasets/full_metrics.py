@@ -33,7 +33,7 @@ def quantiles(histogram):
 
 
 class FullMetrics:
-    def __init__(self, path, policy, tokenizer=None):
+    def __init__(self, path, policy, tokenizer=None, *, adapter=None):
         self.db = sqlite3.connect(path)
         self.db.execute(
             "CREATE TABLE IF NOT EXISTS seen (kind TEXT, hash TEXT, PRIMARY KEY(kind, hash)) WITHOUT ROWID"
@@ -42,6 +42,7 @@ class FullMetrics:
             "CREATE TABLE IF NOT EXISTS checkpoint (id INTEGER PRIMARY KEY, payload TEXT)"
         )
         self.policy, self.tokenizer = policy, tokenizer
+        self.adapter = adapter
         self.rows = self.objects = self.errors = self.duplicates = self.input_duplicates = 0
         self.recognized, self.chars, self.tokens = Counter(), Counter(), Counter()
         self.columns = defaultdict(lambda: {"present": 0, "nonmissing": 0, "types": Counter()})
@@ -72,7 +73,7 @@ class FullMetrics:
             if item is not None:
                 column["types"][type(item).__name__] += 1
         self.duplicates += self.duplicate("record", safe)
-        value, shape = initial_input(safe)
+        value, shape = initial_input(safe, self.adapter)
         if value is not None:
             self.recognized[shape] += 1
             self.input_duplicates += self.duplicate("input", value)

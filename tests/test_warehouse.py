@@ -14,6 +14,58 @@ from src.dashboard.datasets import merge_snapshot
 from src.dashboard.repository import read_version
 from src.db import Database
 from src.evaluation.execution_bundle import digest
+from src.warehouse import register_profile_spec
+
+
+@pytest.mark.skipif(
+    os.getenv("WAREHOUSE_TEST_TARGET") != "local-compose", reason="Opt-in local PostgreSQL check"
+)
+def test_custom_profile_source_reaches_core_and_cannot_reassign_an_existing_source_key():
+    engine = Database("local-compose").engine()
+    try:
+        with engine.connect() as c:
+            transaction = c.begin()
+            try:
+                spec = {
+                    "repository": "github:test/configurable/tasks",
+                    "revision": "a" * 40,
+                    "source_key": "test_configurable",
+                    "source": {
+                        "provider": "github",
+                        "repository": "test/configurable",
+                        "path": "data",
+                    },
+                }
+                register_profile_spec(c, spec)
+                profile = {
+                    "spec": spec,
+                    "metrics": {"rows_seen": 2, "duplicate_initial_input_rows": 1},
+                }
+                c.execute(
+                    text(
+                        "INSERT INTO public.dataset_profile_versions VALUES ('test-configurable-profile','test','test-configurable-unit',CAST(:payload AS json))"
+                    ),
+                    {"payload": json.dumps(profile)},
+                )
+                measured = c.execute(
+                    text(
+                        "SELECT r.repository,p.rows_scanned FROM core.dataset_profiles p JOIN core.versions v USING(version_id) JOIN core.repositories r USING(repository_id) WHERE p.bundle_profile_id='test-configurable-profile'"
+                    )
+                ).one()
+                assert measured.repository == spec["repository"] and measured.rows_scanned == 2
+                with pytest.raises(ValueError, match="already bound"), c.begin_nested():
+                    register_profile_spec(
+                        c,
+                        {
+                            **spec,
+                            "repository": "test/different",
+                            "source": {"provider": "huggingface", "repository": "test/different"},
+                        },
+                    )
+            finally:
+                transaction.rollback()
+    finally:
+        engine.dispose()
 
 
 @pytest.mark.skipif(

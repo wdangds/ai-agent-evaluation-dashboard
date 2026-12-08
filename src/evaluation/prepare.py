@@ -291,6 +291,7 @@ def prepare(
         "src/evaluation/validate_scorer.py",
         "src/datasets/profiling.py",
         "src/datasets/artifacts.py",
+        "config/dataset_formats.json",
         "requirements-evaluation.txt",
         "requirements-preflight.txt",
         "third_party/bfcl/PROVENANCE.json",

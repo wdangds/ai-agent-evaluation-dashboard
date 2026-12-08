@@ -140,6 +140,58 @@ def test_complete_manifest_excludes_metadata_but_never_skips_profiled_sources(
     assert result["unsupported_files"] == ["unsupported.arrow"]
 
 
+@pytest.mark.parametrize("truncated", [False, True])
+def test_github_subtree_scans_all_rows_and_never_claims_truncated_coverage(
+    monkeypatch, tmp_path, truncated
+):
+    content = b"\n".join(json.dumps({"query": f"question {i}"}).encode() for i in range(513))
+    row, _ = fake_source(monkeypatch, tmp_path, {"train.jsonl": content})
+    row.update(
+        repository="github:another/benchmark/tasks",
+        source={
+            "provider": "github",
+            "repository": "another/benchmark",
+            "path": "data",
+            "exclude_paths": ["answers/**"],
+        },
+    )
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(url)
+        if url.endswith("/benchmark"):
+            value = {"private": False}
+        elif "/git/commits/" in url:
+            value = {"tree": {"sha": "root"}}
+        elif url.endswith("/git/trees/root"):
+            value = {
+                "truncated": False,
+                "tree": [{"path": "data", "type": "tree", "sha": "subtree"}],
+            }
+        elif "?recursive=1" in url:
+            value = {
+                "truncated": truncated,
+                "tree": [
+                    {"path": name, "type": "blob", "size": len(content), "sha": "b" * 40}
+                    for name in ["train.jsonl", "answers/gold.jsonl"]
+                ],
+            }
+        else:
+            value = {"sha": row["revision"]}
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: value)
+
+    result = full_profiles.full_dataset(row, policy(), Budget(100000), get=get)
+    if truncated:
+        assert not result["complete_scan"] and result["status"] == "error"
+    else:
+        assert result["complete_scan"] and result["metrics"]["rows_scanned"] == 513
+        assert result["excluded_files"] == ["data/answers/gold.jsonl"]
+        assert result["files"][0]["url"].startswith(
+            "https://raw.githubusercontent.com/another/benchmark/"
+        )
+    assert all("another/benchmark" in url for url in calls)
+
+
 def test_late_parse_findings_are_full_coverage_but_truncation_is_not(monkeypatch, tmp_path):
     row, api = fake_source(monkeypatch, tmp_path, {"train.jsonl": b'{"query":"a"}\nBAD\n'})
     result = full_profiles.full_dataset(row, policy(), Budget(10000), api=api)

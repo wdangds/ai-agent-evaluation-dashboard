@@ -322,3 +322,54 @@ def test_github_head_uses_workflow_token_only_on_known_endpoint_and_never_stores
     )
     assert calls[0][1]["headers"]["Authorization"] == "Bearer synthetic-token-not-a-credential"
     assert "synthetic-token" not in json.dumps(result)
+
+
+def test_discovery_tracks_independent_configured_github_repositories(monkeypatch):
+    pins = [
+        entry(
+            "dataset",
+            f"github:{repo}/tasks",
+            OLD,
+            origin="pin",
+            source={
+                "provider": "github",
+                "repository": repo,
+                "path": path,
+                "head_ref": ref,
+            },
+        )
+        for repo, path, ref in [
+            ("team/first", "benchmarks/tasks", "release"),
+            ("lab/second", "data", "HEAD"),
+        ]
+    ]
+    monkeypatch.setattr(discovery, "curated_entries", lambda: pins)
+    monkeypatch.setattr("src.models.discovery.collect_catalog", lambda *args: ([], [], []))
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(url)
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"sha": NEW})
+
+    result = discovery.collect(api=SimpleNamespace(list_datasets=lambda **kwargs: []), get=get)
+    assert result["status"] == "complete"
+    assert set(calls) == {
+        "https://api.github.com/repos/team/first/commits/release",
+        "https://api.github.com/repos/lab/second/commits/HEAD",
+    }
+    heads = {r["repository"]: r for r in result["records"] if r["revision"] == NEW}
+    assert heads["github:team/first/tasks"]["source_url"].endswith(f"/{NEW}/benchmarks/tasks")
+    assert heads["github:lab/second/tasks"]["source_url"].endswith(f"/{NEW}/data")
+
+
+def test_evaluation_cache_paths_do_not_become_upstream_dataset_paths():
+    from src.datasets.sources import DatasetSource
+
+    source = DatasetSource.from_config(
+        {
+            "repository": "publisher/data",
+            "source": {"kind": "cached_huggingface", "path": "data/raw/local-cache.json"},
+        }
+    )
+    assert source.path == ""
+    assert source.web_url(NEW) == f"https://huggingface.co/datasets/publisher/data/tree/{NEW}"
