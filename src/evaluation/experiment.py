@@ -12,6 +12,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 from src.config import PROJECT_ROOT
@@ -108,6 +110,95 @@ class Experiments:
     def execute(self, arguments):
         subprocess.run([sys.executable, "-m", *map(str, arguments)], cwd=self.root, check=True)
 
+    @contextmanager
+    def collector_workspace(self, frozen_root, manifest, track):
+        """Execute archived scoring bytes in isolation; never patch a frozen upload."""
+        from src.evaluation.execution_bundle import safe_path, sha256
+
+        bindings = {
+            name: expected
+            for name, expected in manifest["files"].items()
+            if name.startswith("src/")
+        }
+        bindings.update(manifest["tracks"][track]["sample"]["scorer_bindings"])
+        sources = {}
+        for name, expected in bindings.items():
+            candidates = [safe_path(frozen_root, name), safe_path(self.root, name)]
+            source = next((p for p in candidates if p.is_file() and sha256(p) == expected), None)
+            if source is None:
+                # Archived preparation workspaces contain the older BFCL scoring
+                # dependencies. Accept only the exact bytes named by the binding.
+                archive = self.root / "data/processed/evaluation"
+                source = next(
+                    (
+                        p
+                        for p in archive.glob("**/" + name)
+                        if p.is_file() and sha256(p) == expected
+                    ),
+                    None,
+                )
+            if source is None:
+                raise ValueError("Missing pinned collection source: " + name)
+            sources[name] = source
+        cache = self.root / ".cache"
+        cache.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="scored-collector-", dir=cache) as temporary:
+            workspace = Path(temporary)
+            for name in ("src", "config", "third_party"):
+                shutil.copytree(
+                    self.root / name,
+                    workspace / name,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+                )
+            for name, source in sources.items():
+                target = safe_path(workspace, name)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, target)
+            yield workspace
+
+    def collect_pinned_track(self, prepared, returns, frozen_root, manifest, track):
+        from src.evaluation.result_store import validate
+
+        with self.collector_workspace(frozen_root, manifest, track) as workspace:
+            process = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "src.evaluation.diversity",
+                    "collect",
+                    "--prepared",
+                    str(prepared),
+                    "--returns",
+                    str(returns),
+                    "--track",
+                    track,
+                ],
+                cwd=workspace,
+                env={**os.environ, "PYTHONPATH": str(workspace)},
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            receipt = json.loads(process.stdout)
+            for result in receipt["collections"]:
+                source = Path(result["bundle"])
+                bundle = read(source)
+                validate(bundle)
+                target = (
+                    self.root / "data/processed/scored_results" / bundle["report"]["collection_id"]
+                )
+                target.mkdir(parents=True, exist_ok=True)
+                for filename in ("bundle.json", "response_selection_diagnostics.json"):
+                    incoming = source.parent / filename
+                    destination = target / filename
+                    if not incoming.exists():
+                        continue
+                    if destination.exists() and read(destination) != read(incoming):
+                        raise ValueError("Refusing to overwrite scored evidence")
+                    shutil.copy2(incoming, destination)
+                result["bundle"] = str(target / "bundle.json")
+            print(json.dumps(receipt, indent=2))
+
     def upload_alias(self, identifier, prepared):
         """Hard-link the original archive under its neutral name, without repacking."""
         receipt = read(Path(prepared) / "prepared.json")
@@ -144,17 +235,14 @@ class Experiments:
                 args.extend(["--archive", archive])
             self.execute(args)
             return
-        _, manifest = self.workspace(row)
+        frozen_root, manifest = self.workspace(row)
         engine = ENGINES[manifest["schema"]]
         if engine == "src.evaluation.diversity":
-            args = [engine, "collect", "--prepared", prepared, "--returns", returns]
-            if not tracks:
-                self.execute(args)
-            else:
-                if len(tracks) != len(set(tracks)) or set(tracks) - set(manifest["tracks"]):
-                    raise ValueError("Choose unique tracks from the experiment inventory")
-                for track in tracks:
-                    self.execute([*args, "--track", track])
+            selected = list(tracks) if tracks else list(manifest["tracks"])
+            if len(selected) != len(set(selected)) or set(selected) - set(manifest["tracks"]):
+                raise ValueError("Choose unique tracks from the experiment inventory")
+            for track in selected:
+                self.collect_pinned_track(prepared, returns, frozen_root, manifest, track)
             return
         args = [engine, "--prepared", prepared, "--returns", returns]
         for track in tracks:

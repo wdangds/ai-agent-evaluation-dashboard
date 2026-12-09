@@ -255,6 +255,8 @@ def test_complete_collection_survives_later_partial_import(database, complete, c
     latest = read_latest(database, complete["report"]["cohort_id"])
     assert latest["report"]["collection_id"] == complete["report"]["collection_id"]
     assert totals(database)["evaluation_collections"] == 2
+    assert totals(database)["evaluation_case_results"] == 1199
+    assert partial["report"]["expected_cases"] == 600
 
 
 def test_failure_rolls_back_the_entire_import(database, complete):

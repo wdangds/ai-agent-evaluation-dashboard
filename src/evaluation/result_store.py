@@ -1,5 +1,6 @@
 """Additive, immutable scored-result storage. No raw prompts, gold or output text."""
 
+import json
 import math
 from collections import Counter
 from datetime import UTC, datetime
@@ -313,6 +314,9 @@ def totals(engine):
 
 def persist(engine, bundle, *, supabase=False):
     report, rows = validate(bundle)
+    # Missing cases remain explicit in the sealed bundle and report denominators;
+    # the database stores observations, rather than materializing unseen placeholders.
+    observed_rows = [row for row in rows if row["state"] != "unseen"]
     identifier = report["collection_id"]
     with engine.begin() as connection:
         verify_schema(connection, supabase=supabase)
@@ -332,7 +336,7 @@ def persist(engine, bundle, *, supabase=False):
         if previous is not None and previous != report:
             raise ValueError("Refusing to overwrite a scored collection")
         incoming = {(row["model_key"], row["item_id"]): row for row in rows}
-        for model in report["models"]:
+        for model in () if engine.dialect.name == "postgresql" else report["models"]:
             prior_cases = connection.execute(
                 select(cases.c.item_id, cases.c.assessment)
                 .join(
@@ -375,7 +379,38 @@ def persist(engine, bundle, *, supabase=False):
         )
         # Full eligible collections can exceed PostgreSQL's bind-parameter limit.
         # Keep bounded inserts inside the same atomic collection transaction.
-        for offset in range(0, len(rows), 1000):
+        execution_ids = {model["model_key"]: model["execution_id"] for model in report["models"]}
+        for offset in range(0, len(observed_rows), 1000):
+            page = observed_rows[offset : offset + 1000]
+            payload = json.dumps(
+                [
+                    {
+                        "model_key": row["model_key"],
+                        "item_id": row["item_id"],
+                        "state": row["state"],
+                        "execution_id": execution_ids[row["model_key"]],
+                        "assessment": row,
+                    }
+                    for row in page
+                ],
+                allow_nan=False,
+            )
+            if engine.dialect.name == "postgresql":
+                conflict = connection.scalar(
+                    text("""
+                    SELECT 1 FROM jsonb_to_recordset(CAST(:page AS jsonb))
+                        AS incoming(model_key text,item_id text,state text,execution_id text,assessment jsonb)
+                    JOIN evaluation_model_results m ON m.model_key=incoming.model_key
+                        AND m.execution_id=incoming.execution_id
+                    JOIN evaluation_case_results c ON c.collection_id=m.collection_id
+                        AND c.model_key=m.model_key AND c.item_id=incoming.item_id
+                    WHERE c.state=ANY(:final_states) AND incoming.state=ANY(:final_states)
+                        AND c.assessment::jsonb <> incoming.assessment LIMIT 1
+                """),
+                    {"page": payload, "final_states": sorted(OUTCOMES)},
+                )
+                if conflict:
+                    raise ValueError("A finalized output changed within the same model execution")
             connection.execute(
                 insert_for(engine, cases)
                 .values(
@@ -388,11 +423,26 @@ def persist(engine, bundle, *, supabase=False):
                             "state": row["state"],
                             "assessment": row,
                         }
-                        for row in rows[offset : offset + 1000]
+                        for row in page
                     ]
                 )
                 .on_conflict_do_nothing()
             )
+            if engine.dialect.name == "postgresql":
+                matched = connection.scalar(
+                    text("""
+                    SELECT count(*) FROM jsonb_to_recordset(CAST(:page AS jsonb))
+                        AS incoming(model_key text,item_id text,state text,assessment jsonb)
+                    JOIN evaluation_case_results c ON c.collection_id=:collection
+                        AND c.model_key=incoming.model_key AND c.item_id=incoming.item_id
+                    WHERE c.state=incoming.state
+                        AND c.category=incoming.assessment->>'category'
+                        AND c.assessment::jsonb=incoming.assessment
+                """),
+                    {"page": payload, "collection": identifier},
+                )
+                if matched != len(page):
+                    raise ValueError("Stored cases disagree with the scored collection")
         stored_models = (
             connection.execute(select(models).where(models.c.collection_id == identifier))
             .mappings()
@@ -402,15 +452,24 @@ def persist(engine, bundle, *, supabase=False):
             row["model_key"]: {k: row[k] for k in report["models"][0]} for row in stored_models
         } != {row["model_key"]: row for row in report["models"]}:
             raise ValueError("Stored model links disagree with the scored collection")
-        stored = connection.execute(
-            select(cases.c.model_key, cases.c.item_id, cases.c.assessment).where(
-                cases.c.collection_id == identifier
+        if engine.dialect.name == "postgresql":
+            stored_count = connection.scalar(
+                select(func.count())
+                .select_from(cases)
+                .where(cases.c.collection_id == identifier, cases.c.state != "unseen")
             )
-        ).all()
-        if {(key, item): value for key, item, value in stored} != {
-            (r["model_key"], r["item_id"]): r for r in rows
-        }:
-            raise ValueError("Stored cases disagree with the scored collection")
+            if stored_count != len(observed_rows):
+                raise ValueError("Stored cases disagree with the scored collection")
+        else:
+            stored = connection.execute(
+                select(cases.c.model_key, cases.c.item_id, cases.c.assessment).where(
+                    cases.c.collection_id == identifier, cases.c.state != "unseen"
+                )
+            ).all()
+            if {(key, item): value for key, item, value in stored} != {
+                (r["model_key"], r["item_id"]): r for r in observed_rows
+            }:
+                raise ValueError("Stored cases disagree with the scored collection")
     return {
         "collection_id": identifier,
         "publication": "verified",

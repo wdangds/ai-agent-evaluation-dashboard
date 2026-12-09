@@ -98,6 +98,11 @@ python -m src.evaluation.experiment collect experiment-004 \
 
 Use `--track KEY` to collect one track. For experiment-003, also provide `--reuse-returns PATH_TO_EXPERIMENT_002_RETURNS`; its frozen reuse relationship is checked by the underlying collector. For experiment-001, the return directory must contain all three original execution archives.
 
+Archived task experiments collect in an isolated temporary source workspace using
+their checksum-bound runner and scoring dependencies. Current source edits do not
+replace frozen scoring code; private environment files and model weights are not
+copied. Validated bundles return to the usual scored-results directory.
+
 Collectors retain the existing integrity gates and produce the same `data/processed/scored_results/COLLECTION_ID/bundle.json` shape. Review a validated complete bundle, then:
 
 ```bash
@@ -106,6 +111,12 @@ python -m src.evaluation.experiment publish \
 ```
 
 Publication uses the existing Prefect flow. Render must also have any required metric-reader code deployed. Publishing database scores does not deploy application code or automatically submit another job.
+
+Partial collections can publish progress, but incomplete model/task scores remain
+unavailable and do not displace completed comparisons. The database stores observed
+case records; expected counts and missing cases remain explicit in report summaries
+and sealed local bundles. PostgreSQL verifies each inserted page server-side to avoid
+transferring all case assessments back across the database connection.
 
 ## Interpretation rules
 

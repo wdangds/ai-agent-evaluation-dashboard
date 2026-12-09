@@ -112,6 +112,34 @@ def test_collection_requires_reused_results_and_forwards_original_workspaces(tmp
     assert calls[0][calls[0].index("--pilot-returns") + 1] == tmp_path / "original-returns"
 
 
+def test_pinned_collector_is_isolated_and_missing_scoring_bytes_are_rejected(tmp_path):
+    from src.evaluation.execution_bundle import sha256
+
+    experiments = registry(tmp_path)
+    for name in ("src", "third_party"):
+        (tmp_path / name).mkdir()
+    current = tmp_path / "src/check.py"
+    current.write_text("current source")
+    (tmp_path / ".env").write_text("PRIVATE=not-for-collection")
+    frozen = tmp_path / "data/processed/evaluation/original"
+    original = frozen / "src/check.py"
+    original.parent.mkdir(parents=True)
+    original.write_text("pinned source")
+    manifest = {
+        "files": {"src/check.py": sha256(original)},
+        "tracks": {"source": {"sample": {"scorer_bindings": {}}}},
+    }
+    with experiments.collector_workspace(frozen, manifest, "source") as workspace:
+        assert (workspace / "src/check.py").read_text() == "pinned source"
+        assert not (workspace / ".env").exists()
+    assert not workspace.exists()
+    assert current.read_text() == "current source" and original.read_text() == "pinned source"
+    original.write_text("changed source")
+    with pytest.raises(ValueError, match="Missing pinned collection source"):
+        with experiments.collector_workspace(frozen, manifest, "source"):
+            pytest.fail("Must not execute an unpinned replacement")
+
+
 @pytest.mark.parametrize(
     "marker,target",
     [
