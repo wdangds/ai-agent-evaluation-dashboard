@@ -448,9 +448,9 @@ def test_model_profile_selection_and_details_work_through_dash_callbacks():
             "outputs": [output.to_dict() for output in callback["output"]],
             "inputs": [
                 dict(item, value=value)
-                for item, value in zip(callback["inputs"], [data, "all"], strict=True)
+                for item, value in zip(callback["inputs"], [data, "all", None], strict=True)
             ],
-            "state": [dict(callback["state"][0], value=None)],
+            "state": [dict(item, value=None) for item in callback["state"]],
             "changedPropIds": ["catalog-snapshot.data"],
         },
     )
@@ -458,3 +458,36 @@ def test_model_profile_selection_and_details_work_through_dash_callbacks():
     selected = response.json["response"]["model-profile-select"]["value"]
     detail = post_callback(app, "model-profile-select", [data, selected])
     assert "Performance across datasets" in encoded(detail)
+
+
+def test_model_links_select_exact_revision_and_allow_later_manual_selection():
+    from urllib.parse import parse_qs
+
+    from src.app import create_app
+    from src.dashboard.callbacks import requested_model
+
+    first = scored("org/shared-model", offset=10)
+    second = deepcopy(first)
+    second["model_revision"] = "b" * 40
+    data = snapshot(first, second)
+    columns, rows = render(data)[1:3]
+    assert columns[0]["presentation"] == "markdown"
+    targets = [parse_qs(row["name"].split("?", 1)[1].rstrip(")"))["model"][0] for row in rows]
+    assert len(set(targets)) == 2
+    assert set(targets) == {row["entry_id"] for row in data["records"] if row["kind"] == "model"}
+    app = create_app(engine=create_engine("sqlite://"))
+    search = "?model=" + targets[1]
+    navigation = post_callback(app, "profile-location", [search])
+    assert navigation["view"]["value"] == "catalog"
+    assert navigation["catalog-status"]["value"] == "all"
+    # A restrictive filter and either callback finishing first must not lose the link.
+    selected = post_callback(
+        app, "catalog-status", [data, "not_evaluated", search], [targets[0], None]
+    )
+    assert selected["model-profile-select"]["value"] == targets[1]
+    assert targets[1] in {option["value"] for option in selected["model-profile-select"]["options"]}
+    # Snapshot/filter updates must not undo a later manual checkpoint selection.
+    selected = post_callback(app, "catalog-status", [data, "all", search], [targets[0], targets[1]])
+    assert selected["model-profile-select"]["value"] == targets[0]
+    assert requested_model("?model=javascript:bad") is None
+    assert requested_model(search + "&model=" + targets[0]) is None

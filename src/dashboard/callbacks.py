@@ -1,6 +1,8 @@
 """Callback registration; interactions use delivered snapshots rather than new database reads."""
 
+import re
 from datetime import UTC, datetime
+from urllib.parse import parse_qs
 
 from dash import Input, Output, State, no_update
 
@@ -24,8 +26,27 @@ from src.dashboard.views import (
 )
 
 
+def requested_model(search):
+    """A permalink identifies one exact catalog checkpoint, never a table position."""
+    if not isinstance(search, str):
+        return None
+    try:
+        values = parse_qs(search.lstrip("?"), max_num_fields=32).get("model", [])
+    except ValueError:
+        return None
+    return values[0] if len(values) == 1 and re.fullmatch(r"[0-9a-f]{64}", values[0]) else None
+
+
 def register_callbacks(app, cache):
     register_performance_callbacks(app)
+
+    @app.callback(
+        Output("view", "value"),
+        Output("catalog-status", "value"),
+        Input("profile-location", "search"),
+    )
+    def open_linked_model(search):
+        return ("catalog", "all") if requested_model(search) else (no_update, no_update)
 
     @app.callback(
         Output("pipeline-publication-status", "children"),
@@ -86,14 +107,28 @@ def register_callbacks(app, cache):
     @app.callback(
         Output("model-profile-select", "options"),
         Output("model-profile-select", "value"),
+        Output("model-route-applied", "data"),
         Input("catalog-snapshot", "data"),
         Input("catalog-status", "value"),
+        Input("profile-location", "search"),
         State("model-profile-select", "value"),
+        State("model-route-applied", "data"),
     )
-    def select_model(snapshot, status, selected):
+    def select_model(snapshot, status, search, selected, applied):
         options = model_options(snapshot or {}, status or "all")
+        target = requested_model(search)
+        if target and target != applied and (snapshot or {}).get("state") == "ready":
+            # Linking resets the filter independently. Returning the full option
+            # set here also handles either callback finishing first.
+            options = model_options(snapshot, "all")
+            ids = {option["value"] for option in options}
+            return options, target if target in ids else None, target
         ids = {option["value"] for option in options}
-        return options, selected if selected in ids else options[0]["value"] if options else None
+        return (
+            options,
+            selected if selected in ids else options[0]["value"] if options else None,
+            no_update,
+        )
 
     @app.callback(
         Output("model-profile-detail", "children"),

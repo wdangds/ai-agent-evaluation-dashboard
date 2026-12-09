@@ -66,6 +66,13 @@ The control detects the extracted frozen layout and delegates to the original ve
 
 Waves are scheduling units, not dataset samples. Current bounded runners default to at most 100 tasks per wave and one concurrent task per array; each task handles a model/chunk. Repeat the same track command only after its previous wave stops. Require no pending or exhausted work before claiming complete coverage.
 
+For a small mixed batch, `scripts/hpc/submit_balanced.sh` reads a generated
+`batch.tsv` beside it and caps the total at 100 GPU tasks across all tracks,
+rather than 100 per track. Its package includes the existing path/tokenization
+recovery controls. Native planners select only unfinished chunks; active waves
+are skipped. Each invocation writes a submission receipt. Batching changes
+scheduling only; datasets, models, scoring and full-coverage requirements stay frozen.
+
 For the existing TaskBench upload's JSON-key-order failure, use the separate
 `taskbench-recovery` resource folder and `recover_taskbench.sh submit` for subsequent
 TaskBench waves. Its CPU check validates one input per domain for every model; each

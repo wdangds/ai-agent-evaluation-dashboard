@@ -10,6 +10,84 @@ import pytest
 from src.config import PROJECT_ROOT
 
 
+@pytest.mark.parametrize("active,expected", [(False, 100), (True, 60)])
+def test_balanced_batch_caps_total_tasks_and_skips_existing_waves(tmp_path, active, expected):
+    control = tmp_path / "controls"
+    control.mkdir()
+    (control / "submit_balanced.sh").write_text(
+        (PROJECT_ROOT / "scripts/hpc/submit_balanced.sh").read_text()
+    )
+    full = tmp_path / "full"
+    diversity = tmp_path / "diversity"
+    full.mkdir()
+    (diversity / "scripts/hpc").mkdir(parents=True)
+    (control / "taskbench").mkdir()
+    (full / "SUITE_ID").write_text("a" * 64)
+    (diversity / "SUITE_ID").write_text("b" * 64)
+    (control / "batch.tsv").write_text(
+        "engine\ttrack\tquota\tsuite_id\n"
+        + f"full\tcalls\t30\t{'a' * 64}\n"
+        + f"diversity\tschema\t40\t{'b' * 64}\n"
+        + f"recovery\ttaskbench\t30\t{'b' * 64}\n"
+    )
+    helper = """#!/bin/bash
+quota=0
+while (( $# )); do
+    if [[ "$1" == --limit-tasks ]]; then quota="$2"; shift 2; else shift; fi
+done
+printf '%s\\n' "$quota" >> "$BALANCED_CALLS"
+printf '{\\n  "selected_tasks": %s,\\n  "pending_tasks": 200\\n}\\n' "$quota"
+"""
+    for path in (
+        control / "path_recovery.sh",
+        diversity / "scripts/hpc/diversity.sh",
+        control / "taskbench/recover_taskbench.sh",
+    ):
+        path.write_text(helper)
+    binary = tmp_path / "bin"
+    binary.mkdir()
+    (binary / "squeue").write_text("""#!/bin/bash
+while (( $# )); do
+    if [[ "$1" == -n ]]; then
+        if [[ "$2" == "${BALANCED_ACTIVE_NAME:-}" ]]; then printf '12345\\n'; fi
+        exit 0
+    fi
+    shift
+done
+""")
+    (binary / "squeue").chmod(0o755)
+    calls = tmp_path / "calls"
+    environment = {
+        **os.environ,
+        "PATH": f"{binary}:{os.environ['PATH']}",
+        "AGENT_FULL_SUITE_ROOT": str(full),
+        "AGENT_DIVERSITY_ROOT": str(diversity),
+        "BALANCED_CALLS": str(calls),
+        "BALANCED_ACTIVE_NAME": "ad-schema-bbbbbb" if active else "",
+    }
+    result = subprocess.run(
+        ["bash", str(control / "submit_balanced.sh"), "submit"],
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    assert sum(map(int, calls.read_text().splitlines())) == expected
+    assert f"submit: {expected} GPU tasks" in result.stdout
+    calls.unlink()
+    (control / "batch.tsv").write_text(
+        (control / "batch.tsv").read_text().replace("calls\t30", "calls\t31")
+    )
+    result = subprocess.run(
+        ["bash", str(control / "submit_balanced.sh"), "submit"],
+        env=environment,
+        text=True,
+        capture_output=True,
+    )
+    assert result.returncode == 2 and "exceeds total budget" in result.stderr
+    assert not calls.exists()
+
+
 @pytest.fixture
 def full_path_recovery(tmp_path):
     """Emulate the container boundary; reject mixed host/container namespaces."""

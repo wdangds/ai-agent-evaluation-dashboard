@@ -76,7 +76,9 @@ def layout():
                 ],
                 className="filter-grid performance-filters",
             ),
-            data_table("capability-leaderboard", [], merge_duplicate_headers=True),
+            data_table(
+                "capability-leaderboard", [], merge_duplicate_headers=True, link_target="_self"
+            ),
             html.Div(
                 [graph("capability-heatmap"), graph("capability-comparison")],
                 className="performance-charts",
@@ -259,7 +261,7 @@ def render(snapshot, family="all", coverage="all", search="", size=None, categor
     rows = filter_models(scoped, family, coverage, search, size)
     caps = scoped["capabilities"]
     columns = [
-        {"name": ["Model", "Model"], "id": "name"},
+        {"name": ["Model", "Model"], "id": "name", "type": "text", "presentation": "markdown"},
         {"name": ["Model Family", "Model Family"], "id": "family"},
     ]
     columns += [
@@ -267,10 +269,20 @@ def render(snapshot, family="all", coverage="all", search="", size=None, categor
         for c in caps
     ]
     columns.append({"name": ["Coverage", "Scored tasks"], "id": "coverage"})
-    data = [
-        {"name": r["name"], "family": r["family"], "coverage": r["coverage"], **r["scores"]}
-        for r in rows
-    ]
+    data = []
+    for row in rows:
+        repository, revision = row["identity"]
+        identifier = digest({"kind": "model", "repository": repository, "revision": revision})
+        label = re.sub(r"([\\\[\]_*`])", r"\\\1", row["name"])
+        data.append(
+            {
+                "id": identifier,
+                "name": f"[{label}](?model={identifier})",
+                "family": row["family"],
+                "coverage": row["coverage"],
+                **row["scores"],
+            }
+        )
     summary = stat_strip(
         [
             (

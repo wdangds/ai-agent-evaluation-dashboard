@@ -203,7 +203,7 @@ def test_catalog_dashboard_callback_and_database_read_only(database):
     app = create_app(engine=database)
     refreshed = post_callback(app, "poll", [0, 0])
     assert refreshed["catalog-snapshot"]["data"]["state"] == "ready"
-    rendered = post_callback(app, "catalog-status", [snapshot, "all"])
+    rendered = post_callback(app, "catalog-status", [snapshot, "all", None])
     selected = rendered["model-profile-select"]["value"]
     detail = post_callback(app, "model-profile-select", [snapshot, selected])
     assert "test/model" in json.dumps(detail)

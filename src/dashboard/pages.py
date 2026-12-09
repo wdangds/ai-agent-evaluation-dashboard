@@ -71,6 +71,8 @@ def dataset_layout():
 def layout():
     return html.Main(
         [
+            dcc.Location(id="profile-location", refresh=False),
+            dcc.Store(id="model-route-applied"),
             dcc.Store(id="snapshot"),
             dcc.Store(id="catalog-snapshot"),
             dcc.Store(id="delivery-version"),
