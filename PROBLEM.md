@@ -67,3 +67,7 @@ Runs accumulated names based on model count, dataset count and coverage stage. A
 6. Keep unresolved causes visible. A workaround or pipeline completion is not proof that every issue is solved.
 
 The previous detailed guides/reports are preserved in ignored `data/processed/documentation_archive/`. Scientific/runtime manifests and private returned results remain at their original paths. See [the main README](README.md) for current operating guides.
+
+## Evaluation storage growth
+
+Progressive imports copied all previously observed cases into each new collection. The case table reached roughly 385 MB of a 460 MB database. Migration 015 uses lossless compressed, content-addressed assessments and integer membership links, retaining historical collections and unchanged scores. Its resumable migration checks every replacement against sealed backups before retiring duplicate rows. Future imports reuse assessments automatically. Ordinary deletes alone do not guarantee smaller disk files; the migration vacuums empty tail pages before dropping the verified-empty legacy table.

@@ -37,6 +37,28 @@ Migrations 013/014 install normalized catalog synchronization and metadata servi
 
 New reviewed profiles carry an explicit repository identity. Ingestion registers that version/source binding before the existing normalization trigger runs; custom bundles need no new table or dataset-specific migration. Source keys cannot be reassigned to another repository. Historical profiles without the explicit identity retain their configured source-key mapping.
 
+## Compact evaluation evidence
+
+Migration 015 stores each distinct case assessment once in `evaluation_case_observations`.
+A lossless, versioned compressed payload retains every original field; its SHA-256
+covers the original assessment. `evaluation_case_memberships` links integer model-result
+IDs to assessments, preserving every historical collection without copying its cases.
+Reports, summaries, frozen denominators and scores are unchanged. Finalized-output
+checks compare assessment hashes inside PostgreSQL to keep database egress low.
+
+```bash
+# Read-only plan; requires the locally sealed bundles for every stored collection.
+python -m src.evaluation.compact_database --target hosted
+# Creates a verified local backup, moves collections atomically, and resumes safely.
+python -m src.evaluation.compact_database --target hosted --apply --output data/processed/storage_compaction/current
+```
+
+The command verifies old assessments against sealed local bundles before retiring
+any duplicate rows. It vacuums empty tail pages between collections and stops at
+its configured storage threshold. It does not use a full-table rewrite. Keep the
+backup and audit receipts until independent reconciliation is complete. During a
+paused migration, score publication waits; dashboard summaries remain readable.
+
 ## Safe operations
 
 ```bash

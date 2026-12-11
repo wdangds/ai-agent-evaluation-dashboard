@@ -22,6 +22,7 @@ from sqlalchemy import (
 
 from src.config import PROJECT_ROOT
 from src.datasets.profile_store import insert_for
+from src.evaluation import case_storage
 from src.evaluation.checkpoints import OUTCOMES, STATES
 from src.evaluation.execution_bundle import digest, sha256
 from src.evaluation.score_results import wilson
@@ -97,6 +98,11 @@ def initialize(engine, *, supabase=False):
     with engine.begin() as connection:
         for statement in SCHEMA.read_text().split(";"):
             if statement.strip():
+                if (
+                    "CREATE TABLE IF NOT EXISTS evaluation_case_results" in statement
+                    and case_storage.active(connection)
+                ):
+                    continue
                 connection.exec_driver_sql(statement)
         for version, path in [("005", SCHEMA)] + ([("006", RLS)] if supabase else []):
             previous = connection.scalar(
@@ -113,6 +119,9 @@ def initialize(engine, *, supabase=False):
                 .values(version=version, sha256=sha256(path))
                 .on_conflict_do_nothing()
             )
+        if engine.dialect.name == "postgresql":
+            case_storage.ensure_ready(connection)
+            case_storage.initialize_empty(connection)
         verify_schema(connection, supabase=supabase)
 
 
@@ -122,8 +131,13 @@ def verify_schema(connection, *, supabase=False):
             select(migrations.c.sha256).where(migrations.c.version == version)
         ) != sha256(path):
             raise ValueError("Initialize the expected scored-result schema first")
+    if connection.dialect.name == "postgresql":
+        case_storage.ensure_ready(connection)
     if supabase:
         names = [table.name for table in TABLES]
+        if case_storage.active(connection):
+            names.remove(cases.name)
+            names.extend(case_storage.TABLES)
         protected = (
             connection.execute(
                 text(
@@ -306,10 +320,17 @@ def validate(bundle):
 
 def totals(engine):
     with engine.connect() as connection:
-        return {
+        compact = case_storage.active(connection)
+        result = {
             table.name: connection.scalar(select(func.count()).select_from(table))
-            for table in (samples, collections, models, cases)
+            for table in (samples, collections, models) + (() if compact else (cases,))
         }
+        if compact:
+            result[cases.name] = case_storage.count_cases(connection)
+            result["evaluation_case_observations"] = connection.scalar(
+                text("SELECT count(*) FROM evaluation_case_observations")
+            )
+        return result
 
 
 def persist(engine, bundle, *, supabase=False):
@@ -319,6 +340,10 @@ def persist(engine, bundle, *, supabase=False):
     observed_rows = [row for row in rows if row["state"] != "unseen"]
     identifier = report["collection_id"]
     with engine.begin() as connection:
+        if engine.dialect.name == "postgresql":
+            connection.execute(
+                text("SELECT pg_advisory_xact_lock_shared(:key)"), {"key": case_storage.LOCK}
+            )
         verify_schema(connection, supabase=supabase)
         if engine.dialect.name == "postgresql":
             connection.execute(
@@ -379,8 +404,11 @@ def persist(engine, bundle, *, supabase=False):
         )
         # Full eligible collections can exceed PostgreSQL's bind-parameter limit.
         # Keep bounded inserts inside the same atomic collection transaction.
+        compact = case_storage.active(connection)
+        if compact:
+            case_storage.persist(connection, identifier, observed_rows)
         execution_ids = {model["model_key"]: model["execution_id"] for model in report["models"]}
-        for offset in range(0, len(observed_rows), 1000):
+        for offset in () if compact else range(0, len(observed_rows), 1000):
             page = observed_rows[offset : offset + 1000]
             payload = json.dumps(
                 [
@@ -452,7 +480,9 @@ def persist(engine, bundle, *, supabase=False):
             row["model_key"]: {k: row[k] for k in report["models"][0]} for row in stored_models
         } != {row["model_key"]: row for row in report["models"]}:
             raise ValueError("Stored model links disagree with the scored collection")
-        if engine.dialect.name == "postgresql":
+        if compact:
+            pass  # Compact memberships were reconciled against every observed case above.
+        elif engine.dialect.name == "postgresql":
             stored_count = connection.scalar(
                 select(func.count())
                 .select_from(cases)

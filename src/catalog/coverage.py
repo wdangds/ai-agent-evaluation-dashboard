@@ -35,9 +35,9 @@ def scored_coverage(connection, config):
         "evaluation_collections",
         "evaluation_model_results",
         "evaluation_samples",
-        "evaluation_case_results",
     }
-    if not required <= names:
+    case_tables = {"evaluation_case_memberships", "evaluation_case_observations"}
+    if not required <= names or not ("evaluation_case_results" in names or case_tables <= names):
         return None
     # Project analytical fields in SQL. Full reports include chunk provenance and
     # all model summaries; fetching them once per joined model wastes database egress.

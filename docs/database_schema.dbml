@@ -274,17 +274,21 @@ Table public.discovery_catalog_runs {
   Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
 }
 
-Table public.evaluation_case_results {
-  collection_id text [not null]
-  model_key text [not null]
+Table public.evaluation_case_observations {
+  observation_id bigint [pk, not null]
+  assessment_sha256 bytea [unique, not null]
   item_id text [not null]
-  category text [not null]
-  state text [not null]
-  assessment json [not null]
+  finalized boolean [not null]
+  payload bytea [not null]
+  Note: 'Lossless versioned case payload, identified by SHA-256 of the original assessment.'
+}
+
+Table public.evaluation_case_memberships {
+  result_id integer [not null]
+  observation_id bigint [not null]
   indexes {
-    (collection_id, model_key, item_id) [pk]
+    (result_id, observation_id) [pk]
   }
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
 }
 
 Table public.evaluation_collections {
@@ -299,6 +303,7 @@ Table public.evaluation_collections {
 }
 
 Table public.evaluation_model_results {
+  result_id integer [unique, not null]
   collection_id text [not null]
   model_key text [not null]
   model_id text [not null]
@@ -384,7 +389,8 @@ TableGroup pipeline_evidence {
   public.dataset_quality_runs
   public.discovery_catalog_entries
   public.discovery_catalog_runs
-  public.evaluation_case_results
+  public.evaluation_case_observations
+  public.evaluation_case_memberships
   public.evaluation_collections
   public.evaluation_model_results
   public.evaluation_samples
@@ -428,7 +434,8 @@ Ref: public.dataset_preview_entries.run_id > public.dataset_preview_runs.run_id
 Ref: public.dataset_profile_run_units.profile_id > public.dataset_profile_versions.profile_id
 Ref: public.dataset_profile_run_units.run_id > public.dataset_profile_runs.run_id
 Ref: public.discovery_catalog_entries.run_id > public.discovery_catalog_runs.run_id
-Ref: public.evaluation_case_results.(collection_id, model_key) > public.evaluation_model_results.(collection_id, model_key)
+Ref: public.evaluation_case_memberships.result_id > public.evaluation_model_results.result_id
+Ref: public.evaluation_case_memberships.observation_id > public.evaluation_case_observations.observation_id
 Ref: public.evaluation_collections.freeze_id > public.evaluation_samples.freeze_id
 Ref: public.evaluation_model_results.collection_id > public.evaluation_collections.collection_id
 Ref: public.model_pilot_bundle_models.bundle_id > public.model_pilot_bundles.bundle_id
