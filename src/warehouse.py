@@ -584,7 +584,7 @@ class CatalogWarehouse:
                     lines.extend(["  indexes {", *["    " + i for i in indexes], "  }"])
                 if schema == "public" and "migration" not in name:
                     lines.append(
-                        "  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'"
+                        "  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'"
                     )
                 lines.append("}")
                 for fk in foreign[key]:

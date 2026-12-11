@@ -194,7 +194,7 @@ Table public.dataset_preview_entries {
   indexes {
     (run_id, entry_id) [pk]
   }
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.dataset_preview_migrations {
@@ -207,7 +207,7 @@ Table public.dataset_preview_runs {
   observed_at text [not null]
   status text [not null]
   report json [not null]
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.dataset_profile_migrations {
@@ -222,14 +222,14 @@ Table public.dataset_profile_run_units {
   indexes {
     (run_id, unit_key) [pk]
   }
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.dataset_profile_runs {
   run_id text [pk, not null]
   status text [not null]
   report json [not null]
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.dataset_profile_versions {
@@ -237,7 +237,7 @@ Table public.dataset_profile_versions {
   canonical_id text [not null]
   unit_key text [not null]
   profile json [not null]
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.dataset_quality_runs {
@@ -245,7 +245,7 @@ Table public.dataset_quality_runs {
   observed_at text [not null]
   report_sha256 text [not null]
   display json [not null]
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.discovery_catalog_entries {
@@ -258,7 +258,7 @@ Table public.discovery_catalog_entries {
   indexes {
     (run_id, entry_id) [pk]
   }
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.discovery_catalog_migrations {
@@ -271,16 +271,7 @@ Table public.discovery_catalog_runs {
   observed_at text [not null]
   status text [not null]
   report json [not null]
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
-}
-
-Table public.evaluation_case_observations {
-  observation_id bigint [pk, not null]
-  assessment_sha256 bytea [unique, not null]
-  item_id text [not null]
-  finalized boolean [not null]
-  payload bytea [not null]
-  Note: 'Lossless versioned case payload, identified by SHA-256 of the original assessment.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.evaluation_case_memberships {
@@ -289,6 +280,19 @@ Table public.evaluation_case_memberships {
   indexes {
     (result_id, observation_id) [pk]
   }
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
+}
+
+Table public.evaluation_case_observations {
+  observation_id bigint [pk, not null, increment]
+  assessment_sha256 bytea [not null]
+  item_id text [not null]
+  finalized boolean [not null]
+  payload bytea [not null]
+  indexes {
+    assessment_sha256 [unique]
+  }
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.evaluation_collections {
@@ -299,21 +303,22 @@ Table public.evaluation_collections {
   complete boolean [not null]
   captured_cases integer [not null]
   report json [not null]
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.evaluation_model_results {
-  result_id integer [unique, not null]
   collection_id text [not null]
   model_key text [not null]
   model_id text [not null]
   revision text [not null]
   execution_id text [not null]
   summary json [not null]
+  result_id integer [not null, increment]
   indexes {
     (collection_id, model_key) [pk]
+    result_id [unique]
   }
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.evaluation_result_migrations {
@@ -324,7 +329,7 @@ Table public.evaluation_result_migrations {
 Table public.evaluation_samples {
   freeze_id text [pk, not null]
   definition json [not null]
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.model_pilot_bundle_models {
@@ -335,14 +340,14 @@ Table public.model_pilot_bundle_models {
   indexes {
     (bundle_id, model_key) [pk]
   }
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.model_pilot_bundles {
   bundle_id text [pk, not null]
   imported_at text [not null]
   report json [not null]
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 Table public.model_pilot_migrations {
@@ -355,7 +360,7 @@ Table public.model_pilot_versions {
   model_id text [not null]
   revision text [not null]
   model json [not null]
-  Note: 'Retained pipeline evidence; JSON is the original document, not a capability list in the business model.'
+  Note: 'Retained pipeline evidence; normalized business metadata lives in core.'
 }
 
 TableGroup normalized_catalog {
@@ -389,8 +394,8 @@ TableGroup pipeline_evidence {
   public.dataset_quality_runs
   public.discovery_catalog_entries
   public.discovery_catalog_runs
-  public.evaluation_case_observations
   public.evaluation_case_memberships
+  public.evaluation_case_observations
   public.evaluation_collections
   public.evaluation_model_results
   public.evaluation_samples
@@ -434,8 +439,8 @@ Ref: public.dataset_preview_entries.run_id > public.dataset_preview_runs.run_id
 Ref: public.dataset_profile_run_units.profile_id > public.dataset_profile_versions.profile_id
 Ref: public.dataset_profile_run_units.run_id > public.dataset_profile_runs.run_id
 Ref: public.discovery_catalog_entries.run_id > public.discovery_catalog_runs.run_id
-Ref: public.evaluation_case_memberships.result_id > public.evaluation_model_results.result_id
 Ref: public.evaluation_case_memberships.observation_id > public.evaluation_case_observations.observation_id
+Ref: public.evaluation_case_memberships.result_id > public.evaluation_model_results.result_id
 Ref: public.evaluation_collections.freeze_id > public.evaluation_samples.freeze_id
 Ref: public.evaluation_model_results.collection_id > public.evaluation_collections.collection_id
 Ref: public.model_pilot_bundle_models.bundle_id > public.model_pilot_bundles.bundle_id

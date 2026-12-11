@@ -41,12 +41,12 @@ def vacuum(engine):
 
 def inventory(engine, bundles):
     with engine.connect() as c:
-        reports = dict(
-            c.execute(text("SELECT collection_id,report FROM evaluation_collections")).all()
-        )
         size = c.scalar(text("SELECT pg_database_size(current_database())"))
         if storage.active(c):
             return [], {"status": "already_compacted", "database_bytes": size}
+        reports = dict(
+            c.execute(text("SELECT collection_id,report FROM evaluation_collections")).all()
+        )
         positions = dict(
             (r[0], (r[1], r[2]))
             for r in c.execute(
@@ -147,8 +147,8 @@ def compact(engine, bundles, output, *, apply=False, max_bytes=490_000_000):
                     if legacy:
                         if legacy != len(rows):
                             raise ValueError("Legacy cases changed after preflight")
-                        for offset in range(0, len(rows), 1000):
-                            page = rows[offset : offset + 1000]
+                        for offset in range(0, len(rows), storage.PAGE_SIZE):
+                            page = rows[offset : offset + storage.PAGE_SIZE]
                             matched = c.scalar(
                                 text("""
                                 SELECT count(*) FROM jsonb_array_elements(CAST(:page AS jsonb)) incoming
@@ -166,9 +166,12 @@ def compact(engine, bundles, output, *, apply=False, max_bytes=490_000_000):
                             storage.write_page(c, storage.page_payload(page, ids))
                     else:
                         # Reconcile an already committed collection before allowing a resume.
-                        for offset in range(0, len(rows), 1000):
+                        for offset in range(0, len(rows), storage.PAGE_SIZE):
                             storage.write_page(
-                                c, storage.page_payload(rows[offset : offset + 1000], ids)
+                                c,
+                                storage.page_payload(
+                                    rows[offset : offset + storage.PAGE_SIZE], ids
+                                ),
                             )
                     if storage.count_cases(c, cid) != len(rows):
                         raise ValueError("Compacted membership count differs from sealed evidence")
@@ -228,7 +231,7 @@ def main():
     args = parser.parse_args()
     engine = None
     try:
-        engine = Database(args.target).engine()
+        engine = Database(args.target, read_only=not args.apply).engine()
         result = compact(
             engine, args.bundles, args.output, apply=args.apply, max_bytes=args.max_database_bytes
         )

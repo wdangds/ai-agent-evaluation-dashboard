@@ -14,9 +14,11 @@ from src.evaluation.checkpoints import OUTCOMES
 from src.evaluation.execution_bundle import digest, sha256
 
 LOCK = 391500724771
+PAGE_SIZE = 5000
 MIGRATION = PROJECT_ROOT / "migrations/015_compact_evaluation_cases.sql"
 TABLES = ("evaluation_case_observations", "evaluation_case_memberships")
-# Append-only dictionary for codec version 1. A presence mask preserves absent vs null.
+# Frozen dictionary for codec version 1; future fields go in extras.
+# Changing this dictionary requires a new codec version. The mask preserves absent vs null.
 FIELDS = (
     "model_key",
     "item_id",
@@ -101,14 +103,15 @@ def page_payload(page, ids):
     packed = []
     for row in page:
         payload = encode(row)
-        if decode(payload) != row:
+        identity = digest(row)
+        if digest(decode(payload)) != identity:
             raise ValueError("Case codec did not preserve the original assessment")
         packed.append(
             {
                 "result_id": ids[row["model_key"]],
                 "item_id": row["item_id"],
                 "finalized": row["state"] in OUTCOMES,
-                "sha": digest(row),
+                "sha": identity,
                 "payload": payload.hex(),
             }
         )
@@ -193,8 +196,8 @@ def count_cases(connection, collection_id=None):
 
 def persist(connection, collection_id, rows):
     ids = model_ids(connection, collection_id)
-    for offset in range(0, len(rows), 1000):
-        write_page(connection, page_payload(rows[offset : offset + 1000], ids))
+    for offset in range(0, len(rows), PAGE_SIZE):
+        write_page(connection, page_payload(rows[offset : offset + PAGE_SIZE], ids))
     if count_cases(connection, collection_id) != len(rows):
         raise ValueError("Stored cases disagree with the scored collection")
 

@@ -89,7 +89,7 @@ def test_postgres_resumable_compaction_replay_and_conflict(
     )
     assert result["case_memberships"] == 1200
     assert result["unique_assessments"] == 600
-    assert persist(postgres, complete)["stored_totals"]["evaluation_case_results"] == 1200
+    assert persist(postgres, complete)["stored_totals"]["evaluation_case_memberships"] == 1200
     changed = deepcopy(complete)
     changed["cases"][0]["record_sha256"] = "f" * 64
     reseal(changed)
@@ -105,3 +105,18 @@ def test_postgres_resumable_compaction_replay_and_conflict(
     initialize(postgres)
     with postgres.connect() as c:
         assert c.scalar(text("SELECT to_regclass('evaluation_case_results')")) is None
+
+
+def test_version_one_payload_remains_readable():
+    # A saved payload protects historical data when the codec implementation evolves.
+    payload = bytes.fromhex(
+        "4a3178da8b3636b13032d789564aad48cc2dc84955d2514a4e2c4ed5350431f2412225a9294a3a698939c5a93a4a691402a5589d6aa5b4d292d2a25425ab6aa50a25abbcd29c9cdada580059733079"
+    )
+    assert storage.decode(payload) == {
+        "model_key": "example",
+        "item_id": "case-1",
+        "state": "completed",
+        "passed": False,
+        "record_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "future": {"x": None},
+    }

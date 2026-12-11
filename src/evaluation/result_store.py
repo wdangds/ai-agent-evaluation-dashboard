@@ -326,7 +326,7 @@ def totals(engine):
             for table in (samples, collections, models) + (() if compact else (cases,))
         }
         if compact:
-            result[cases.name] = case_storage.count_cases(connection)
+            result["evaluation_case_memberships"] = case_storage.count_cases(connection)
             result["evaluation_case_observations"] = connection.scalar(
                 text("SELECT count(*) FROM evaluation_case_observations")
             )
