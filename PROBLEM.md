@@ -73,3 +73,28 @@ The previous detailed guides/reports are preserved in ignored `data/processed/do
 Progressive imports copied all previously observed cases into each new collection. The case table reached roughly 385 MB of a 460 MB database. Migration 015 uses lossless compressed, content-addressed assessments and integer membership links, retaining historical collections and unchanged scores. Its resumable migration checks every replacement against sealed backups before retiring duplicate rows. Future imports reuse assessments automatically. Ordinary deletes alone do not guarantee smaller disk files; the migration vacuums empty tail pages before dropping the verified-empty legacy table.
 
 Verified on 2026-12-10: storage fell from 459.6 MB to 213.4 MB (54% less), while retaining all 30 collections and 421,644 case memberships. The dashboard’s 162 evaluation measurements were unchanged.
+
+Slurm spool paths also affected the TaskBench recovery helper: the copied batch script could resolve its resource directory inside Slurm’s spool. Recovery workers now receive the original resource directory explicitly. New model workers likewise receive their frozen root as an argument; focused tests emulate execution from a spool directory.
+
+A progress export stopped when a listed scratch journal could not be opened.
+The exact cause of the file's absence was not established. The exporter now uses
+bounded retries, reports persistently missing records as unavailable evidence,
+and preserves checksum/corruption checks. Interrupted exports can resume verified
+chunk archives instead of discarding earlier snapshots. Workers remain untouched;
+missing evidence never counts as a completed model outcome.
+
+The first six-model expansion collected no scores because its frozen configuration
+declared `scope` but omitted the legacy collector's `interpretation` report field.
+The archived collector's captured stderr was also hidden by a subprocess error.
+Collection now verifies the original files before deriving report prose from the
+frozen scope/terms through an isolated compatibility adapter, whose identity is
+recorded in the report. Scoring, runtime and request checks remain unchanged.
+Future preparation includes this field before freezing; failures expose the
+collector's actual error instead of only its exit status.
+
+Larger progress imports also exposed repeated full scans in the finalized-case
+consistency lookup. Migration 016 adds a concurrent partial hash index on item ID;
+PostgreSQL still rechecks equality and every integrity comparison remains active.
+The initial index used about 8 MB. A separate network interruption was recovered
+by reconnecting and resuming immutable collection IDs rather than deleting or
+overwriting saved results.

@@ -6,7 +6,14 @@ from pathlib import Path
 import pytest
 
 from src.dashboard.names import ExperimentNames
-from src.evaluation.experiment import HPC_SCRIPT, SCHEMA, Experiments, write
+from src.evaluation.experiment import (
+    HPC_SCRIPT,
+    SCHEMA,
+    Experiments,
+    collect_frozen,
+    report_configuration,
+    write,
+)
 
 
 def registry(tmp_path, rows=()):
@@ -15,9 +22,59 @@ def registry(tmp_path, rows=()):
     return Experiments(path, tmp_path)
 
 
+def test_legacy_report_prose_uses_frozen_scope_without_mutating_configuration():
+    original = {"scope": "All eligible inputs.", "terms_review": "Academic use only.", "models": []}
+    normalized = report_configuration(original)
+    assert normalized["interpretation"] == "All eligible inputs. Academic use only."
+    assert "interpretation" not in original
+    assert {k: v for k, v in normalized.items() if k != "interpretation"} == original
+    explicit = {**original, "interpretation": "Existing declared interpretation."}
+    assert report_configuration(explicit) is explicit
+    with pytest.raises(ValueError, match="declared scope"):
+        report_configuration({"models": []})
+
+
+def test_frozen_report_adapter_verifies_first_and_restores_reader_on_failure(tmp_path, monkeypatch):
+    from src.evaluation import diversity as native
+    from src.evaluation.execution_bundle import digest
+
+    configuration = {"scope": "Declared full scope.", "terms_review": "Declared terms."}
+    root = tmp_path / native.ROOT_NAME
+    path = root / "configuration.json"
+    write(path, configuration)
+    original_bytes = path.read_bytes()
+    verified = []
+    original_reader = native.read_json
+
+    class Frozen:
+        def __init__(self, incoming):
+            assert incoming == root
+            self.root = root
+            self.manifest = {"configuration_sha256": digest(configuration)}
+
+        def verify(self):
+            assert native.read_json is original_reader
+            verified.append(True)
+
+    def failed_collect(*args):
+        assert verified == [True]
+        normalized = native.read_json(path)
+        assert normalized["interpretation"] == "Declared full scope. Declared terms."
+        assert original_reader(path) == configuration
+        raise RuntimeError("Unrelated collector error")
+
+    monkeypatch.setattr(native, "Experiment", Frozen)
+    monkeypatch.setattr(native, "collect", failed_collect)
+    with pytest.raises(RuntimeError, match="Unrelated collector error"):
+        collect_frozen(tmp_path, tmp_path / "returns", "track")
+    assert native.read_json is original_reader
+    assert path.read_bytes() == original_bytes
+
+
 def test_existing_experiments_have_neutral_names_and_keep_comparison_aliases():
     experiments = Experiments()
-    assert list(experiments.rows) == [f"experiment-{i:03}" for i in range(1, 5)]
+    assert {f"experiment-{i:03}" for i in range(1, 5)} <= experiments.rows.keys()
+    assert all(key.startswith("experiment-") and key[11:].isdigit() for key in experiments.rows)
     assert all(
         experiments.path_for(row["configuration"]).is_file() for row in experiments.rows.values()
     )

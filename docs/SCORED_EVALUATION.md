@@ -10,6 +10,7 @@ An **experiment** specifies models, datasets/tasks, input scope, generation sett
 | `experiment-002` | 10 | Five sources, 500 eligible inputs per source |
 | `experiment-003` | 10 | Remaining eligible records in those sources, reusing experiment-002 |
 | `experiment-004` | 14 | Three additional task protocols; four additional models on existing comparisons |
+| `experiment-005` | 6 additional | All nine existing tracks, with unchanged frozen inputs and scorers |
 
 `config/experiments.json` maps these names to the existing frozen workspaces. Original internal schemas, filenames and checksums stay intact so running jobs and returned results remain verifiable. Model bridges retain the original comparison's display name; they do not become a duplicate scientific sample.
 
@@ -23,6 +24,8 @@ python -m src.evaluation.experiment show experiment-004
 ```
 
 To prepare a new experiment, supply a reviewed configuration and a new ID in the pinned CPU preparation environment:
+
+These commands record the existing build. Choose a new ID and reviewed configuration for another cohort.
 
 ```bash
 .venv-evaluation/bin/python -m src.evaluation.experiment prepare experiment-005 \
@@ -90,6 +93,29 @@ sacct -j ARRAY_ID --format=JobID,State,ExitCode,Elapsed,MaxRSS
 
 ## Return, collect and publish
 
+While jobs are still active, use the separate progress exporter instead of the
+native export command below. Build its small upload with
+`python -m scripts.hpc.export_progress package`; upload/extract its archive and
+checksum, then run `bash export-progress/export_progress.sh` on UVA. Deployment
+paths are configured in `config/hpc_returns.json`. It snapshots immutable terminal
+journals (including truncations/timeouts), skips active records, and never locks
+or changes workers. Download the printed timestamped archive and checksum,
+verify/extract locally under `data/raw`, then run
+`python -m scripts.hpc.export_progress collect data/raw/evaluation-progress-TIMESTAMP`.
+This validates native chunk checksums and delegates to the same frozen scorers,
+preserving full denominators and incomplete coverage. It does not publish scores.
+If an export stops midway, run the updated helper with `--resume-latest` to reuse
+its checksum-verified chunk archives. Missing journal files receive bounded
+retries and are recorded as unavailable; corrupt evidence still stops the export.
+Resumed archives retain their earlier capture point. Run without the flag for a
+fresh snapshot that includes subsequent progress in those chunks.
+
+Legacy expansions missing report `interpretation` text use an isolated,
+provenance-recorded adapter to derive it from their frozen scope/terms. Submitted
+configuration bytes, answers and scoring modules remain unchanged.
+PostgreSQL schema initialization also applies migration 016's concurrent equality
+lookup index to compact case storage; it changes import speed, not scoring rules.
+
 After the relevant writers stop:
 
 ```bash
@@ -135,3 +161,32 @@ transferring all case assessments back across the database connection.
 - Missing or conflicting results stay unavailable. Do not pool incompatible protocols, overlapping samples, related families or training diagnostics into an invented overall ranking.
 
 See [PROBLEM.md](../PROBLEM.md) for failures and lessons. The original workspaces and archived documentation remain available for historical reproduction; new operators need only this workflow.
+
+## Current full-coverage upload
+
+`config/evaluation_expansion.json` adds six pinned checkpoints. Its CPU preparation
+reuses the archived worker/scorer bytes and every eligible parent input. It rejects
+a new model that cannot fit that scope instead of dropping inputs. Publisher key
+order is persisted before tokenization. No weights or GPU inference run locally.
+
+```bash
+.venv-evaluation/bin/python -m src.evaluation.experiment prepare experiment-005 \
+  --config config/evaluation_expansion.json --reuse experiment-004 --online
+.venv-evaluation/bin/python -m src.evaluation.expansion package \
+  --config config/evaluation_expansion.json \
+  --prepared data/processed/experiments/experiment-005
+```
+
+The generated `evaluation-followup-upload.tar.gz` contains recovery controls for
+unfinished prior tracks, six `submit_MODEL.sh` wrappers, and `new_models.sh`
+(`setup`, `submit all`, `status`, `export` via its underlying controller).
+At the top level use `bash new_models.sh submit all`. Each new model has 61,042
+inputs over 614 chunks; the array split is a scheduling boundary. Every scored
+array depends on that model's successful infrastructure smoke. Repeating commands
+after jobs stop schedules only unfinished chunks; exhausted retries remain explicit.
+The recovery helper inspects live UVA journals and skips active waves.
+
+Slurm copies batch scripts to its spool. Worker arguments therefore carry the
+actual frozen root and recovery-resource directory explicitly; they never derive
+those locations from the copied script. Return collection and publication use the
+same `experiment collect experiment-005` and compact-storage pipeline as earlier runs.

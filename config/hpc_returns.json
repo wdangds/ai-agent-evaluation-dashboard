@@ -1,0 +1,17 @@
+[
+  {
+    "id": "experiment-003",
+    "upload": "agent-full-evaluation-upload/agent-full-dataset-evaluation",
+    "scratch": "agent-dashboard-full-suite"
+  },
+  {
+    "id": "experiment-004",
+    "upload": "agent-diversity-upload/agent-diversity-evaluation",
+    "scratch": "agent-dashboard-diversity"
+  },
+  {
+    "id": "experiment-005",
+    "upload": "agent-evaluation-followup/experiment-005/agent-diversity-evaluation",
+    "scratch": "agent-dashboard-diversity"
+  }
+]

@@ -18,9 +18,10 @@ case "$action" in
             esac
         done ;;
     worker)
-        (( $# == 2 )) || exit 2
+        (( $# == 3 )) || exit 2
         recovery_root="$1"
         recovery_plan="$2"
+        recovery_dir="$(cd "$3" && pwd -P)"
         [[ "$recovery_plan" == plans/taskbench/* && "$recovery_plan" != *..* ]] || exit 2
         [[ "${SLURM_ARRAY_TASK_ID:-}" =~ ^[0-9]+$ ]] || exit 2 ;;
     *) printf 'Usage: bash %s check | submit [--limit-tasks N] [--test-only]\n' "$0" >&2; exit 2 ;;
@@ -81,7 +82,7 @@ else
         --chdir="$recovery_root" --job-name="$name" --array="0-$((count-1))%1"
         --output="$recovery_root/logs/taskbench/%A_%a.out"
         --error="$recovery_root/logs/taskbench/%A_%a.err"
-        "$recovery_dir/recover_taskbench.sh" worker "$recovery_root" "$relative_plan")
+        "$recovery_dir/recover_taskbench.sh" worker "$recovery_root" "$relative_plan" "$recovery_dir")
     if [[ "$test_only" == true ]]; then
         sbatch --test-only "${arguments[@]}"
     else

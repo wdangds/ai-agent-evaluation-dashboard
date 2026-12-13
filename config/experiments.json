@@ -45,6 +45,13 @@
         "8ead38e87746931c14db8bdf59ed1d2ebcbdc622ec8374befb7fa1ac2ec915d2",
         "f49da0b2e7a6c1e9006a32203395ff5e9f1283f911db69b699ca2c942d7829d9"
       ]
+    },
+    {
+      "id": "experiment-005",
+      "configuration": "config/evaluation_expansion.json",
+      "prepared": "data/processed/experiments/experiment-005",
+      "reuse": "experiment-004",
+      "panels": []
     }
   ]
 }

@@ -1,0 +1,80 @@
+{
+  "reuse_experiment": "experiment-004",
+  "models": [
+    {
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "parameters": 3085938688,
+      "license": "other",
+      "key": "qwen25_3b",
+      "family_group": "Qwen",
+      "template_kwargs": {}
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "parameters": 7615616512,
+      "license": "apache-2.0",
+      "key": "qwen25_7b",
+      "family_group": "Qwen",
+      "template_kwargs": {}
+    },
+    {
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "parameters": 7248023552,
+      "license": "apache-2.0",
+      "key": "mistral03_7b",
+      "family_group": "Mistral",
+      "template_kwargs": {}
+    },
+    {
+      "model_id": "tiiuae/Falcon3-3B-Instruct",
+      "revision": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+      "parameters": 3227655168,
+      "license": "other",
+      "key": "falcon3_3b",
+      "family_group": "Falcon",
+      "template_kwargs": {}
+    },
+    {
+      "model_id": "allenai/Olmo-3-7B-Instruct",
+      "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "parameters": 7298011136,
+      "license": "apache-2.0",
+      "key": "olmo3_7b",
+      "family_group": "OLMo",
+      "template_kwargs": {}
+    },
+    {
+      "model_id": "HuggingFaceH4/zephyr-7b-beta",
+      "revision": "892b3d7a7b1cf10c7a701c60881cd93df615734c",
+      "parameters": 7241732096,
+      "license": "mit",
+      "key": "zephyr7b",
+      "family_group": "Mistral",
+      "template_kwargs": {}
+    }
+  ],
+  "shared_sources": {
+    "taskbench": {
+      "huggingface": {
+        "path": "data/processed/hpc_resume/agent-evaluation-resume/taskbench/data_huggingface/tool_desc.json",
+        "sha256": "0eb0654faea9a5f07c0102ca57bfc6de3f9e03d8a00c2776b82e22b1b7c31fbd",
+        "field": "nodes"
+      },
+      "dailylifeapis": {
+        "path": "data/processed/hpc_resume/agent-evaluation-resume/taskbench/data_dailylifeapis/tool_desc.json",
+        "sha256": "64b3ed4f0f3ad199d817695bc3bb7e2f7d9bc2cae2f310821744a62ae41aee13",
+        "field": "nodes"
+      },
+      "multimedia": {
+        "path": "data/processed/hpc_resume/agent-evaluation-resume/taskbench/data_multimedia/tool_desc.json",
+        "sha256": "6300f287ebf7dd04f7e8f4d76462b2fe83b823f1cccf432608818f3df67ed0d7",
+        "field": "nodes"
+      }
+    }
+  },
+  "terms_review": "Local noncommercial academic evaluation only. Preserve attribution and pinned license files. Qwen2.5-3B uses Qwen Research License; Falcon3 uses Falcon-LLM license. Existing dataset licenses and training-overlap cautions remain unchanged. Weights, inputs and answers are not published.",
+  "scope": "Every eligible input in all nine frozen parent tracks, with no sampling or additional context exclusions. GPU infrastructure admission remains required."
+}

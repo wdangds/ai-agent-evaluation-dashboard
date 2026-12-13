@@ -87,8 +87,25 @@ def curated_entries():
     models = json.loads((PROJECT_ROOT / "config/model_exploration.json").read_text())["models"]
     preflight = json.loads((PROJECT_ROOT / "config/pilot_preflight.json").read_text())["models"]
     sources = DatasetBundle.load().sources
+    # Registered experiments supply reviewed pins, independently of search ranking.
+    registry_path = PROJECT_ROOT / "config/experiments.json"
+    experiment_models = []
+    if registry_path.is_file():
+        for run in json.loads(registry_path.read_text())["experiments"]:
+            path = PROJECT_ROOT / run["configuration"]
+            if not path.is_file():
+                continue
+            configuration = json.loads(path.read_text())
+            for field in ("models", "new_models"):
+                for spec in configuration.get(field, []):
+                    if (
+                        isinstance(spec, dict)
+                        and spec.get("model_id")
+                        and revision(spec.get("revision"))
+                    ):
+                        experiment_models.append(spec)
     rows = []
-    for model in models + preflight:
+    for model in models + preflight + experiment_models:
         rows.append(
             entry(
                 "model",
@@ -96,9 +113,9 @@ def curated_entries():
                 model["revision"],
                 origin="reviewed_pin",
                 source_url=f"https://huggingface.co/{model['model_id']}/tree/{model['revision']}",
-                parameter_count_reported=model.get("reported_parameters"),
+                parameter_count_reported=model.get("reported_parameters", model.get("parameters")),
                 family_group=model.get("family_group", "Unreviewed"),
-                license_reported=model.get("license_declared"),
+                license_reported=model.get("license_declared", model.get("license")),
                 review_status="adapter_review_deferred"
                 if model.get("deferred_reason")
                 else "pinned_engineering_candidate",

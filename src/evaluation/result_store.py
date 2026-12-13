@@ -123,6 +123,7 @@ def initialize(engine, *, supabase=False):
             case_storage.ensure_ready(connection)
             case_storage.initialize_empty(connection)
         verify_schema(connection, supabase=supabase)
+    case_storage.initialize_lookup(engine)
 
 
 def verify_schema(connection, *, supabase=False):

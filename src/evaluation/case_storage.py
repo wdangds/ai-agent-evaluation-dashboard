@@ -16,6 +16,7 @@ from src.evaluation.execution_bundle import digest, sha256
 LOCK = 391500724771
 PAGE_SIZE = 5000
 MIGRATION = PROJECT_ROOT / "migrations/015_compact_evaluation_cases.sql"
+LOOKUP_MIGRATION = PROJECT_ROOT / "migrations/016_evaluation_case_lookup_index.sql"
 TABLES = ("evaluation_case_observations", "evaluation_case_memberships")
 # Frozen dictionary for codec version 1; future fields go in extras.
 # Changing this dictionary requires a new codec version. The mask preserves absent vs null.
@@ -37,6 +38,41 @@ FIELDS = (
     "output_sha256",
     "record_sha256",
 )
+
+
+def initialize_lookup(engine):
+    """Add the bounded equality index without blocking concurrent case writers."""
+    if engine.dialect.name != "postgresql":
+        return
+    with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as connection:
+        if not active(connection):
+            return
+        expected = sha256(LOOKUP_MIGRATION)
+        previous = connection.scalar(
+            text("SELECT sha256 FROM evaluation_result_migrations WHERE version='016'")
+        )
+        if previous is not None and previous != expected:
+            raise ValueError("Applied case lookup migration checksum changed")
+        connection.exec_driver_sql("SET statement_timeout=120000")
+        try:
+            connection.exec_driver_sql(LOOKUP_MIGRATION.read_text())
+            valid = connection.scalar(
+                text(
+                    "SELECT indisvalid FROM pg_index WHERE indexrelid="
+                    "to_regclass('evaluation_case_observations_finalized_item_idx')"
+                )
+            )
+            if not valid:
+                raise ValueError("Case lookup index creation is incomplete")
+            connection.execute(
+                text(
+                    "INSERT INTO evaluation_result_migrations(version,sha256) VALUES('016',:sha) "
+                    "ON CONFLICT(version) DO NOTHING"
+                ),
+                {"sha": expected},
+            )
+        finally:
+            connection.exec_driver_sql("SET statement_timeout=30000")
 
 
 def encode(row):

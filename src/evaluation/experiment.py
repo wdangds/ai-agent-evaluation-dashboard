@@ -43,6 +43,72 @@ def write(path, value):
     temporary.replace(path)
 
 
+def report_configuration(configuration):
+    """Supply legacy report prose from declared scope, without changing scoring settings."""
+    if (
+        isinstance(configuration.get("interpretation"), str)
+        and configuration["interpretation"].strip()
+    ):
+        return configuration
+    scope = configuration.get("scope")
+    if not isinstance(scope, str) or not scope.strip():
+        raise ValueError("A configuration needs interpretation text or a declared scope")
+    terms = configuration.get("terms_review", "")
+    if not isinstance(terms, str):
+        raise ValueError("Configuration terms_review must be text")
+    return {
+        **configuration,
+        "interpretation": " ".join(filter(None, (scope.strip(), terms.strip()))),
+    }
+
+
+def collect_frozen(prepared, returns, track):
+    """Bridge a legacy report-only field after verifying the complete frozen upload."""
+    from src.evaluation import diversity as native
+    from src.evaluation.execution_bundle import digest, sha256
+    from src.evaluation.result_store import validate
+
+    experiment = native.Experiment(prepared / native.ROOT_NAME)
+    experiment.verify()
+    path = experiment.root / "configuration.json"
+    original = native.read_json
+    configuration = original(path)
+    if digest(configuration) != experiment.manifest["configuration_sha256"]:
+        raise ValueError("Frozen configuration identity mismatch")
+    normalized = report_configuration(configuration)
+    adapted = normalized != configuration
+
+    def read_report_configuration(incoming):
+        return normalized if Path(incoming) == path else original(incoming)
+
+    # Only this process's report read receives the derived prose. Input files,
+    # native collector/scorer bytes and all runtime/request checks remain intact.
+    try:
+        native.read_json = read_report_configuration
+        result = native.collect(experiment, prepared, returns, track)
+    finally:
+        native.read_json = original
+    if adapted:
+        old_path = Path(result["bundle"])
+        bundle = read(old_path)
+        payload = {k: v for k, v in bundle["report"].items() if k != "collection_id"}
+        payload["collection_adapter"] = {
+            "id": "frozen-report-scope-v1",
+            "code_sha256": sha256(Path(__file__)),
+            "configuration_sha256": experiment.manifest["configuration_sha256"],
+            "interpretation_fields": ["scope", "terms_review"],
+        }
+        bundle["report"] = {**payload, "collection_id": digest(payload)}
+        validate(bundle)
+        destination = old_path.parent.parent / bundle["report"]["collection_id"]
+        write(destination / "bundle.json", bundle)
+        diagnostics = old_path.parent / "response_selection_diagnostics.json"
+        if diagnostics.exists():
+            shutil.copy2(diagnostics, destination / diagnostics.name)
+        result["bundle"] = str(destination / "bundle.json")
+    return {"collections": [result]}
+
+
 class Experiments:
     def __init__(self, registry=REGISTRY, root=PROJECT_ROOT):
         self.root, self.path = Path(root), Path(registry)
@@ -164,8 +230,8 @@ class Experiments:
                 [
                     sys.executable,
                     "-m",
-                    "src.evaluation.diversity",
-                    "collect",
+                    "src.evaluation.experiment",
+                    "collect-frozen",
                     "--prepared",
                     str(prepared),
                     "--returns",
@@ -175,10 +241,12 @@ class Experiments:
                 ],
                 cwd=workspace,
                 env={**os.environ, "PYTHONPATH": str(workspace)},
-                check=True,
+                check=False,
                 capture_output=True,
                 text=True,
             )
+            if process.returncode:
+                raise ValueError(f"Frozen collector failed for {track}:\n{process.stderr[-4000:]}")
             receipt = json.loads(process.stdout)
             for result in receipt["collections"]:
                 source = Path(result["bundle"])
@@ -281,7 +349,13 @@ class Experiments:
         output = self.root / "data/processed/experiments" / identifier
         if output.exists():
             raise ValueError("Choose a new experiment ID; an output directory already exists")
-        if "new_models" in config and "baseline_config" in config:
+        if "reuse_experiment" in config:
+            reuse = reuse or config["reuse_experiment"]
+            if reuse != config["reuse_experiment"]:
+                raise ValueError("Expansion reuse must match the declared frozen experiment")
+            self.get(reuse)
+            args = ["src.evaluation.expansion", "prepare", "--prepared", output]
+        elif "new_models" in config and "baseline_config" in config:
             baseline = self.path_for(config["baseline_prepared"]).resolve()
             parents = [
                 key
@@ -307,7 +381,7 @@ class Experiments:
             self.get(reuse)
         args.extend(["--config", configuration])
         if online:
-            if args[0] != "src.evaluation.diversity":
+            if args[0] not in {"src.evaluation.diversity", "src.evaluation.expansion"}:
                 raise ValueError("This source preparation does not accept --online")
             args.append("--online")
         self.execute(args)
@@ -418,6 +492,10 @@ def main():
     parser.add_argument("--registry", type=Path, default=REGISTRY)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("list")
+    command = commands.add_parser("collect-frozen", help=argparse.SUPPRESS)
+    command.add_argument("--prepared", type=Path, required=True)
+    command.add_argument("--returns", type=Path, required=True)
+    command.add_argument("--track", required=True)
     for action in ("show", "collect", "hpc-script", "prepare"):
         command = commands.add_parser(action)
         command.add_argument("id")
@@ -436,6 +514,9 @@ def main():
     command.add_argument("--target", choices=("hosted", "local-compose"), required=True)
     args = parser.parse_args()
     try:
+        if args.action == "collect-frozen":
+            print(json.dumps(collect_frozen(args.prepared, args.returns, args.track), indent=2))
+            return
         registry = Experiments(args.registry)
         if args.action == "list":
             result = [registry.describe(key) for key in registry.rows]
