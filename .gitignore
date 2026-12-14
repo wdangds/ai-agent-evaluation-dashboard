@@ -59,3 +59,9 @@ dist/
 
 # Generated long reports; maintained documentation stays small.
 docs/generated/
+
+# Local raw study archives are indexed alongside the public release, not published.
+/publishable-data/restricted/
+/publishable-data/.staging/
+# Downloadable data parts are versioned GitHub Release assets, not application code.
+/publishable-data/archives/

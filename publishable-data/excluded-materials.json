@@ -1,0 +1,448 @@
+{
+  "source_directories": [
+    {
+      "location": "data/raw/.gitkeep",
+      "files": 1,
+      "bytes": 0,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/benchmarks",
+      "files": 112,
+      "bytes": 2240956,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/dataset_profiles",
+      "files": 66,
+      "bytes": 311891318,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/diversity-results-0a4c915e4a86",
+      "files": 423,
+      "bytes": 35689456,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/diversity_sources",
+      "files": 9,
+      "bytes": 24246018,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/evaluation-progress-20261213T204257628570Z",
+      "files": 2080,
+      "bytes": 214451663,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/evaluation_extension_metadata",
+      "files": 2,
+      "bytes": 9584,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/evaluation_returns",
+      "files": 0,
+      "bytes": 0,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/evaluation_sources",
+      "files": 14,
+      "bytes": 424621,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/evaluation_suite_sources",
+      "files": 6,
+      "bytes": 148201541,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/evaluation_tokenizers",
+      "files": 387,
+      "bytes": 204311780,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/full-dataset-results-5d0fadbde8ba",
+      "files": 229,
+      "bytes": 46894475,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/hpc_returns",
+      "files": 18,
+      "bytes": 10284366,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/huggingface",
+      "files": 761,
+      "bytes": 25750297,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/model_exploration",
+      "files": 286,
+      "bytes": 101034795,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/model_exploration_returns",
+      "files": 0,
+      "bytes": 0,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/raw/model_reports",
+      "files": 1,
+      "bytes": 4510,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/.DS_Store",
+      "files": 1,
+      "bytes": 24580,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/.gitkeep",
+      "files": 1,
+      "bytes": 0,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/architecture_review",
+      "files": 2,
+      "bytes": 2255,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/audit_coverage_investigation",
+      "files": 16,
+      "bytes": 73133017,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/benchmarks",
+      "files": 5,
+      "bytes": 768628,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/cleanup",
+      "files": 10,
+      "bytes": 76837,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/dashboard",
+      "files": 4,
+      "bytes": 820611,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/database_normalization",
+      "files": 11,
+      "bytes": 1409403,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/dataset_full_profiles",
+      "files": 87,
+      "bytes": 10717880,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/dataset_previews",
+      "files": 765,
+      "bytes": 11468283,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/dataset_profiles",
+      "files": 211,
+      "bytes": 219893607,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/dataset_quality",
+      "files": 24,
+      "bytes": 713343474,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/dataset_registry",
+      "files": 1,
+      "bytes": 1930631,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/dataset_reports",
+      "files": 112,
+      "bytes": 55376415,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/dataset_reviews",
+      "files": 663,
+      "bytes": 9297900,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/deployment",
+      "files": 23,
+      "bytes": 360709,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/discovery_catalog",
+      "files": 7,
+      "bytes": 1883590,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/documentation_archive",
+      "files": 1,
+      "bytes": 316507,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/egress_audit",
+      "files": 6,
+      "bytes": 1087101,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/evaluation",
+      "files": 5632,
+      "bytes": 2797382936,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/evaluation_100_jobs",
+      "files": 11,
+      "bytes": 64984,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/evaluation_expansion",
+      "files": 2,
+      "bytes": 5996,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/experiments",
+      "files": 178,
+      "bytes": 799730860,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/hf_model_catalog_latest.json",
+      "files": 1,
+      "bytes": 8142732,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/hf_model_discovery_attempt_latest.json",
+      "files": 1,
+      "bytes": 3065,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/hf_model_discovery_summary.json",
+      "files": 1,
+      "bytes": 3065,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/hpc_collection",
+      "files": 37,
+      "bytes": 751107,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/hpc_followup",
+      "files": 164,
+      "bytes": 370981302,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/hpc_progress",
+      "files": 6,
+      "bytes": 30498,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/hpc_recovery",
+      "files": 7,
+      "bytes": 50313,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/hpc_resume",
+      "files": 15,
+      "bytes": 768674,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/known_hf_models.json",
+      "files": 1,
+      "bytes": 8152483,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/measurement_audit",
+      "files": 2,
+      "bytes": 15525882,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/metadata_review",
+      "files": 722,
+      "bytes": 26511352,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/model_exploration",
+      "files": 95,
+      "bytes": 121850984,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/model_metadata",
+      "files": 549,
+      "bytes": 950299,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/model_pilot",
+      "files": 5,
+      "bytes": 201668,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/model_reviews",
+      "files": 7,
+      "bytes": 12649370,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/new_hf_models.json",
+      "files": 1,
+      "bytes": 8138376,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/prefect",
+      "files": 2,
+      "bytes": 609,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/preflight",
+      "files": 7,
+      "bytes": 51449,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/schema_consistency",
+      "files": 2,
+      "bytes": 54241,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/scored_results",
+      "files": 93,
+      "bytes": 1438928729,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/storage_compaction",
+      "files": 14,
+      "bytes": 50619082,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    },
+    {
+      "location": "data/processed/uniform_dataset_verification",
+      "files": 1,
+      "bytes": 631,
+      "disposition": "scientific records represented in release where validated; original artifacts retained locally",
+      "not_bulk_redistributed": "Raw benchmark content, prediction text, temporary caches, prepared bundles and private logs have distinct source terms or are working artifacts."
+    }
+  ],
+  "locally_linked_raw_archives": 1372,
+  "raw_archives_released": false,
+  "project_generated_raw_predictions": "Present in local returned journals; not included in the public assessment-level release pending content/terms review.",
+  "local_source_view": {
+    "directory": "restricted/source-artifacts",
+    "file_links": 13704,
+    "shared_source_bytes": 7888473477,
+    "independently_frozen": false,
+    "publicly_released": false
+  }
+}

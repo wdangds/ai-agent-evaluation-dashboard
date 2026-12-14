@@ -1,0 +1,2814 @@
+{
+  "schema": "agent-study-data-release-v1",
+  "released_on": "2026-12-14T17:35:44.581441+00:00",
+  "database_snapshot_at": "2026-12-14T17:23:11.536119+00:00",
+  "source_code_commit": "48844e19444a7f0243d539150ea94f9f4f39d57a",
+  "builder_sha256": "32b2e436691f62c7b854d36fc7bfc8dd32c3be951f19a71b198e3678f71697ad",
+  "project_data_license": "CC-BY-4.0",
+  "published_collections": 53,
+  "assessments": 642727,
+  "memberships": 1062371,
+  "items": 63542,
+  "additional_local_collections": [
+    {
+      "collection_id": "35cc44c98cfa8142424d353cc1117bd3a44266731521e787506d1c74a4392d38",
+      "captured_cases": 3360,
+      "expected_cases": 3360,
+      "published_to_dashboard": false,
+      "source_sha256": "d772f138d140f15edeb8922d656600856344bfcf357f4370bce4c99aa6c37acf"
+    },
+    {
+      "collection_id": "67e47c71b7b9a03ca503c05e0c5686f3e7319a0fb2f62af8a99169152d1e4f25",
+      "captured_cases": 800,
+      "expected_cases": 800,
+      "published_to_dashboard": false,
+      "source_sha256": "2ecb8cac462ad47318d655661b3d7b8936c18997b21bcb46bf668f70a8464cf6"
+    }
+  ],
+  "database_tables": [
+    {
+      "name": "core.capabilities",
+      "rows": 15,
+      "columns": [
+        {
+          "name": "capability_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "category_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "capability_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "capabilities_category_id_fkey",
+          "constrained_columns": [
+            "category_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "capability_categories",
+          "referred_columns": [
+            "category_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.capability_categories",
+      "rows": 7,
+      "columns": [
+        {
+          "name": "category_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "category_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "core.catalog_state",
+      "rows": 1,
+      "columns": [
+        {
+          "name": "singleton",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "published_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "singleton"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "core.dataset_capabilities",
+      "rows": 415,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "capability_id",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version_id",
+        "capability_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "dataset_capabilities_capability_id_fkey",
+          "constrained_columns": [
+            "capability_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "capabilities",
+          "referred_columns": [
+            "capability_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "dataset_capabilities_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "dataset_reviews",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.dataset_fields",
+      "rows": 291,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "field_name",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version_id",
+        "field_name"
+      ],
+      "foreign_keys": [
+        {
+          "name": "dataset_fields_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.dataset_languages",
+      "rows": 324,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "language_code",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version_id",
+        "language_code"
+      ],
+      "foreign_keys": [
+        {
+          "name": "dataset_languages_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.dataset_profiles",
+      "rows": 2388,
+      "columns": [
+        {
+          "name": "observation_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "bundle_profile_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "preview_run_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "unit_key",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "coverage",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "complete_scan",
+          "type": "BOOLEAN",
+          "nullable": true
+        },
+        {
+          "name": "reason",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "rows_scanned",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "input_tokens_p95",
+          "type": "DOUBLE PRECISION",
+          "nullable": true
+        },
+        {
+          "name": "repeated_input_rows",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "repetition_denominator",
+          "type": "BIGINT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "observation_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "dataset_profiles_bundle_profile_id_fkey",
+          "constrained_columns": [
+            "bundle_profile_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "dataset_profile_versions",
+          "referred_columns": [
+            "profile_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "dataset_profiles_preview_run_id_version_id_fkey",
+          "constrained_columns": [
+            "preview_run_id",
+            "version_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "dataset_preview_entries",
+          "referred_columns": [
+            "run_id",
+            "entry_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "dataset_profiles_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.dataset_reviews",
+      "rows": 312,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "decision",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "mapping_status",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "mapping_scope",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "rationale",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "summary",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "limitations",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "next_step",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "reviewed_on",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "review_sha256",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "purpose",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "use_case",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "reference_notes",
+          "type": "TEXT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "version_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "dataset_reviews_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.dataset_sizes",
+      "rows": 169,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "size_category",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version_id",
+        "size_category"
+      ],
+      "foreign_keys": [
+        {
+          "name": "dataset_sizes_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.dataset_splits",
+      "rows": 405,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "configuration",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "split",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "reported_rows",
+          "type": "BIGINT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "version_id",
+        "configuration",
+        "split"
+      ],
+      "foreign_keys": [
+        {
+          "name": "dataset_splits_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.dataset_tasks",
+      "rows": 307,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "task_id",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version_id",
+        "task_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "dataset_tasks_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.licenses",
+      "rows": 26,
+      "columns": [
+        {
+          "name": "license_id",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "license_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "core.model_families",
+      "rows": 54,
+      "columns": [
+        {
+          "name": "family_id",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "family_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "core.model_parents",
+      "rows": 470,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "parent_repository",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version_id",
+        "parent_repository"
+      ],
+      "foreign_keys": [
+        {
+          "name": "model_parents_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.model_versions",
+      "rows": 621,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "family_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "family_mapping_status",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "parameter_count",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "parameter_count_source",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "review_sha256",
+          "type": "TEXT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "version_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "model_versions_family_id_fkey",
+          "constrained_columns": [
+            "family_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "model_families",
+          "referred_columns": [
+            "family_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "model_versions_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.profile_sources",
+      "rows": 5,
+      "columns": [
+        {
+          "name": "source_key",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "repository_id",
+          "type": "BIGINT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "source_key"
+      ],
+      "foreign_keys": [
+        {
+          "name": "profile_sources_repository_id_fkey",
+          "constrained_columns": [
+            "repository_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "repositories",
+          "referred_columns": [
+            "repository_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.repositories",
+      "rows": 969,
+      "columns": [
+        {
+          "name": "repository_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "repository",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "repository_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "core.review_sources",
+      "rows": 464,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "source_sha256",
+          "type": "TEXT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "version_id",
+        "source_url"
+      ],
+      "foreign_keys": [
+        {
+          "name": "review_sources_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "dataset_reviews",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.schema_migrations",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "version",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "sha256",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "applied_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "core.version_licenses",
+      "rows": 854,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "license_id",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version_id",
+        "license_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "version_licenses_license_id_fkey",
+          "constrained_columns": [
+            "license_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "licenses",
+          "referred_columns": [
+            "license_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "version_licenses_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "core.versions",
+      "rows": 1089,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "repository_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "access",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "metadata_run_id",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "source_modified_at",
+          "type": "TEXT",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "version_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "versions_metadata_run_id_fkey",
+          "constrained_columns": [
+            "metadata_run_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "discovery_catalog_runs",
+          "referred_columns": [
+            "run_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "versions_repository_id_fkey",
+          "constrained_columns": [
+            "repository_id"
+          ],
+          "referred_schema": "core",
+          "referred_table": "repositories",
+          "referred_columns": [
+            "repository_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "public.dataset_preview_entries",
+      "rows": 2376,
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "entry_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "repository",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "record",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "run_id",
+        "entry_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "dataset_preview_entries_run_id_fkey",
+          "constrained_columns": [
+            "run_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "dataset_preview_runs",
+          "referred_columns": [
+            "run_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "public.dataset_preview_migrations",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "version",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "sha256",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.dataset_preview_runs",
+      "rows": 7,
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "observed_at",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "report",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "run_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.dataset_profile_migrations",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "version",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "sha256",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.dataset_profile_run_units",
+      "rows": 66,
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "unit_key",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "profile_id",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "run_id",
+        "unit_key"
+      ],
+      "foreign_keys": [
+        {
+          "name": "dataset_profile_run_units_profile_id_fkey",
+          "constrained_columns": [
+            "profile_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "dataset_profile_versions",
+          "referred_columns": [
+            "profile_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "dataset_profile_run_units_run_id_fkey",
+          "constrained_columns": [
+            "run_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "dataset_profile_runs",
+          "referred_columns": [
+            "run_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "public.dataset_profile_runs",
+      "rows": 11,
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "report",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "run_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.dataset_profile_versions",
+      "rows": 12,
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "canonical_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "unit_key",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "profile",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "profile_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.dataset_quality_runs",
+      "rows": 4,
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "observed_at",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "report_sha256",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "display",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "run_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.discovery_catalog_entries",
+      "rows": 5821,
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "entry_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "repository",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "record",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "run_id",
+        "entry_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "discovery_catalog_entries_run_id_fkey",
+          "constrained_columns": [
+            "run_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "discovery_catalog_runs",
+          "referred_columns": [
+            "run_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "public.discovery_catalog_migrations",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "version",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "sha256",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.discovery_catalog_runs",
+      "rows": 9,
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "observed_at",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "report",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "run_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.evaluation_collections",
+      "rows": 53,
+      "columns": [
+        {
+          "name": "collection_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "freeze_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "cohort_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "imported_at",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "complete",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "captured_cases",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "report",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "collection_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "evaluation_collections_freeze_id_fkey",
+          "constrained_columns": [
+            "freeze_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "evaluation_samples",
+          "referred_columns": [
+            "freeze_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "public.evaluation_model_results",
+      "rows": 419,
+      "columns": [
+        {
+          "name": "collection_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "model_key",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "model_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "execution_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "summary",
+          "type": "JSON",
+          "nullable": false
+        },
+        {
+          "name": "result_id",
+          "type": "INTEGER",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "collection_id",
+        "model_key"
+      ],
+      "foreign_keys": [
+        {
+          "name": "evaluation_model_results_collection_id_fkey",
+          "constrained_columns": [
+            "collection_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "evaluation_collections",
+          "referred_columns": [
+            "collection_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "public.evaluation_result_migrations",
+      "rows": 4,
+      "columns": [
+        {
+          "name": "version",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "sha256",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.evaluation_samples",
+      "rows": 14,
+      "columns": [
+        {
+          "name": "freeze_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "definition",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "freeze_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.model_pilot_bundle_models",
+      "rows": 6,
+      "columns": [
+        {
+          "name": "bundle_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "model_key",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "evidence",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "bundle_id",
+        "model_key"
+      ],
+      "foreign_keys": [
+        {
+          "name": "model_pilot_bundle_models_bundle_id_fkey",
+          "constrained_columns": [
+            "bundle_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "model_pilot_bundles",
+          "referred_columns": [
+            "bundle_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "model_pilot_bundle_models_version_id_fkey",
+          "constrained_columns": [
+            "version_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "model_pilot_versions",
+          "referred_columns": [
+            "version_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ]
+    },
+    {
+      "name": "public.model_pilot_bundles",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "bundle_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "imported_at",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "report",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "bundle_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.model_pilot_migrations",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "version",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "sha256",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "public.model_pilot_versions",
+      "rows": 3,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "model_id",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "model",
+          "type": "JSON",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version_id"
+      ],
+      "foreign_keys": []
+    }
+  ],
+  "detailed_local_reports": [
+    {
+      "kind": "dataset_profiles",
+      "run": "20261204T023717842141Z",
+      "source_sha256": "6f0c52d85971ebbd3a65ee7c84020cd9525930d5c88dc3f82d1598fc18aced29"
+    },
+    {
+      "kind": "dataset_profiles",
+      "run": "20261204T024006981599Z",
+      "source_sha256": "631c105f13f61b8562ae2ddf5f0663dbc1dcf3633b5c925d88986a783fa75746"
+    },
+    {
+      "kind": "dataset_profiles",
+      "run": "20261204T024232045516Z",
+      "source_sha256": "82921e5c159e9f823b76630b1f2b1414b28a667f440e87667c980df0f36a7e74"
+    },
+    {
+      "kind": "dataset_profiles",
+      "run": "20261204T024411684949Z",
+      "source_sha256": "aa94bf5a8f347be9fbfd559071abd505b317678f1fdebe194c51c628a7e1a726"
+    },
+    {
+      "kind": "dataset_profiles",
+      "run": "20261204T024921323007Z",
+      "source_sha256": "61fffc454271c39cfa89ced454bf945ef68e8665b200954181e0d0e34ead2474"
+    },
+    {
+      "kind": "dataset_profiles",
+      "run": "20261204T025412704062Z",
+      "source_sha256": "edb576ff373678f3d3d1825bb6a655b3cba60fe31111bd6b9158d81148eb97e6"
+    },
+    {
+      "kind": "dataset_profiles",
+      "run": "20261204T050937813567Z",
+      "source_sha256": "bde2b640ecdfab80a39020504ff6a66726c8c87f0a08af75846a8e70f7c35ae9"
+    },
+    {
+      "kind": "dataset_previews",
+      "run": "20261205T013228127109Z",
+      "source_sha256": "cbb60c953359097f526b60cfaf90c886783092f74040217b4d8033796a95ecc4"
+    },
+    {
+      "kind": "dataset_previews",
+      "run": "20261205T014015877151Z",
+      "source_sha256": "bc3dd09fe56c1be3ccc8d22e4c7969d85944b6b2129bffd232f328310291ba91"
+    },
+    {
+      "kind": "dataset_previews",
+      "run": "20261205T014714777521Z",
+      "source_sha256": "cfcf0ac7495bdbf74f8e88194634929a245b48dee0caed6bf63ca33f49950e9a"
+    },
+    {
+      "kind": "dataset_previews",
+      "run": "20261205T015915605160Z",
+      "source_sha256": "6f9475e566869b4c05091b0c586d76dd9935d57828b3bc0476ad3b8a70b303d0"
+    },
+    {
+      "kind": "dataset_quality",
+      "run": "20261206T181144874692Z",
+      "source_sha256": "b838e2f7069c927a47a12fc90d4c8d844db447c62e2999b8023f964995e90919"
+    },
+    {
+      "kind": "dataset_quality",
+      "run": "20261206T181512002399Z",
+      "source_sha256": "5522c422fa4d445f2fd8ae8a9b8d0818c3aa8d6c34ea010b0f7501f7dbf84e9e"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T044423752221Z",
+      "source_sha256": "c0dd91f0544a2bf215a04be4d29916aced47fe0fee8dfe2ae385a79ceae356f9"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T044510338364Z",
+      "source_sha256": "c8b82aa8aafc805fc12be482d05a4302578efb47d4e360807dbcd81830059f88"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T045417348207Z",
+      "source_sha256": "d7962919ff35dfeec3bf186956036f6ef976c3d344c8b746ec8c14542996eb0f"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T045641882895Z",
+      "source_sha256": "08c50d33b10bd6ede4e281b4b5f45c41f07b7a521e8bb6c0e5e04862f271ac0b"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T052649910150Z",
+      "source_sha256": "a1450b412d39187d223d5551d83ab0043f4cdafacf595499b38966210f68c1db"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T052948781727Z",
+      "source_sha256": "311e7873ce5bdb39562bc3007f2e27105c21b2705474090daf209e046af44331"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T053030129121Z",
+      "source_sha256": "9eabc7c8c76bedfec43f1ae4d35eb08f67037371fce958da22e60551f56fa66d"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T165057472802Z",
+      "source_sha256": "2a3afdb71c93a80528af75d19f0c8746eb2ed8d836f4f851a5010bb05cbd696b"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T165732953777Z",
+      "source_sha256": "db35d83936e78e8f6887560568d9e1502f0330d3fa8ebcf59c5b37e4519d0487"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T165913141188Z",
+      "source_sha256": "4ed78cad5afc314b51663b6602a87420c7e85675cbb26f5bfb4c765748b0f370"
+    },
+    {
+      "kind": "dataset_reports",
+      "run": "20261206T181904361714Z",
+      "source_sha256": "27c0f031b97c58fdc22dc334e11fac8292dae79f3159c78538b5aafed48e4b63"
+    }
+  ],
+  "redactions": {
+    "private_locations_removed": 15,
+    "publisher_prose_fields_omitted": 148
+  },
+  "archives": [
+    {
+      "path": "archives/annotations-001.zip",
+      "bytes": 120715,
+      "sha256": "e19dec4ebbf73fa6d6b3e351acf0fe770bbebcbda33a48bfa1b9424fc0ee4b91",
+      "members": [
+        {
+          "table": "core.capabilities",
+          "name": "core.capabilities-001.jsonl",
+          "rows": 15,
+          "bytes": 2686,
+          "sha256": "11e66bc3db9d200ef99a7fa184a04b1b44adba8764a35bc32f16d507d88f7da2"
+        },
+        {
+          "table": "core.capability_categories",
+          "name": "core.capability_categories-001.jsonl",
+          "rows": 7,
+          "bytes": 1133,
+          "sha256": "a20ed0d5f818a957e06e5a6daeb694d78f47bc9478b391f8c6c4e89f3b6b6e50"
+        },
+        {
+          "table": "core.dataset_capabilities",
+          "name": "core.dataset_capabilities-001.jsonl",
+          "rows": 415,
+          "bytes": 47542,
+          "sha256": "99a9f9d1822f7212b4fef5074c4f031e7d5ef8082d7e3bbb19ef70869727a801"
+        },
+        {
+          "table": "core.dataset_reviews",
+          "name": "core.dataset_reviews-001.jsonl",
+          "rows": 312,
+          "bytes": 380973,
+          "sha256": "16df39f36c74376f8dfe81d0bbd9da88ba7bceaf202250766562263b20d3c00d"
+        },
+        {
+          "table": "core.model_families",
+          "name": "core.model_families-001.jsonl",
+          "rows": 54,
+          "bytes": 1289,
+          "sha256": "b0c6b3f5adad2a58cb86f3ad7a93805445a113adaf26aec1352bfeba942a5fda"
+        },
+        {
+          "table": "core.review_sources",
+          "name": "core.review_sources-001.jsonl",
+          "rows": 464,
+          "bytes": 142216,
+          "sha256": "5fdd404425f8d16bfa2862520676094bef9f749bc7b31e1d5e94721371ed9bf5"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/annotations-001.zip"
+    },
+    {
+      "path": "archives/provenance-001.zip",
+      "bytes": 307436,
+      "sha256": "119e836ca8d385bc5b77b88fd3030dc58db8780137429a2a0fee5526ce393c5c",
+      "members": [
+        {
+          "table": "core.catalog_state",
+          "name": "core.catalog_state-001.jsonl",
+          "rows": 1,
+          "bytes": 147,
+          "sha256": "5e28c872e0c5d9540fa44c6f3bcbf7aa75aa917a01f693f1d8d44694f8c9acc1"
+        },
+        {
+          "table": "core.schema_migrations",
+          "name": "core.schema_migrations-001.jsonl",
+          "rows": 2,
+          "bytes": 284,
+          "sha256": "e0820b4c78b0f1efe93f72cc44cd5be3e80d9d63c072112d6833382331aa5f44"
+        },
+        {
+          "table": "public.dataset_preview_migrations",
+          "name": "public.dataset_preview_migrations-001.jsonl",
+          "rows": 2,
+          "bytes": 188,
+          "sha256": "4029732a6cd3288afbd86f03e538d1072258b7bc5ab23a147d8532dc7fba55d2"
+        },
+        {
+          "table": "public.dataset_profile_migrations",
+          "name": "public.dataset_profile_migrations-001.jsonl",
+          "rows": 2,
+          "bytes": 209,
+          "sha256": "2988f7cc78e9cd133422d814f1c8cf0ab8216663a54bd2edf9a2b99f1b06f4e1"
+        },
+        {
+          "table": "public.discovery_catalog_migrations",
+          "name": "public.discovery_catalog_migrations-001.jsonl",
+          "rows": 2,
+          "bytes": 188,
+          "sha256": "6a15a9503ed7466f34fbac8e3cde71bc0cda06ceceef678d3cbeeb65dfd8a6ff"
+        },
+        {
+          "table": "public.evaluation_result_migrations",
+          "name": "public.evaluation_result_migrations-001.jsonl",
+          "rows": 4,
+          "bytes": 376,
+          "sha256": "514c05caf73bb021aea348f90ebc2e8f445f5eff3936370615085e727636798d"
+        },
+        {
+          "table": "public.model_pilot_migrations",
+          "name": "public.model_pilot_migrations-001.jsonl",
+          "rows": 2,
+          "bytes": 188,
+          "sha256": "8552e7bb8cccf904e4c1af283d442bd54b4164976a330793a55eedd40753b7eb"
+        },
+        {
+          "table": "configuration.catalog_refresh",
+          "name": "configuration.catalog_refresh-001.jsonl",
+          "rows": 1,
+          "bytes": 1037,
+          "sha256": "7e238069b1647e502474d7b31175687395f13e72d167e3cb5fa3cb436eb90132"
+        },
+        {
+          "table": "configuration.dashboard_sources",
+          "name": "configuration.dashboard_sources-001.jsonl",
+          "rows": 1,
+          "bytes": 2556,
+          "sha256": "93d9b4d43af8a7498ad818d3b0520cbfbbbf5d7722290c34c425a3aafb142130"
+        },
+        {
+          "table": "configuration.dataset_bundle",
+          "name": "configuration.dataset_bundle-001.jsonl",
+          "rows": 1,
+          "bytes": 8626,
+          "sha256": "3ba57625be53a044e832f7cf8e1b9ce990340581c201697f2ed63ced74e7d8f4"
+        },
+        {
+          "table": "configuration.dataset_formats",
+          "name": "configuration.dataset_formats-001.jsonl",
+          "rows": 1,
+          "bytes": 1097,
+          "sha256": "4fef75d01a8f50e35d7d2334508181d91cb2c9d941a953b96f80d75084938ad9"
+        },
+        {
+          "table": "configuration.dataset_full_profiles",
+          "name": "configuration.dataset_full_profiles-001.jsonl",
+          "rows": 1,
+          "bytes": 1079,
+          "sha256": "bcb99226f33b2090128ccdb614313274784f9df9fb92051ef44bd878b1519b72"
+        },
+        {
+          "table": "configuration.dataset_previews",
+          "name": "configuration.dataset_previews-001.jsonl",
+          "rows": 1,
+          "bytes": 770,
+          "sha256": "7650c3b2627bea8ab65742be9f16f45f66a689a8ec07a529a0793fcffc14cf2c"
+        },
+        {
+          "table": "configuration.dataset_quality",
+          "name": "configuration.dataset_quality-001.jsonl",
+          "rows": 1,
+          "bytes": 1141,
+          "sha256": "dadd87a3a181d6915275ef913f8ea1022a0cdb6a0337f9a3768a959390c7ca3e"
+        },
+        {
+          "table": "configuration.dataset_reviews",
+          "name": "configuration.dataset_reviews-001.jsonl",
+          "rows": 1,
+          "bytes": 664029,
+          "sha256": "e4dad0c33f3039f84e7f7b6aaf885115995015009a1b1984ab05203597cfb657"
+        },
+        {
+          "table": "configuration.dataset_taxonomy",
+          "name": "configuration.dataset_taxonomy-001.jsonl",
+          "rows": 1,
+          "bytes": 1698,
+          "sha256": "d893a3845dcf16d97f97070f9568a405634a25010aa0bc3c05df820238b8e34e"
+        },
+        {
+          "table": "configuration.evaluation_collection",
+          "name": "configuration.evaluation_collection-001.jsonl",
+          "rows": 1,
+          "bytes": 893,
+          "sha256": "66be887bc6151ac0633978df889c89217ae7913a548a5eb0d7a6b38431cc2aae"
+        },
+        {
+          "table": "configuration.evaluation_diversity",
+          "name": "configuration.evaluation_diversity-001.jsonl",
+          "rows": 1,
+          "bytes": 3694,
+          "sha256": "dc5a1c34a4664e7bc7e2d19fea0d7d5583d70941ed2ecb9969db38e2a2e8ba5d"
+        },
+        {
+          "table": "configuration.evaluation_expansion",
+          "name": "configuration.evaluation_expansion-001.jsonl",
+          "rows": 1,
+          "bytes": 2400,
+          "sha256": "4248006ef5f1acc276180190b793b6891919d5633d1ead4edc44b8cf07854783"
+        },
+        {
+          "table": "configuration.evaluation_full_suite",
+          "name": "configuration.evaluation_full_suite-001.jsonl",
+          "rows": 1,
+          "bytes": 3570,
+          "sha256": "e9e68523e9b992a37c1092c3de79db5c2648203db57c96459e2e55996e0827b7"
+        },
+        {
+          "table": "configuration.evaluation_policy",
+          "name": "configuration.evaluation_policy-001.jsonl",
+          "rows": 1,
+          "bytes": 4910,
+          "sha256": "9bdeb118bcdf5e031391e5c37e2e21335eb8c4af1be61ac06c8868d10bb8821c"
+        },
+        {
+          "table": "configuration.evaluation_suite",
+          "name": "configuration.evaluation_suite-001.jsonl",
+          "rows": 1,
+          "bytes": 3517,
+          "sha256": "d2dc2cd53d047d707d8a07dd8821b06b7e226a65818c97405bc9353dd53a507b"
+        },
+        {
+          "table": "configuration.experiments",
+          "name": "configuration.experiments-001.jsonl",
+          "rows": 1,
+          "bytes": 1878,
+          "sha256": "fc352606b365fdb30f257ff6c671e6a3cf3b32de8a60f51e3c9ae7910e17f695"
+        },
+        {
+          "table": "configuration.hermes_evaluation_extension",
+          "name": "configuration.hermes_evaluation_extension-001.jsonl",
+          "rows": 1,
+          "bytes": 1038,
+          "sha256": "e1dbe6510050f1a5f926dc0fb77bb21e9c303adc60c06f73872bff75da7c4db8"
+        },
+        {
+          "table": "configuration.hpc_returns",
+          "name": "configuration.hpc_returns-001.jsonl",
+          "rows": 1,
+          "bytes": 399,
+          "sha256": "66ed4b9f731462410f759a129a2d8026a48485f13ed819379d9c62e30d85d8fd"
+        },
+        {
+          "table": "configuration.model_deployment_pilot",
+          "name": "configuration.model_deployment_pilot-001.jsonl",
+          "rows": 1,
+          "bytes": 523,
+          "sha256": "67629ea2f797fc9a786b2f04ea3a28662c26a85bf33edcb13f3bb0be545600b4"
+        },
+        {
+          "table": "configuration.model_exploration",
+          "name": "configuration.model_exploration-001.jsonl",
+          "rows": 1,
+          "bytes": 6638,
+          "sha256": "41b03251969c2a2394eb55dab1b60735c4dc6fa4ca46b6d89f6aec30284084ff"
+        },
+        {
+          "table": "configuration.model_family_rules",
+          "name": "configuration.model_family_rules-001.jsonl",
+          "rows": 1,
+          "bytes": 16020,
+          "sha256": "a7152dbe853a0a60208b68bd64f2f75e77813258a571368919d5332350b7b2f2"
+        },
+        {
+          "table": "configuration.model_lineage_overrides",
+          "name": "configuration.model_lineage_overrides-001.jsonl",
+          "rows": 1,
+          "bytes": 5655,
+          "sha256": "6a2e0882c632e043f8527c70b7bb63237dcee723e4808eb1b9965ece9f3cc1f7"
+        },
+        {
+          "table": "configuration.model_metadata_reviews",
+          "name": "configuration.model_metadata_reviews-001.jsonl",
+          "rows": 1,
+          "bytes": 1185292,
+          "sha256": "aa9a4584753218d75b6f0825818a77c351f3d70734aa43fc5df755771c22d52d"
+        },
+        {
+          "table": "configuration.pilot_evaluation",
+          "name": "configuration.pilot_evaluation-001.jsonl",
+          "rows": 1,
+          "bytes": 2762,
+          "sha256": "e8fa3d7efca78211f6e37748f2cd065a484101c24965a207db4afe9f8e276fc5"
+        },
+        {
+          "table": "configuration.pilot_preflight",
+          "name": "configuration.pilot_preflight-001.jsonl",
+          "rows": 1,
+          "bytes": 1639,
+          "sha256": "862cf71df80a1498cf5582210623e85d6a5f399c70224b09cfffca4f466a04e7"
+        },
+        {
+          "table": "configuration.small_model_evaluation_extension",
+          "name": "configuration.small_model_evaluation_extension-001.jsonl",
+          "rows": 1,
+          "bytes": 3299,
+          "sha256": "60f02414c659270acd0daf16e0ff3578918951ee19a6c08c5cdd2d3dd9f9a36e"
+        },
+        {
+          "table": "additional_local_collections",
+          "name": "additional_local_collections-001.jsonl",
+          "rows": 2,
+          "bytes": 484,
+          "sha256": "ad4e3f761257da83c6966fc8a6ac300c9647c80d00a607ebc8a9f02effea7e64"
+        },
+        {
+          "table": "row_diagnostic_sources",
+          "name": "row_diagnostic_sources-001.jsonl",
+          "rows": 84,
+          "bytes": 15995,
+          "sha256": "1050a199137aab715c51078ef5abd4153e8103bdc4344d83bff8135cd976f574"
+        },
+        {
+          "table": "local_exploration_sources",
+          "name": "local_exploration_sources-001.jsonl",
+          "rows": 7,
+          "bytes": 959,
+          "sha256": "5127206af6f9b44dfda81cdaeb62675cba4ed4ec28ae50ab131c5678f2e7ecb3"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/provenance-001.zip"
+    },
+    {
+      "path": "archives/catalog-001.zip",
+      "bytes": 1205317,
+      "sha256": "3e0bbf5bad1f72bb160749d6d228531e93695cb42f61bd7f13f674e0301da4f5",
+      "members": [
+        {
+          "table": "core.dataset_fields",
+          "name": "core.dataset_fields-001.jsonl",
+          "rows": 291,
+          "bytes": 30865,
+          "sha256": "c813572f9dd62eb536ef9e8ac1191e780d1c08a5a920bcf81c48ee2e52d6062d"
+        },
+        {
+          "table": "core.dataset_languages",
+          "name": "core.dataset_languages-001.jsonl",
+          "rows": 324,
+          "bytes": 33526,
+          "sha256": "b9a18fc4834cae27975eb39fec44da9e27e8cf814865866b5808819edc9b183e"
+        },
+        {
+          "table": "core.dataset_sizes",
+          "name": "core.dataset_sizes-001.jsonl",
+          "rows": 169,
+          "bytes": 18206,
+          "sha256": "90951fb7a7e9d622ecf4d1a1caf332c1501ca870cc7274a52e603fe0b158202a"
+        },
+        {
+          "table": "core.dataset_splits",
+          "name": "core.dataset_splits-001.jsonl",
+          "rows": 405,
+          "bytes": 59785,
+          "sha256": "51de84ec4aa05d4b86e4275d58c362ff3766e4154886a11374c585faff465f19"
+        },
+        {
+          "table": "core.dataset_tasks",
+          "name": "core.dataset_tasks-001.jsonl",
+          "rows": 307,
+          "bytes": 34495,
+          "sha256": "490a7de877127fd1cd26a9d732e5d8bf4b1716bda52c3e9885a788349a7de458"
+        },
+        {
+          "table": "core.licenses",
+          "name": "core.licenses-001.jsonl",
+          "rows": 26,
+          "bytes": 777,
+          "sha256": "05708c6cf1612309c3d3ec550c73c9bba9d38d5f4480e4f1838f420f4f0d0a7b"
+        },
+        {
+          "table": "core.model_parents",
+          "name": "core.model_parents-001.jsonl",
+          "rows": 470,
+          "bytes": 61629,
+          "sha256": "6ac657ef2ef96e5440ed66264578ab8febcae0036b1e5194c9c2559a77ffb19d"
+        },
+        {
+          "table": "core.model_versions",
+          "name": "core.model_versions-001.jsonl",
+          "rows": 621,
+          "bytes": 184110,
+          "sha256": "e169fca83fad6962e573391ffe22916fe37fff0b2ea226f897b7335d9f923336"
+        },
+        {
+          "table": "core.profile_sources",
+          "name": "core.profile_sources-001.jsonl",
+          "rows": 5,
+          "bytes": 218,
+          "sha256": "76a2827e2c2b585307b3b1304429af3030baf5a4df8afede2867c1769cfac2a4"
+        },
+        {
+          "table": "core.repositories",
+          "name": "core.repositories-001.jsonl",
+          "rows": 969,
+          "bytes": 88102,
+          "sha256": "f5f06f772f306e2b3c1ce056b50bceab57acd84c51009b496aed2ba4f9324941"
+        },
+        {
+          "table": "core.version_licenses",
+          "name": "core.version_licenses-001.jsonl",
+          "rows": 854,
+          "bytes": 90968,
+          "sha256": "3575df8881cce851bcc839a8d7fa5bf2a44c0d53d7f0df91549b4dd4d5c3a95a"
+        },
+        {
+          "table": "core.versions",
+          "name": "core.versions-001.jsonl",
+          "rows": 1089,
+          "bytes": 411028,
+          "sha256": "6361ccf244321bfc95257d4a9683942fb9fe7012b704a92c9cd6441ba5a2fffd"
+        },
+        {
+          "table": "public.discovery_catalog_entries",
+          "name": "public.discovery_catalog_entries-001.jsonl",
+          "rows": 5821,
+          "bytes": 5409230,
+          "sha256": "902a8cc4d0a9526b0dda1cd23fbf27166a58ad70fbf65038a1fc2001dc7835c9"
+        },
+        {
+          "table": "public.discovery_catalog_runs",
+          "name": "public.discovery_catalog_runs-001.jsonl",
+          "rows": 9,
+          "bytes": 22032,
+          "sha256": "e7eb7e9ee5409ae3f2afca9a806a8c312c76af13f7fd77792dd8efed9344004d"
+        },
+        {
+          "table": "source_attribution",
+          "name": "source_attribution-001.jsonl",
+          "rows": 1089,
+          "bytes": 436022,
+          "sha256": "4695c5266033960bbd5dda216033772bf0de74424fa8f0579cd9d3cbcf8e9ed0"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/catalog-001.zip"
+    },
+    {
+      "path": "archives/measurements-001.zip",
+      "bytes": 9544390,
+      "sha256": "c94c90b24315ede98af73bc90bc8c284dcab710427c9d5ae17f063405064db36",
+      "members": [
+        {
+          "table": "core.dataset_profiles",
+          "name": "core.dataset_profiles-001.jsonl",
+          "rows": 2388,
+          "bytes": 1129712,
+          "sha256": "9d52450c6fa3f42a3e6b37cdf9c36ba1057ef1fcc48144135d1706b7b05cf3c2"
+        },
+        {
+          "table": "public.dataset_preview_entries",
+          "name": "public.dataset_preview_entries-001.jsonl",
+          "rows": 2088,
+          "bytes": 48689858,
+          "sha256": "e05a8cf744868b32a8006588d989e178c2010ca06c66a30472a410328bde3bb1"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/measurements-001.zip"
+    },
+    {
+      "path": "archives/measurements-002.zip",
+      "bytes": 2311257,
+      "sha256": "2cc18ef2272ebbd45b7a2e47dadd42dc442c648f105615c4118bf0318b9fb4f2",
+      "members": [
+        {
+          "table": "public.dataset_preview_entries",
+          "name": "public.dataset_preview_entries-002.jsonl",
+          "rows": 288,
+          "bytes": 10840952,
+          "sha256": "4f6836e495db9f089e0b504c4d6d1db43c08a4772e39b91104d6d79d612711db"
+        },
+        {
+          "table": "public.dataset_preview_runs",
+          "name": "public.dataset_preview_runs-001.jsonl",
+          "rows": 7,
+          "bytes": 180834,
+          "sha256": "af5bd767e8b6947d880e5e9802255fee38e1bee97a5805125226c631e1fc8c34"
+        },
+        {
+          "table": "public.dataset_profile_run_units",
+          "name": "public.dataset_profile_run_units-001.jsonl",
+          "rows": 66,
+          "bytes": 9647,
+          "sha256": "6f150addadc2551d2fa2773d041d1922545f50000983353824e792aba56974c8"
+        },
+        {
+          "table": "public.dataset_profile_runs",
+          "name": "public.dataset_profile_runs-001.jsonl",
+          "rows": 11,
+          "bytes": 326271,
+          "sha256": "0a0ddd6a7ec4a32abf1c047f25c3aa1848e3462078da4ccaf848f94fc8bd7a52"
+        },
+        {
+          "table": "public.dataset_profile_versions",
+          "name": "public.dataset_profile_versions-001.jsonl",
+          "rows": 12,
+          "bytes": 25439,
+          "sha256": "0a50b075fe9f5f13599d4d9a577cf9ba3416f923285da3ae1b6ca11ff3ba209d"
+        },
+        {
+          "table": "public.dataset_quality_runs",
+          "name": "public.dataset_quality_runs-001.jsonl",
+          "rows": 4,
+          "bytes": 2399364,
+          "sha256": "d07af22d32570aa84eda04f5023dfea5fbeddad8a64944d3dd0a654cbe60720e"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/measurements-002.zip"
+    },
+    {
+      "path": "archives/evaluations-001.zip",
+      "bytes": 693864,
+      "sha256": "19889093fe2d26e3ade6b1800a7d1f5f041498226438e495337ada628a2d5ca5",
+      "members": [
+        {
+          "table": "public.evaluation_collections",
+          "name": "public.evaluation_collections-001.jsonl",
+          "rows": 53,
+          "bytes": 1044787,
+          "sha256": "73933fdd08dc3fa6e723216a53790a30e5edeba9669d4b701eabee95bc170d31"
+        },
+        {
+          "table": "public.evaluation_model_results",
+          "name": "public.evaluation_model_results-001.jsonl",
+          "rows": 419,
+          "bytes": 396592,
+          "sha256": "ed32c02158d70fbe68a716296265b97f201da98fa5f69c7b0f5ce4ad80c8db60"
+        },
+        {
+          "table": "public.evaluation_samples",
+          "name": "public.evaluation_samples-001.jsonl",
+          "rows": 14,
+          "bytes": 30007,
+          "sha256": "6a23c9a4b8905d4c8d4bbadebd9f715ca155fe9637d1fef6e3b2c8a408304a72"
+        },
+        {
+          "table": "evaluation_items",
+          "name": "evaluation_items-001.jsonl",
+          "rows": 63542,
+          "bytes": 8774189,
+          "sha256": "418c3ca349f1d43785735647cf63a7ad31cd2118a9c8d8003d982b44aa789e78"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/evaluations-001.zip"
+    },
+    {
+      "path": "archives/engineering-001.zip",
+      "bytes": 4037,
+      "sha256": "e9d64f19a2dbc26297e6ce16f524d095b70c529dea387881f856c501836a36d1",
+      "members": [
+        {
+          "table": "public.model_pilot_bundle_models",
+          "name": "public.model_pilot_bundle_models-001.jsonl",
+          "rows": 6,
+          "bytes": 7262,
+          "sha256": "dc64db1982f5dc44abcdedce15e068d08639e54b393a183553a745d87cc2237c"
+        },
+        {
+          "table": "public.model_pilot_bundles",
+          "name": "public.model_pilot_bundles-001.jsonl",
+          "rows": 2,
+          "bytes": 7908,
+          "sha256": "fac40c17eef67b778f7765a4b5b236701f29a5cbb22de8e7063bb48f9b7b07d9"
+        },
+        {
+          "table": "public.model_pilot_versions",
+          "name": "public.model_pilot_versions-001.jsonl",
+          "rows": 3,
+          "bytes": 1688,
+          "sha256": "b846e15f035af5389016dbe8d3fdc62b692067c9d8f62f6770652b81ed3ef2de"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/engineering-001.zip"
+    },
+    {
+      "path": "archives/supplementary-001.zip",
+      "bytes": 467476,
+      "sha256": "4cf871667b4a65f4d789c758b6ec0104fc7bc3f3963ce22df366f58dea635d5d",
+      "members": [
+        {
+          "table": "unpublished.35cc44c98cfa8142424d353cc1117bd3a44266731521e787506d1c74a4392d38",
+          "name": "unpublished.35cc44c98cfa8142424d353cc1117bd3a44266731521e787506d1c74a4392d38-001.jsonl",
+          "rows": 1,
+          "bytes": 1800137,
+          "sha256": "11185efba120091c8b2f49dff9c9a866c4d6a3ca93b2b88f08f11e0534a1e968"
+        },
+        {
+          "table": "unpublished.67e47c71b7b9a03ca503c05e0c5686f3e7319a0fb2f62af8a99169152d1e4f25",
+          "name": "unpublished.67e47c71b7b9a03ca503c05e0c5686f3e7319a0fb2f62af8a99169152d1e4f25-001.jsonl",
+          "rows": 1,
+          "bytes": 436238,
+          "sha256": "fb7e54fb118e1986f5a000f1afe6d8013f3282ae4e3a5da67b2138fb78256011"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/supplementary-001.zip"
+    },
+    {
+      "path": "archives/assessments-001.zip",
+      "bytes": 13670169,
+      "sha256": "6b72207374de604ed655740cd6fa12cd3e7251508348132e2c44df553f1e06cd",
+      "members": [
+        {
+          "table": "case_assessments",
+          "name": "case_assessments-001.jsonl",
+          "rows": 80766,
+          "bytes": 50331642,
+          "sha256": "d1e0afbc369a78c623c756644b0b1f0dab9c7cfa42602e73fd80b5f028c4134c"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/assessments-001.zip"
+    },
+    {
+      "path": "archives/assessments-002.zip",
+      "bytes": 13659205,
+      "sha256": "f106f623289161310fe82d939506ffd6535368ca99fe4f952fe92ff0751a8b5c",
+      "members": [
+        {
+          "table": "case_assessments",
+          "name": "case_assessments-002.jsonl",
+          "rows": 80757,
+          "bytes": 50331544,
+          "sha256": "27d477f91a64059802d1cf2471616dafd8d7a8379618865bc3fc8551752061d3"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/assessments-002.zip"
+    },
+    {
+      "path": "archives/assessments-003.zip",
+      "bytes": 13668739,
+      "sha256": "4ed075b9c5c3d76f7d6dddd5e2d601e203453991ada8e1f6748d66d504763b3b",
+      "members": [
+        {
+          "table": "case_assessments",
+          "name": "case_assessments-003.jsonl",
+          "rows": 80757,
+          "bytes": 50331518,
+          "sha256": "d2af478269fd839862094dd2e3b871db485819216c06e3a870e14843821a6212"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/assessments-003.zip"
+    },
+    {
+      "path": "archives/assessments-004.zip",
+      "bytes": 13658417,
+      "sha256": "ab614f48cb783fc05406356a50ff35817e26ec96786e71e009981031ac016773",
+      "members": [
+        {
+          "table": "case_assessments",
+          "name": "case_assessments-004.jsonl",
+          "rows": 80754,
+          "bytes": 50331624,
+          "sha256": "b8a7e02c762e9c4c6e94b701083fa773c7a98626e73e24dc0632ec723c24cd18"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/assessments-004.zip"
+    },
+    {
+      "path": "archives/assessments-005.zip",
+      "bytes": 13665260,
+      "sha256": "6cfa836b3382332943a192fe04d7de13a975858b638742158f59ddd4512c8a54",
+      "members": [
+        {
+          "table": "case_assessments",
+          "name": "case_assessments-005.jsonl",
+          "rows": 80763,
+          "bytes": 50331491,
+          "sha256": "38c7bd98b1a15d159b9f90cf28b516bbeef8778c3c0c2ee5b0dc204f4e05dd8b"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/assessments-005.zip"
+    },
+    {
+      "path": "archives/assessments-006.zip",
+      "bytes": 13659404,
+      "sha256": "7ef5b27fc03ec48266f7b10e4a8fb8a1b3d630f86de5ba86be2818527345625b",
+      "members": [
+        {
+          "table": "case_assessments",
+          "name": "case_assessments-006.jsonl",
+          "rows": 80777,
+          "bytes": 50331076,
+          "sha256": "dda60402312f807f1712fe8d8cd305930904a0eb4c1f48c9676a5c27826d9486"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/assessments-006.zip"
+    },
+    {
+      "path": "archives/assessments-007.zip",
+      "bytes": 13670070,
+      "sha256": "7ca9c210829715fbf76101528e3f49087df0bb80f88da811381f4c276dffe14d",
+      "members": [
+        {
+          "table": "case_assessments",
+          "name": "case_assessments-007.jsonl",
+          "rows": 80752,
+          "bytes": 50331179,
+          "sha256": "f381312425664033762dee0280ed3fa6142f33dfd91dd08d49251979679acefe"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/assessments-007.zip"
+    },
+    {
+      "path": "archives/assessments-008.zip",
+      "bytes": 13099935,
+      "sha256": "d7d363887211f24dcc0cda2404ae9e5e03afad287d03b7e3cb772556fb86dfa9",
+      "members": [
+        {
+          "table": "case_assessments",
+          "name": "case_assessments-008.jsonl",
+          "rows": 77401,
+          "bytes": 48242986,
+          "sha256": "3734be6b1ef63ec1b3fb211e01567171bb4197d1222d2979562bf71f916c9253"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/assessments-008.zip"
+    },
+    {
+      "path": "archives/memberships-001.zip",
+      "bytes": 10233868,
+      "sha256": "c4a3f787d575a870aa40546db5063e2d858d2c9af22e725ad2f994a7bd22711a",
+      "members": [
+        {
+          "table": "collection_case_memberships",
+          "name": "collection_case_memberships-001.jsonl",
+          "rows": 256453,
+          "bytes": 50331628,
+          "sha256": "43c4878047954760aae81c0b9e26c34c306e940b86e11696478ab4a21105ba46"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/memberships-001.zip"
+    },
+    {
+      "path": "archives/memberships-002.zip",
+      "bytes": 10250670,
+      "sha256": "689cf47491f5c0d61f1601fd0cd01a3f36ee3b5584c6e03bb21a604281c52134",
+      "members": [
+        {
+          "table": "collection_case_memberships",
+          "name": "collection_case_memberships-002.jsonl",
+          "rows": 256711,
+          "bytes": 50331512,
+          "sha256": "1e5af7e921e1dcc6f2eca93a687afc9171f6ec09b3d22cc3f64f687b5a6b9dd0"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/memberships-002.zip"
+    },
+    {
+      "path": "archives/memberships-003.zip",
+      "bytes": 10280508,
+      "sha256": "50afbf91362f73a650d8ef9b4db560b2418ad6e2b3427c372aee5fc8c890662c",
+      "members": [
+        {
+          "table": "collection_case_memberships",
+          "name": "collection_case_memberships-003.jsonl",
+          "rows": 256632,
+          "bytes": 50331474,
+          "sha256": "616415346c3506112fd88c86befe4b1e031e449c84fecebff0e8912c97ebdcbd"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/memberships-003.zip"
+    },
+    {
+      "path": "archives/memberships-004.zip",
+      "bytes": 10212694,
+      "sha256": "77481e87baf59e266284814eec2bc5033a759ac5f995da4dd0d5f27e366fa6af",
+      "members": [
+        {
+          "table": "collection_case_memberships",
+          "name": "collection_case_memberships-004.jsonl",
+          "rows": 256309,
+          "bytes": 50331601,
+          "sha256": "c5bc269fb0c636bab74894994519f4540fb2684aa958407e3bf2e59872aa5974"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/memberships-004.zip"
+    },
+    {
+      "path": "archives/memberships-005.zip",
+      "bytes": 1452294,
+      "sha256": "5f62118a6755bf055dfa852753408b28d954bde5e0ffa7468e5e00256168fbc5",
+      "members": [
+        {
+          "table": "collection_case_memberships",
+          "name": "collection_case_memberships-005.jsonl",
+          "rows": 36266,
+          "bytes": 7101634,
+          "sha256": "f5485d266fb8bcf7defc5c424b15c6dff5ba97c3c9feaf2631529010445d6cbc"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/memberships-005.zip"
+    },
+    {
+      "path": "archives/detailed-reports-001.zip",
+      "bytes": 3061196,
+      "sha256": "7c5a76b0376a3576eba9223fcb3ff6932b749682c0741bc233116f6a05b651b8",
+      "members": [
+        {
+          "table": "dataset_profiles.20261204T023717842141Z",
+          "name": "dataset_profiles.20261204T023717842141Z-001.jsonl",
+          "rows": 1,
+          "bytes": 27406,
+          "sha256": "00ab11007f7b4b72c9eee684ddd73bb22b9193510af1c130e90f03caf99d8ec5"
+        },
+        {
+          "table": "dataset_profiles.20261204T024006981599Z",
+          "name": "dataset_profiles.20261204T024006981599Z-001.jsonl",
+          "rows": 1,
+          "bytes": 27405,
+          "sha256": "03ed59102c10f484532199d0056b6574f63f26d0f97ab718b8ebcf6387eda9d3"
+        },
+        {
+          "table": "dataset_profiles.20261204T024232045516Z",
+          "name": "dataset_profiles.20261204T024232045516Z-001.jsonl",
+          "rows": 1,
+          "bytes": 29435,
+          "sha256": "17913c5f41a31d64be0e711d7d9d480bdaefb1755a65266f66dbdd9172bebf32"
+        },
+        {
+          "table": "dataset_profiles.20261204T024411684949Z",
+          "name": "dataset_profiles.20261204T024411684949Z-001.jsonl",
+          "rows": 1,
+          "bytes": 29484,
+          "sha256": "13104a0b0dcd14bc5d83f0b3661901424fb450756f428ae6760ed5d28d075e95"
+        },
+        {
+          "table": "dataset_profiles.20261204T024921323007Z",
+          "name": "dataset_profiles.20261204T024921323007Z-001.jsonl",
+          "rows": 1,
+          "bytes": 29484,
+          "sha256": "86c247c65e8667483fe5e0d0e19eedb810fd30b7f3ba77cee10c4e416ab25666"
+        },
+        {
+          "table": "dataset_profiles.20261204T025412704062Z",
+          "name": "dataset_profiles.20261204T025412704062Z-001.jsonl",
+          "rows": 1,
+          "bytes": 29484,
+          "sha256": "555dd2ab433c549dda5d6dde5c7bd43b08e4128a937a37ab9949a71700c96d63"
+        },
+        {
+          "table": "dataset_profiles.20261204T050937813567Z",
+          "name": "dataset_profiles.20261204T050937813567Z-001.jsonl",
+          "rows": 1,
+          "bytes": 29485,
+          "sha256": "719a6cb6bf7ab4bac3888466194e1be3f871bf50df2c171e747ff473765158cd"
+        },
+        {
+          "table": "dataset_previews.20261205T013228127109Z",
+          "name": "dataset_previews.20261205T013228127109Z-001.jsonl",
+          "rows": 1,
+          "bytes": 787457,
+          "sha256": "d41b1c71d26de5352ede44d876d5a52e0982538a7a56df8aa455b0828e9c3da2"
+        },
+        {
+          "table": "dataset_previews.20261205T014015877151Z",
+          "name": "dataset_previews.20261205T014015877151Z-001.jsonl",
+          "rows": 1,
+          "bytes": 811654,
+          "sha256": "d83b49996bf0b5a614f04a57f26215573f51668e593465a353738198ce5a9838"
+        },
+        {
+          "table": "dataset_previews.20261205T014714777521Z",
+          "name": "dataset_previews.20261205T014714777521Z-001.jsonl",
+          "rows": 1,
+          "bytes": 920810,
+          "sha256": "1ea008eb9d4bc1a281170f4f9315bf1758c5453e299118746379c88c98c0eb14"
+        },
+        {
+          "table": "dataset_previews.20261205T015915605160Z",
+          "name": "dataset_previews.20261205T015915605160Z-001.jsonl",
+          "rows": 1,
+          "bytes": 936150,
+          "sha256": "8c38cba54e98ff2f48133ce4a45d251d98951698b2043d47adcc0e10648c53e0"
+        },
+        {
+          "table": "dataset_quality.20261206T181144874692Z",
+          "name": "dataset_quality.20261206T181144874692Z-001.jsonl",
+          "rows": 1,
+          "bytes": 26220307,
+          "sha256": "89624003584fd43676ec0bef4f8fd9082945c1ca1e1e461a72ab0e2b6eb8983c"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/detailed-reports-001.zip"
+    },
+    {
+      "path": "archives/detailed-reports-002.zip",
+      "bytes": 4763964,
+      "sha256": "7425bb965564baff0ce10266a675e2bdecf28dffc47ccea1e5995e89d6f10dde",
+      "members": [
+        {
+          "table": "dataset_quality.20261206T181512002399Z",
+          "name": "dataset_quality.20261206T181512002399Z-001.jsonl",
+          "rows": 1,
+          "bytes": 26220468,
+          "sha256": "7c4825d12c16358c5affa722c2b617b7310e3b0808782b45d32d9c6305c45712"
+        },
+        {
+          "table": "dataset_reports.20261206T044423752221Z",
+          "name": "dataset_reports.20261206T044423752221Z-001.jsonl",
+          "rows": 1,
+          "bytes": 1227298,
+          "sha256": "5c1f86f5200d4d027f248fde5dcc5067c3db94a3166bf64686036b3a2db341fc"
+        },
+        {
+          "table": "dataset_reports.20261206T044510338364Z",
+          "name": "dataset_reports.20261206T044510338364Z-001.jsonl",
+          "rows": 1,
+          "bytes": 1238256,
+          "sha256": "4b51110b167e2b5692568ba58dd186abe999bdb7d9b2f583092d567b7c59dfc0"
+        },
+        {
+          "table": "dataset_reports.20261206T045417348207Z",
+          "name": "dataset_reports.20261206T045417348207Z-001.jsonl",
+          "rows": 1,
+          "bytes": 1238256,
+          "sha256": "04b184a3515959c1afd82d4d7c892cbd5cba95d9bef162d0e40580d06d1e70f4"
+        },
+        {
+          "table": "dataset_reports.20261206T045641882895Z",
+          "name": "dataset_reports.20261206T045641882895Z-001.jsonl",
+          "rows": 1,
+          "bytes": 1238256,
+          "sha256": "a67b6ff20785ba3142faf0e926fe817257f0da6fef00e3dda9676254599ada63"
+        },
+        {
+          "table": "dataset_reports.20261206T052649910150Z",
+          "name": "dataset_reports.20261206T052649910150Z-001.jsonl",
+          "rows": 1,
+          "bytes": 1683337,
+          "sha256": "da7a5b907a7f9e441beb29eb07c9bc01c48ed9688ca4e870085eb7382c2dcc02"
+        },
+        {
+          "table": "dataset_reports.20261206T052948781727Z",
+          "name": "dataset_reports.20261206T052948781727Z-001.jsonl",
+          "rows": 1,
+          "bytes": 1683337,
+          "sha256": "2490902529336c7e70409efe972a696f729d775853db9b7f13b5370a254304ca"
+        },
+        {
+          "table": "dataset_reports.20261206T053030129121Z",
+          "name": "dataset_reports.20261206T053030129121Z-001.jsonl",
+          "rows": 1,
+          "bytes": 1683337,
+          "sha256": "27c782e644f3e4d9fade0a6b9175dc00ddf9ee44a89815d8542af7bfa76218da"
+        },
+        {
+          "table": "dataset_reports.20261206T165057472802Z",
+          "name": "dataset_reports.20261206T165057472802Z-001.jsonl",
+          "rows": 1,
+          "bytes": 1772513,
+          "sha256": "c0055ed28afd480c71449b2566ca5f258bf902731c693dd47f84c36c278c8e7a"
+        },
+        {
+          "table": "dataset_reports.20261206T165732953777Z",
+          "name": "dataset_reports.20261206T165732953777Z-001.jsonl",
+          "rows": 1,
+          "bytes": 1773324,
+          "sha256": "76c53e219c2270c3b8c2c21c992409f4ee86e7c34716f9242cef65760883885e"
+        },
+        {
+          "table": "dataset_reports.20261206T165913141188Z",
+          "name": "dataset_reports.20261206T165913141188Z-001.jsonl",
+          "rows": 1,
+          "bytes": 1773324,
+          "sha256": "32a30e7065c7cd419cb8a53a0d71c690c7755d7dd7a8994e3f37a80ca47a6601"
+        },
+        {
+          "table": "dataset_reports.20261206T181904361714Z",
+          "name": "dataset_reports.20261206T181904361714Z-001.jsonl",
+          "rows": 1,
+          "bytes": 2511733,
+          "sha256": "0e90dad38d0047cfd0a3020ec4dc3d4318ac21abe78058523896ecf877573b84"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/detailed-reports-002.zip"
+    },
+    {
+      "path": "archives/row-diagnostics-001.zip",
+      "bytes": 10754855,
+      "sha256": "cabb0e5e1996a69f32e9035b66983a5d76a1d1267402be541b037b8feb2e48f6",
+      "members": [
+        {
+          "table": "row_index.9385310108ea4bb83217837142af34c3735cb0c494122b340d975e0636f650ad",
+          "name": "row_index.9385310108ea4bb83217837142af34c3735cb0c494122b340d975e0636f650ad-001.jsonl",
+          "rows": 240,
+          "bytes": 55462,
+          "sha256": "a429e024cd31d27c3d2be329eac6622dfb9f60fc261e4348cd02f3cf91cfaffd"
+        },
+        {
+          "table": "row_index.25d21c2941a67a42368d68fdca926912cb041f6975f1621e7fd2dc7560ac4f93",
+          "name": "row_index.25d21c2941a67a42368d68fdca926912cb041f6975f1621e7fd2dc7560ac4f93-001.jsonl",
+          "rows": 200,
+          "bytes": 45582,
+          "sha256": "ad3f8ae7f7d8b3f3d471a60c4116fb4a184819766d4c21921a19d9f988951f25"
+        },
+        {
+          "table": "row_index.42f0328337fef8abad96f005bae9c1aa3f0d7ebafbeee0f97b06a77eeb0f192d",
+          "name": "row_index.42f0328337fef8abad96f005bae9c1aa3f0d7ebafbeee0f97b06a77eeb0f192d-001.jsonl",
+          "rows": 200,
+          "bytes": 45582,
+          "sha256": "fa26f57b286d116c91cd79e3a83be66aa09a8b9074acf94ce23611585c4a3fad"
+        },
+        {
+          "table": "row_index.dba856d63771de4406af4030f1fc97adec570fc6fdaab503ef129576e50bfbee",
+          "name": "row_index.dba856d63771de4406af4030f1fc97adec570fc6fdaab503ef129576e50bfbee-001.jsonl",
+          "rows": 400,
+          "bytes": 93382,
+          "sha256": "cb29257bacdd186b3a6000b80bf7dc8ba60af39fe6fc3053c2306425ebeb96ff"
+        },
+        {
+          "table": "issues.e381e26c66f027602bd82cf7a7c5ab7610585434628fcdcd5f2fc724053a3482",
+          "name": "issues.e381e26c66f027602bd82cf7a7c5ab7610585434628fcdcd5f2fc724053a3482-001.jsonl",
+          "rows": 17,
+          "bytes": 1014,
+          "sha256": "544e4b726b8a9d6d7ca82ea3115647ac43b3c54552f5874cb43db248e0f9ef9c"
+        },
+        {
+          "table": "row_index.6c917d27aaa9b4f9eaf2f45034f1db3dfea170fa87107cf87c36e6271f8f82f1",
+          "name": "row_index.6c917d27aaa9b4f9eaf2f45034f1db3dfea170fa87107cf87c36e6271f8f82f1-001.jsonl",
+          "rows": 112953,
+          "bytes": 27225383,
+          "sha256": "ef44b871987683673c51798bdb3fdb7bae83e6a9a029e632835e201ad1a55a07"
+        },
+        {
+          "table": "issues.b8ee57df489a099c173cc156829594794a7041f025de741b33bc934c2d30c698",
+          "name": "issues.b8ee57df489a099c173cc156829594794a7041f025de741b33bc934c2d30c698-001.jsonl",
+          "rows": 1,
+          "bytes": 65,
+          "sha256": "4b7e20d18ece03ebe858bb76080c3ac71ef2c83da16744ab4f2c5203204770ab"
+        },
+        {
+          "table": "row_index.9ae61e23af509139ae89a748aed4f3c66ae7505023896e87ac0cb8b9e55520d5",
+          "name": "row_index.9ae61e23af509139ae89a748aed4f3c66ae7505023896e87ac0cb8b9e55520d5-001.jsonl",
+          "rows": 11300,
+          "bytes": 2701088,
+          "sha256": "2546568dad4442c367b361ad5016a7830ca28c7115a9d7fab59295b66ec4e680"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/row-diagnostics-001.zip"
+    },
+    {
+      "path": "archives/exploration-history-001.zip",
+      "bytes": 2536871,
+      "sha256": "feb8503dffb8007c31cc68630ee6de11eaea8ec009dccd31f1d3453dc64d95e4",
+      "members": [
+        {
+          "table": "document.5df4dc168fbf5364f65bc38237589e29a27ed034dd5a81195d46c9cd2f21275e",
+          "name": "document.5df4dc168fbf5364f65bc38237589e29a27ed034dd5a81195d46c9cd2f21275e-001.jsonl",
+          "rows": 1,
+          "bytes": 7416355,
+          "sha256": "6cb186aaff0c8651788d3bc4f4b101ff9037d6447de07709aec76263beb195a5"
+        },
+        {
+          "table": "document.55b3ab03f6a18d9f05c537e701d65a67d5c0921e8bfe4faf0cb9c572abeeb6bb",
+          "name": "document.55b3ab03f6a18d9f05c537e701d65a67d5c0921e8bfe4faf0cb9c572abeeb6bb-001.jsonl",
+          "rows": 1,
+          "bytes": 7423797,
+          "sha256": "528582b273af6f521aa77082d9743b418fb761d374cbf6b3bec6a2548a7f6d5e"
+        },
+        {
+          "table": "document.4b0b9644a9827c011419a566be3314a2dfbffb449db4e2e5e4cbc3bf79246000",
+          "name": "document.4b0b9644a9827c011419a566be3314a2dfbffb449db4e2e5e4cbc3bf79246000-001.jsonl",
+          "rows": 1,
+          "bytes": 7412386,
+          "sha256": "db2646f49eb2f3a7256421deb5b2785b89d66b771d9aed827b13203b2345ad26"
+        },
+        {
+          "table": "document.3f9aaf44f74b9db68c9078a5c9af0607f631abe1b8b548da3231286230d84527",
+          "name": "document.3f9aaf44f74b9db68c9078a5c9af0607f631abe1b8b548da3231286230d84527-001.jsonl",
+          "rows": 1,
+          "bytes": 2049,
+          "sha256": "351ae32d6ca7793137dd5fb94f976e5ccf1048105e9c456b0ff72b544c87f345"
+        },
+        {
+          "table": "document.3d2245416bb50baab5ce2f6545ea3f5f64ce28c4a05e8947e44f17c595156534",
+          "name": "document.3d2245416bb50baab5ce2f6545ea3f5f64ce28c4a05e8947e44f17c595156534-001.jsonl",
+          "rows": 1,
+          "bytes": 2113583,
+          "sha256": "76bf5e1c6d95292eed0a5e28b0b5e386ea420e63ff1c7603c2f79c531cf8fc57"
+        },
+        {
+          "table": "document.38595fc9c2c00dbb61341636d3dceb47e3c332f24653294bb96a5eebbc8556b4",
+          "name": "document.38595fc9c2c00dbb61341636d3dceb47e3c332f24653294bb96a5eebbc8556b4-001.jsonl",
+          "rows": 1,
+          "bytes": 1905,
+          "sha256": "95baa554010561bdba7b94dfcac1bfa58e48223f53dc0d55ca362b2fb3ae5d1c"
+        }
+      ],
+      "download_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/download/study-data-2026-12-14/exploration-history-001.zip"
+    }
+  ],
+  "scope": "All project database research/control tables except bulk cases reconstructed from sealed local evidence; additional validated local collections and available detailed reports are separate.",
+  "limitations": [
+    "Source benchmark examples, answers, model weights, tokenizer assets, raw prediction text and private operational logs are not redistributed.",
+    "Publisher prose is omitted; factual source metadata retain upstream attribution and terms.",
+    "Original report identifiers refer to source documents; released projections/redactions have their own archive/member checksums.",
+    "Complete detailed artifacts for remote-only profiling/audit runs may exist only in GitHub Actions; all stored database evidence is included.",
+    "Collections overlap; membership counts are not independent model evaluations."
+  ],
+  "release_tag": "study-data-2026-12-14",
+  "release_url": "https://github.com/wdangds/ai-agent-evaluation-dashboard/releases/tag/study-data-2026-12-14",
+  "sql_projections": {
+    "core.versions": "Publisher title/description omitted.",
+    "public.discovery_catalog_entries": "Publisher prose omitted from record JSON.",
+    "public.discovery_catalog_runs and public.dataset_preview_runs": "Report record arrays exported separately through their entry tables.",
+    "bulk cases": "Decoded local sealed assessments and portable memberships replace database payload/integer links."
+  }
+}

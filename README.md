@@ -4,6 +4,10 @@ We study two things: **how small language models perform on agent/tool tasks**, 
 
 The [live dashboard](https://ai-agent-evaluation-dashboard-dio8.onrender.com/) shows model performance, model profiles, dataset profiles, and the project's methods. A dataset can have several capability tags. An unevaluated model or dataset stays visible with an empty performance chart.
 
+The separate [study-data release](publishable-data/README.md) documents sources,
+measurements, annotations, evaluation evidence, reuse terms and downloadable archives.
+It does not add download buttons to the dashboard.
+
 ## How it works
 
 1. Get model/dataset information and pinned source files from Hugging Face and GitHub.
@@ -42,4 +46,4 @@ The profiling entry point is `python -m src.datasets.pipeline --scope catalog --
 
 Configuration lives in `config/`, implementation in `src/`, UVA scripts in `scripts/hpc/`, and checks in `tests/`. Generated reports and private experiment artifacts live in ignored `data/processed/` and `data/raw/`.
 
-Codex assisted with development and documentation. No project code license has been selected; upstream model, dataset and checker licenses still apply.
+Codex assisted with development and documentation. No project code license has been selected. The original measurements and annotations in the study-data release use CC BY 4.0; upstream model, dataset and checker licenses still apply separately.

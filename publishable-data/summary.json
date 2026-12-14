@@ -1,0 +1,29 @@
+{
+  "database_snapshot_at": "2026-12-14T17:23:11.536119+00:00",
+  "project_data_license": "CC-BY-4.0",
+  "catalog": {
+    "dataset": {
+      "repositories": 386,
+      "versions": 468
+    },
+    "model": {
+      "repositories": 583,
+      "versions": 621
+    }
+  },
+  "profile_observations": 2388,
+  "dataset_reviews": 312,
+  "capability_assignments": 415,
+  "evaluation": {
+    "published_collections": 53,
+    "model_result_records": 419,
+    "model_versions": 20,
+    "distinct_assessments": 642727,
+    "historical_memberships": 1062371,
+    "planned_items_by_freeze": 63542
+  },
+  "additional_local_collections": 2,
+  "zip_parts": 25,
+  "archive_bytes": 186952611,
+  "raw_predictions_publicly_available": false
+}
