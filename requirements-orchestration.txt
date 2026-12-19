@@ -1,4 +1,6 @@
 -r requirements-profiling.txt
 prefect==3.8.6
+# This Prefect release uses Body(min_items=...) when it starts its local server.
+fastapi==0.139.0
 
 huggingface-hub==1.31.0
