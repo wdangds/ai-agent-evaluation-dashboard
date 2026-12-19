@@ -50,9 +50,7 @@ jobs:
           TOKENIZERS_PARALLELISM: 'false'
         shell: bash
         run: |
-          # Optional Cloud credentials; without them Prefect uses a local API.
-          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
-          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          source scripts/prefect_ci.sh
           pipeline_target=none
           if [[ -n "${DATASET_DATABASE_URL:-}" ]]; then
             pipeline_target=hosted
@@ -87,8 +85,7 @@ jobs:
           PREFECT_SERVER_ANALYTICS_ENABLED: 'false'
         shell: bash
         run: |
-          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
-          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          source scripts/prefect_ci.sh
           pipeline_target=none
           if [[ -n "${DATASET_DATABASE_URL:-}" ]]; then pipeline_target=hosted; fi
           python -m src.orchestration.model_flow --target "$pipeline_target"
@@ -123,8 +120,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
-          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          source scripts/prefect_ci.sh
           pipeline_target=none
           if [[ -n "${DATASET_DATABASE_URL:-}" ]]; then pipeline_target=hosted; fi
           python -m src.orchestration.catalog_flow --target "$pipeline_target"
@@ -198,8 +194,7 @@ jobs:
             echo 'Full profiling skipped: a retained hosted catalog is not configured.'
             exit 0
           fi
-          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
-          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          source scripts/prefect_ci.sh
           python -m src.datasets.pipeline --scope catalog --target hosted
       - name: Keep completed immutable checkpoints even after a publication failure
         if: ${{ always() && inputs.audit_only != true }}
@@ -259,8 +254,7 @@ jobs:
             echo 'No sealed full-profile report available; retain previous quality evidence.'
             exit 0
           fi
-          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
-          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          source scripts/prefect_ci.sh
           quality_target=none
           quality_init=()
           if [[ -n "${DATASET_DATABASE_URL:-}" ]]; then
@@ -314,8 +308,7 @@ jobs:
             echo 'Database report skipped: hosted database is not configured.'
             exit 0
           fi
-          if [[ -z "${PREFECT_API_URL:-}" ]]; then unset PREFECT_API_URL; fi
-          if [[ -z "${PREFECT_API_KEY:-}" ]]; then unset PREFECT_API_KEY; fi
+          source scripts/prefect_ci.sh
           python -m src.orchestration.profiles report --target hosted
       - name: Preserve the database-wide report and completeness summary
         if: always()

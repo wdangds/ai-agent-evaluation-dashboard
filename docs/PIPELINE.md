@@ -67,7 +67,7 @@ The older `src.orchestration.dataset_flow` (reviewed files) and `src.orchestrati
 
 Store the PostgreSQL Session pooler URI in private `.env.hosted` as `DATASET_DATABASE_URL`, with TLS enabled. A Supabase API key is not a database password. GitHub and Render each need their own private environment settings.
 
-GitHub secrets are `DATASET_DATABASE_URL` and, for Cloud monitoring, `PREFECT_API_URL` / `PREFECT_API_KEY`. Without Cloud credentials, Prefect can use a temporary local API. Do not put secret values in task parameters, code or chat.
+GitHub secrets are `DATASET_DATABASE_URL` and, for Cloud monitoring, `PREFECT_API_URL` / `PREFECT_API_KEY`. Each GitHub job checks Cloud access before starting its flow. If credentials are missing or the workspace check fails, the flow runs with a temporary Prefect API on the runner and still uses the configured database. Check GitHub Actions logs for the selected backend. Do not put secret values in task parameters, code or chat.
 
 ```bash
 # All weekly CPU jobs:
